@@ -11,8 +11,8 @@ const yaml = require("yaml");
 
 const contentDir = path.join(__dirname, "../content");
 
-const SITE_URL = process.env.NUXT_PUBLIC_BASE_URL;
-const API = process.env.NUXT_PUBLIC_API_BASE_URL;
+const SITE_URL = "https://i2i.illinois.gov";
+const API = "https://i2i.icjia-api.cloud";
 console.log("API: ", API);
 const query = `query {
     pages {
