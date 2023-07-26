@@ -4,8 +4,8 @@
     :height="650"
     aspect-ratio="1"
     cover
-    src="https://i2i.icjia-api.cloud/uploads/home_splash_01_min_00ad8df985.jpg?updated_at=2022-12-10T20:09:17.582Z"
-    lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_home_splash_01_min_00ad8df985.jpg?updated_at=2022-12-10T20:09:17.582Z"
+    src="https://i2i.icjia-api.cloud/uploads/large_home_splash_01_min_00ad8df985.jpg"
+    lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_home_splash_01_min_00ad8df985.jpg"
   >
     <template #placeholder>
       <v-row class="fill-height ma-0" align="center" justify="center">
@@ -24,8 +24,8 @@
             <v-img
               width="100"
               class="mx-auto"
-              src="https://i2i.icjia-api.cloud/uploads/small_i2i_Small_5fb05c84d5.png?updated_at=2022-12-10T20:08:14.156Z"
-              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Small_5fb05c84d5.png?updated_at=2022-12-10T20:08:14.156Z"
+              src="https://i2i.icjia-api.cloud/uploads/small_i2i_Small_5fb05c84d5.png"
+              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Small_5fb05c84d5.png"
             />
           </div>
           <h1
