@@ -82,10 +82,15 @@ onMounted(() => {
 }
 
 .bg {
-  background-color: none;
+  background: transparent !important;
 }
+
 .bg img {
-  background: none;
+  background: transparent !important;
+}
+
+img {
+  background: transparent !important;
 }
 
 @media only screen and (max-width: 600px) {
