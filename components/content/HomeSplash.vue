@@ -21,11 +21,10 @@
       <div class="banner">
         <v-col cols="12" class="text-center">
           <div class="bg">
-            <v-img
+            <img
               width="100"
               class="mx-auto"
-              src="https://i2i.icjia-api.cloud/uploads/small_i2i_Small_5fb05c84d5.png"
-              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Small_5fb05c84d5.png"
+              src="https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Small_5fb05c84d5.png"
             />
           </div>
           <h1
