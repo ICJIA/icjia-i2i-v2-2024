@@ -103,7 +103,7 @@ export default defineNuxtConfig({
   modules: [
     "@nuxtjs/google-fonts",
 
-    "@nuxt/image-edge",
+    // "@nuxt/image-edge",
     "@vueuse/nuxt",
     "@nuxt/content",
 
