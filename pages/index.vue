@@ -1,11 +1,9 @@
 <template>
   <div>
     <HomeSplash></HomeSplash>
-    <v-container fluid style="mar">
-      <v-row>
-        <v-col cols md="6">Test</v-col>
-      </v-row></v-container
-    >
+    <HomeDirectory> </HomeDirectory>
+    <HomeProgramOverview></HomeProgramOverview>
+    <HomeProgramApproach></HomeProgramApproach>
   </div>
 </template>
 

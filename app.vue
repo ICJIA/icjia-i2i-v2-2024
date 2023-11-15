@@ -12,7 +12,7 @@
       <NuxtPage></NuxtPage>
       <div></div>
     </v-main>
-    <div style="height: 75px"></div>
+
     <TheFooter></TheFooter>
   </v-app>
 </template>

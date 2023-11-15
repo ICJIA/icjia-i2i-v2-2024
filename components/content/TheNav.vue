@@ -45,7 +45,7 @@
           class="agency app-title"
           @click="$router.push('/')"
           >INSTITUTE 2 INNOVATE<span class="hidden-md-and-down">
-            | <span style="color: #fea30b; font-size: 30px">i2i</span></span
+            | <span style="color: #ff6f28; font-size: 30px">i2i</span></span
           ></span
         >
       </div>

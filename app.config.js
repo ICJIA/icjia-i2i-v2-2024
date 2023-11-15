@@ -9,24 +9,6 @@ export default defineAppConfig({
       main: "Home",
       link: "/",
     },
-    {
-      main: "About",
-      link: "/about",
-    },
-
-    {
-      main: "Contact",
-      link: "/contact",
-    },
-    {
-      main: "Privacy",
-      link: "/privacy",
-    },
-
-    {
-      main: "Search",
-      link: "/search",
-    },
   ],
 
   navMenu: [
@@ -34,15 +16,6 @@ export default defineAppConfig({
       main: "Home",
       link: "/",
       nudgeLeft: "78px",
-    },
-    {
-      main: "About",
-      link: "/about",
-    },
-
-    {
-      main: "Contact",
-      link: "/contact",
     },
   ],
 });
