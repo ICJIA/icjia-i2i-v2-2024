@@ -4,6 +4,8 @@
     <HomeDirectory> </HomeDirectory>
     <HomeProgramOverview></HomeProgramOverview>
     <HomeProgramApproach></HomeProgramApproach>
+    <HomeProgramOrganizations></HomeProgramOrganizations>
+    <HomeResources></HomeResources>
   </div>
 </template>
 
