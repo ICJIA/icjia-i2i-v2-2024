@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <div>
+  <div style="background-color: #f5e7de">
+    <div style="min-height: 200px">
       <v-img
         src="/splash.svg"
         lazy-src="/thumbnail_splash_min_super.png"
