@@ -1,6 +1,6 @@
 <template>
   <div>
-    <HomeSplash style="min-height: 500px"></HomeSplash>
+    <HomeSplash></HomeSplash>
     <HomeDirectory> </HomeDirectory>
     <HomeProgramOverview></HomeProgramOverview>
     <HomeProgramApproach></HomeProgramApproach>
