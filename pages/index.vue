@@ -1,13 +1,11 @@
 <template>
   <div>
     <HomeSplash></HomeSplash>
-
-    <div v-if="data && isMounted" style="margin-bottom: -45px !important">
-      <ContentDoc :key="data?.title" :value="data" class="markdown-body">
-        <template #empty>Document not found</template>
-        <template #not-found>Document not found</template>
-      </ContentDoc>
-    </div>
+    <v-container fluid style="mar">
+      <v-row>
+        <v-col cols md="6">Test</v-col>
+      </v-row></v-container
+    >
   </div>
 </template>
 
@@ -21,14 +19,14 @@ const downloadReport = () => {
   //   "https://i2i.icjia-api.cloud/uploads/2021-ICJIA-Annual-Report.pdf",
   //   "_blank"
   // );
-  alert("TODO: Download Report on click");
+  //alert("TODO: Download Report on click");
 };
 
 // const error = useError();
-const { data } = await useAsyncData(`content-home`, async () => {
-  const post = await queryContent().where({ _path: "/" }).findOne();
-  return post;
-});
+// const { data } = await useAsyncData(`content-home`, async () => {
+//   const post = await queryContent().where({ _path: "/" }).findOne();
+//   return post;
+// });
 // const redirect = () => {
 //   router.push("/404");
 // };
