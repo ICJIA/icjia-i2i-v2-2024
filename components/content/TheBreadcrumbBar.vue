@@ -1,7 +1,7 @@
 <template>
   <div
     style="
-      background: #ff6f28;
+      background: #0e4474;
       border-bottom: 1px solid #aaa;
       font-size: 13px;
       z-index: 99999;

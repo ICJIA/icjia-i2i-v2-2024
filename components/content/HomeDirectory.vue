@@ -16,11 +16,11 @@
         ><v-row>
           <v-col cols="12" md="3" sm="6" class="d-flex">
             <v-card
-              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3"
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%"
             >
               <v-img
-                class="align-end text-white"
+                class="align-end text-white rounded-xl"
                 height="200"
                 src="/gallerySquare.jpg"
                 cover
@@ -36,7 +36,7 @@
                 </div>
               </v-card-text>
               <v-spacer></v-spacer>
-              <v-card-actions>
+              <v-card-actions class="justify-center">
                 <v-btn color="orange" class="heavy-900"
                   >Start Learning&nbsp;&raquo;</v-btn
                 >
@@ -45,11 +45,11 @@
           >
           <v-col cols="12" md="3" sm="6" class="d-flex">
             <v-card
-              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3"
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%"
             >
               <v-img
-                class="align-end text-white"
+                class="align-end text-white rounded-xl"
                 height="200"
                 src="/gallerySquare.jpg"
                 cover
@@ -67,7 +67,7 @@
                 </div>
               </v-card-text>
               <v-spacer></v-spacer>
-              <v-card-actions>
+              <v-card-actions class="justify-center">
                 <v-btn color="orange" class="heavy-900"
                   >Check it out&nbsp;&raquo;</v-btn
                 >
@@ -76,11 +76,11 @@
           >
           <v-col cols="12" md="3" class="d-flex" sm="6">
             <v-card
-              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3"
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%"
             >
               <v-img
-                class="align-end text-white"
+                class="align-end text-white rounded-xl"
                 height="200"
                 src="/gallerySquare.jpg"
                 cover
@@ -95,7 +95,7 @@
                 </div>
               </v-card-text>
               <v-v-spacer></v-v-spacer>
-              <v-card-actions>
+              <v-card-actions class="justify-center">
                 <v-btn color="orange" class="heavy-900"
                   >Get ahead&nbsp;&raquo;</v-btn
                 >
@@ -104,11 +104,11 @@
           >
           <v-col cols="12" md="3" class="d-flex" sm="6">
             <v-card
-              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3"
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%"
             >
               <v-img
-                class="align-end text-white"
+                class="align-end text-white rounded-xl"
                 height="200"
                 src="/gallerySquare.jpg"
                 cover
@@ -121,10 +121,12 @@
                 <div>Reach out to us with any questions and/or inquiries!</div>
               </v-card-text>
 
-              <v-card-actions>
-                <v-btn color="orange" class="heavy-900"
-                  >Let's hear it&nbsp;&raquo;</v-btn
-                >
+              <v-card-actions class="justify-center">
+                <div>
+                  <v-btn color="orange" class="heavy-900"
+                    >Let's hear it&nbsp;&raquo;</v-btn
+                  >
+                </div>
               </v-card-actions>
             </v-card></v-col
           >
