@@ -83,7 +83,7 @@
                       class="ms-2"
                       variant="text"
                       style="color: orange; font-weight: 900"
-                      >Click here&nbsp;&raquo;</v-btn
+                      >Apply here&nbsp;&raquo;</v-btn
                     >
                   </v-card-actions>
                 </div>
@@ -112,7 +112,7 @@
                       class="ms-2"
                       variant="text"
                       style="color: orange; font-weight: 900"
-                      >Click here&nbsp;&raquo;</v-btn
+                      >Register here&nbsp;&raquo;</v-btn
                     >
                   </v-card-actions>
                 </div>
@@ -139,7 +139,7 @@
                       class="ms-2"
                       variant="text"
                       style="color: orange; font-weight: 900"
-                      >Click here&nbsp;&raquo;</v-btn
+                      >Read more&nbsp;&raquo;</v-btn
                     >
                   </v-card-actions>
                 </div>
@@ -168,7 +168,7 @@
                       class="ms-2"
                       variant="text"
                       style="color: orange; font-weight: 900"
-                      >Click here&nbsp;&raquo;</v-btn
+                      >Read more&nbsp;&raquo;</v-btn
                     >
                   </v-card-actions>
                 </div>
