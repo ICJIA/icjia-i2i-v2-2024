@@ -92,3 +92,14 @@ ul.cohort-list li {
 .pending {
     color: red;
 }
+
+
+.h2-home {
+    border: none;
+    font-weight: 900;
+    font-size: 42px;
+}
+
+.heavy-900 {
+    font-weight: 900;
+}

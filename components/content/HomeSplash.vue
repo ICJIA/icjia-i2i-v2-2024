@@ -5,7 +5,7 @@
     cover
     alt="Splash image"
     class="mt-0"
-    style="max-height: 900px"
+    style="max-height: 950px"
   >
     <template #placeholder>
       <v-row class="fill-height ma-0" align="center" justify="center">

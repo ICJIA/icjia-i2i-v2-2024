@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div style="min-height: 800px; background-color: #ff6f28">
+    <div style="min-height: 800px; background-color: #f5e7de">
       Resources here
     </div>
   </div>
