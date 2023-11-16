@@ -16,7 +16,7 @@
         ><v-row>
           <v-col cols="12" md="3" sm="6" class="d-flex">
             <v-card
-              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
             >
               <v-img
@@ -31,8 +31,8 @@
 
               <v-card-text>
                 <div>
-                  Learn about our program and how i2i supports new and emerging
-                  localized “grassroorts” community organizations.
+                  Learn how i2i supports new and emerging localized
+                  “grassroorts” community organizations.
                 </div>
               </v-card-text>
               <v-spacer></v-spacer>
@@ -45,7 +45,7 @@
           >
           <v-col cols="12" md="3" sm="6" class="d-flex">
             <v-card
-              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
             >
               <v-img
@@ -76,7 +76,7 @@
           >
           <v-col cols="12" md="3" class="d-flex" sm="6">
             <v-card
-              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
             >
               <v-img
@@ -104,7 +104,7 @@
           >
           <v-col cols="12" md="3" class="d-flex" sm="6">
             <v-card
-              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
             >
               <v-img

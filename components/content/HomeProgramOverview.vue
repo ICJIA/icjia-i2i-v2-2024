@@ -1,11 +1,114 @@
 <template>
   <div>
-    <div style="min-height: 800px; background-color: #ff6f28">
-      Program Overview here
+    <div
+      style="min-height: 400px; background-color: #ff6f28"
+      class="pt-0 pb-12"
+    >
+      <v-container fluid>
+        <v-row>
+          <v-col cols="12" class="text-center"
+            ><h2 class="h2-home">Program Overview</h2></v-col
+          ></v-row
+        ></v-container
+      >
+
+      <v-container>
+        <v-row>
+          <v-col cols="12" md="4"
+            ><v-img
+              class="align-end text-white rounded-xl elevation-10"
+              src="/gallerySquare.jpg"
+              cover
+              min-height="100%"
+            >
+            </v-img
+          ></v-col>
+          <v-col cols="12" md="8">
+            <div style="font-size: 24px; color: #fff" class="px-5">
+              The Illinois Criminal Justice Information Authority (ICJIA) is
+              launching a new capacity-building hub for statewide community-
+              based organizations entitled Institute 2 Innovate (i2i). The i2i
+              staff will help organizations strengthen infrastructure, increase
+              sustainability, and address capacity needs. Cohort members will
+              include local organizations that have yet to receive funding from
+              the state of Illinois and ICJIA grantees with capacity
+              constraints.
+              <br /><br />
+
+              The National Council of Nonprofits has developed this
+              comprehensive definition of nonprofit capacity building: “Capacity
+              building is whatever is needed to bring a nonprofit to the next
+              level of operational, programmatic, financial, or organizational
+              maturity, so it may more effectively and efficiently advance its
+              mission into the future. Capacity building is not a one-time
+              effort to improve short- term effectiveness, but a continuous
+              improvement strategy toward the creation of a sustainable and
+              effective organization.”
+            </div></v-col
+          ></v-row
+        ></v-container
+      >
+
+      <v-container class="mt-3">
+        <v-row>
+          <v-col cols="12" md="8">
+            <div style="font-size: 24px; color: #fff" class="px-5">
+              Capacity building often gets overlooked or postponed in an
+              organization’s drive to produce visible results. But this is a
+              mistake, says the National Council of Nonprofits. “Capacity
+              building is an investment in the effectiveness and future
+              sustainability of a nonprofit,” the council says. “It strengthens
+              a nonprofit’s ability to fulfill its mission over time, thereby
+              enhancing the nonprofit’s ability to have a positive impact on
+              lives and communities.”
+
+              <br /><br />
+              i2i will provide support to “grassroots” organizations and
+              community groups by strengthening their capacity in the following
+              dimensions:
+
+              <ul class="mt-3">
+                <li>Vision and Impact</li>
+                <li>Governance and leadership</li>
+                <li>Program delivery</li>
+                <li>Resource generation</li>
+                <li>Internal operations and management</li>
+                <li>Evaluation and learning</li>
+                <li>Strategic relationships</li>
+              </ul>
+            </div>
+            <div
+              class="text-left"
+              style="font-size: 32px; font-weight: 900; margin-top: 40px"
+            >
+              “Our commitment to public safety begins with our commitment to
+              investing in you”
+            </div></v-col
+          >
+          <v-col cols="12" md="4"
+            ><v-img
+              class="align-end text-white rounded-xl elevation-10"
+              src="/gallerySquare.jpg"
+              cover
+              min-height="100%"
+            >
+            </v-img
+          ></v-col> </v-row
+      ></v-container>
     </div>
   </div>
 </template>
 
 <script setup></script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.h2-home {
+  border: none;
+  font-weight: 900;
+  font-size: 42px;
+}
+
+.heavy-900 {
+  font-weight: 900;
+}
+</style>
