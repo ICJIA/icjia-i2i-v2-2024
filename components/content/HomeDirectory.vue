@@ -1,11 +1,149 @@
 <template>
   <div>
-    <div style="min-height: 400px; background-color: #f5e7de">
-      Directory here
+    <div
+      style="min-height: 400px; background-color: #f5e7de"
+      class="pt-0 pb-12"
+    >
+      <v-container fluid>
+        <v-row>
+          <v-col cols="12" class="text-center"
+            ><h2 class="h2-home">Directory</h2></v-col
+          ></v-row
+        ></v-container
+      >
+
+      <v-container fluid
+        ><v-row>
+          <v-col cols="12" md="3" sm="6" class="d-flex">
+            <v-card
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3"
+              style="width: 100%"
+            >
+              <v-img
+                class="align-end text-white"
+                height="200"
+                src="/gallerySquare.jpg"
+                cover
+              >
+              </v-img>
+              <v-card-title class="heavy-900">Overview & History</v-card-title>
+              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
+
+              <v-card-text>
+                <div>
+                  Learn about our program and how i2i supports new and emerging
+                  localized “grassroorts” community organizations.
+                </div>
+              </v-card-text>
+              <v-spacer></v-spacer>
+              <v-card-actions>
+                <v-btn color="orange" class="heavy-900"
+                  >Start Learning&nbsp;&raquo;</v-btn
+                >
+              </v-card-actions>
+            </v-card></v-col
+          >
+          <v-col cols="12" md="3" sm="6" class="d-flex">
+            <v-card
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3"
+              style="width: 100%"
+            >
+              <v-img
+                class="align-end text-white"
+                height="200"
+                src="/gallerySquare.jpg"
+                cover
+              >
+              </v-img>
+              <v-card-title class="heavy-900"
+                >Program Organizations</v-card-title
+              >
+              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
+
+              <v-card-text>
+                <div>
+                  Read about the participating organizations that will recieve
+                  training.
+                </div>
+              </v-card-text>
+              <v-spacer></v-spacer>
+              <v-card-actions>
+                <v-btn color="orange" class="heavy-900"
+                  >Check it out&nbsp;&raquo;</v-btn
+                >
+              </v-card-actions>
+            </v-card></v-col
+          >
+          <v-col cols="12" md="3" class="d-flex" sm="6">
+            <v-card
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3"
+              style="width: 100%"
+            >
+              <v-img
+                class="align-end text-white"
+                height="200"
+                src="/gallerySquare.jpg"
+                cover
+              >
+              </v-img>
+              <v-card-title class="heavy-900">Resources</v-card-title>
+              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
+
+              <v-card-text>
+                <div>
+                  Retrieve resources that will make your organization thrive.
+                </div>
+              </v-card-text>
+              <v-v-spacer></v-v-spacer>
+              <v-card-actions>
+                <v-btn color="orange" class="heavy-900"
+                  >Get ahead&nbsp;&raquo;</v-btn
+                >
+              </v-card-actions>
+            </v-card></v-col
+          >
+          <v-col cols="12" md="3" class="d-flex" sm="6">
+            <v-card
+              class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3"
+              style="width: 100%"
+            >
+              <v-img
+                class="align-end text-white"
+                height="200"
+                src="/gallerySquare.jpg"
+                cover
+              >
+              </v-img>
+              <v-card-title class="heavy-900">Contact Us</v-card-title>
+              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
+
+              <v-card-text>
+                <div>Reach out to us with any questions and/or inquiries!</div>
+              </v-card-text>
+
+              <v-card-actions>
+                <v-btn color="orange" class="heavy-900"
+                  >Let's hear it&nbsp;&raquo;</v-btn
+                >
+              </v-card-actions>
+            </v-card></v-col
+          >
+        </v-row>
+      </v-container>
     </div>
   </div>
 </template>
 
 <script setup></script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.h2-home {
+  border: none;
+  font-weight: 900;
+  font-size: 42px;
+}
+
+.heavy-900 {
+  font-weight: 900;
+}
+</style>
