@@ -1,11 +1,199 @@
 <template>
   <div>
-    <div style="min-height: 800px; background-color: #f5e7de">
-      Resources here
+    <div style="min-height: 200px; background-color: #f5e7de" class="pb-12">
+      <v-container fluid>
+        <v-row>
+          <v-col cols="12" class="text-center"
+            ><h2 class="h2-home">Resources</h2></v-col
+          ></v-row
+        ></v-container
+      >
+      <v-container
+        ><v-row>
+          <v-col cols="12" md="6" class="d-flex">
+            <v-card
+              color="#fff"
+              width="100%"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+            >
+              <div class="d-flex flex-no-wrap justify-space-between">
+                <div>
+                  <v-card-title class="heavy-900">Meet the team</v-card-title>
+                  <v-spacer></v-spacer>
+                  <v-card-actions>
+                    <v-btn
+                      class="ms-2"
+                      variant="text"
+                      style="color: orange; font-weight: 900"
+                      >Click here&nbsp;&raquo;</v-btn
+                    >
+                  </v-card-actions>
+                </div>
+
+                <v-avatar class="ma-3" size="100" rounded="0">
+                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                </v-avatar>
+              </div>
+            </v-card>
+          </v-col>
+
+          <v-col cols="12" md="6" class="d-flex">
+            <v-card
+              color="#fff"
+              width="100%"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+            >
+              <div class="d-flex flex-no-wrap justify-space-between">
+                <div>
+                  <v-card-title class="heavy-900"
+                    >Cohort spotlights</v-card-title
+                  >
+                  <v-spacer></v-spacer>
+                  <v-card-actions>
+                    <v-btn
+                      class="ms-2"
+                      variant="text"
+                      style="color: orange; font-weight: 900"
+                      >Read more&nbsp;&raquo;</v-btn
+                    >
+                  </v-card-actions>
+                </div>
+
+                <v-avatar class="ma-3" size="100" rounded="0">
+                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                </v-avatar>
+              </div>
+            </v-card>
+          </v-col>
+
+          <v-col cols="12" md="6" class="d-flex">
+            <v-card
+              color="#fff"
+              width="100%"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+            >
+              <div class="d-flex flex-no-wrap justify-space-between">
+                <div>
+                  <v-card-title class="heavy-900"
+                    >Grant Opportunities</v-card-title
+                  >
+                  <v-spacer></v-spacer>
+                  <v-card-actions>
+                    <v-btn
+                      class="ms-2"
+                      variant="text"
+                      style="color: orange; font-weight: 900"
+                      >Click here&nbsp;&raquo;</v-btn
+                    >
+                  </v-card-actions>
+                </div>
+
+                <v-avatar class="ma-3" size="100" rounded="0">
+                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                </v-avatar>
+              </div>
+            </v-card>
+          </v-col>
+
+          <v-col cols="12" md="6" class="d-flex">
+            <v-card
+              color="#fff"
+              width="100%"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+            >
+              <div class="d-flex flex-no-wrap justify-space-between">
+                <div>
+                  <v-card-title class="heavy-900"
+                    >Training opportunities</v-card-title
+                  >
+                  <v-spacer></v-spacer>
+                  <v-card-actions>
+                    <v-btn
+                      class="ms-2"
+                      variant="text"
+                      style="color: orange; font-weight: 900"
+                      >Click here&nbsp;&raquo;</v-btn
+                    >
+                  </v-card-actions>
+                </div>
+
+                <v-avatar class="ma-3" size="100" rounded="0">
+                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                </v-avatar>
+              </div>
+            </v-card>
+          </v-col>
+
+          <v-col cols="12" md="6" class="d-flex">
+            <v-card
+              color="#fff"
+              width="100%"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+            >
+              <div class="d-flex flex-no-wrap justify-space-between">
+                <div>
+                  <v-card-title class="heavy-900">I2I Graduation</v-card-title>
+                  <v-spacer></v-spacer>
+                  <v-card-actions>
+                    <v-btn
+                      class="ms-2"
+                      variant="text"
+                      style="color: orange; font-weight: 900"
+                      >Click here&nbsp;&raquo;</v-btn
+                    >
+                  </v-card-actions>
+                </div>
+
+                <v-avatar class="ma-3" size="100" rounded="0">
+                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                </v-avatar>
+              </div>
+            </v-card>
+          </v-col>
+
+          <v-col cols="12" md="6" class="d-flex">
+            <v-card
+              color="#fff"
+              width="100%"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+            >
+              <div class="d-flex flex-no-wrap justify-space-between">
+                <div>
+                  <v-card-title class="heavy-900"
+                    >Special Announcements</v-card-title
+                  >
+                  <v-spacer></v-spacer>
+                  <v-card-actions>
+                    <v-btn
+                      class="ms-2"
+                      variant="text"
+                      style="color: orange; font-weight: 900"
+                      >Click here&nbsp;&raquo;</v-btn
+                    >
+                  </v-card-actions>
+                </div>
+
+                <v-avatar class="ma-3" size="100" rounded="0">
+                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                </v-avatar>
+              </div>
+            </v-card>
+          </v-col> </v-row
+      ></v-container>
     </div>
   </div>
 </template>
 
 <script setup></script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.h2-home {
+  border: none;
+  font-weight: 900;
+  font-size: 42px;
+}
+
+.heavy-900 {
+  font-weight: 900;
+}
+</style>

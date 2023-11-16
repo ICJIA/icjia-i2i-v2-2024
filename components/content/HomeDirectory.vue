@@ -94,7 +94,7 @@
                   Retrieve resources that will make your organization thrive.
                 </div>
               </v-card-text>
-              <v-v-spacer></v-v-spacer>
+              <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
                 <v-btn color="orange" class="heavy-900"
                   >Get ahead&nbsp;&raquo;</v-btn

@@ -1,7 +1,13 @@
 <template>
   <div>
-    <div style="min-height: 800px; background-color: #fff">
-      <v-container fluid>
+    <div
+      style="
+        min-height: 800px;
+        background-color: #fff;
+        padding-bottom: 50px !important;
+      "
+    >
+      <v-container>
         <v-row>
           <v-col cols="12" class="text-center"
             ><h2 class="h2-home">Program Organizations</h2>
@@ -17,34 +23,43 @@
         ></v-container
       >
 
-      <v-container fluid
+      <v-container class="mt-12"
         ><v-row>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-bcc.png"></v-img
+            ><v-img src="/logos/image-bcc.png" class="hover"></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-chmbt.png"></v-img
+            ><v-img src="/logos/image-chmbt.png" class="hover"></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-equiticity.jpg"></v-img
+            ><v-img src="/logos/image-equiticity.jpg" class="hover"></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-meoc.jpg"></v-img
+            ><v-img src="/logos/image-meoc.jpg" class="hover"></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img src="/logos/image-nation-youth-art-movement.jpg"></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-public-narrative.png"></v-img
+            ><v-img
+              src="/logos/image-public-narrative.png"
+              class="hover"
+            ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-ret-in-k.png"></v-img
+            ><v-img src="/logos/image-ret-in-k.png" class="hover"></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-urban-male-network.png"></v-img
+            ><v-img
+              src="/logos/image-urban-male-network.png"
+              class="hover"
+            ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-vision-of-restoration.png"></v-img
+            ><v-img
+              src="/logos/image-vision-of-restoration.png"
+              class="hover"
+            ></v-img
           ></v-col> </v-row
       ></v-container>
     </div>
