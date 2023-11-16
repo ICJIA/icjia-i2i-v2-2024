@@ -6,6 +6,7 @@
     <HomeProgramApproach></HomeProgramApproach>
     <HomeProgramOrganizations></HomeProgramOrganizations>
     <HomeResources></HomeResources>
+    <HomeContact></HomeContact>
   </div>
 </template>
 

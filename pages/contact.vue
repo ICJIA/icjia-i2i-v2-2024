@@ -50,7 +50,7 @@
                 <v-icon end icon="mdi-linkedin"></v-icon>
               </v-btn>
 
-              <v-btn
+              <!-- <v-btn
                 class="ma-2"
                 style="background: #1da1f2; color: white; text-transform: none"
                 href="https://twitter.com/ICJIA_Illinois"
@@ -58,7 +58,7 @@
               >
                 Twitter
                 <v-icon end icon="mdi-twitter"></v-icon>
-              </v-btn>
+              </v-btn> -->
 
               <v-btn
                 class="ma-2"
