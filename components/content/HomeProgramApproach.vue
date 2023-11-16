@@ -1,6 +1,12 @@
 <template>
   <div>
-    <div style="min-height: 800px; background-color: #f5e7de">
+    <div
+      style="
+        min-height: 800px;
+        background-color: #f5e7de;
+        padding-bottom: 50px !important;
+      "
+    >
       <v-container fluid>
         <v-row>
           <v-col cols="12" class="text-center"
