@@ -125,7 +125,7 @@
           style="font-weight: 900 !important; font-size: 16px"
           href="/wireframe.pdf"
           target="_blank"
-          >i2i Wireframe(PDF)
+          >Debug
           <v-tooltip activator="parent" location="bottom">
             Debug: View i2i Wireframe
           </v-tooltip>
