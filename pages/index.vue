@@ -10,28 +10,7 @@
   </div>
 </template>
 
-<script setup>
-// const { path } = useRoute();
-// const router = useRouter();
-const isMounted = ref(false);
-
-const downloadReport = () => {
-  // window.open(
-  //   "https://i2i.icjia-api.cloud/uploads/2021-ICJIA-Annual-Report.pdf",
-  //   "_blank"
-  // );
-  //alert("TODO: Download Report on click");
-};
-
-// const error = useError();
-// const { data } = await useAsyncData(`content-home`, async () => {
-//   const post = await queryContent().where({ _path: "/" }).findOne();
-//   return post;
-// });
-// const redirect = () => {
-//   router.push("/404");
-// };
-</script>
+<script setup></script>
 
 <style>
 .white-heading {

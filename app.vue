@@ -1,5 +1,5 @@
 <template>
-  <v-app id="appTop">
+  <v-app id="app-top">
     <TheNav></TheNav>
 
     <TheSidebar></TheSidebar>
@@ -14,6 +14,17 @@
     </v-main>
 
     <TheFooter></TheFooter>
+    <v-layout-item model-value position="bottom" class="text-end" size="88">
+      <div class="ma-4">
+        <v-btn
+          icon="mdi-menu-up"
+          size="large"
+          color="primary"
+          elevation="8"
+          @click.stop.prevent="scrollToTop()"
+        />
+      </div>
+    </v-layout-item>
   </v-app>
 </template>
 
@@ -41,6 +52,22 @@ useHead({
 
 const page = useCurrentPage({ slug: "slug-here" });
 console.log(page);
+
+let isMounted = ref(false);
+const scrollToTop = () => {
+  if (!isMounted.value) {
+    return;
+  }
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "smooth",
+  });
+};
+
+onMounted(() => {
+  isMounted.value = true;
+});
 </script>
 <style>
 .page-enter-active,
