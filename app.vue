@@ -14,7 +14,7 @@
     </v-main>
 
     <TheFooter></TheFooter>
-    <!-- <v-layout-item model-value position="bottom" class="text-end" size="88">
+    <v-layout-item model-value position="bottom" class="text-end" size="88">
       <div class="ma-4">
         <v-btn
           icon="mdi-menu-up"
@@ -22,9 +22,10 @@
           color="primary"
           elevation="8"
           @click.stop.prevent="scrollToTop()"
+          style="z-index: 0"
         />
       </div>
-    </v-layout-item> -->
+    </v-layout-item>
   </v-app>
 </template>
 

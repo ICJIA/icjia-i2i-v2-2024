@@ -26,48 +26,66 @@
       <v-container class="mt-12"
         ><v-row>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-bcc.png" class="hover info-card"></v-img
+            ><v-img
+              src="/logos/image-bcc.png"
+              class="hover info-card"
+              :height="300"
+            ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-chmbt.png" class="hover info-card"></v-img
+            ><v-img
+              src="/logos/image-chmbt.png"
+              class="hover info-card"
+              :height="300"
+            ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-equiticity.jpg"
               class="hover info-card"
+              :height="300"
             ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
-            ><v-img src="/logos/image-meoc.jpg" class="hover info-card"></v-img
+            ><v-img
+              src="/logos/image-meoc.jpg"
+              class="hover info-card"
+              :height="300"
+            ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-nation-youth-art-movement.jpg"
               class="hover info-card"
+              :height="300"
             ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-public-narrative.png"
               class="hover info-card"
+              :height="300"
             ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-ret-in-k.png"
               class="hover info-card"
+              :height="300"
             ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-urban-male-network.png"
               class="hover info-card"
+              :height="300"
             ></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-vision-of-restoration.png"
               class="hover info-card"
+              :height="300"
             ></v-img
           ></v-col> </v-row
       ></v-container>

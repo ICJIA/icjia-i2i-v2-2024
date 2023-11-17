@@ -23,7 +23,7 @@
               class="align-end text-white rounded-xl elevation-10"
               src="/gallerySquare.jpg"
               cover
-              min-height="100%"
+              :height="600"
             >
             </v-img
           ></v-col>
@@ -94,7 +94,7 @@
               class="align-end text-white rounded-xl elevation-10"
               src="/gallerySquare.jpg"
               cover
-              min-height="100%"
+              :height="600"
             >
             </v-img
           ></v-col> </v-row

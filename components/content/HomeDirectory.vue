@@ -22,7 +22,7 @@
             >
               <v-img
                 class="align-end text-white rounded-xl"
-                height="200"
+                height="300"
                 src="/gallerySquare.jpg"
                 cover
               >
@@ -55,7 +55,7 @@
             >
               <v-img
                 class="align-end text-white rounded-xl"
-                height="200"
+                height="300"
                 src="/gallerySquare.jpg"
                 cover
               >
@@ -90,7 +90,7 @@
             >
               <v-img
                 class="align-end text-white rounded-xl"
-                height="200"
+                height="300"
                 src="/gallerySquare.jpg"
                 cover
               >
@@ -122,7 +122,7 @@
             >
               <v-img
                 class="align-end text-white rounded-xl"
-                height="200"
+                height="300"
                 src="/gallerySquare.jpg"
                 cover
               >
