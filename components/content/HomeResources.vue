@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div id="resources">
     <div style="min-height: 200px; background-color: #f5e7de" class="pb-12">
       <v-container fluid>
         <v-row>

@@ -1,5 +1,9 @@
 <template>
-  <div style="min-height: 400px; background-color: #fff" class="pt-0 pb-12">
+  <div
+    style="min-height: 400px; background-color: #fff"
+    class="pt-0 pb-12"
+    id="contact-us"
+  >
     <v-container fluid>
       <v-row>
         <v-col cols="12" class="text-center"

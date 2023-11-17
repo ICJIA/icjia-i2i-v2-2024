@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div id="program-overview">
     <div
       style="
         min-height: 400px;
@@ -103,7 +103,28 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+let isMounted = ref(false);
+const scrollTo = (id) => {
+  if (!isMounted.value) {
+    return;
+  }
+  // console.log("scrolling to", id);
+  const el = document.querySelector(`#${id}`);
+  // console.log("el: ", el);
+  window.scrollTo({
+    behavior: "smooth",
+    top:
+      el.getBoundingClientRect().top -
+      document.body.getBoundingClientRect().top -
+      65,
+  });
+};
+
+onMounted(() => {
+  isMounted.value = true;
+});
+</script>
 
 <style lang="scss" scoped>
 .h2-home {

@@ -18,6 +18,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
+              @click.prevent.stop="scrollTo('program-overview')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -37,7 +38,10 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn color="orange" class="heavy-900"
+                <v-btn
+                  color="orange"
+                  class="heavy-900"
+                  @click.prevent.stop="scrollTo('program-overview')"
                   >Start Learning&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -47,6 +51,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
+              @click.prevent.stop="scrollTo('program-organizations')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -68,7 +73,10 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn color="orange" class="heavy-900"
+                <v-btn
+                  color="orange"
+                  class="heavy-900"
+                  @click.prevent.stop="scrollTo('program-organizations')"
                   >Check it out&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -78,6 +86,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
+              @click.prevent.stop="scrollTo('resources')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -96,7 +105,10 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn color="orange" class="heavy-900"
+                <v-btn
+                  color="orange"
+                  class="heavy-900"
+                  @click.prevent.stop="scrollTo('resources')"
                   >Get ahead&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -106,6 +118,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
+              @click.prevent.stop="scrollTo('contact-us')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -123,7 +136,10 @@
 
               <v-card-actions class="justify-center">
                 <div>
-                  <v-btn color="orange" class="heavy-900"
+                  <v-btn
+                    color="orange"
+                    class="heavy-900"
+                    @click.prevent.stop="scrollTo('contact-us')"
                     >Let's hear it&nbsp;&raquo;</v-btn
                   >
                 </div>
@@ -136,7 +152,28 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+let isMounted = ref(false);
+const scrollTo = (id) => {
+  if (!isMounted.value) {
+    return;
+  }
+  // console.log("scrolling to", id);
+  const el = document.querySelector(`#${id}`);
+  // console.log("el: ", el);
+  window.scrollTo({
+    behavior: "smooth",
+    top:
+      el.getBoundingClientRect().top -
+      document.body.getBoundingClientRect().top -
+      65,
+  });
+};
+
+onMounted(() => {
+  isMounted.value = true;
+});
+</script>
 
 <style lang="scss" scoped>
 .h2-home {

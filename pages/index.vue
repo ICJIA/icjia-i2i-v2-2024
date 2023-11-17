@@ -31,10 +31,6 @@ const downloadReport = () => {
 // const redirect = () => {
 //   router.push("/404");
 // };
-
-onMounted(() => {
-  isMounted.value = true;
-});
 </script>
 
 <style>
