@@ -6,15 +6,26 @@
     <!-- <TheTranslationModal v-if="isTranslationEnabled"></TheTranslationModal> -->
 
     <NuxtLoadingIndicator color="blue" />
+    <ThePageLoader v-if="!isMounted"> </ThePageLoader>
 
-    <v-main class="markdown-body" style="min-height: 90vh !important">
+    <v-main
+      class="markdown-body"
+      style="min-height: 90vh !important"
+      v-if="isMounted"
+    >
       <TheBreadcrumbBar v-if="!isHome"></TheBreadcrumbBar>
       <NuxtPage></NuxtPage>
       <div></div>
     </v-main>
 
-    <TheFooter></TheFooter>
-    <v-layout-item model-value position="bottom" class="text-end" size="88">
+    <TheFooter v-if="isMounted"></TheFooter>
+    <v-layout-item
+      model-value
+      position="bottom"
+      class="text-end"
+      size="88"
+      v-if="isMounted"
+    >
       <div class="ma-4">
         <v-btn
           icon="mdi-menu-up"
