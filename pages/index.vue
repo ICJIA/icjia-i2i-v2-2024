@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="isMounted">
     <HomeSplash></HomeSplash>
     <HomeDirectory> </HomeDirectory>
     <HomeProgramOverview></HomeProgramOverview>
@@ -8,9 +8,17 @@
     <HomeResources></HomeResources>
     <HomeContact></HomeContact>
   </div>
+  <div v-else>
+    <ThePageLoader></ThePageLoader>
+  </div>
 </template>
 
-<script setup></script>
+<script setup>
+let isMounted = ref(false);
+onMounted(() => {
+  isMounted.value = true;
+});
+</script>
 
 <style>
 .white-heading {
