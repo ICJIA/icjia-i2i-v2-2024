@@ -15,6 +15,7 @@
               color="#fff"
               width="100%"
               class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              @click="routeTo('/meet-the-team')"
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
@@ -27,6 +28,7 @@
                       class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
+                      to="/meet-the-team"
                       >Click here&nbsp;&raquo;</v-btn
                     >
                   </v-card-actions>
@@ -44,6 +46,7 @@
               color="#fff"
               width="100%"
               class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              @click="routeTo('/cohort-spotlights')"
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
@@ -56,6 +59,7 @@
                       class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
+                      to="/cohort-spotlights"
                       >Read more&nbsp;&raquo;</v-btn
                     >
                   </v-card-actions>
@@ -188,7 +192,12 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+const router = useRouter();
+const routeTo = (path) => {
+  router.push(path);
+};
+</script>
 
 <style lang="scss" scoped>
 .h2-home {

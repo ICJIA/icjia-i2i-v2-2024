@@ -18,6 +18,10 @@ let isMounted = ref(false);
 onMounted(() => {
   isMounted.value = true;
 });
+
+useHead({
+  title: "Home",
+});
 </script>
 
 <style>
