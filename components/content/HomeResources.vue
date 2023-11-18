@@ -18,11 +18,13 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900">Meet the team</v-card-title>
+                  <v-card-title class="heavy-900 resource-title"
+                    >Meet the team</v-card-title
+                  >
                   <v-spacer></v-spacer>
                   <v-card-actions>
                     <v-btn
-                      class="ms-2"
+                      class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
                       >Click here&nbsp;&raquo;</v-btn
@@ -30,7 +32,7 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3" size="100" rounded="0">
+                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
                   <v-img src="/gallerySquare.jpg" cover></v-img>
                 </v-avatar>
               </div>
@@ -45,13 +47,13 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900"
+                  <v-card-title class="heavy-900 resource-title"
                     >Cohort spotlights</v-card-title
                   >
                   <v-spacer></v-spacer>
                   <v-card-actions>
                     <v-btn
-                      class="ms-2"
+                      class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
                       >Read more&nbsp;&raquo;</v-btn
@@ -59,7 +61,7 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3" size="100" rounded="0">
+                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
                   <v-img src="/gallerySquare.jpg" cover></v-img>
                 </v-avatar>
               </div>
@@ -74,13 +76,13 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900"
+                  <v-card-title class="heavy-900 resource-title"
                     >Grant Opportunities</v-card-title
                   >
                   <v-spacer></v-spacer>
                   <v-card-actions>
                     <v-btn
-                      class="ms-2"
+                      class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
                       >Apply here&nbsp;&raquo;</v-btn
@@ -88,7 +90,7 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3" size="100" rounded="0">
+                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
                   <v-img src="/gallerySquare.jpg" cover></v-img>
                 </v-avatar>
               </div>
@@ -103,13 +105,13 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900"
+                  <v-card-title class="heavy-900 resource-title"
                     >Training opportunities</v-card-title
                   >
                   <v-spacer></v-spacer>
                   <v-card-actions>
                     <v-btn
-                      class="ms-2"
+                      class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
                       >Register here&nbsp;&raquo;</v-btn
@@ -117,7 +119,7 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3" size="100" rounded="0">
+                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
                   <v-img src="/gallerySquare.jpg" cover></v-img>
                 </v-avatar>
               </div>
@@ -132,11 +134,13 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900">I2I Graduation</v-card-title>
+                  <v-card-title class="heavy-900 resource-title"
+                    >I2I Graduation</v-card-title
+                  >
                   <v-spacer></v-spacer>
                   <v-card-actions>
                     <v-btn
-                      class="ms-2"
+                      class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
                       >Read more&nbsp;&raquo;</v-btn
@@ -144,7 +148,7 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3" size="100" rounded="0">
+                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
                   <v-img src="/gallerySquare.jpg" cover></v-img>
                 </v-avatar>
               </div>
@@ -159,13 +163,13 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900"
+                  <v-card-title class="heavy-900 resource-title"
                     >Special Announcements</v-card-title
                   >
                   <v-spacer></v-spacer>
                   <v-card-actions>
                     <v-btn
-                      class="ms-2"
+                      class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
                       >Read more&nbsp;&raquo;</v-btn
@@ -173,7 +177,7 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3" size="100" rounded="0">
+                <v-avatar class="ma-3 rounded-lg" size="150">
                   <v-img src="/gallerySquare.jpg" cover></v-img>
                 </v-avatar>
               </div>
@@ -195,5 +199,15 @@
 
 .heavy-900 {
   font-weight: 900;
+}
+
+@media (max-width: 480px) {
+  .resource-title {
+    font-size: 18px;
+  }
+
+  .resource-action {
+    font-size: 14px;
+  }
 }
 </style>
