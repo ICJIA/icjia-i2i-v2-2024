@@ -79,7 +79,7 @@ useHead({
 
 <template>
   <div class="pb-12">
-    <div v-if="isMounted">
+    <div>
       <v-container fluid style="margin: 0; padding: 0"
         ><v-row
           ><v-col cols="12" :md="cols">
@@ -119,9 +119,6 @@ useHead({
             <TheTableOfContents :data="myTocObj" class="toc" />
           </v-col> </v-row
       ></v-container>
-    </div>
-    <div v-else>
-      <ThePageLoader></ThePageLoader>
     </div>
   </div>
 </template>
