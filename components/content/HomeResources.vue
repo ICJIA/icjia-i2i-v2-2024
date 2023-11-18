@@ -201,7 +201,7 @@
   font-weight: 900;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 1282px) {
   .resource-title {
     font-size: 18px;
   }
