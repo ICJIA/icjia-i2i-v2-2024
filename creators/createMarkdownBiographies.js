@@ -104,7 +104,7 @@ axios
       return `/${section}/${item.attributes.slug}`;
     });
 
-    console.log("Routes: ", routes);
+    // console.log("Routes: ", routes);
 
     jsonfile.writeFileSync(
       `./public/routesBiographies.json`,

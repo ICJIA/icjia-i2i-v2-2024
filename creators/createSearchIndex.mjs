@@ -3,10 +3,11 @@ const require = createRequire(import.meta.url);
 const { v4: uuidv4 } = require("uuid");
 const jsonfile = require("jsonfile");
 const pages = require("../public/pages.json");
+const biographies = require("../public/biographies.json");
 // const posts = require("../public/posts.json");
 // const site = [...pages, ...posts];
 
-const site = [...pages];
+const site = [...pages, ...biographies];
 
 const searchIndex = site.map((item) => {
   // console.log(item.attributes);
