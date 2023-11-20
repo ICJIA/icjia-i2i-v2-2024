@@ -159,7 +159,7 @@ const scrollTo = async (id) => {
     return;
   }
   await nextTick();
-  await nextTick();
+
   // console.log("scrolling to", id);
   const el = document.querySelector(`#${id}`);
   // console.log("el: ", el);
@@ -173,7 +173,9 @@ const scrollTo = async (id) => {
 };
 
 onMounted(() => {
-  isMounted.value = true;
+  setTimeout(() => {
+    isMounted.value = true;
+  }, 1000);
 });
 </script>
 
