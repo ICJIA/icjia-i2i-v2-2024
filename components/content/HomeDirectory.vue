@@ -154,10 +154,12 @@
 
 <script setup>
 let isMounted = ref(false);
-const scrollTo = (id) => {
+const scrollTo = async (id) => {
   if (!isMounted.value) {
     return;
   }
+  await nextTick();
+  await nextTick();
   // console.log("scrolling to", id);
   const el = document.querySelector(`#${id}`);
   // console.log("el: ", el);
