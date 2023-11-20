@@ -46,7 +46,7 @@
               color="#fff"
               width="100%"
               class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click="routeTo('/cohort-spotlights')"
+              @click.stop.prevent="routeTo('/cohort-spotlights')"
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
