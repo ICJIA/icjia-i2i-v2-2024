@@ -2,7 +2,16 @@
 firstName: Courtney
 lastName: Wade
 email: null
-title: i2i Coach
+title: Courtney Wade
+summary: >
+  Courtney Wade has been in the field of social services and behavioral support
+  and analysis for over 10 years. Specializing in work with individuals deemed
+  developmentally delayed and with mental illness, and most recently, accounting
+  and procurement, she has assisted with providing appropriate housing, jobs,
+  and many other resources to many individuals within the served communities.
+
+
+  Courtney also implemented valuable systems for facilities, to assist with medical compliance, ensuring necessary medical needs and services are properly scheduled and maintained for underserved populations. Courtney also has a background in policy development, staff training, and strategic planning.
 affiliation: staff
 fullName: Courtney Wade
 slug: courtney-wade

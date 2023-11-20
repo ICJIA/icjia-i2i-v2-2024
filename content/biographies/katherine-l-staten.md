@@ -2,7 +2,15 @@
 firstName: Katherine
 lastName: Staten
 email: null
-title: i2i Coach
+title: Katherine L. Staten
+summary: >
+  Katherine L. Staten is a health and human service professional for well over
+  30 years. Her experience includes administering state and federal social
+  service programming in local communities and working in communities that
+  impacted national research regarding evidenced based programming.
+
+
+  Over her 30 years of professional experience, Katherine, who holds a Master of Science in Human Service Counseling from National Louis University and a Bachelor of Science in Consumer Economics and Family Management from Southern Illinois University, has served in both public and private nonprofit organizations with a keen awareness of the real issues that families and communities face. She has a wide range of experiences from providing direct services through community organizing and case management to formulating and implementing strategic plans for statewide agencies.  
 affiliation: staff
 fullName: Katherine L. Staten
 slug: katherine-l-staten

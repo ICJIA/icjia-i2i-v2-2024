@@ -2,7 +2,17 @@
 firstName: Cornelius
 lastName: "David "
 email: null
-title: i2i Coach
+title: "Cornelius David "
+summary: >-
+  As the Capacity Building Coach at the Illinois Criminal Justice Information
+  Authority, Cornelius Davis brings over two decades of exceptional leadership
+  experience. Hailing from Chicago, Illinois, Cornelius is a proud graduate of
+  Olivet Nazarene University, holding a B.S.W. and M. Min. Currently pursuing a
+  Doctorate in Educational Leadership at DePaul University, his dedication to
+  lifelong learning is unmatched. 
+
+
+  With a distinguished career spanning the United States Army, Chicago Public Schools, and the Chicago Police Department, Cornelius has served and protected stakeholders with distinction. As a dedicated Capacity Building Coach, his Milieu approach to relationship building and problem-solving inspires our team. Amidst his professional pursuits, Cornelius cherishes time with family. We are privileged to have his expertise at the Illinois Criminal Justice Information Authority, propelling us forward.
 affiliation: staff
 fullName: "Cornelius David "
 slug: cornelius-david

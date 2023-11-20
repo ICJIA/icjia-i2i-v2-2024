@@ -2,7 +2,16 @@
 firstName: Clair
 lastName: "Daney "
 email: null
-title: i2i Coach
+title: "Clair Daney "
+summary: >-
+  Originally from the Washington, D.C. area, Clair received her master's degree
+  in art therapy from the School of the Art Institute of Chicago, became a
+  Licensed Professional Counselor and provided services for Chicago Public
+  Schools students and adults with chronic mental illness before starting her
+  career as a grant writer. 
+
+
+  She is a member of the Grant Professionals Association and has served as a grant reviewer for city and state panels. She has helped more than 15 community-based organizations craft compelling cases for support, contributing to an estimated $20m in mission-enhancing funds. In her spare time, she likes to paint.  
 affiliation: staff
 fullName: "Clair Daney "
 slug: clair-daney

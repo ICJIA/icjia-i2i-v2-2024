@@ -2,7 +2,19 @@
 firstName: Kennedy
 lastName: Hayes
 email: null
-title: Communications & Media Specialist
+title: Kennedy Hayes
+summary: >+
+  Kennedy Hayes holds a B.A. in Marketing from the University of San Francisco.
+  Currently, as a Communications & Media Specialist at the Illinois Criminal
+  Justice Information Authority, she has craft agency communication, manage
+  social media, and lead networking initiatives. Kennedy’s prior role as a
+  Digital Marketing Assistant for a congressional campaign helped boost
+  engagement and followership on various platforms. She was also responsible for
+  campaign material creation and event planning. 
+
+
+  As a Community Engagement Specialist Intern at ICJIA, she initiated social media presence, facilitated workshops, and introduced new programs. Her career highlights a commitment to effective communication, marketing, and community engagement.
+
 affiliation: staff
 fullName: Kennedy Hayes
 slug: kennedy-hayes
