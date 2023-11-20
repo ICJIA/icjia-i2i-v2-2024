@@ -12,8 +12,8 @@
       ></v-container
     >
     <v-img
-      src="https://agency.icjia-api.cloud/uploads/large_contract_cropped_84e92891bd.jpg"
-      lazy-src="/gallerySquare.jpg"
+      src="https://i2i.icjia-api.cloud/uploads/medium_contact_cropped_56288c4e5d.jpg"
+      lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_contact_cropped_56288c4e5d.jpg"
       cover
       alt="Contact Us image"
       class="mt-0"

@@ -1,84 +1,123 @@
 <template>
-  <div>
-    <v-container fluid
-      ><v-row
-        ><v-col>
-          <div class="text-center" data-aos="zoom-in">
-            <h1>CONTACT</h1>
-            <p>
-              For more information about the Institute to Innovate (i2i), please
-              contact
-              <a href="mailto:cja.info@illinois.gov">cja.info@illinois.gov</a>.
-            </p>
-            <p>
-              Subscribe to the
-              <a
-                href="https://visitor.r20.constantcontact.com/manage/optin?v=001MqUcqqvjwLCJXlLMSWbTe3zHHmEQgFeBuHvBcJWTbwgrxFbDSGx4HSUPpI6DJWMUPgbljtLxffqIcGFTgCnr-auak88ybvRxpoJlTMGPtZs%3D"
-                >CJ Dispatch for the latest ICJIA and i2i information.</a
-              >
-            </p>
+  <div
+    style="min-height: 400px; background-color: #fff"
+    class="pt-0 pb-12"
+    id="contact-us"
+  >
+    <v-img
+      src="https://i2i.icjia-api.cloud/uploads/large_contact_cropped_56288c4e5d.jpg"
+      lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_contact_cropped_56288c4e5d.jpg"
+      cover
+      alt="Contact Us image"
+      class="mt-0"
+      style="height: 750px"
+    >
+      <template #placeholder>
+        <v-row class="fill-height ma-0" align="center" justify="center">
+          <v-progress-circular
+            indeterminate
+            :size="70"
+            :width="7"
+            color="purple"
+            aria-label="Contact Us: Loading"
+          ></v-progress-circular>
+        </v-row>
+      </template>
+    </v-img>
+    <v-container fluid>
+      <v-row>
+        <v-col cols="12" class="text-center"
+          ><h2 class="h2-home">Contact Us</h2></v-col
+        ></v-row
+      ></v-container
+    >
+    <v-container class="mt-0 text-center"
+      ><v-row>
+        <v-col cols="12" md="4"
+          ><div class="contact-sub">Suggestions?</div>
+          <div class="contact-sub">Questions?</div>
+          <div class="contact-sub">Contact Us.</div></v-col
+        >
+        <v-col cols="12" md="4" class="mt-3">
+          <v-btn
+            class="ma-2 info-card"
+            color="blue-darken-3"
+            style="text-transform: none"
+            href="https://www.facebook.com/ICJIA/"
+            target="_blank"
+          >
+            Facebook
+            <v-icon end icon="mdi-facebook"></v-icon>
+          </v-btn>
 
-            <div class="mt-8">
-              <v-btn
-                class="ma-2"
-                color="blue-darken-3"
-                style="text-transform: none"
-                href="https://www.facebook.com/ICJIA/"
-                target="_blank"
-              >
-                Facebook
-                <v-icon end icon="mdi-facebook"></v-icon>
-              </v-btn>
+          <v-btn
+            class="ma-2 info-card"
+            style="text-transform: none; background: #c13584; color: #fff"
+            href="https://www.instagram.com/icjia_illinois/"
+            target="_blank"
+          >
+            Instagram
+            <v-icon end icon="mdi-instagram"></v-icon>
+          </v-btn>
 
-              <v-btn
-                class="ma-2"
-                style="text-transform: none; background: #c13584; color: #fff"
-                href="https://www.instagram.com/icjia_illinois/"
-                target="_blank"
-              >
-                Instagram
-                <v-icon end icon="mdi-instagram"></v-icon>
-              </v-btn>
+          <v-btn
+            class="ma-2 info-card"
+            style="text-transform: none; background: #0077b5; color: #fff"
+            href="https://www.linkedin.com/company/icjia/"
+            target="_blank"
+          >
+            LinkedIn
+            <v-icon end icon="mdi-linkedin"></v-icon>
+          </v-btn>
 
-              <v-btn
-                class="ma-2"
-                style="text-transform: none; background: #0077b5; color: #fff"
-                href="https://www.linkedin.com/company/icjia/"
-                target="_blank"
-              >
-                LinkedIn
-                <v-icon end icon="mdi-linkedin"></v-icon>
-              </v-btn>
+          <!-- <v-btn
+            class="ma-2"
+            style="background: #1da1f2; color: white; text-transform: none"
+            href="https://twitter.com/ICJIA_Illinois"
+            target="_blank"
+          >
+            Twitter
+            <v-icon end icon="mdi-twitter"></v-icon>
+          </v-btn> -->
 
-              <!-- <v-btn
-                class="ma-2"
-                style="background: #1da1f2; color: white; text-transform: none"
-                href="https://twitter.com/ICJIA_Illinois"
-                target="_blank"
-              >
-                Twitter
-                <v-icon end icon="mdi-twitter"></v-icon>
-              </v-btn> -->
-
-              <v-btn
-                class="ma-2"
-                style="background: #ff0000; color: white; text-transform: none"
-                href="https://www.youtube.com/c/illinoiscriminaljusticeinformationauthority"
-                target="_blank"
-              >
-                YouTube
-                <v-icon end icon="mdi-youtube"></v-icon>
-              </v-btn>
-            </div>
-          </div> </v-col></v-row
+          <v-btn
+            class="ma-2 info-card"
+            style="background: #ff0000; color: white; text-transform: none"
+            href="https://www.youtube.com/c/illinoiscriminaljusticeinformationauthority"
+            target="_blank"
+          >
+            YouTube
+            <v-icon end icon="mdi-youtube"></v-icon>
+          </v-btn>
+        </v-col>
+        <v-col cols="12" md="4" class="mt-5">
+          <v-btn
+            size="x-large"
+            class="ma-2 info-card"
+            color="orange-darken-3"
+            style="text-transform: none"
+            href="/"
+            target="_blank"
+            >Send an email&nbsp;&nbsp;<v-icon right icon="mdi-email"></v-icon>
+          </v-btn>
+        </v-col> </v-row
     ></v-container>
   </div>
 </template>
 
-<script setup>
-useHead({
-  title: "Contact Us",
-});
-</script>
+<style lang="scss" scoped>
+.h2-home {
+  border: none;
+  font-weight: 900;
+  font-size: 42px;
+}
 
-<style lang="scss" scoped></style>
+.heavy-900 {
+  font-weight: 900;
+}
+
+.contact-sub {
+  font-weight: 900;
+  font-size: 28px;
+}
+</style>
