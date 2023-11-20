@@ -6,8 +6,8 @@ const dotenv = require("dotenv");
 
 dotenv.config();
 
-const myManualRoutes = ["/search", "/translate", "/contact"];
-//const myManualRoutes = JSON.parse(process.env.NUXT_MANUAL_ROUTES);
+// const myManualRoutes = ["/search", "/translate", "/contact"];
+const myManualRoutes = JSON.parse(process.env.NUXT_MANUAL_ROUTES);
 
 const appRoutes = Array.from(
   new Set([...pageRoutes, ...bioRoutes, ...myManualRoutes])

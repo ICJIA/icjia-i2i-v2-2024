@@ -155,7 +155,7 @@
         <!-- <v-btn icon class="hidden-lg-and-up hidden-sm-and-down">
           <v-icon>mdi-dots-vertical</v-icon>
         </v-btn> -->
-        <span class="hidden-lg-and-up hidden-sm-and-down">
+        <span class="">
           <v-tooltip activator="parent" location="bottom"> More </v-tooltip>
           <v-menu transition="scale-transition">
             <template #activator="{ props }">
@@ -185,13 +185,13 @@
             </v-list>
           </v-menu>
         </span>
-        <span
+        <!-- <span
           class="hover hamburger text-center hidden-md-and-up"
           @click="goToSearch"
         >
           <v-icon icon="mdi-magnify" size="large"></v-icon>
           <div style="font-size: 10px; font-weight: 900">SEARCH</div>
-        </span>
+        </span> -->
       </span>
 
       <span v-else class="text center ml-12"><TheLoader></TheLoader></span>
