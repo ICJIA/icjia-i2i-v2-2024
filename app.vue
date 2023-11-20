@@ -1,45 +1,45 @@
 <template>
-  <v-app id="app-top">
-    <TheNav></TheNav>
+  <div>
+    <v-app id="app-top">
+      <TheNav></TheNav>
 
-    <TheSidebar></TheSidebar>
-    <!-- <TheTranslationModal v-if="isTranslationEnabled"></TheTranslationModal> -->
+      <TheSidebar></TheSidebar>
+      <!-- <TheTranslationModal v-if="isTranslationEnabled"></TheTranslationModal> -->
 
-    <NuxtLoadingIndicator color="blue" />
-    <!-- <ThePageLoader v-if="!isMounted && isHome"> </ThePageLoader> -->
+      <NuxtLoadingIndicator color="blue" />
+      <!-- <ThePageLoader v-if="!isMounted && isHome"> </ThePageLoader> -->
 
-    <v-main class="markdown-body" style="min-height: 90vh !important">
-      <TheBreadcrumbBar v-if="!isHome"></TheBreadcrumbBar>
+      <v-main class="markdown-body" style="min-height: 90vh !important">
+        <TheBreadcrumbBar v-if="!isHome"></TheBreadcrumbBar>
 
-      <NuxtPage></NuxtPage>
+        <NuxtPage></NuxtPage>
+      </v-main>
 
-      <div></div>
-    </v-main>
-
-    <TheFooter v-if="isMounted"></TheFooter>
-    <v-layout-item
-      model-value
-      position="bottom"
-      class="text-end"
-      size="88"
-      v-if="isMounted"
-    >
-      <div class="ma-4">
-        <v-btn
-          icon="mdi-menu-up"
-          size="large"
-          color="primary"
-          elevation="8"
-          @click.stop.prevent="scrollToTop()"
-          style="z-index: 0"
-        />
-      </div>
-    </v-layout-item>
-  </v-app>
+      <TheFooter v-if="isMounted"></TheFooter>
+      <v-layout-item
+        model-value
+        position="bottom"
+        class="text-end"
+        size="88"
+        v-if="isMounted"
+      >
+        <div class="ma-4">
+          <v-btn
+            icon="mdi-menu-up"
+            size="large"
+            color="primary"
+            elevation="8"
+            @click.stop.prevent="scrollToTop()"
+            style="z-index: 0"
+          />
+        </div>
+      </v-layout-item>
+    </v-app>
+  </div>
 </template>
 
 <script setup>
-const { isTranslationEnabled } = useAppConfig();
+// const { isTranslationEnabled } = useAppConfig();
 const isHome = ref(true);
 const route = useRoute();
 const routePath = ref(route.path);
@@ -79,15 +79,4 @@ onMounted(() => {
   isMounted.value = true;
 });
 </script>
-<style>
-.page-enter-active,
-.page-leave-active {
-  transition: all 0.1s;
-}
-
-.page-enter-from,
-.page-leave-to {
-  opacity: 0;
-  filter: blur(1rem);
-}
-</style>
+<style></style>

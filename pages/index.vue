@@ -1,15 +1,17 @@
 <template>
-  <div v-if="isMounted">
-    <HomeSplash></HomeSplash>
-    <HomeDirectory> </HomeDirectory>
-    <HomeProgramOverview></HomeProgramOverview>
-    <HomeProgramApproach></HomeProgramApproach>
-    <HomeProgramOrganizations></HomeProgramOrganizations>
-    <HomeResources></HomeResources>
-    <HomeContact></HomeContact>
-  </div>
-  <div v-else>
-    <ThePageLoader></ThePageLoader>
+  <div>
+    <div v-if="isMounted">
+      <HomeSplash></HomeSplash>
+      <HomeDirectory> </HomeDirectory>
+      <HomeProgramOverview></HomeProgramOverview>
+      <HomeProgramApproach></HomeProgramApproach>
+      <HomeProgramOrganizations></HomeProgramOrganizations>
+      <HomeResources></HomeResources>
+      <HomeContact></HomeContact>
+    </div>
+    <div v-else>
+      <ThePageLoader></ThePageLoader>
+    </div>
   </div>
 </template>
 

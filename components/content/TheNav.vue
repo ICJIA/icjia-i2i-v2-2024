@@ -157,7 +157,7 @@
         </v-btn> -->
         <span class="">
           <v-tooltip activator="parent" location="bottom"> More </v-tooltip>
-          <v-menu transition="scale-transition">
+          <v-menu>
             <template #activator="{ props }">
               <v-btn v-bind="props">
                 <v-icon>mdi-dots-vertical</v-icon>

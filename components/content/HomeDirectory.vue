@@ -156,13 +156,14 @@
 let isMounted = ref(false);
 const scrollTo = async (id) => {
   if (!isMounted.value) {
+    console.log("Not ready to scroll yet");
     return;
   }
   await nextTick();
 
   // console.log("scrolling to", id);
   const el = document.querySelector(`#${id}`);
-  // console.log("el: ", el);
+  console.log("scrolling el: ", el);
   window.scrollTo({
     behavior: "smooth",
     top:
@@ -172,10 +173,11 @@ const scrollTo = async (id) => {
   });
 };
 
-onMounted(() => {
-  setTimeout(() => {
+onMounted(async () => {
+  setTimeout(async () => {
+    await nextTick();
     isMounted.value = true;
-  }, 1000);
+  }, 500);
 });
 </script>
 
