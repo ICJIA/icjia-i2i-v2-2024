@@ -5,7 +5,6 @@ const jsonfile = require("jsonfile");
 const pages = require("../public/pages.json");
 const biographies = require("../public/biographies.json");
 // const posts = require("../public/posts.json");
-// const site = [...pages, ...posts];
 
 const site = [...pages, ...biographies];
 
