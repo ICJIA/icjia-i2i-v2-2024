@@ -11,10 +11,10 @@
     <nuxt-link to="/" class="breadcrumb-link" style="color: white"
       >i2i HOME</nuxt-link
     >
-    <span style="color: #fff; font-weight: 900"
-      >&nbsp;&nbsp;&raquo;&nbsp;&nbsp;</span
+    <span style="color: #fff" class="breadcrumb-link"
+      >&nbsp;&nbsp;>&nbsp;&nbsp;</span
     >
-    <span style="color: white; font-weight: 700; font-size: 12px">{{
+    <span class="breadcrumb-link" style="color: #fff">{{
       makeTitle(route.path.toUpperCase())
     }}</span>
   </div>
@@ -25,7 +25,7 @@ const route = useRoute();
 
 const makeTitle = (slug) => {
   // remove initial slash
-  slug = slug.replace(/^\/+/, "");
+  slug = slug.replace(/^\/+/, "").replace("/", " > ");
 
   const words = slug.split("-");
 
@@ -37,3 +37,9 @@ const makeTitle = (slug) => {
   return words.join(" ");
 };
 </script>
+
+<style scoped>
+.breadcrumb-link {
+  font-size: 12px;
+}
+</style>
