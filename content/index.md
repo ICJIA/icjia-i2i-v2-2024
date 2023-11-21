@@ -39,7 +39,7 @@ rawText: " home boxes welcome message nbsp i am excited to announce illinois
 draft: false
 navigation: true
 path: /
-url: https://i2i.illinois.gov
+url: https://i2i.icjia.dev
 ---
 
 <div style="background: #3C5984;" class="text-center">

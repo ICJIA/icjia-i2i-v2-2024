@@ -14,7 +14,7 @@ rawText: "this is the body text for cohort spotlights "
 draft: false
 navigation: true
 path: /cohort-spotlights
-url: https://i2i.illinois.gov/cohort-spotlights
+url: https://i2i.icjia.dev/cohort-spotlights
 ---
 
 This is the body text for cohort spotlights.
