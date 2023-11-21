@@ -25,7 +25,7 @@ const route = useRoute();
 
 const makeTitle = (slug) => {
   // remove initial slash
-  slug = slug.replace(/^\/+/, "").replace("/", " > ");
+  slug = slug.replace(/^\/+/g, "").replace("/", " > ");
 
   const words = slug.split("-");
 
