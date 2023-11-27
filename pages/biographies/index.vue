@@ -21,13 +21,12 @@
               style="
                 font-size: 18px;
                 background: #dfdfdf;
-                height: 275px;
+                min-height: 200px;
                 margin-top: -25px;
               "
             >
               <img
                 class="rounded-xl mt-12"
-                height="100"
                 :alt="query[n - 1].title"
                 :src="`https://i2i.icjia-api.cloud${
                   query[n - 1].headshot.data.attributes.formats.thumbnail.url
@@ -37,6 +36,7 @@
                 query[n - 1].title
               }}</v-card-title>
               <v-card-subtitle
+                class="pb-10"
                 style="
                   margin-top: -5px;
                   font-size: 16px;
@@ -59,7 +59,7 @@
     <!-- <div class="px-12">
       <pre>
       <h3>Query data:</h3>
-      {{ query[0].headshot.data.attributes.formats.thumbnail.url }}
+      {{ query[0].headshot.data.attributes.formats.large.url }}
 
       </pre>
     </div> -->

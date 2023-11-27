@@ -75,7 +75,7 @@
 
                 <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
                   <v-img
-                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_Spotlight_2bb9450097.png"
+                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_resources_Spotlight_fd8c3e0f33.png"
                     cover
                   ></v-img>
                 </v-avatar>
@@ -107,7 +107,7 @@
 
                 <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
                   <v-img
-                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_Grants_ec587d1c66.png"
+                    src="https://i2i.icjia-api.cloud/uploads/resources_Grants_b34029355c.png"
                     cover
                   ></v-img>
                 </v-avatar>

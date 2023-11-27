@@ -21,9 +21,11 @@
           <v-col cols="12" md="4"
             ><v-img
               class="align-end text-white rounded-xl elevation-10"
-              src="/gallerySquare.jpg"
+              src="https://i2i.icjia-api.cloud/uploads/overview_Screenshot_2023_11_01_at_10_18_59_PM_c55e0fcda0.png"
               cover
               :height="600"
+              width="100%"
+              alt="Program Overview image"
             >
             </v-img
           ></v-col>
@@ -92,9 +94,11 @@
           <v-col cols="12" md="4"
             ><v-img
               class="align-end text-white rounded-xl elevation-10"
-              src="/gallerySquare.jpg"
+              src="https://i2i.icjia-api.cloud/uploads/overview_Screenshot_2023_11_01_at_10_18_36_PM_bfbf7bfdc0.png"
               cover
               :height="600"
+              width="100%"
+              alt="Program Overview image"
             >
             </v-img
           ></v-col> </v-row
