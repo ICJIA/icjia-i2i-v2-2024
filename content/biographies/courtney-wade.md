@@ -2,6 +2,7 @@
 firstName: Courtney
 lastName: Wade
 email: null
+position: i2i Coach
 title: Courtney Wade
 summary: >
   Courtney Wade has been in the field of social services and behavioral support

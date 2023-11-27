@@ -21,6 +21,7 @@ const query = `query {
         lastName
         email
         body: bio
+        position: title
         title: fullName
         summary: bio
         affiliation

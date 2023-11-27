@@ -2,6 +2,7 @@
 firstName: Clair
 lastName: "Daney "
 email: null
+position: i2i Coach
 title: "Clair Daney "
 summary: >-
   Originally from the Washington, D.C. area, Clair received her master's degree

@@ -2,6 +2,7 @@
 firstName: Kennedy
 lastName: Hayes
 email: null
+position: Communications & Media Specialist
 title: Kennedy Hayes
 summary: >+
   Kennedy Hayes holds a B.A. in Marketing from the University of San Francisco.

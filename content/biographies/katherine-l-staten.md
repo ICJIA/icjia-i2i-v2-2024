@@ -2,6 +2,7 @@
 firstName: Katherine
 lastName: Staten
 email: null
+position: i2i Coach
 title: Katherine L. Staten
 summary: >
   Katherine L. Staten is a health and human service professional for well over

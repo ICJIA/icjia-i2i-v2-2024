@@ -9,13 +9,21 @@
     >
     <v-container class="">
       <v-row>
-        <v-col v-for="n in 5" :key="n" cols="12" sm="4">
+        <v-col v-for="n in query.length" :key="n" cols="12" sm="4">
           <v-card
             elevation="10"
             class="bg-grey-lighten-3 px-5 py-5 my-2 info-card"
-            style="min-height: 400px"
+            style="min-height: 500px"
           >
-            <h3>Profile Card here</h3>
+            <v-card-title>{{ query[n - 1].title }}</v-card-title>
+            <v-card-subtitle style="margin-top: -5px"
+              >{{ query[n - 1].position }}
+            </v-card-subtitle>
+            <h4 class="text-center">photo here</h4>
+            <v-card-text
+              style="font-size: 14px"
+              v-html="query[n - 1].description"
+            ></v-card-text>
           </v-card>
         </v-col>
       </v-row>

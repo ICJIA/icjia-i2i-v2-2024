@@ -2,6 +2,7 @@
 firstName: Cornelius
 lastName: "David "
 email: null
+position: i2i Coach
 title: "Cornelius David "
 summary: >-
   As the Capacity Building Coach at the Illinois Criminal Justice Information
