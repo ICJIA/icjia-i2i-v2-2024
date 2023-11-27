@@ -31,7 +31,7 @@
   "devDependencies": {
     "@nuxt/content": "^2.9.0",
     "@nuxt/devtools": "1.0.3",
-    "@nuxtjs/google-fonts": "^3.0.2",
+    "@nuxtjs/google-fonts": "^3.1.0",
     "@nuxtjs/plausible": "^0.2.3",
     "@vueuse/nuxt": "^10.6.1",
     "consola": "^3.2.3",
@@ -64,7 +64,7 @@
     "uuid": "^9.0.1",
     "vite-plugin-vuetify": "^1.0.2",
     "vue-chartjs": "^5.2.0",
-    "vuetify": "^3.4.2",
+    "vuetify": "^3.4.3",
     "yaml": "^2.3.4"
   }
 }
