@@ -4,13 +4,26 @@
       ><v-row
         ><v-col cols="12">
           <h2>Meet the Team</h2>
-          <div>
-            <h3>Query data:</h3>
-            {{ query }}
-          </div>
         </v-col></v-row
       ></v-container
     >
+    <v-container class="">
+      <v-row>
+        <v-col v-for="n in 10" :key="n" cols="12" sm="4">
+          <v-card
+            elevation="10"
+            class="bg-grey-lighten-3 px-5 py-5 my-2 info-card"
+            style="min-height: 400px"
+          >
+            Profile Card here
+          </v-card>
+        </v-col>
+      </v-row>
+    </v-container>
+    <div class="px-12">
+      <h3>Query data:</h3>
+      {{ query }}
+    </div>
   </div>
 </template>
 
