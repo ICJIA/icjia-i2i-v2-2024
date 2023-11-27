@@ -22,12 +22,23 @@
             ><v-img
               class="align-end text-white rounded-xl elevation-10"
               src="https://i2i.icjia-api.cloud/uploads/overview_Screenshot_2023_11_01_at_10_18_59_PM_c55e0fcda0.png"
+              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_overview_Screenshot_2023_11_01_at_10_18_59_PM_c55e0fcda0.png"
               cover
               :height="600"
               width="100%"
               alt="Program Overview image"
             >
-            </v-img
+              <template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Progress bar: Loading"
+                  ></v-progress-circular>
+                </v-row>
+              </template> </v-img
           ></v-col>
           <v-col cols="12" md="8">
             <div style="font-size: 24px; color: #fff" class="px-5">
@@ -95,12 +106,23 @@
             ><v-img
               class="align-end text-white rounded-xl elevation-10"
               src="https://i2i.icjia-api.cloud/uploads/overview_Screenshot_2023_11_01_at_10_18_36_PM_bfbf7bfdc0.png"
+              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_overview_Screenshot_2023_11_01_at_10_18_36_PM_bfbf7bfdc0.png"
               cover
               :height="600"
               width="100%"
               alt="Program Overview image"
             >
-            </v-img
+              <template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Progress bar: Loading"
+                  ></v-progress-circular>
+                </v-row>
+              </template> </v-img
           ></v-col> </v-row
       ></v-container>
     </div>

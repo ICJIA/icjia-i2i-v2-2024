@@ -30,63 +30,144 @@
               src="/logos/image-bcc.png"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-chmbt.png"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-equiticity.jpg"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-meoc.jpg"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-nation-youth-art-movement.jpg"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-public-narrative.png"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-ret-in-k.png"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-urban-male-network.png"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="text-center"
             ><v-img
               src="/logos/image-vision-of-restoration.png"
               class="hover info-card"
               :height="300"
-            ></v-img
+              ><template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Contact Us: Loading"
+                  ></v-progress-circular>
+                </v-row> </template></v-img
           ></v-col> </v-row
       ></v-container>
     </div>

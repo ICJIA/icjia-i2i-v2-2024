@@ -43,6 +43,21 @@
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_Meet_the_Team_c494e03eaf.jpg"
                     cover
+                  >
+                    <template #placeholder>
+                      <v-row
+                        class="fill-height ma-0"
+                        align="center"
+                        justify="center"
+                      >
+                        <v-progress-circular
+                          indeterminate
+                          :size="70"
+                          :width="7"
+                          color="purple"
+                          aria-label="Progress bar: Loading"
+                        ></v-progress-circular>
+                      </v-row> </template
                   ></v-img>
                 </v-avatar>
               </div>
@@ -77,6 +92,21 @@
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_resources_Spotlight_fd8c3e0f33.png"
                     cover
+                  >
+                    <template #placeholder>
+                      <v-row
+                        class="fill-height ma-0"
+                        align="center"
+                        justify="center"
+                      >
+                        <v-progress-circular
+                          indeterminate
+                          :size="70"
+                          :width="7"
+                          color="purple"
+                          aria-label="Progress bar: Loading"
+                        ></v-progress-circular>
+                      </v-row> </template
                   ></v-img>
                 </v-avatar>
               </div>
@@ -109,6 +139,21 @@
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/resources_Grants_b34029355c.png"
                     cover
+                  >
+                    <template #placeholder>
+                      <v-row
+                        class="fill-height ma-0"
+                        align="center"
+                        justify="center"
+                      >
+                        <v-progress-circular
+                          indeterminate
+                          :size="70"
+                          :width="7"
+                          color="purple"
+                          aria-label="Progress bar: Loading"
+                        ></v-progress-circular>
+                      </v-row> </template
                   ></v-img>
                 </v-avatar>
               </div>
@@ -141,6 +186,21 @@
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_Training_Opportunities_477b53d004.png"
                     cover
+                  >
+                    <template #placeholder>
+                      <v-row
+                        class="fill-height ma-0"
+                        align="center"
+                        justify="center"
+                      >
+                        <v-progress-circular
+                          indeterminate
+                          :size="70"
+                          :width="7"
+                          color="purple"
+                          aria-label="Progress bar: Loading"
+                        ></v-progress-circular>
+                      </v-row> </template
                   ></v-img>
                 </v-avatar>
               </div>
@@ -173,6 +233,21 @@
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Graduation_25ff954e38.png"
                     cover
+                  >
+                    <template #placeholder>
+                      <v-row
+                        class="fill-height ma-0"
+                        align="center"
+                        justify="center"
+                      >
+                        <v-progress-circular
+                          indeterminate
+                          :size="70"
+                          :width="7"
+                          color="purple"
+                          aria-label="Progress bar: Loading"
+                        ></v-progress-circular>
+                      </v-row> </template
                   ></v-img>
                 </v-avatar>
               </div>
@@ -205,6 +280,21 @@
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/Special_Announcements_9658d50701.png"
                     cover
+                  >
+                    <template #placeholder>
+                      <v-row
+                        class="fill-height ma-0"
+                        align="center"
+                        justify="center"
+                      >
+                        <v-progress-circular
+                          indeterminate
+                          :size="70"
+                          :width="7"
+                          color="purple"
+                          aria-label="Progress bar: Loading"
+                        ></v-progress-circular>
+                      </v-row> </template
                   ></v-img>
                 </v-avatar>
               </div>
