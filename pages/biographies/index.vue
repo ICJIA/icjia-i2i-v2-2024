@@ -1,5 +1,5 @@
 <template>
-  <div style="background: #eee" class="pb-12">
+  <div style="background: #fff" class="pb-12">
     <v-container
       ><v-row
         ><v-col cols="12">
