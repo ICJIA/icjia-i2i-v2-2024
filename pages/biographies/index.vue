@@ -12,15 +12,26 @@
         <v-col v-for="n in query.length" :key="n" cols="12" sm="4">
           <v-card
             elevation="10"
-            class="bg-grey-lighten-3 px-5 py-5 my-2 info-card"
-            style="min-height: 500px"
+            class="bg-grey-lighten-4 px-5 py-5 my-2 info-card"
+            style="min-height: 550px"
           >
-            <v-card-title>{{ query[n - 1].title }}</v-card-title>
-            <v-card-subtitle style="margin-top: -5px"
-              >{{ query[n - 1].position }}
-            </v-card-subtitle>
-            <h4 class="text-center">photo here</h4>
+            <h4 class="text-center">{{ query[n - 1].attributes }}</h4>
+            <div class="text-center" style="font-size: 18px">
+              <img
+                width="100"
+                :alt="query[n - 1].title"
+                :src="`https://i2i.icjia-api.cloud${
+                  query[n - 1].headshot.data.attributes.formats.thumbnail.url
+                }`"
+              />
+              <v-card-title>{{ query[n - 1].title }}</v-card-title>
+              <v-card-subtitle style="margin-top: -5px"
+                >{{ query[n - 1].position }}
+              </v-card-subtitle>
+            </div>
+
             <v-card-text
+              class="text-left"
               style="font-size: 14px"
               v-html="query[n - 1].description"
             ></v-card-text>
@@ -28,10 +39,13 @@
         </v-col>
       </v-row>
     </v-container>
-    <div class="px-12">
+    <!-- <div class="px-12">
+      <pre>
       <h3>Query data:</h3>
-      {{ query }}
-    </div>
+      {{ query[0].headshot.data.attributes.formats.thumbnail.url }}
+
+      </pre>
+    </div> -->
   </div>
 </template>
 
