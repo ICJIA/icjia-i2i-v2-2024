@@ -13,7 +13,7 @@ const SITE_URL = process.env.NUXT_PUBLIC_BASE_URL;
 const API = process.env.NUXT_PUBLIC_API_BASE_URL;
 
 const query = `query {
-  biographies (sort: ["sortModifier:asc", "lastName:asc"]) {
+  biographies {
     data {
       id
       attributes {

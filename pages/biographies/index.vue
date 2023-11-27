@@ -73,7 +73,7 @@ const { path } = useRoute();
 const router = useRouter();
 
 const { data: query } = await useAsyncData("biographies", () =>
-  queryContent("/biographies/").find()
+  queryContent("/biographies/").sort({ lastName: 1 }).find()
 );
 
 useHead({
