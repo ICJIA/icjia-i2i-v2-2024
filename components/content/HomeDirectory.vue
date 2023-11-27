@@ -25,7 +25,21 @@
                 height="300"
                 src="/gallerySquare.jpg"
                 cover
-              >
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Contact Us: Loading"
+                    ></v-progress-circular>
+                  </v-row>
+                </template>
               </v-img>
               <v-card-title class="heavy-900">Overview & History</v-card-title>
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -58,7 +72,21 @@
                 height="300"
                 src="/gallerySquare.jpg"
                 cover
-              >
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Contact Us: Loading"
+                    ></v-progress-circular>
+                  </v-row>
+                </template>
               </v-img>
               <v-card-title class="heavy-900"
                 >Program Organizations</v-card-title
@@ -93,7 +121,21 @@
                 height="300"
                 src="/gallerySquare.jpg"
                 cover
-              >
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Contact Us: Loading"
+                    ></v-progress-circular>
+                  </v-row>
+                </template>
               </v-img>
               <v-card-title class="heavy-900">Resources</v-card-title>
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -125,7 +167,21 @@
                 height="300"
                 src="/gallerySquare.jpg"
                 cover
-              >
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Contact Us: Loading"
+                    ></v-progress-circular>
+                  </v-row>
+                </template>
               </v-img>
               <v-card-title class="heavy-900">Contact Us</v-card-title>
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
