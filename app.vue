@@ -30,8 +30,9 @@
             color="primary"
             elevation="8"
             @click.stop.prevent="scrollToTop()"
-            style="z-index: 0"
-          />
+            style="z-index: 0; font-size: 20px"
+          >
+          </v-btn>
         </div>
       </v-layout-item>
     </v-app>

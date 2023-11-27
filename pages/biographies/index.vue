@@ -9,13 +9,13 @@
     >
     <v-container class="">
       <v-row>
-        <v-col v-for="n in 10" :key="n" cols="12" sm="4">
+        <v-col v-for="n in 5" :key="n" cols="12" sm="4">
           <v-card
             elevation="10"
             class="bg-grey-lighten-3 px-5 py-5 my-2 info-card"
             style="min-height: 400px"
           >
-            Profile Card here
+            <h3>Profile Card here</h3>
           </v-card>
         </v-col>
       </v-row>
