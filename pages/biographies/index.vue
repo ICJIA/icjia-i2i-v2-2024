@@ -1,37 +1,49 @@
 <template>
-  <div>
+  <div style="background: #fff">
     <v-container
       ><v-row
         ><v-col cols="12">
-          <h2>Meet the Team</h2>
+          <h1 style="text-transform: uppercase">Meet the Team</h1>
         </v-col></v-row
       ></v-container
     >
     <v-container class="">
       <v-row>
-        <v-col v-for="n in query.length" :key="n" cols="12" sm="4">
+        <v-col v-for="n in query.length" :key="n" cols="12" md="4">
           <v-card
             elevation="10"
-            class="bg-grey-lighten-4 px-5 py-5 my-2"
-            style="min-height: 550px"
+            class="rounded-xl my-5"
+            style="max-height: 650px"
           >
             <h4 class="text-center">{{ query[n - 1].attributes }}</h4>
-            <div class="text-center" style="font-size: 18px">
+            <v-sheet
+              class="text-center"
+              style="
+                font-size: 18px;
+                background: #eee;
+                height: 275px;
+                margin-top: -25px;
+              "
+            >
               <img
-                width="100"
+                class="rounded-xl mt-12"
+                height="100"
                 :alt="query[n - 1].title"
                 :src="`https://i2i.icjia-api.cloud${
                   query[n - 1].headshot.data.attributes.formats.thumbnail.url
                 }`"
               />
-              <v-card-title>{{ query[n - 1].title }}</v-card-title>
-              <v-card-subtitle style="margin-top: -5px"
+              <v-card-title style="font-weight: 900">{{
+                query[n - 1].title
+              }}</v-card-title>
+              <v-card-subtitle
+                style="margin-top: -5px; font-size: 16px; font-weight: 700"
                 >{{ query[n - 1].position }}
               </v-card-subtitle>
-            </div>
+            </v-sheet>
 
             <v-card-text
-              class="text-left"
+              class="text-center pt-8 pb-12 px-5"
               style="font-size: 14px"
               v-html="query[n - 1].description"
             ></v-card-text>
