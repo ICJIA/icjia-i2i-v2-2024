@@ -34,8 +34,16 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
-                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                <v-avatar
+                  class="ma-3 rounded-xl"
+                  size="150"
+                  rounded="0"
+                  style=""
+                >
+                  <v-img
+                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_Meet_the_Team_c494e03eaf.jpg"
+                    cover
+                  ></v-img>
                 </v-avatar>
               </div>
             </v-card>
@@ -65,8 +73,11 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
-                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
+                  <v-img
+                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_Spotlight_2bb9450097.png"
+                    cover
+                  ></v-img>
                 </v-avatar>
               </div>
             </v-card>
@@ -94,8 +105,11 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
-                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
+                  <v-img
+                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_Grants_ec587d1c66.png"
+                    cover
+                  ></v-img>
                 </v-avatar>
               </div>
             </v-card>
@@ -123,8 +137,11 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
-                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
+                  <v-img
+                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_Training_Opportunities_477b53d004.png"
+                    cover
+                  ></v-img>
                 </v-avatar>
               </div>
             </v-card>
@@ -152,8 +169,11 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3 rounded-lg" size="150" rounded="0">
-                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
+                  <v-img
+                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Graduation_25ff954e38.png"
+                    cover
+                  ></v-img>
                 </v-avatar>
               </div>
             </v-card>
@@ -181,8 +201,11 @@
                   </v-card-actions>
                 </div>
 
-                <v-avatar class="ma-3 rounded-lg" size="150">
-                  <v-img src="/gallerySquare.jpg" cover></v-img>
+                <v-avatar class="ma-3 rounded-xl" size="150">
+                  <v-img
+                    src="https://i2i.icjia-api.cloud/uploads/Special_Announcements_9658d50701.png"
+                    cover
+                  ></v-img>
                 </v-avatar>
               </div>
             </v-card>
