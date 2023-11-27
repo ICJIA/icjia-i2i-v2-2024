@@ -20,7 +20,7 @@
               class="text-center"
               style="
                 font-size: 18px;
-                background: #eee;
+                background: #ddd;
                 height: 275px;
                 margin-top: -25px;
               "
