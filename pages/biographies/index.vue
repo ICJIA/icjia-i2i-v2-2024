@@ -1,5 +1,17 @@
 <template>
-  <div>{{ query }}</div>
+  <div>
+    <v-container
+      ><v-row
+        ><v-col cols="12">
+          <h2>Meet the Team</h2>
+          <div>
+            <h3>Query data:</h3>
+            {{ query }}
+          </div>
+        </v-col></v-row
+      ></v-container
+    >
+  </div>
 </template>
 
 <script setup>
