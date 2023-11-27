@@ -37,7 +37,12 @@
                 query[n - 1].title
               }}</v-card-title>
               <v-card-subtitle
-                style="margin-top: -5px; font-size: 16px; font-weight: 700"
+                style="
+                  margin-top: -5px;
+                  font-size: 16px;
+                  font-weight: 700;
+                  color: #111 !important;
+                "
                 >{{ query[n - 1].position }}
               </v-card-subtitle>
             </v-sheet>
