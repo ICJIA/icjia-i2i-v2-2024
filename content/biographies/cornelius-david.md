@@ -38,7 +38,7 @@ headshot:
           path: null
           width: 197
           height: 156
-          size: 4.82
+          size: 4.56
           url: /uploads/thumbnail_Cornelius_Headshot_a44d78fb7b.jpeg
 rawText: "as the capacity building coach at the illinois criminal justice
   information authority cornelius davis brings over two decades of exceptional

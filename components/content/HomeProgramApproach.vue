@@ -29,7 +29,12 @@
           <v-col cols="12" md="4" class="d-flex" sm="6">
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
-              style="width: 100%; background: #fa0544; color: #fff"
+              style="
+                width: 100%;
+                background: #fa0544;
+                color: #fff;
+                font-family: 'Oswald', sans-serif !important;
+              "
             >
               <v-card-title class="heavy-900 large-heading"
                 >Planning</v-card-title
@@ -47,7 +52,12 @@
           <v-col cols="12" md="4" class="d-flex" sm="6">
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
-              style="width: 100%; background: #fa0544; color: #fff"
+              style="
+                width: 100%;
+                background: #fa0544;
+                color: #fff;
+                font-family: 'Oswald', sans-serif !important;
+              "
             >
               <v-card-title class="heavy-900 large-heading"
                 >Administration</v-card-title
@@ -64,7 +74,12 @@
           <v-col cols="12" md="4" class="d-flex" sm="6">
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
-              style="width: 100%; background: #fa0544; color: #fff"
+              style="
+                width: 100%;
+                background: #fa0544;
+                color: #fff;
+                font-family: 'Oswald', sans-serif !important;
+              "
             >
               <v-card-title class="heavy-900 large-heading"
                 >Resources</v-card-title
@@ -81,7 +96,12 @@
           <v-col cols="12" md="4" class="d-flex" sm="6">
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
-              style="width: 100%; background: #fa0544; color: #fff"
+              style="
+                width: 100%;
+                background: #fa0544;
+                color: #fff;
+                font-family: 'Oswald', sans-serif !important;
+              "
             >
               <v-card-title class="heavy-900 large-heading"
                 >Learning</v-card-title
@@ -96,7 +116,12 @@
           <v-col cols="12" md="4" class="d-flex" sm="6">
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
-              style="width: 100%; background: #fa0544; color: #fff"
+              style="
+                width: 100%;
+                background: #fa0544;
+                color: #fff;
+                font-family: 'Oswald', sans-serif !important;
+              "
             >
               <v-card-title class="heavy-900 large-heading"
                 >Optimization</v-card-title
@@ -114,7 +139,12 @@
           <v-col cols="12" md="4" class="d-flex" sm="6">
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
-              style="width: 100%; background: #fa0544; color: #fff"
+              style="
+                width: 100%;
+                background: #fa0544;
+                color: #fff;
+                font-family: 'Oswald', sans-serif !important;
+              "
             >
               <v-card-title class="heavy-900 large-heading"
                 >Relationships</v-card-title
