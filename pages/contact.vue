@@ -105,6 +105,12 @@
   </div>
 </template>
 
+<script setup>
+useHead({
+  title: "Contact",
+});
+</script>
+
 <style lang="scss" scoped>
 .h2-home {
   border: none;
