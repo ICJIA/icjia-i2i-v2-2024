@@ -15,7 +15,8 @@
         <NuxtPage></NuxtPage>
       </v-main>
 
-      <TheFooter v-if="isMounted"></TheFooter>
+      <TheFooter v-if="isMounted" style="margin-top: -88px"></TheFooter>
+
       <v-layout-item
         model-value
         position="bottom"
