@@ -9,10 +9,10 @@
     >
     <v-container class="">
       <v-row>
-        <v-col v-for="n in query.length" :key="n" cols="12" md="4">
+        <v-col v-for="n in query.length" :key="n" cols="12" md="4" class="mb-8">
           <v-card
             elevation="10"
-            class="rounded-xl my-5"
+            class="rounded-xl fill-height mx-2"
             style="max-height: 650px"
           >
             <h4 class="text-center">{{ query[n - 1].attributes }}</h4>
