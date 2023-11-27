@@ -25,11 +25,11 @@
 
       <v-container class="mt-12"
         ><v-row>
-          <v-col cols="12" md="4" class="text-center"
-            ><v-img
-              src="/logos/image-bcc.png"
-              class="hover info-card"
-              :height="300"
+          <v-col
+            cols="12"
+            md="4"
+            class="fill-height text-center info-card py-12"
+            ><v-img src="/logos/image-bcc.png" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -41,11 +41,8 @@
                   ></v-progress-circular>
                 </v-row> </template></v-img
           ></v-col>
-          <v-col cols="12" md="4" class="text-center"
-            ><v-img
-              src="/logos/image-chmbt.png"
-              class="hover info-card"
-              :height="300"
+          <v-col cols="12" md="4" class="fill-heighttext-center info-card py-12"
+            ><v-img src="/logos/image-chmbt.png" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -57,11 +54,11 @@
                   ></v-progress-circular>
                 </v-row> </template></v-img
           ></v-col>
-          <v-col cols="12" md="4" class="text-center"
-            ><v-img
-              src="/logos/image-equiticity.jpg"
-              class="hover info-card"
-              :height="300"
+          <v-col
+            cols="12"
+            md="4"
+            class="fill-height text-center info-card py-12"
+            ><v-img src="/logos/image-equiticity.jpg" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -73,11 +70,11 @@
                   ></v-progress-circular>
                 </v-row> </template></v-img
           ></v-col>
-          <v-col cols="12" md="4" class="text-center"
-            ><v-img
-              src="/logos/image-meoc.jpg"
-              class="hover info-card"
-              :height="300"
+          <v-col
+            cols="12"
+            md="4"
+            class="fill-height text-center info-card py-12"
+            ><v-img src="/logos/image-meoc.jpg" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -89,10 +86,12 @@
                   ></v-progress-circular>
                 </v-row> </template></v-img
           ></v-col>
-          <v-col cols="12" md="4" class="text-center"
+          <v-col
+            cols="12"
+            md="4"
+            class="fill-height text-center info-card py-12"
             ><v-img
               src="/logos/image-nation-youth-art-movement.jpg"
-              class="hover info-card"
               :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
@@ -105,11 +104,11 @@
                   ></v-progress-circular>
                 </v-row> </template></v-img
           ></v-col>
-          <v-col cols="12" md="4" class="text-center"
-            ><v-img
-              src="/logos/image-public-narrative.png"
-              class="hover info-card"
-              :height="300"
+          <v-col
+            cols="12"
+            md="4"
+            class="fill-height text-center info-card py-12"
+            ><v-img src="/logos/image-public-narrative.png" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -121,11 +120,11 @@
                   ></v-progress-circular>
                 </v-row> </template></v-img
           ></v-col>
-          <v-col cols="12" md="4" class="text-center"
-            ><v-img
-              src="/logos/image-ret-in-k.png"
-              class="hover info-card"
-              :height="300"
+          <v-col
+            cols="12"
+            md="4"
+            class="fill-height text-center info-card py-12"
+            ><v-img src="/logos/image-ret-in-k.png" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -137,11 +136,11 @@
                   ></v-progress-circular>
                 </v-row> </template></v-img
           ></v-col>
-          <v-col cols="12" md="4" class="text-center"
-            ><v-img
-              src="/logos/image-urban-male-network.png"
-              class="hover info-card"
-              :height="300"
+          <v-col
+            cols="12"
+            md="4"
+            class="fill-height text-center info-card py-12"
+            ><v-img src="/logos/image-urban-male-network.png" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -153,11 +152,11 @@
                   ></v-progress-circular>
                 </v-row> </template></v-img
           ></v-col>
-          <v-col cols="12" md="4" class="text-center"
-            ><v-img
-              src="/logos/image-vision-of-restoration.png"
-              class="hover info-card"
-              :height="300"
+          <v-col
+            cols="12"
+            md="4"
+            class="fill-height text-center info-card py-12"
+            ><v-img src="/logos/image-vision-of-restoration.png" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
