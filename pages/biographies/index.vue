@@ -15,9 +15,9 @@
             class="rounded-xl fill-height mx-2"
             style="max-height: 650px"
           >
-            <h4 class="text-center">{{ query[n - 1].attributes }}</h4>
+            <!-- <h4 class="text-center">{{ query[n - 1].attributes }}</h4> -->
             <v-sheet
-              class="text-center"
+              class="text-center pt-5"
               style="
                 font-size: 18px;
                 background: #dfdfdf;
@@ -26,6 +26,7 @@
               "
             >
               <img
+                v-if="query[n - 1].headshot"
                 class="rounded-xl mt-12"
                 :alt="query[n - 1].title"
                 :src="`https://i2i.icjia-api.cloud${
@@ -36,6 +37,7 @@
                 query[n - 1].title
               }}</v-card-title>
               <v-card-subtitle
+                v-if="query[n - 1].position"
                 class="pb-10"
                 style="
                   margin-top: -5px;
@@ -48,6 +50,7 @@
             </v-sheet>
 
             <v-card-text
+              v-if="query[n - 1].description"
               class="text-center pt-8 pb-12 px-5"
               style="font-size: 14px"
               v-html="query[n - 1].description"
