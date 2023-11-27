@@ -12,7 +12,7 @@
         <v-col v-for="n in query.length" :key="n" cols="12" sm="4">
           <v-card
             elevation="10"
-            class="bg-grey-lighten-4 px-5 py-5 my-2 info-card"
+            class="bg-grey-lighten-4 px-5 py-5 my-2"
             style="min-height: 550px"
           >
             <h4 class="text-center">{{ query[n - 1].attributes }}</h4>
