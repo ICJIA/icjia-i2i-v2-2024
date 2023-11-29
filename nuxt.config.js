@@ -145,8 +145,8 @@ export default defineNuxtConfig({
         wght: [100, 400, 900],
         ital: [100],
       },
-      Oswald: {
-        wght: [400, 700],
+      "Caveat+Brush": {
+        wght: [400],
       },
     },
   },

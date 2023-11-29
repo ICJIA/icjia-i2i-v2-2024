@@ -33,7 +33,7 @@
                 width: 100%;
                 background: #fa0544;
                 color: #fff;
-                font-family: 'Oswald', sans-serif !important;
+                font-family: 'Caveat Brush', san-serif;
               "
             >
               <v-card-title class="heavy-900 large-heading"
@@ -56,7 +56,7 @@
                 width: 100%;
                 background: #fa0544;
                 color: #fff;
-                font-family: 'Oswald', sans-serif !important;
+                font-family: 'Caveat Brush', san-serif;
               "
             >
               <v-card-title class="heavy-900 large-heading"
@@ -78,7 +78,7 @@
                 width: 100%;
                 background: #fa0544;
                 color: #fff;
-                font-family: 'Oswald', sans-serif !important;
+                font-family: 'Caveat Brush', san-serif;
               "
             >
               <v-card-title class="heavy-900 large-heading"
@@ -100,7 +100,7 @@
                 width: 100%;
                 background: #fa0544;
                 color: #fff;
-                font-family: 'Oswald', sans-serif !important;
+                font-family: 'Caveat Brush', san-serif;
               "
             >
               <v-card-title class="heavy-900 large-heading"
@@ -120,7 +120,7 @@
                 width: 100%;
                 background: #fa0544;
                 color: #fff;
-                font-family: 'Oswald', sans-serif !important;
+                font-family: 'Caveat Brush', san-serif;
               "
             >
               <v-card-title class="heavy-900 large-heading"
@@ -143,7 +143,7 @@
                 width: 100%;
                 background: #fa0544;
                 color: #fff;
-                font-family: 'Oswald', sans-serif !important;
+                font-family: 'Caveat Brush', san-serif;
               "
             >
               <v-card-title class="heavy-900 large-heading"
