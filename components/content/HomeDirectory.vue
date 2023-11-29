@@ -23,7 +23,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="/gallerySquare.jpg"
+                src="https://i2i.icjia-api.cloud/uploads/small_directory_screenshot_overview_11_28_at_11_min_f8715ccfc7.png"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_directory_screenshot_overview_11_28_at_11_min_f8715ccfc7.png"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -70,7 +71,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="/gallerySquare.jpg"
+                src="https://i2i.icjia-api.cloud/uploads/small_directory_screenshot_orgs_11_28_at_11_min_4f97c47c46.png"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_directory_screenshot_orgs_11_28_at_11_min_4f97c47c46.png"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -119,7 +121,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="/gallerySquare.jpg"
+                src="https://i2i.icjia-api.cloud/uploads/small_directory_screenshot_resources_11_28_at_11_min_1a6bd242a0.png"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_directory_screenshot_resources_11_28_at_11_min_1a6bd242a0.png"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -165,7 +168,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="/gallerySquare.jpg"
+                src="https://i2i.icjia-api.cloud/uploads/small_directory_screenshot_contact_11_28_at_11_min_c00c15a248.png"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_directory_screenshot_contact_11_28_at_11_min_c00c15a248.png"
                 cover
                 ><template #placeholder>
                   <v-row
