@@ -45,13 +45,50 @@
           ><v-row
             ><v-col
               ><h2>{{ data.mediaTitle }}</h2>
-              <div
-                style="font-size: 12px; font-weight: 700; margin-top: -10px"
-                class="text-right pr-3 mt-5 mb-5 hidden-sm-and-down"
-              >
-                Image {{ model + 1 }} of {{ data.media.data.length }}
-              </div>
-              <v-sheet class="mx-auto mt-2 hidden-sm-and-down" elevation="10">
+
+              <v-expand-transition>
+                <v-sheet
+                  v-if="model != null"
+                  style="background: #fff; min-height: 200px"
+                  class="text-center mt-0 py-3 elevation-0"
+                  elevation="10"
+                >
+                  <div class="align-center justify-center">
+                    <v-img
+                      cover
+                      :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
+                      :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
+                      class="mx-4"
+                      ><template #placeholder>
+                        <v-row
+                          class="fill-height ma-0"
+                          align="center"
+                          justify="center"
+                        >
+                          <v-progress-circular
+                            indeterminate
+                            :size="70"
+                            :width="7"
+                            color="purple"
+                            aria-label="Progress bar: Loading"
+                          ></v-progress-circular>
+                        </v-row> </template
+                    ></v-img>
+                    <div
+                      class="d-flex align-center justify-center pl-3 mt-2 mb-5"
+                      style="font-weight: 900; font-size: 12px"
+                      v-if="
+                        isMounted &&
+                        data?.media?.data[model]?.attributes?.caption
+                      "
+                    >
+                      {{ data.media.data[model].attributes.caption }}
+                    </div>
+                  </div>
+                </v-sheet>
+              </v-expand-transition>
+
+              <v-sheet class="mx-auto mt-0 hidden-sm-and-down" elevation="10">
                 <v-slide-group
                   v-model="model"
                   class="pa-4"
@@ -90,52 +127,15 @@
                   </v-slide-group-item>
                 </v-slide-group>
               </v-sheet>
-
-              <v-sheet class="mt-2 hidden-md-and-up" elevation="10"
+              <div
+                style="font-size: 12px; font-weight: 700"
+                class="text-right pr-2 mt-2 mb-4 hidden-sm-and-down"
+              >
+                Image {{ model + 1 }} of {{ data.media.data.length }}
+              </div>
+              <v-sheet class="mt-0 hidden-md-and-up" elevation="10"
                 >Gallery of images for mobile here</v-sheet
               >
-
-              <v-expand-transition>
-                <v-sheet
-                  v-if="model != null"
-                  style="background: #fff; min-height: 200px"
-                  class="text-center mt-3 py-12 elevation-0"
-                  elevation="10"
-                >
-                  <div class="align-center justify-center">
-                    <v-img
-                      cover
-                      :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
-                      :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
-                      class="mx-4"
-                      ><template #placeholder>
-                        <v-row
-                          class="fill-height ma-0"
-                          align="center"
-                          justify="center"
-                        >
-                          <v-progress-circular
-                            indeterminate
-                            :size="70"
-                            :width="7"
-                            color="purple"
-                            aria-label="Progress bar: Loading"
-                          ></v-progress-circular>
-                        </v-row> </template
-                    ></v-img>
-                    <div
-                      class="d-flex align-center justify-center pl-3 mt-2"
-                      style="font-weight: 900; font-size: 14px"
-                      v-if="
-                        isMounted &&
-                        data?.media?.data[model]?.attributes?.caption
-                      "
-                    >
-                      {{ data.media.data[model].attributes.caption }}
-                    </div>
-                  </div>
-                </v-sheet>
-              </v-expand-transition>
             </v-col></v-row
           >
         </v-container>
