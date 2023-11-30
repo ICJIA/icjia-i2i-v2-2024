@@ -13,6 +13,9 @@ createdAt: 2022-12-28T19:50:56.767Z
 updatedAt: 2022-12-28T19:50:57.953Z
 publishedAt: 2022-12-28T19:50:57.949Z
 searchMeta: null
+mediaTitle: null
+media:
+  data: []
 rawText: "access to the state of illinois websites is provided subject to the
   following terms and conditions please read these terms carefully as use of
   these sites constitutes acceptance of all of the following terms and

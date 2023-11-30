@@ -31,7 +31,16 @@ const query = `query {
           updatedAt
           publishedAt
           searchMeta
-          
+          mediaTitle
+          media {
+            data {
+              id
+              attributes {
+                url
+                formats
+              }
+            }
+          }
         }
       }
     }

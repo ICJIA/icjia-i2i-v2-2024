@@ -103,3 +103,25 @@ ul.cohort-list li {
 .heavy-900 {
     font-weight: 900;
 }
+
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    grid-gap: 1.4rem;
+    max-width: 200rem;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    /* align-items: start; */
+}
+
+.gallery-panel img {
+    min-width: 200px;
+    /* height: 200px; */
+    /* object-fit: cover !important; */
+    /* max-height: 100%;
+        min-height: 100%;
+        min-width: 100%;
+        max-width: 100%; */
+    /* border-radius: 0.50rem; */
+}

@@ -16,6 +16,9 @@ createdAt: 2022-12-06T17:40:55.485Z
 updatedAt: 2023-01-12T13:56:40.330Z
 publishedAt: 2022-12-06T17:42:48.426Z
 searchMeta: null
+mediaTitle: null
+media:
+  data: []
 rawText: " home boxes welcome message nbsp i am excited to announce illinois
   criminal justice information authority s icjia new institute 2 innovate i2i
   program this initiative is a capacity building program that will provide group

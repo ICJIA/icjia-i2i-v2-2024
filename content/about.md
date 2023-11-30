@@ -16,6 +16,9 @@ createdAt: 2022-12-06T17:39:17.825Z
 updatedAt: 2023-03-28T18:56:13.742Z
 publishedAt: 2022-12-06T17:39:21.149Z
 searchMeta: "icjia grassroots i2i "
+mediaTitle: null
+media:
+  data: []
 rawText: " program overview the illinois criminal justice information authority
   icjia is launching a new capacity building hub for statewide community based
   organizations entitled institute 2 innovate i2i the i2i staff will help
