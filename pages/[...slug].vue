@@ -1,106 +1,112 @@
 <template>
-  <div class="pb-12">
-    <div>
-      <v-container fluid style="margin: 0; padding: 0"
-        ><v-row
-          ><v-col cols="12" :md="cols">
-            <div v-if="data" class="mt-6 px-5">
-              <h1>{{ data.title.toUpperCase() }}</h1>
-              <ContentDoc
-                :key="data?.title"
-                :value="data"
-                class="markdown-body"
-              >
-                <template #empty>Document not found</template>
-                <template #not-found>Document not found</template>
-              </ContentDoc>
-            </div>
-            <div v-else>{{ redirect() }}</div>
-          </v-col>
-
-          <v-col
-            v-if="showTOC"
-            cols="12"
-            md="3"
-            style="
-              min-height: 110vh !important;
-              background: #fafafa;
-              margin-top: 12px;
-              margin-bottom: -35px;
-              border-left: 1px solid #ddd;
-              z-index: 1;
-              margin-left: -20px;
-              margin-right: 0;
-              padding-right: 0;
-            "
-            class="hidden-sm-and-down elevation-0"
-          >
-            <!-- TOC HERE -->
-
-            <TheTableOfContents :data="myTocObj" class="toc" />
-          </v-col> </v-row
-      ></v-container>
-      <v-container fluid v-if="data.media.data.length > 0"
-        ><v-row
-          ><v-col
-            ><h2>Show media gallery here</h2>
-            <div
-              style="font-size: 12px; font-weight: 700; margin-top: -10px"
-              class="text-right pr-3 mt-5 mb-5"
-            >
-              Image {{ model + 1 }} of {{ data.media.data.length }}
-            </div>
-            <v-sheet class="mx-auto mt-2" elevation="10">
-              <v-slide-group
-                v-model="model"
-                class="pa-4"
-                selected-class="bg-primary"
-                show-arrows
-              >
-                <v-slide-group-item
-                  v-for="(n, index) in data.media.data.length"
-                  :key="n"
-                  v-slot="{ isSelected, selectedClass }"
+  <div>
+    <div class="pb-12" v-if="isMounted">
+      <div>
+        <v-container fluid style="margin: 0; padding: 0"
+          ><v-row
+            ><v-col cols="12" :md="cols">
+              <div v-if="data" class="mt-6 px-5">
+                <h1>{{ data.title.toUpperCase() }}</h1>
+                <ContentDoc
+                  :key="data?.title"
+                  :value="data"
+                  class="markdown-body"
                 >
-                  <v-img
-                    cover
-                    @click="clickSlide(n - 1)"
-                    height="100"
-                    width="150"
-                    :src="`https://i2i.icjia-api.cloud${data.media.data[index].attributes.formats.thumbnail.url}`"
-                    class="info-card mx-4"
-                  >
-                  </v-img>
-                </v-slide-group-item>
-              </v-slide-group>
-            </v-sheet>
+                  <template #empty>Document not found</template>
+                  <template #not-found>Document not found</template>
+                </ContentDoc>
+              </div>
+              <div v-else>{{ redirect() }}</div>
+            </v-col>
 
-            <v-expand-transition>
-              <v-sheet
-                v-if="model != null"
-                style="background: #fff; min-height: 600px"
-                class="text-center mt-3 py-12 elevation-0"
-                elevation="10"
+            <v-col
+              v-if="showTOC"
+              cols="12"
+              md="3"
+              style="
+                min-height: 110vh !important;
+                background: #fafafa;
+                margin-top: 12px;
+                margin-bottom: -35px;
+                border-left: 1px solid #ddd;
+                z-index: 1;
+                margin-left: -20px;
+                margin-right: 0;
+                padding-right: 0;
+              "
+              class="hidden-sm-and-down elevation-0"
+            >
+              <!-- TOC HERE -->
+
+              <TheTableOfContents :data="myTocObj" class="toc" />
+            </v-col> </v-row
+        ></v-container>
+        <v-container fluid v-if="data.media.data.length > 0"
+          ><v-row
+            ><v-col
+              ><h2>{{ data.mediaTitle }}</h2>
+              <div
+                style="font-size: 12px; font-weight: 700; margin-top: -10px"
+                class="text-right pr-3 mt-5 mb-5 hidden-sm-and-down"
               >
-                <div class="align-center justify-center">
-                  <v-img
-                    cover
-                    :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
-                    :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
-                    class="mx-4"
-                  ></v-img>
-                  <div
-                    class="d-flex align-center justify-center pl-3 mt-2"
-                    style="font-weight: 900; font-size: 14px"
+                Image {{ model + 1 }} of {{ data.media.data.length }}
+              </div>
+              <v-sheet class="mx-auto mt-2 hidden-sm-and-down" elevation="10">
+                <v-slide-group
+                  v-model="model"
+                  class="pa-4"
+                  selected-class="bg-primary"
+                  show-arrows
+                >
+                  <v-slide-group-item
+                    v-for="(n, index) in data.media.data.length"
+                    :key="n"
+                    v-slot="{ isSelected, selectedClass }"
                   >
-                    Caption here
-                  </div>
-                </div>
+                    <v-img
+                      cover
+                      @click="clickSlide(n - 1)"
+                      :src="`https://i2i.icjia-api.cloud${data.media.data[index].attributes.formats.thumbnail.url}`"
+                      class="info-card mx-4"
+                    >
+                    </v-img>
+                  </v-slide-group-item>
+                </v-slide-group>
               </v-sheet>
-            </v-expand-transition>
-          </v-col></v-row
-        >
-      </v-container>
+
+              <v-expand-transition>
+                <v-sheet
+                  v-if="model != null"
+                  style="background: #fff; min-height: 200px"
+                  class="text-center mt-3 py-12 elevation-0"
+                  elevation="10"
+                >
+                  <div class="align-center justify-center">
+                    <v-img
+                      cover
+                      :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
+                      :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
+                      class="mx-4"
+                    ></v-img>
+                    <div
+                      class="d-flex align-center justify-center pl-3 mt-2"
+                      style="font-weight: 900; font-size: 14px"
+                      v-if="isMounted"
+                    >
+                      Caption here
+                    </div>
+                  </div>
+                </v-sheet>
+              </v-expand-transition>
+            </v-col></v-row
+          >
+        </v-container>
+      </div>
+    </div>
+    <div v-else>
+      <div class="d-flex align-center justify-center">
+        <ThePageLoader></ThePageLoader>
+      </div>
     </div>
   </div>
 </template>
@@ -136,6 +142,7 @@ const clickSlide = (n) => {
 };
 
 onMounted(() => {
+  isMounted.value = true;
   if (data.value.showTableOfContents) {
     showTOC.value = true;
     cols.value = 9;
@@ -150,7 +157,6 @@ onMounted(() => {
     });
 
     myTocObj = { title: "", searchDepth: 2, depth: 2, links: myToc };
-    isMounted.value = true;
   }
 });
 
