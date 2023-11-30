@@ -9,7 +9,7 @@ summary: Autem putas rector congestaque leto, pectoribusque manum est non
   incola. Loco frondente sum hunc.
 section: root
 createdAt: 2023-11-30T14:37:16.989Z
-updatedAt: 2023-11-30T16:23:29.149Z
+updatedAt: 2023-11-30T16:51:57.733Z
 publishedAt: 2023-11-30T14:37:22.980Z
 searchMeta: null
 mediaTitle: Graduation 2023 Photos
@@ -255,6 +255,111 @@ media:
             height: 563
             size: 82.52
             url: /uploads/medium_graduation_Unknown7_9770a6b8f7.jpeg
+    - id: "39"
+      attributes:
+        caption: This is the caption for graduation-thumbnail6.jpeg
+        url: /uploads/graduation_thumbnail6_692408deb6.jpeg
+        formats:
+          thumbnail:
+            name: thumbnail_graduation-thumbnail6.jpeg
+            hash: thumbnail_graduation_thumbnail6_692408deb6
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 117
+            height: 156
+            size: 5.34
+            url: /uploads/thumbnail_graduation_thumbnail6_692408deb6.jpeg
+          small:
+            name: small_graduation-thumbnail6.jpeg
+            hash: small_graduation_thumbnail6_692408deb6
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 375
+            height: 500
+            size: 41.57
+            url: /uploads/small_graduation_thumbnail6_692408deb6.jpeg
+          medium:
+            name: medium_graduation-thumbnail6.jpeg
+            hash: medium_graduation_thumbnail6_692408deb6
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 562
+            height: 750
+            size: 89.99
+            url: /uploads/medium_graduation_thumbnail6_692408deb6.jpeg
+          large:
+            name: large_graduation-thumbnail6.jpeg
+            hash: large_graduation_thumbnail6_692408deb6
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 750
+            height: 1000
+            size: 154.14
+            url: /uploads/large_graduation_thumbnail6_692408deb6.jpeg
+    - id: "37"
+      attributes:
+        caption: This is the caption for graduation-.jpeg
+        url: /uploads/graduation_3a47a4470d.jpeg
+        formats:
+          thumbnail:
+            name: thumbnail_graduation-.jpeg
+            hash: thumbnail_graduation_3a47a4470d
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 208
+            height: 156
+            size: 6.31
+            url: /uploads/thumbnail_graduation_3a47a4470d.jpeg
+          medium:
+            name: medium_graduation-.jpeg
+            hash: medium_graduation_3a47a4470d
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 750
+            height: 563
+            size: 48.75
+            url: /uploads/medium_graduation_3a47a4470d.jpeg
+          small:
+            name: small_graduation-.jpeg
+            hash: small_graduation_3a47a4470d
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 500
+            height: 375
+            size: 24.66
+            url: /uploads/small_graduation_3a47a4470d.jpeg
+          large:
+            name: large_graduation-.jpeg
+            hash: large_graduation_3a47a4470d
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 1000
+            height: 750
+            size: 79.66
+            url: /uploads/large_graduation_3a47a4470d.jpeg
+    - id: "35"
+      attributes:
+        caption: This is the caption for graduation-thumbnail5.jpeg
+        url: /uploads/graduation_thumbnail5_375bb9397a.jpeg
+        formats:
+          thumbnail:
+            name: thumbnail_graduation-thumbnail5.jpeg
+            hash: thumbnail_graduation_thumbnail5_375bb9397a
+            ext: .jpeg
+            mime: image/jpeg
+            path: null
+            width: 208
+            height: 156
+            size: 6.46
+            url: /uploads/thumbnail_graduation_thumbnail5_375bb9397a.jpeg
 rawText: "lorem markdownum similes ense per locus a linguae aere atque timore
   achilles adiit sepulcrum foret deduxit me qui onus sacris baculisque qua
   corpora quoque pulsa breve membra pectore tantae adspergine iovemque rumpe

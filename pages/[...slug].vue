@@ -65,6 +65,8 @@
                   >
                     <v-img
                       cover
+                      height="150"
+                      width="150"
                       @click="clickSlide(n - 1)"
                       :src="`https://i2i.icjia-api.cloud${data.media.data[index].attributes.formats.thumbnail.url}`"
                       class="info-card mx-4"
@@ -88,6 +90,10 @@
                   </v-slide-group-item>
                 </v-slide-group>
               </v-sheet>
+
+              <v-sheet class="mt-2 hidden-md-and-up" elevation="10"
+                >Gallery of images for mobile here</v-sheet
+              >
 
               <v-expand-transition>
                 <v-sheet
