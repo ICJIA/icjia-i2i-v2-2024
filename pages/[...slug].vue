@@ -69,6 +69,21 @@
                       :src="`https://i2i.icjia-api.cloud${data.media.data[index].attributes.formats.thumbnail.url}`"
                       class="info-card mx-4"
                     >
+                      <template #placeholder>
+                        <v-row
+                          class="fill-height ma-0"
+                          align="center"
+                          justify="center"
+                        >
+                          <v-progress-circular
+                            indeterminate
+                            :size="70"
+                            :width="7"
+                            color="purple"
+                            aria-label="Progress bar: Loading"
+                          ></v-progress-circular>
+                        </v-row>
+                      </template>
                     </v-img>
                   </v-slide-group-item>
                 </v-slide-group>
@@ -87,13 +102,30 @@
                       :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
                       :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
                       class="mx-4"
+                      ><template #placeholder>
+                        <v-row
+                          class="fill-height ma-0"
+                          align="center"
+                          justify="center"
+                        >
+                          <v-progress-circular
+                            indeterminate
+                            :size="70"
+                            :width="7"
+                            color="purple"
+                            aria-label="Progress bar: Loading"
+                          ></v-progress-circular>
+                        </v-row> </template
                     ></v-img>
                     <div
                       class="d-flex align-center justify-center pl-3 mt-2"
                       style="font-weight: 900; font-size: 14px"
-                      v-if="isMounted"
+                      v-if="
+                        isMounted &&
+                        data?.media?.data[model]?.attributes?.caption
+                      "
                     >
-                      Caption here
+                      {{ data.media.data[model].attributes.caption }}
                     </div>
                   </div>
                 </v-sheet>

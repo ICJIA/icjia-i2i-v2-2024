@@ -36,6 +36,7 @@ const query = `query {
             data {
               id
               attributes {
+                caption
                 url
                 formats
               }

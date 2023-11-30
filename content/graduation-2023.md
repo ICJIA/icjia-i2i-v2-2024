@@ -17,6 +17,7 @@ media:
   data:
     - id: "43"
       attributes:
+        caption: ""
         url: /uploads/graduation_Unknown_ccb595620d.jpeg
         formats:
           thumbnail:
@@ -61,6 +62,7 @@ media:
             url: /uploads/large_graduation_Unknown_ccb595620d.jpeg
     - id: "44"
       attributes:
+        caption: This is the caption for graduation-Unknown4.jpeg
         url: /uploads/graduation_Unknown4_ce2fd9fb06.jpeg
         formats:
           thumbnail:
@@ -105,6 +107,7 @@ media:
             url: /uploads/large_graduation_Unknown4_ce2fd9fb06.jpeg
     - id: "42"
       attributes:
+        caption: ""
         url: /uploads/graduation_Unknown8_21bd4122e1.jpeg
         formats:
           thumbnail:
@@ -149,6 +152,7 @@ media:
             url: /uploads/large_graduation_Unknown8_21bd4122e1.jpeg
     - id: "36"
       attributes:
+        caption: This is the caption for graduation-thumbnail9.jpeg
         url: /uploads/graduation_thumbnail9_27dfeb7b3f.jpeg
         formats:
           thumbnail:
@@ -163,6 +167,7 @@ media:
             url: /uploads/thumbnail_graduation_thumbnail9_27dfeb7b3f.jpeg
     - id: "45"
       attributes:
+        caption: ""
         url: /uploads/graduation_Unknown1_2b76c63ecc.jpeg
         formats:
           thumbnail:
@@ -207,6 +212,7 @@ media:
             url: /uploads/large_graduation_Unknown1_2b76c63ecc.jpeg
     - id: "41"
       attributes:
+        caption: This is the caption for graduation-Unknown7.jpeg
         url: /uploads/graduation_Unknown7_9770a6b8f7.jpeg
         formats:
           thumbnail:
