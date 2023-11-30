@@ -20,6 +20,7 @@ const PUBLIC_FILES_TO_REMOVE = [
   "routesPages.json",
   "routesFaqs.json",
   "routesPosts.json",
+  "routesGraduations.json",
   "routesMeetings.json",
   "routesBiographies.json",
   "routesPublications.json",

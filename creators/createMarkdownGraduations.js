@@ -90,7 +90,7 @@ axios
     // console.log("Routes: ", routes);
 
     jsonfile.writeFileSync(
-      `./public/routesgraduations.json`,
+      `./public/routesGraduations.json`,
       routes,
       function (err) {
         if (err) {

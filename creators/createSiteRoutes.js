@@ -2,6 +2,7 @@ const { v4: uuidv4 } = require("uuid");
 const jsonfile = require("jsonfile");
 const pageRoutes = require("../public/routesPages.json");
 const bioRoutes = require("../public/routesBiographies.json");
+const gradRoutes = require("../public/routesGraduations.json");
 const dotenv = require("dotenv");
 
 dotenv.config();
@@ -10,7 +11,7 @@ dotenv.config();
 const myManualRoutes = JSON.parse(process.env.NUXT_MANUAL_ROUTES);
 
 const appRoutes = Array.from(
-  new Set([...pageRoutes, ...bioRoutes, ...myManualRoutes])
+  new Set([...pageRoutes, ...bioRoutes, ...gradRoutes, ...myManualRoutes])
 );
 
 jsonfile.writeFileSync(`public/appRoutes.json`, appRoutes, function (err) {

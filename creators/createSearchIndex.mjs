@@ -4,9 +4,10 @@ const { v4: uuidv4 } = require("uuid");
 const jsonfile = require("jsonfile");
 const pages = require("../public/pages.json");
 const biographies = require("../public/biographies.json");
+const graduations = require("../public/graduations.json");
 // const posts = require("../public/posts.json");
 
-const site = [...pages, ...biographies];
+const site = [...pages, ...biographies, ...graduations];
 
 const searchIndex = site.map((item) => {
   // console.log(item.attributes);
