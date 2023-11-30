@@ -25,6 +25,7 @@ let myTocObj = {};
 let isMounted = ref(false);
 
 onMounted(() => {
+  isMounted.value = true;
   if (data.value.showTableOfContents) {
     showTOC.value = true;
     cols.value = 9;
@@ -39,7 +40,6 @@ onMounted(() => {
     });
 
     myTocObj = { title: "", searchDepth: 2, depth: 2, links: myToc };
-    isMounted.value = true;
   }
 });
 
