@@ -2,7 +2,7 @@
   <div>
     <h2 id="graduation-gallery">{{ props.data.mediaTitle }}</h2>
 
-    <v-sheet class="mx-auto mt-0 hidden-sm-and-down" elevation="10">
+    <v-sheet class="mx-auto mt-0" elevation="10">
       <v-slide-group
         v-model="model"
         class="pa-4"

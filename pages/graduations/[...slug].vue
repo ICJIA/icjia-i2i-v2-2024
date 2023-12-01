@@ -25,14 +25,12 @@
                   ></MediaSlider>
                 </div>
                 <div v-if="smAndDown && isMounted">
-                  <div class="d-flex align-center justify-center">
-                    <v-sheet
-                      class="mt-0 px-12 py-12 hidden-md-and-up"
-                      elevation="10"
-                      style="width: 100%"
-                      >Gallery of images for mobile here</v-sheet
-                    >
-                  </div>
+                  <MediaSlider
+                    :data="data"
+                    :title="data.mediaTitle"
+                    :isMounted="isMounted"
+                    :key="Math.random()"
+                  ></MediaSlider>
                 </div>
               </div>
               <!-- <div v-else>{{ redirect() }}</div> -->
