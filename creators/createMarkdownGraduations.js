@@ -34,7 +34,11 @@ const query = `query {
               id
               attributes {
                 caption
+                updatedAt
                 url
+                width
+                height
+                size
                 formats
               }
             }
