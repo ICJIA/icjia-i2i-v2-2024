@@ -10,107 +10,21 @@
                 <ContentDoc
                   :key="data?.title"
                   :value="data"
-                  class="markdown-body"
+                  class="markdown-body mb-5"
                 >
                   <template #empty>Document not found</template>
                   <template #not-found>Document not found</template>
                 </ContentDoc>
 
-                <div v-if="data?.media?.data.length > 0" class="mt-6">
-                  <h2 id="graduation-gallery">{{ data.mediaTitle }}</h2>
-
-                  <div v-if="!isMounted"><ThePageLoader></ThePageLoader></div>
-
-                  <v-sheet
-                    class="mx-auto mt-0 hidden-sm-and-down"
-                    elevation="10"
-                    v-if="isMounted"
-                  >
-                    <v-slide-group
-                      v-model="model"
-                      class="pa-4"
-                      selected-class="bg-primary"
-                      show-arrows
-                    >
-                      <v-slide-group-item
-                        v-for="(n, index) in data.media.data.length"
-                        :key="n"
-                        v-slot="{ isSelected, selectedClass }"
-                      >
-                        <v-img
-                          cover
-                          height="150"
-                          width="150"
-                          @click="clickSlide(n - 1)"
-                          :src="`https://i2i.icjia-api.cloud${data.media.data[index].attributes.formats.thumbnail.url}`"
-                          class="info-card mx-4"
-                        >
-                          <template #placeholder>
-                            <v-row
-                              class="fill-height ma-0"
-                              align="center"
-                              justify="center"
-                            >
-                              <v-progress-circular
-                                indeterminate
-                                :size="70"
-                                :width="7"
-                                color="purple"
-                                aria-label="Progress bar: Loading"
-                              ></v-progress-circular>
-                            </v-row>
-                          </template>
-                        </v-img>
-                      </v-slide-group-item>
-                    </v-slide-group>
-                  </v-sheet>
-
-                  <div
-                    style="font-size: 12px; font-weight: 700"
-                    class="text-center pr-1 mt-2 mb-4 hidden-sm-and-down"
-                  >
-                    Image {{ model + 1 }} of {{ data.media.data.length }}
-                  </div>
-
-                  <v-expand-transition>
-                    <v-sheet
-                      v-if="isMounted"
-                      style="background: #fff; min-height: 200px"
-                      class="text-center mt-6 py-3 elevation-0"
-                    >
-                      <div class="align-center justify-center">
-                        <v-img
-                          elevation="10"
-                          cover
-                          :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
-                          :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
-                          class="mx-4"
-                          ><template #placeholder>
-                            <v-row
-                              class="fill-height ma-0"
-                              align="center"
-                              justify="center"
-                            >
-                              <v-progress-circular
-                                indeterminate
-                                :size="70"
-                                :width="7"
-                                color="purple"
-                                aria-label="Progress bar: Loading"
-                              ></v-progress-circular>
-                            </v-row> </template
-                        ></v-img>
-                        <div
-                          class="d-flex align-center justify-center pl-3 mt-2 mb-5"
-                          style="font-weight: 900; font-size: 12px"
-                          v-if="data?.media?.data[model]?.attributes?.caption"
-                        >
-                          {{ data.media.data[model].attributes.caption }}
-                        </div>
-                      </div>
-                    </v-sheet>
-                  </v-expand-transition>
-
+                <div v-if="mdAndUp && isMounted">
+                  <MediaSlider
+                    :data="data"
+                    :title="data.mediaTitle"
+                    :isMounted="isMounted"
+                    :key="Math.random()"
+                  ></MediaSlider>
+                </div>
+                <div v-if="smAndDown && isMounted">
                   <div class="d-flex align-center justify-center">
                     <v-sheet
                       class="mt-0 px-12 py-12 hidden-md-and-up"
@@ -157,6 +71,7 @@
 </template>
 
 <script setup>
+import { useDisplay } from "vuetify";
 definePageMeta({
   // middleware: ["is-valid-content"],
 });
@@ -178,6 +93,8 @@ const { data } = await useAsyncData(`content-graduation-${path}`, async () => {
 //   router.push("/404");
 // };
 
+let { mobile, mdAndUp, smAndDown } = useDisplay();
+
 let myTocObj = {};
 let isMounted = ref(false);
 let model = ref(0);
@@ -186,6 +103,7 @@ const clickSlide = (n) => {
 };
 
 onMounted(() => {
+  console.log("Breakpoints: ", mobile.value, mdAndUp.value);
   isMounted.value = true;
   if (data.value.showTableOfContents) {
     showTOC.value = true;
