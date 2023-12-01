@@ -1,5 +1,69 @@
 <template>
-  <div>{{ data }}</div>
+  <div>
+    <!-- <v-container
+      ><v-row
+        ><v-col class="d-flex align-center justify-center">{{
+          query.title
+        }}</v-col></v-row
+      ></v-container
+    > -->
+    <v-container class="mt-12"
+      ><v-row
+        ><v-col class="d-flex align-center justify-center">
+          <v-card
+            elevation="10"
+            class="rounded-xl fill-height mx-2"
+            style="max-height: 650px; max-width: 800px"
+          >
+            <v-sheet
+              class="text-center pt-5"
+              style="
+                font-size: 18px;
+                background: #dfdfdf;
+                min-height: 200px;
+                margin-top: -25px;
+              "
+            >
+              <img
+                v-if="query.headshot"
+                class="rounded-xl mt-12"
+                :alt="query.title"
+                :src="`https://i2i.icjia-api.cloud${query.headshot.data.attributes.formats.thumbnail.url}`"
+              />
+              <v-card-title style="font-weight: 900">{{
+                query.title
+              }}</v-card-title>
+              <v-card-subtitle
+                v-if="query.position"
+                class="pb-10"
+                style="
+                  margin-top: -5px;
+                  font-size: 16px;
+                  font-weight: 700;
+                  color: #111 !important;
+                "
+                >{{ query.position }}
+              </v-card-subtitle>
+            </v-sheet>
+
+            <v-card-text
+              v-if="query.description"
+              class="text-center pt-8 pb-12 px-5"
+              style="font-size: 14px"
+              v-html="query.description"
+            ></v-card-text>
+          </v-card> </v-col></v-row
+    ></v-container>
+    <v-container class="pb-12"
+      ><v-row
+        ><v-col class="d-flex align-center justify-center">
+          <v-btn variant="text" to="/biographies" style="font-weight: 700"
+            >All i2i team members&nbsp;&raquo;</v-btn
+          ></v-col
+        ></v-row
+      ></v-container
+    >
+  </div>
 </template>
 
 <script setup>
@@ -7,7 +71,7 @@ const { path } = useRoute();
 const router = useRouter();
 const isMounted = ref(false);
 console.log("bio path: ", path);
-const { data } = await useAsyncData(`content-${path}`, async () => {
+const { data: query } = await useAsyncData(`content-${path}`, async () => {
   const item = await queryContent().where({ _path: path }).findOne();
   return item;
 });
