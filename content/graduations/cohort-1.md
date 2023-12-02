@@ -16,8 +16,8 @@ media:
   data:
     - id: "45"
       attributes:
-        caption: This is the caption for graduation-Unknown1.jpeg
-        updatedAt: 2023-11-30T21:03:10.571Z
+        caption: ""
+        updatedAt: 2023-12-02T14:50:21.785Z
         url: /uploads/graduation_Unknown1_2b76c63ecc.jpeg
         width: 1809
         height: 1357
@@ -65,8 +65,8 @@ media:
             url: /uploads/large_graduation_Unknown1_2b76c63ecc.jpeg
     - id: "44"
       attributes:
-        caption: This is the caption for graduation-Unknown4.jpeg
-        updatedAt: 2023-11-30T16:41:06.110Z
+        caption: ""
+        updatedAt: 2023-12-02T14:50:49.865Z
         url: /uploads/graduation_Unknown4_ce2fd9fb06.jpeg
         width: 1809
         height: 1357
@@ -212,8 +212,8 @@ media:
             url: /uploads/large_graduation_Unknown8_21bd4122e1.jpeg
     - id: "36"
       attributes:
-        caption: This is the caption for graduation-thumbnail9.jpeg
-        updatedAt: 2023-11-30T16:41:26.915Z
+        caption: ""
+        updatedAt: 2023-12-02T14:51:09.717Z
         url: /uploads/graduation_thumbnail9_27dfeb7b3f.jpeg
         width: 453
         height: 340
@@ -231,8 +231,8 @@ media:
             url: /uploads/thumbnail_graduation_thumbnail9_27dfeb7b3f.jpeg
     - id: "37"
       attributes:
-        caption: This is the caption for graduation-.jpeg
-        updatedAt: 2023-11-30T16:41:23.651Z
+        caption: ""
+        updatedAt: 2023-12-02T14:51:06.093Z
         url: /uploads/graduation_3a47a4470d.jpeg
         width: 1809
         height: 1357
@@ -280,8 +280,8 @@ media:
             url: /uploads/large_graduation_3a47a4470d.jpeg
     - id: "39"
       attributes:
-        caption: This is the caption for graduation-thumbnail6.jpeg
-        updatedAt: 2023-11-30T16:41:20.308Z
+        caption: ""
+        updatedAt: 2023-12-02T14:51:02.244Z
         url: /uploads/graduation_thumbnail6_692408deb6.jpeg
         width: 1065
         height: 1420
@@ -329,8 +329,8 @@ media:
             url: /uploads/large_graduation_thumbnail6_692408deb6.jpeg
     - id: "41"
       attributes:
-        caption: This is the caption for graduation-Unknown7.jpeg
-        updatedAt: 2023-11-30T16:41:17.100Z
+        caption: ""
+        updatedAt: 2023-12-02T14:50:58.621Z
         url: /uploads/graduation_Unknown7_9770a6b8f7.jpeg
         width: 1809
         height: 1357
@@ -378,8 +378,8 @@ media:
             url: /uploads/medium_graduation_Unknown7_9770a6b8f7.jpeg
     - id: "35"
       attributes:
-        caption: This is the caption for graduation-thumbnail5.jpeg
-        updatedAt: 2023-11-30T16:41:31.136Z
+        caption: ""
+        updatedAt: 2023-12-02T14:51:13.813Z
         url: /uploads/graduation_thumbnail5_375bb9397a.jpeg
         width: 453
         height: 340

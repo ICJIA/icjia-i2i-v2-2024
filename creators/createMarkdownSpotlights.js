@@ -107,12 +107,16 @@ axios
 
     // console.log("Routes: ", routes);
 
-    jsonfile.writeFileSync(`./public/spotlights.json`, routes, function (err) {
-      if (err) {
-        console.error(err);
+    jsonfile.writeFileSync(
+      `./public/routesSpotlights.json`,
+      routes,
+      function (err) {
+        if (err) {
+          console.error(err);
+        }
+        // eslint-disable-next-line prettier/prettier
       }
-      // eslint-disable-next-line prettier/prettier
-    });
+    );
 
     jsonfile.writeFileSync(`./public/spotlights.json`, site, function (err) {
       if (err) {
