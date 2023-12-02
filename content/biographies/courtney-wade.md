@@ -19,8 +19,8 @@ slug: courtney-wade
 sortField: Wade
 sortModifier: 100
 suffix: null
-searchMeta: null
-updatedAt: 2023-11-19T18:23:09.872Z
+searchMeta: "biography biographies "
+updatedAt: 2023-12-01T16:01:25.896Z
 publishedAt: 2023-11-19T18:23:09.867Z
 headshot:
   data:

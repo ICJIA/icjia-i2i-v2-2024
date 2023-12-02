@@ -19,8 +19,8 @@ slug: clair-daney
 sortField: Daney
 sortModifier: 100
 suffix: null
-searchMeta: null
-updatedAt: 2023-11-19T18:22:37.675Z
+searchMeta: "biography biographies "
+updatedAt: 2023-12-01T16:01:09.171Z
 publishedAt: 2023-11-19T18:19:30.450Z
 headshot:
   data:

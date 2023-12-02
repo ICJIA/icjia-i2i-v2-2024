@@ -18,8 +18,8 @@ slug: katherine-l-staten
 sortField: Staten
 sortModifier: 100
 suffix: null
-searchMeta: null
-updatedAt: 2023-11-19T18:23:38.219Z
+searchMeta: "biography biographies "
+updatedAt: 2023-12-01T16:01:33.295Z
 publishedAt: 2023-11-19T18:21:01.503Z
 headshot:
   data:

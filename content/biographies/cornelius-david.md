@@ -20,8 +20,8 @@ slug: cornelius-david
 sortField: David
 sortModifier: 100
 suffix: null
-searchMeta: null
-updatedAt: 2023-11-19T18:23:01.313Z
+searchMeta: "biography biographies "
+updatedAt: 2023-12-01T16:01:19.752Z
 publishedAt: 2023-11-19T18:19:41.865Z
 headshot:
   data:
