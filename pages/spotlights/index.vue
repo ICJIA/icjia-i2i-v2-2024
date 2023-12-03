@@ -1,5 +1,18 @@
 <template>
-  <div>{{ query }}</div>
+  <div>
+    <v-container
+      ><v-row
+        ><v-col cols="12">
+          <h1 style="text-transform: uppercase">Cohort Spotlights</h1>
+        </v-col></v-row
+      ></v-container
+    >
+    <v-container v-if="query && query.length > 0"
+      ><v-row
+        ><v-col v-for="n in query.length" :key="n" cols="12" md="4">
+          <CardVertical :data="query[n - 1]"></CardVertical> </v-col></v-row
+    ></v-container>
+  </div>
 </template>
 
 <script setup>
