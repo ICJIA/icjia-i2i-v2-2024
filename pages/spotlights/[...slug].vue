@@ -3,9 +3,8 @@
     <v-container fluid
       ><v-row
         ><v-col>
-          <h1>Title here</h1>
+          <h1>{{ data.title }}</h1>
 
-          <pre>/spotlights/{{ params.slug[0] }}</pre>
           <pre>{{ data }}</pre>
         </v-col></v-row
       ></v-container
