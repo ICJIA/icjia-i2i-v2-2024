@@ -28,7 +28,7 @@
                   indeterminate
                   :size="70"
                   :width="7"
-                  color="purple"
+                  color="orange"
                   aria-label="Progress bar: Loading"
                 ></v-progress-circular>
               </v-row>
@@ -62,7 +62,7 @@
                   indeterminate
                   :size="70"
                   :width="7"
-                  color="purple"
+                  color="orange"
                   aria-label="Progress bar: Loading"
                 ></v-progress-circular>
               </v-row> </template
