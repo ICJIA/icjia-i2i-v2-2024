@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="background: #eee; padding-bottom: 100px">
     <v-container fluid
       ><v-row
         ><v-col cols="12">
