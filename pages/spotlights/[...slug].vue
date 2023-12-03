@@ -21,6 +21,12 @@ const { data } = await useAsyncData(`content-spotlights-${path}`, async () => {
   const post = await queryContent().where({ _path: path }).findOne();
   return post;
 });
+
+useHead({
+  title: () => {
+    return `Spotlight - ${data.value.title}`;
+  },
+});
 </script>
 
 <style lang="scss" scoped></style>
