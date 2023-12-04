@@ -5,10 +5,8 @@
         ><v-col>
           <h1>{{ data.title }}</h1>
 
-          <pre>{{ data }}</pre>
-        </v-col></v-row
-      ></v-container
-    >
+          <Debug :data="data"></Debug> </v-col></v-row
+    ></v-container>
   </div>
 </template>
 

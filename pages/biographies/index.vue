@@ -10,12 +10,7 @@
     <v-container class="">
       <v-row>
         <v-col v-for="n in query.length" :key="n" cols="12" md="4" class="mb-8">
-          <v-card
-            elevation="10"
-            class="rounded-xl fill-height mx-2"
-            style="max-height: 650px"
-          >
-            <!-- <h4 class="text-center">{{ query[n - 1].attributes }}</h4> -->
+          <v-card elevation="10" class="rounded-xl fill-height mx-2">
             <v-sheet
               class="text-center pt-5"
               style="
@@ -26,12 +21,19 @@
               "
             >
               <img
-                v-if="query[n - 1].headshot"
+                v-if="query[n - 1]?.headshot?.data?.attributes?.formats"
                 class="rounded-xl mt-12"
                 :alt="query[n - 1].title"
                 :src="`https://i2i.icjia-api.cloud${
                   query[n - 1].headshot.data.attributes.formats.thumbnail.url
                 }`"
+              />
+              <img
+                v-else
+                class="mt-12 rounded-lg"
+                alt="Photo"
+                :width="130"
+                src="/headshot.png"
               />
               <v-card-title style="font-weight: 900">{{
                 query[n - 1].title
