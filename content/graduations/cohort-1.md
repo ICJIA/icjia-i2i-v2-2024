@@ -8,7 +8,7 @@ summary: Autem putas rector congestaque leto, pectoribusque manum est non
   nitidis siste. Obice aura, stipite pretiosior tergum eiectantemque quod Circes
   incola. Loco frondente sum hunc.
 createdAt: 2023-11-30T21:01:41.842Z
-updatedAt: 2023-11-30T22:02:47.746Z
+updatedAt: 2023-12-04T14:40:37.999Z
 publishedAt: 2023-11-30T21:05:04.520Z
 searchMeta: null
 mediaTitle: Graduation Gallery

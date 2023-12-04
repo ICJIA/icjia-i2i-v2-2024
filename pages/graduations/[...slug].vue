@@ -6,7 +6,7 @@
           ><v-row
             ><v-col cols="12" :md="cols">
               <div v-if="data" class="mt-6 px-5">
-                <h1>{{ data.title.toUpperCase() }}</h1>
+                <h1 :id="data.slug">{{ data.title.toUpperCase() }}</h1>
                 <ContentDoc
                   :key="data?.title"
                   :value="data"
@@ -15,22 +15,24 @@
                   <template #empty>Document not found</template>
                   <template #not-found>Document not found</template>
                 </ContentDoc>
-
-                <div v-if="mdAndUp && isMounted">
-                  <MediaSlider
-                    :data="data"
-                    :title="data.mediaTitle"
-                    :isMounted="isMounted"
-                    :key="Math.random()"
-                  ></MediaSlider>
-                </div>
-                <div v-if="smAndDown && isMounted">
-                  <MediaSlider
-                    :data="data"
-                    :title="data.mediaTitle"
-                    :isMounted="isMounted"
-                    :key="Math.random()"
-                  ></MediaSlider>
+                <div v-if="data.media.data && data.media.data.length > 0">
+                  <div v-if="!isMounted"><ThePageLoader /></div>
+                  <div v-if="mdAndUp && isMounted">
+                    <MediaSlider
+                      :data="data"
+                      :isMounted="isMounted"
+                      :title="data?.mediaTitle"
+                      :key="Math.random()"
+                    ></MediaSlider>
+                  </div>
+                  <div v-if="smAndDown && isMounted">
+                    <MediaSlider
+                      :data="data"
+                      :title="data?.mediaTitle"
+                      :isMounted="isMounted"
+                      :key="Math.random()"
+                    ></MediaSlider>
+                  </div>
                 </div>
               </div>
               <!-- <div v-else>{{ redirect() }}</div> -->
@@ -55,13 +57,6 @@
             >
               <TheTableOfContents :data="myTocObj" class="toc" />
             </v-col> </v-row
-        ></v-container>
-        <v-container fluid v-if="data.media.data.length > 0"
-          ><v-row> </v-row>
-        </v-container>
-        <v-container class="mt-5" v-else
-          ><v-row
-            ><v-col><TheLoader></TheLoader></v-col></v-row
         ></v-container>
       </div>
     </div>

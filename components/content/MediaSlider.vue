@@ -1,6 +1,8 @@
 <template>
   <div>
-    <h2 id="graduation-gallery">{{ props.data.mediaTitle }}</h2>
+    <h2 id="graduation-gallery">
+      {{ computedTitle }}
+    </h2>
 
     <v-sheet class="mx-auto mt-0" elevation="10">
       <v-slide-group
@@ -88,7 +90,7 @@ const props = defineProps({
   },
   title: {
     type: String,
-    default: "Gallery",
+    default: null,
   },
   isMounted: {
     type: Boolean,
@@ -98,6 +100,15 @@ let model = ref(0);
 const clickSlide = (n) => {
   model.value = n;
 };
+
+const computedTitle = computed(() => {
+  if (props.title && props.title.length > 0) {
+    return props.title;
+  } else {
+    return "Gallery";
+  }
+  return "test";
+});
 </script>
 
 <style lang="scss" scoped></style>
