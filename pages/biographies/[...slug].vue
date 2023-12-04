@@ -57,6 +57,9 @@
     <v-container class="pb-12"
       ><v-row
         ><v-col class="d-flex align-center justify-center">
+          <v-btn variant="text" to="/" style="font-weight: 700"
+            >&laquo;&nbsp;Back to Home</v-btn
+          >&nbsp;|&nbsp;
           <v-btn variant="text" to="/biographies" style="font-weight: 700"
             >All i2i team members&nbsp;&raquo;</v-btn
           ></v-col

@@ -10,6 +10,9 @@
     <v-container class="">
       <v-row>
         <v-col v-for="n in query.length" :key="n" cols="12" md="4" class="mb-8">
+          <!-- <div class="text-right rounded-0" style="margin-top: -130px">
+            <v-btn variant="text"><v-icon>mdi-link</v-icon></v-btn>
+          </div> -->
           <v-card elevation="10" class="rounded-xl fill-height mx-2">
             <v-sheet
               class="text-center pt-5"
@@ -35,9 +38,12 @@
                 :width="130"
                 src="/headshot.png"
               />
-              <v-card-title style="font-weight: 900">{{
-                query[n - 1].title
-              }}</v-card-title>
+              <v-card-title
+                class="hover"
+                style="font-weight: 900"
+                @click="routeTo(`/biographies/${query[n - 1].slug}`)"
+                >{{ query[n - 1].title }}</v-card-title
+              >
               <v-card-subtitle
                 v-if="query[n - 1].position"
                 class="pb-10"
@@ -84,6 +90,10 @@ const { data: query } = await useAsyncData("biographies", () =>
 useHead({
   title: "Biographies",
 });
+
+const routeTo = (url) => {
+  router.push({ path: url });
+};
 </script>
 
 <style lang="scss" scoped>
