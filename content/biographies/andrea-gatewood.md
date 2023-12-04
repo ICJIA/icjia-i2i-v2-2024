@@ -18,10 +18,45 @@ sortField: Gatewood
 sortModifier: 100
 suffix: null
 searchMeta: null
-updatedAt: 2023-12-04T13:18:40.687Z
-publishedAt: 2023-12-04T13:18:40.678Z
+updatedAt: 2023-12-04T14:02:08.939Z
+publishedAt: 2023-12-04T14:02:08.934Z
 headshot:
-  data: null
+  data:
+    id: "68"
+    attributes:
+      name: headshot.png
+      caption: null
+      formats:
+        thumbnail:
+          name: thumbnail_headshot.png
+          hash: thumbnail_headshot_0164cb67c1
+          ext: .png
+          mime: image/png
+          path: null
+          width: 125
+          height: 156
+          size: 2.95
+          url: /uploads/thumbnail_headshot_0164cb67c1.png
+        medium:
+          name: medium_headshot.png
+          hash: medium_headshot_0164cb67c1
+          ext: .png
+          mime: image/png
+          path: null
+          width: 600
+          height: 750
+          size: 19.83
+          url: /uploads/medium_headshot_0164cb67c1.png
+        small:
+          name: small_headshot.png
+          hash: small_headshot_0164cb67c1
+          ext: .png
+          mime: image/png
+          path: null
+          width: 400
+          height: 500
+          size: 11.04
+          url: /uploads/small_headshot_0164cb67c1.png
 rawText: "andrea gatewood is an alumnus of jackson state university she holds a
   bachelor s degree in political science and a master s degree in urban and
   regional planning as the manager of community engagement for icjia programs

@@ -24,15 +24,45 @@ sortField: Hilton
 sortModifier: 100
 suffix: null
 searchMeta: "bio "
-updatedAt: 2023-12-04T13:30:23.888Z
-publishedAt: 2023-12-04T13:30:23.881Z
+updatedAt: 2023-12-04T14:02:04.006Z
+publishedAt: 2023-12-04T14:02:03.995Z
 headshot:
   data:
-    id: "66"
+    id: "68"
     attributes:
-      name: Brandon Hilton Headshot.jpg
+      name: headshot.png
       caption: null
-      formats: null
+      formats:
+        thumbnail:
+          name: thumbnail_headshot.png
+          hash: thumbnail_headshot_0164cb67c1
+          ext: .png
+          mime: image/png
+          path: null
+          width: 125
+          height: 156
+          size: 2.95
+          url: /uploads/thumbnail_headshot_0164cb67c1.png
+        medium:
+          name: medium_headshot.png
+          hash: medium_headshot_0164cb67c1
+          ext: .png
+          mime: image/png
+          path: null
+          width: 600
+          height: 750
+          size: 19.83
+          url: /uploads/medium_headshot_0164cb67c1.png
+        small:
+          name: small_headshot.png
+          hash: small_headshot_0164cb67c1
+          ext: .png
+          mime: image/png
+          path: null
+          width: 400
+          height: 500
+          size: 11.04
+          url: /uploads/small_headshot_0164cb67c1.png
 rawText: "bringing over 18 years of hr consulting experience the professional
   excels in diverse sectors like healthcare marketing sales it engineering
   education supply chain operations accounting and finance brandon s
