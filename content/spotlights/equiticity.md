@@ -8,9 +8,9 @@ summary: "Equiticity is a powerhouse in the racial equity movement, employing
   research, advocacy, and social enterprises to uplift Black, Brown, and
   Indigenous communities.  "
 createdAt: 2023-12-02T15:33:01.371Z
-updatedAt: 2023-12-04T15:00:08.449Z
+updatedAt: 2023-12-04T18:27:00.032Z
 publishedAt: 2023-12-02T15:33:03.026Z
-searchMeta: "organizations "
+searchMeta: "cohort spotlight "
 logo:
   data:
     id: "63"

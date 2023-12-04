@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-container fluid
+    <v-container
       ><v-row
         ><v-col>
           <h1>{{ data.title }}</h1>

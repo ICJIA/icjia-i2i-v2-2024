@@ -7,8 +7,20 @@
       style="background: #fe702b"
       @click="routeTo(`/spotlights/${data.slug}`)"
     >
-      <v-sheet class="px-10 py-10" style="background: #fff">
-        <v-img :src="data.logoThumbnail" :max-height="75"> </v-img>
+      <v-sheet
+        class="px-10 py-10"
+        style="background: #fff"
+        v-if="data.logoThumbnail"
+      >
+        <v-img :src="data.logoThumbnail" :height="150">
+          <template v-slot:placeholder>
+            <div class="d-flex align-center justify-center fill-height">
+              <v-progress-circular
+                color="orange"
+                indeterminate
+              ></v-progress-circular>
+            </div> </template
+        ></v-img>
       </v-sheet>
       <v-sheet
         style="background: #fe702b; color: #fff; font-weight: 700"

@@ -8,9 +8,9 @@ summary: "CHM Bible Theatre Productions (CHMBT) is a faith-based organization to
   provides quality theatrical experiences and valuable life skills training to
   students and young adults. "
 createdAt: 2023-12-02T14:45:04.010Z
-updatedAt: 2023-12-04T14:59:57.553Z
+updatedAt: 2023-12-04T18:27:05.157Z
 publishedAt: 2023-12-02T14:45:06.250Z
-searchMeta: null
+searchMeta: "cohort spotlight "
 logo:
   data:
     id: "46"

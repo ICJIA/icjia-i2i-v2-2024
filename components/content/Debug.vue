@@ -1,6 +1,6 @@
 <template>
   <div>
-    <pre>
+    <pre class="elevation-5 px-5 py-5">
     
     {{ data }}</pre
     >
