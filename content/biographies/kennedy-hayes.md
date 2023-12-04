@@ -86,6 +86,7 @@ draft: false
 navigation: true
 path: /biographies/kennedy-hayes
 url: https://i2i.icjia.dev/biographies/kennedy-hayes
+headshotURL: https://i2i.icjia-api.cloud/uploads/thumbnail_Kennedy_Headshot_1989e127dc.jpg
 ---
 
 Kennedy Hayes holds a B.A. in Marketing from the University of San Francisco. Currently, as a Communications & Media Specialist at the Illinois Criminal Justice Information Authority, she has craft agency communication, manage social media, and lead networking initiatives. Kennedy’s prior role as a Digital Marketing Assistant for a congressional campaign helped boost engagement and followership on various platforms. She was also responsible for campaign material creation and event planning. 

@@ -84,6 +84,11 @@ axios
       obj.attributes.path = `/${section}/${item.attributes.slug}`;
       obj.attributes.url = `${SITE_URL}${obj.attributes.path}`;
 
+      if (obj?.attributes?.headshot?.data?.attributes?.formats) {
+        obj.attributes.headshotURL = `${API}${obj.attributes.headshot.data.attributes.formats.thumbnail.url}`;
+      } else {
+        obj.attributes.headshotURL = "https://i2i.icjia.dev/headshot.png";
+      }
       // if (page.attributes.section !== "root") {
       //   section = page.attributes.section.toLowerCase();
       //   obj.attributes.path = `/${section}/${page.attributes.slug}`;

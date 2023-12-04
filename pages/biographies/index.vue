@@ -24,20 +24,18 @@
               "
             >
               <img
-                v-if="query[n - 1]?.headshot?.data?.attributes?.formats"
                 class="rounded-xl mt-12"
                 :alt="query[n - 1].title"
-                :src="`https://i2i.icjia-api.cloud${
-                  query[n - 1].headshot.data.attributes.formats.thumbnail.url
-                }`"
+                :src="`${query[n - 1].headshotURL}`"
+                :height="150"
               />
-              <img
+              <!-- <img
                 v-else
                 class="mt-12 rounded-lg"
                 alt="Photo"
                 :width="130"
                 src="/headshot.png"
-              />
+              /> -->
               <v-card-title
                 class="hover"
                 style="font-weight: 900"

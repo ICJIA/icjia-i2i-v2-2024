@@ -82,6 +82,7 @@ draft: false
 navigation: true
 path: /biographies/clair-daney
 url: https://i2i.icjia.dev/biographies/clair-daney
+headshotURL: https://i2i.icjia-api.cloud/uploads/thumbnail_Clair_Headshot_8fa499f83f.jpg
 ---
 
 Originally from the Washington, D.C. area, Clair received her master's degree in art therapy from the School of the Art Institute of Chicago, became a Licensed Professional Counselor and provided services for Chicago Public Schools students and adults with chronic mental illness before starting her career as a grant writer. 

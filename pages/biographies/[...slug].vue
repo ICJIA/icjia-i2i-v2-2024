@@ -10,6 +10,7 @@
     <v-container class="mt-12"
       ><v-row
         ><v-col class="d-flex align-center justify-center">
+          <!-- {{ query?.headshotURL }} -->
           <v-card
             elevation="10"
             class="rounded-xl fill-height mx-2"
@@ -25,10 +26,10 @@
               "
             >
               <img
-                v-if="query.headshot"
                 class="rounded-xl mt-12"
                 :alt="query.title"
-                :src="`https://i2i.icjia-api.cloud${query.headshot.data.attributes.formats.thumbnail.url}`"
+                :src="query?.headshotURL"
+                :height="120"
               />
               <v-card-title style="font-weight: 900">{{
                 query.title

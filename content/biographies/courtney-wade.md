@@ -83,6 +83,7 @@ draft: false
 navigation: true
 path: /biographies/courtney-wade
 url: https://i2i.icjia.dev/biographies/courtney-wade
+headshotURL: https://i2i.icjia-api.cloud/uploads/thumbnail_Courtney_s_Headshot_ecb68e4f41.JPG
 ---
 
 Courtney Wade has been in the field of social services and behavioral support and analysis for over 10 years. Specializing in work with individuals deemed developmentally delayed and with mental illness, and most recently, accounting and procurement, she has assisted with providing appropriate housing, jobs, and many other resources to many individuals within the served communities.

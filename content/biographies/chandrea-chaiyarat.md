@@ -84,6 +84,7 @@ draft: false
 navigation: true
 path: /biographies/chandrea-chaiyarat
 url: https://i2i.icjia.dev/biographies/chandrea-chaiyarat
+headshotURL: https://i2i.icjia-api.cloud/uploads/thumbnail_Chandrea_Chaiyarat_Headshot_a4cb85c5dc.jpeg
 ---
 
 Chandrea Chaiyarat is an accomplished Program Manager specializing in community health work and workforce development. In her recent position, she successfully led initiatives related to CHW Research, Outcomes, and Workforce Development, demonstrating proficiency in project planning, community engagement, and CHW program development. With a master's in human resources development, Chandrea has a solid background in training coordination, HR, and professional development. Her diverse experience includes roles in security services and an educational commission, highlighting her adaptability. Possessing strong communication and organizational skills, Chandrea brings valuable expertise to any organization navigating dynamic work environments.

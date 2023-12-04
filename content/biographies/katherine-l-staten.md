@@ -84,6 +84,7 @@ draft: false
 navigation: true
 path: /biographies/katherine-l-staten
 url: https://i2i.icjia.dev/biographies/katherine-l-staten
+headshotURL: https://i2i.icjia-api.cloud/uploads/thumbnail_Katherine_Headshot_d83f3f1352.jpg
 ---
 
 Katherine L. Staten is a health and human service professional for well over 30 years. Her experience includes administering state and federal social service programming in local communities and working in communities that impacted national research regarding evidenced based programming.
