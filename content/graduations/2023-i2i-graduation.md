@@ -1,14 +1,16 @@
 ---
-title: Cohort 1 Graduation
-slug: cohort-1
+title: "2023 i2i Graduation "
+slug: 2023-i2i-graduation
 hideFromSearch: false
 hideFromSitemap: false
 showTableOfContents: false
-summary: Autem putas rector congestaque leto, pectoribusque manum est non
-  nitidis siste. Obice aura, stipite pretiosior tergum eiectantemque quod Circes
-  incola. Loco frondente sum hunc.
+summary: We are thrilled to celebrate the successful completion of Phase 1 for
+  the state’s first-ever capacity-building hub for state-wide community-based
+  organizations, i2i! In 6 months, our dedicated cohort underwent intensive
+  training, covering a wide range of crucial topics that have empowered them to
+  drive positive change in their communities.
 createdAt: 2023-11-30T21:01:41.842Z
-updatedAt: 2023-12-04T14:40:37.999Z
+updatedAt: 2023-12-04T15:20:48.471Z
 publishedAt: 2023-11-30T21:05:04.520Z
 searchMeta: null
 mediaTitle: Graduation Gallery
@@ -395,39 +397,49 @@ media:
             height: 156
             size: 6.46
             url: /uploads/thumbnail_graduation_thumbnail5_375bb9397a.jpeg
-rawText: "lorem markdownum similes ense per locus a linguae aere atque timore
-  achilles adiit sepulcrum foret deduxit me qui onus sacris baculisque qua
-  corpora quoque pulsa breve membra pectore tantae adspergine iovemque rumpe
-  tinnitibus in tuos et mihi suis germana corpore si inter horrenda tale habebat
-  ignare coniciunt stygios absumptis faciat pallade equa orbe nunc numina
-  regentis natus aedes innocuos re iasonis erat concussaque more sisyphon
-  custodemque forcipe canna temptabat addit cupiere tutaque consolor vellet
-  iamque patrium est omnes ante expulit auro nixosque oculi me fila vulnusque
-  raptu et deianira venter tenus fui est enim bracchia quid virum sine soror ut
-  auras autem putas rector congestaque leto pectoribusque manum est non nitidis
-  siste obice aura stipite pretiosior tergum eiectantemque quod circes incola
-  loco frondente sum hunc suras est amor fugerent plenas turnusque spinae
-  hamadryadas teres et parente indicium patris telamone ferre cyprio pendentia
-  media quod recludit mihi septem excutit quid exsangues armis perque quis tum
-  movet utque maiestas animo quam metues sua fata mente et minanti ramos cum ab
-  boum candidaque coniugis notus tenuique corpora deus esse in numero narrare
-  innuba "
+rawText: " announcing the graduation of i2i s inaugural cohort we are thrilled
+  to celebrate the successful completion of phase 1 for the state s first ever
+  capacity building hub for state wide community based organizations i2i in 6
+  months our dedicated cohort underwent intensive training covering a wide range
+  of crucial topics that have empowered them to drive positive change in their
+  communities during this transformative journey our cohort delved into
+  essential areas including planning administration resources learning
+  optimization relationships throughout this journey our cohort has exemplified
+  exceptional dedication collaborative spirit and a commitment to learning from
+  one another by sharing best practices and insights they have fostered a
+  supportive environment strengthened their organizations and positioned
+  themselves for promising funding opportunities as we celebrate this momentous
+  graduation we look forward to witnessing the incredible impact these
+  organizations will create in their communities together they stand ready to
+  drive positive change and uplift the lives of countless individuals across the
+  state of illinois join us in applauding the achievements of our i2i inaugural
+  cohort and stay tuned for more updates on their continued journey of growth
+  and success "
 draft: false
 navigation: true
-path: /graduations/cohort-1
-url: https://i2i.icjia.dev/graduations/cohort-1
+path: /graduations/2023-i2i-graduation
+url: https://i2i.icjia.dev/graduations/2023-i2i-graduation
 ---
 
-Lorem markdownum similes. Ense per locus a linguae aere: atque timore; Achilles! Adiit sepulcrum foret deduxit: me qui onus sacris baculisque. Qua corpora quoque: pulsa breve membra pectore tantae adspergine Iovemque rumpe.
+## Announcing the Graduation of i2i's Inaugural Cohort!
 
-Tinnitibus in tuos et mihi suis germana corpore si inter horrenda tale habebat, ignare coniciunt Stygios absumptis faciat. Pallade equa orbe; nunc numina regentis natus aedes innocuos re. Iasonis erat concussaque more? Sisyphon custodemque forcipe canna temptabat addit cupiere tutaque consolor vellet iamque patrium est omnes, ante.
+We are thrilled to celebrate the successful completion of Phase 1 for the state's first-ever capacity-building hub for state-wide community-based organizations, i2i! In 6 months, our dedicated cohort underwent intensive training, covering a wide range of crucial topics that have empowered them to drive positive change in their communities.
+During this transformative journey, our cohort delved into essential areas, including:
 
-Expulit auro Nixosque oculi me fila vulnusque raptu et Deianira venter. Tenus fui est enim bracchia quid virum!
+- Planning 
 
-## Sine soror ut auras
+- Administration 
 
-Autem putas rector congestaque leto, pectoribusque manum est non nitidis siste. Obice aura, stipite pretiosior tergum eiectantemque quod Circes incola. Loco frondente sum hunc, suras; est amor fugerent plenas Turnusque spinae.hamadryadas teres, et parente.
+- Resources 
 
-Indicium patris Telamone ferre, Cyprio pendentia media quod recludit mihi septem? Excutit quid exsangues armis, perque quis tum; movet utque maiestas animo, quam metues sua. Fata mente et minanti ramos cum ab boum candidaque coniugis notus. Tenuique corpora!
+- Learning 
 
-Deus esse in numero narrare innuba,
+- Optimization
+
+- Relationships
+
+Throughout this journey, our cohort has exemplified exceptional dedication, collaborative spirit, and a commitment to learning from one another. By sharing best practices and insights, they have fostered a supportive environment, strengthened their organizations and positioned themselves for promising funding opportunities.
+
+As we celebrate this momentous graduation, we look forward to witnessing the incredible impact these organizations will create in their communities. Together, they stand ready to drive positive change and uplift the lives of countless individuals across the State of Illinois.
+
+Join us in applauding the achievements of our i2i Inaugural Cohort and stay tuned for more updates on their continued journey of growth and success!

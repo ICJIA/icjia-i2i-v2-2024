@@ -28,6 +28,21 @@ const query = `query {
           updatedAt
           publishedAt
           searchMeta
+          logo {
+            data {
+              id
+              attributes {
+                caption
+                updatedAt
+                url
+                width
+                height
+                size
+                formats
+                
+              }
+            }
+          }
           splash {
             data {
               id

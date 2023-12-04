@@ -1,6 +1,6 @@
 ---
 title: Equiticity
-slug: equiticity-spotlight
+slug: equiticity
 hideFromSearch: false
 hideFromSitemap: false
 showTableOfContents: false
@@ -8,9 +8,40 @@ summary: "Equiticity is a powerhouse in the racial equity movement, employing
   research, advocacy, and social enterprises to uplift Black, Brown, and
   Indigenous communities.  "
 createdAt: 2023-12-02T15:33:01.371Z
-updatedAt: 2023-12-02T15:33:32.315Z
+updatedAt: 2023-12-04T15:00:08.449Z
 publishedAt: 2023-12-02T15:33:03.026Z
 searchMeta: "organizations "
+logo:
+  data:
+    id: "63"
+    attributes:
+      caption: null
+      updatedAt: 2023-12-02T15:29:07.599Z
+      url: /uploads/image_85e7141c6a.jpg
+      width: 700
+      height: 170
+      size: 13.82
+      formats:
+        thumbnail:
+          name: thumbnail_image.jpg
+          hash: thumbnail_image_85e7141c6a
+          ext: .jpg
+          mime: image/jpeg
+          path: null
+          width: 245
+          height: 60
+          size: 4.09
+          url: /uploads/thumbnail_image_85e7141c6a.jpg
+        small:
+          name: small_image.jpg
+          hash: small_image_85e7141c6a
+          ext: .jpg
+          mime: image/jpeg
+          path: null
+          width: 500
+          height: 121
+          size: 9.99
+          url: /uploads/small_image_85e7141c6a.jpg
 splash:
   data: null
 mediaTitle: Gallery
@@ -127,8 +158,8 @@ rawText: "mission born out of north lawndale a vibrant neighborhood located on
   offering vital resources and connectivity to the communities it serves "
 draft: false
 navigation: true
-path: /spotlights/equiticity-spotlight
-url: https://i2i.icjia.dev/spotlights/equiticity-spotlight
+path: /spotlights/equiticity
+url: https://i2i.icjia.dev/spotlights/equiticity
 ---
 
 Mission:  

@@ -1,6 +1,6 @@
 ---
 title: "CHM Bible Theatre Productions (CHMBT)  "
-slug: chm-bible-theatre-productions-spotlight
+slug: chm-bible-theatre-productions
 hideFromSearch: false
 hideFromSitemap: false
 showTableOfContents: false
@@ -8,9 +8,40 @@ summary: "CHM Bible Theatre Productions (CHMBT) is a faith-based organization to
   provides quality theatrical experiences and valuable life skills training to
   students and young adults. "
 createdAt: 2023-12-02T14:45:04.010Z
-updatedAt: 2023-12-02T15:34:37.381Z
+updatedAt: 2023-12-04T14:59:57.553Z
 publishedAt: 2023-12-02T14:45:06.250Z
 searchMeta: null
+logo:
+  data:
+    id: "46"
+    attributes:
+      caption: null
+      updatedAt: 2023-12-02T14:39:51.236Z
+      url: /uploads/chm_logo_image_7_4d4237f4ca.png
+      width: 720
+      height: 620
+      size: 67.08
+      formats:
+        thumbnail:
+          name: thumbnail_chm-logo-image-7.png
+          hash: thumbnail_chm_logo_image_7_4d4237f4ca
+          ext: .png
+          mime: image/png
+          path: null
+          width: 181
+          height: 156
+          size: 20.84
+          url: /uploads/thumbnail_chm_logo_image_7_4d4237f4ca.png
+        small:
+          name: small_chm-logo-image-7.png
+          hash: small_chm_logo_image_7_4d4237f4ca
+          ext: .png
+          mime: image/png
+          path: null
+          width: 500
+          height: 431
+          size: 113.37
+          url: /uploads/small_chm_logo_image_7_4d4237f4ca.png
 splash:
   data: null
 mediaTitle: Gallery
@@ -369,8 +400,8 @@ rawText: "chm bible theatre productions chmbt is a faith based organization to
   learn more about their upcoming events programs and how you can get involved "
 draft: false
 navigation: true
-path: /spotlights/chm-bible-theatre-productions-spotlight
-url: https://i2i.icjia.dev/spotlights/chm-bible-theatre-productions-spotlight
+path: /spotlights/chm-bible-theatre-productions
+url: https://i2i.icjia.dev/spotlights/chm-bible-theatre-productions
 ---
 
 CHM Bible Theatre Productions (CHMBT) is a faith-based organization to provides quality theatrical experiences and valuable life skills training to students and young adults. Their commitment is to support quality theater arts that foster togetherness among families, churches, and communities.  

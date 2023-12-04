@@ -212,7 +212,7 @@
               color="#fff"
               width="100%"
               class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click.stop.prevent="routeTo('/graduations/cohort-1')"
+              @click.stop.prevent="routeTo('/graduations/2023-i2i-graduation')"
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
@@ -225,7 +225,7 @@
                       class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
-                      to="/graduations/cohort-1"
+                      to="/graduations/2023-i2i-graduation"
                       >Read more&nbsp;&raquo;</v-btn
                     >
                   </v-card-actions>
