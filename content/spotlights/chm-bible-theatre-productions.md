@@ -380,6 +380,8 @@ media:
             height: 1000
             size: 158.42
             url: /uploads/large_chm_IMG_0450_21d5fa078e.jpg
+logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_chm_logo_image_7_4d4237f4ca.png
+logoFull: https://i2i.icjia-api.cloud/uploads/chm_logo_image_7_4d4237f4ca.png
 rawText: "chm bible theatre productions chmbt is a faith based organization to
   provides quality theatrical experiences and valuable life skills training to
   students and young adults their commitment is to support quality theater arts

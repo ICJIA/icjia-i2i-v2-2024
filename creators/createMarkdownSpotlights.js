@@ -97,6 +97,18 @@ axios
     let section;
     const site = items.map((item) => {
       const obj = { ...item };
+      if (obj?.attributes?.logo?.data?.attributes?.formats) {
+        obj.attributes.logoThumbnail = `${API}${obj.attributes.logo.data.attributes.formats.thumbnail.url}`;
+      } else {
+        obj.attributes.logoThumbnail = null;
+      }
+
+      if (obj?.attributes?.logo?.data?.attributes?.url) {
+        obj.attributes.logoFull = `${API}${obj.attributes.logo.data.attributes.url}`;
+      } else {
+        obj.attributes.logoFull = null;
+      }
+
       let rawText;
 
       rawText = obj.attributes?.body

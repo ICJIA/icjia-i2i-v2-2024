@@ -1,12 +1,21 @@
 <template>
-  <div>
+  <div class="d-flex fill-height pb-15">
     <v-card
-      class="px-3 py-3 info-card text-center rounded-xl"
-      :min-height="400"
+      class="justify-center align-center info-card text-center rounded-xl"
+      :min-height="100"
       elevation="10"
+      style="background: #fe702b"
       @click="routeTo(`/spotlights/${data.slug}`)"
     >
-      {{ data.slug }}
+      <v-sheet class="px-10 py-10" style="background: #fff">
+        <v-img :src="data.logoThumbnail" :max-height="75"> </v-img>
+      </v-sheet>
+      <v-sheet
+        style="background: #fe702b; color: #fff; font-weight: 700"
+        class="px-8 py-8"
+      >
+        {{ data.summary }}
+      </v-sheet>
     </v-card>
   </div>
 </template>

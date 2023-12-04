@@ -145,6 +145,8 @@ media:
             height: 536
             size: 81.26
             url: /uploads/medium_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
+logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_image_85e7141c6a.jpg
+logoFull: https://i2i.icjia-api.cloud/uploads/image_85e7141c6a.jpg
 rawText: "mission born out of north lawndale a vibrant neighborhood located on
   chicago s west side equiticity is a 501 c 3 non profit organization and racial
   equity movement operationalizing racial equity by harnessing their collective
