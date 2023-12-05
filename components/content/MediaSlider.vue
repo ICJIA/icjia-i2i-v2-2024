@@ -6,8 +6,8 @@
 
     <v-sheet
       class="mx-auto mt-0 d-flex align-center justify-center"
-      elevation="10"
-      style="background: #eee"
+      elevation="3"
+      style="background: #fafafa"
     >
       <v-slide-group
         v-model="model"
@@ -54,7 +54,7 @@
     <v-expand-transition>
       <v-sheet
         style="background: #fff; min-height: 200px"
-        class="text-center mt-6 py-3"
+        class="text-center mt-6 py-8 elevation-0"
       >
         <div class="d-flex align-center justify-center">
           <v-img
@@ -62,7 +62,7 @@
             cover
             :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
             :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
-            class="mx-4 elevation-10"
+            class="mx-4"
             ><template #placeholder>
               <v-row class="fill-height ma-0" align="center" justify="center">
                 <v-progress-circular
