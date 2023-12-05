@@ -1,14 +1,16 @@
 ---
 title: "CHM Bible Theatre Productions (CHMBT)  "
 slug: chm-bible-theatre-productions
+tagline: Bringing Faith, Art, and Community Together
+cohortURL: https://www.chmbibletheatre.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: "CHM Bible Theatre Productions (CHMBT) is a faith-based organization to
   provides quality theatrical experiences and valuable life skills training to
   students and young adults. "
 createdAt: 2023-12-02T14:45:04.010Z
-updatedAt: 2023-12-04T18:27:05.157Z
+updatedAt: 2023-12-05T13:35:02.321Z
 publishedAt: 2023-12-02T14:45:06.250Z
 searchMeta: "cohort spotlight "
 logo:
@@ -44,7 +46,7 @@ logo:
           url: /uploads/small_chm_logo_image_7_4d4237f4ca.png
 splash:
   data: null
-mediaTitle: Gallery
+mediaTitle: Photo Gallery
 media:
   data:
     - id: "62"

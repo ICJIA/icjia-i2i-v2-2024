@@ -1,9 +1,11 @@
 ---
 title: "True Believers Community Connections (TBCC) "
 slug: true-believers-community-connections-tbcc
+tagline: "Empowering Tomorrow's Leaders "
+cohortURL: https://www.truebelieverscc.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: "True Believers Community Connections (TBCC) is an organization deeply
   committed to empowering individuals through education and training, serving as
   a catalyst for leadership development. With a strong vision, TBCC aims to
@@ -11,7 +13,7 @@ summary: "True Believers Community Connections (TBCC) is an organization deeply
   leaders, focusing on Mentoring, Youth Development, Leadership Development, and
   Workforce Development.  "
 createdAt: 2023-12-04T18:02:02.805Z
-updatedAt: 2023-12-04T18:26:43.547Z
+updatedAt: 2023-12-05T13:35:28.228Z
 publishedAt: 2023-12-04T18:02:04.862Z
 searchMeta: "cohort spotlight "
 logo:
@@ -37,7 +39,7 @@ logo:
           url: /uploads/thumbnail_image_6_2d42861b73.png
 splash:
   data: null
-mediaTitle: Gallery
+mediaTitle: Photo Gallery
 media:
   data:
     - id: "70"
@@ -434,33 +436,31 @@ media:
             url: /uploads/large_TBCCIMG_1751_7c1150dafd.jpg
 logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_image_6_2d42861b73.png
 logoFull: https://i2i.icjia-api.cloud/uploads/image_6_2d42861b73.png
-rawText: "about true believers community connections tbcc is an organization
-  deeply committed to empowering individuals through education and training
-  serving as a catalyst for leadership development with a strong vision tbcc
-  aims to become a cornerstone resource and a primary service provider for
-  emerging leaders focusing on mentoring youth development leadership
-  development and workforce development mission tbcc s mission is to foster
-  community relations throughout the local community by collaborating with
-  community partners to offer supportive services for youth young adults aged 11
-  to 24 in the auburn gresham and englewood communities recent developments
-  since joining the i2i program include increased youth involvement 377
-  increased youth connection to resources 406 increased family communication
-  supervision 202 increased life skills youth parents 788 increased college
-  career readiness 238 increased parent involvement academic relational 107
-  improved the physical climate school climate beautification advocacy 67 total
-  activities 2 492 doubled their operational budget in the year 2023 hosted
-  their 10th year stay lit live in truth on gala november 3 2023 "
+rawText: "true believers community connections tbcc is an organization deeply
+  committed to empowering individuals through education and training serving as
+  a catalyst for leadership development with a strong vision tbcc aims to become
+  a cornerstone resource and a primary service provider for emerging leaders
+  focusing on mentoring youth development leadership development and workforce
+  development mission tbcc s mission is to foster community relations throughout
+  the local community by collaborating with community partners to offer
+  supportive services for youth young adults aged 11 to 24 in the auburn gresham
+  and englewood communities recent developments since joining the i2i program
+  include increased youth involvement 377 increased youth connection to
+  resources 406 increased family communication supervision 202 increased life
+  skills youth parents 788 increased college career readiness 238 increased
+  parent involvement academic relational 107 improved the physical climate
+  school climate beautification advocacy 67 total activities 2 492 doubled their
+  operational budget in the year 2023 hosted their 10th year stay lit live in
+  truth on gala november 3 2023 "
 draft: false
 navigation: true
 path: /spotlights/true-believers-community-connections-tbcc
 url: https://i2i.icjia.dev/spotlights/true-believers-community-connections-tbcc
 ---
 
-About:
-
 True Believers Community Connections (TBCC) is an organization deeply committed to empowering individuals through education and training, serving as a catalyst for leadership development. With a strong vision, TBCC aims to become a cornerstone resource and a primary service provider for emerging leaders, focusing on Mentoring, Youth Development, Leadership Development, and Workforce Development.  
 
-Mission: 
+## Mission
 
 TBCC's mission is to foster community relations throughout the local community by collaborating with community partners to offer supportive services for youth/young adults aged 11 to 24 in the Auburn Gresham and Englewood communities.  
   

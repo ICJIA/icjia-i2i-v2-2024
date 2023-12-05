@@ -1,9 +1,11 @@
 ---
 title: Public Narrative
 slug: public-narrative
+tagline: "Empowering Democracy Through Informed Voices "
+cohortURL: https://publicnarrative.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: "Public Narrative was founded out of the belief that a free and
   informed press, as well as an educated public, are the cornerstones of
   democracy. Their work diversifies voices in the news, equips community
@@ -11,7 +13,7 @@ summary: "Public Narrative was founded out of the belief that a free and
   community with the media, teaches journalists better issue reporting, and
   promotes news that matters to the community. "
 createdAt: 2023-12-04T18:21:12.491Z
-updatedAt: 2023-12-04T18:26:49.833Z
+updatedAt: 2023-12-05T13:35:11.971Z
 publishedAt: 2023-12-04T18:21:13.558Z
 searchMeta: "cohort spotlight "
 logo:

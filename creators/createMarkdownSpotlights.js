@@ -19,6 +19,8 @@ const query = `query {
         attributes {
           title
           slug
+          tagline
+          cohortURL
           hideFromSearch
           hideFromSitemap
           showTableOfContents

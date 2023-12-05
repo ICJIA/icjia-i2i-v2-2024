@@ -1,16 +1,18 @@
 ---
 title: "Reassemble, Education, & Training Inc (R.E.T)  "
 slug: reassemble-education-and-training-inc-r-e-t
+tagline: "Driving Racial Equity through Advocacy and Community Empowerment  "
+cohortURL: https://www.retinc.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: R.E.T. is an advocacy and education platform for individuals in the
   fight against addiction, as well as their loved ones and community members.
   Through this platform, R.E.T. aims for the goal of long-term recovery for all
   its members and a community that no longer fears or stigmatizes the recovering
   or mentally challenged person but treats them with dignity and respect.
 createdAt: 2023-12-04T18:59:38.304Z
-updatedAt: 2023-12-04T18:59:46.436Z
+updatedAt: 2023-12-05T13:35:17.542Z
 publishedAt: 2023-12-04T18:59:46.432Z
 searchMeta: null
 logo:
@@ -46,7 +48,7 @@ logo:
           url: /uploads/small_logo_image_3_b4d454a05f.png
 splash:
   data: null
-mediaTitle: Gallery
+mediaTitle: null
 media:
   data:
     - id: "87"
@@ -195,8 +197,10 @@ path: /spotlights/reassemble-education-and-training-inc-r-e-t
 url: https://i2i.icjia.dev/spotlights/reassemble-education-and-training-inc-r-e-t
 ---
 
-R.E.T. is an advocacy and education platform for individuals in the fight against addiction, as well as their loved ones and community members. Through this platform, R.E.T. aims for the goal of long-term recovery for all its members and a community that no longer fears or stigmatizes the recovering or mentally challenged person but treats them with dignity and respect.    
-Mission:  
+R.E.T. is an advocacy and education platform for individuals in the fight against addiction, as well as their loved ones and community members. Through this platform, R.E.T. aims for the goal of long-term recovery for all its members and a community that no longer fears or stigmatizes the recovering or mentally challenged person but treats them with dignity and respect.  
+
+## Mission
+
 Their mission is dedicated to the total recovery and restoration of persons suffering from the disease of addiction. They are committed to providing a haven and holistic service for minorities within their community. Their programs will include Christian and Spiritual principles. They believe the principles that bring them together are the foundation of success for continued recovery and support of one another.  
   
 Recent Developments since joining the i2i program include:  

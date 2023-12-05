@@ -1,14 +1,16 @@
 ---
 title: The Urban Male Network
 slug: urban-male-network
+tagline: "Empowering Through Mentorship and Community Engagement  "
+cohortURL: https://www.urbanmalenetwork.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: "The Urban Male Network is a nationally recognized organization for
   young men in urban areas, focusing on community service, personal development,
   and mentorship to eliminate barriers to success for minority men.  "
 createdAt: 2023-12-04T18:26:36.499Z
-updatedAt: 2023-12-04T18:43:37.791Z
+updatedAt: 2023-12-05T13:35:22.239Z
 publishedAt: 2023-12-04T18:26:37.417Z
 searchMeta: "cohort spotlight "
 logo:
@@ -34,7 +36,7 @@ logo:
           url: /uploads/thumbnail_logo_image_5_420f3b13ce.png
 splash:
   data: null
-mediaTitle: Gallery
+mediaTitle: null
 media:
   data: []
 logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_5_420f3b13ce.png
@@ -70,15 +72,15 @@ The Urban Male Network is a nationally recognized organization for young men in 
 The Urban Male Network (UMN) is a mentoring program for minority men who live in an urban area. Through community service, personal and professional development, and mentorship programs they seek to eliminate barriers to success for minority men and provide positive male role models that have achieved personal, professional, and academic success.  
   
 Recent Developments since joining the i2i program include:  
-- Annie Mae Patterson Community Court Opening:
+- **Annie Mae Patterson Community Court Opening:**
   
     -	UMN celebrated the Grand Opening of the Annie Mae Patterson Community Court in Englewood, revitalizing Dr. Marlon Haywood’s childhood block and providing a safe recreational space for youth.  
 	  
--	Operational Expansion: 
+-	**Operational Expansion:** 
  
     -	UMN expanded operations with dedicated staff, enhancing its capacity for organizational growth and community impact.  
 	  
--	Safe Summer Programming Success:
+-	**Safe Summer Programming Success:**
   
     -	UMN launched impactful Safe Summer programming, engaging young men in diverse, positive events each week, fostering personal growth and exposure to new opportunities. 
      

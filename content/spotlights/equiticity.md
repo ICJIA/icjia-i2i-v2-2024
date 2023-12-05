@@ -1,14 +1,16 @@
 ---
 title: Equiticity
 slug: equiticity
+tagline: "Transforming Lives Through Racial Equity "
+cohortURL: https://www.equiticity.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: "Equiticity is a powerhouse in the racial equity movement, employing
   research, advocacy, and social enterprises to uplift Black, Brown, and
   Indigenous communities.  "
 createdAt: 2023-12-02T15:33:01.371Z
-updatedAt: 2023-12-04T18:27:00.032Z
+updatedAt: 2023-12-05T13:35:07.314Z
 publishedAt: 2023-12-02T15:33:03.026Z
 searchMeta: "cohort spotlight "
 logo:
@@ -44,7 +46,7 @@ logo:
           url: /uploads/small_image_85e7141c6a.jpg
 splash:
   data: null
-mediaTitle: Gallery
+mediaTitle: Photo Gallery
 media:
   data:
     - id: "64"
@@ -147,7 +149,7 @@ media:
             url: /uploads/medium_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
 logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_image_85e7141c6a.jpg
 logoFull: https://i2i.icjia-api.cloud/uploads/image_85e7141c6a.jpg
-rawText: "mission born out of north lawndale a vibrant neighborhood located on
+rawText: " mission born out of north lawndale a vibrant neighborhood located on
   chicago s west side equiticity is a 501 c 3 non profit organization and racial
   equity movement operationalizing racial equity by harnessing their collective
   power through research advocacy programs community mobility rituals and social
@@ -164,7 +166,7 @@ path: /spotlights/equiticity
 url: https://i2i.icjia.dev/spotlights/equiticity
 ---
 
-Mission:  
+## Mission
 
 Born out of North Lawndale, a vibrant neighborhood located on Chicago’s West Side—Equiticity is a 501(c)(3) non-profit organization and racial equity movement, operationalizing racial equity by harnessing their collective power through research, advocacy, programs, Community Mobility Rituals, and social enterprises to improve the lives of Black, Brown, and Indigenous people in their society.  
 

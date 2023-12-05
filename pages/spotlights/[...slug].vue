@@ -9,6 +9,20 @@
                 <h1 :id="toSlug(data.title)">
                   {{ data.title.toUpperCase() }}
                 </h1>
+
+                <div
+                  style="
+                    font-size: 20px;
+                    margin-top: -30px;
+                    font-style: italic;
+                    font-weight: 900;
+                    color: #000;
+                  "
+                  v-if="data && data.tagline && data.tagline.length > 0"
+                  class="mb-12"
+                >
+                  {{ data.tagline }}
+                </div>
                 <ContentDoc
                   :key="data?.title"
                   :value="data"
@@ -17,12 +31,21 @@
                   <template #empty>Document not found</template>
                   <template #not-found>Document not found</template>
                 </ContentDoc>
+                <h2 id="website">Website</h2>
+                <div>
+                  <a :href="data.cohortURL" target="_blank">{{
+                    data.cohortURL
+                  }}</a>
+                </div>
 
-                <div v-if="data.media.data && data.media.data.length > 0">
+                <div
+                  v-if="data.media.data && data.media.data.length > 0"
+                  class="mt-12"
+                >
                   <h2 v-if="data.mediaTitle" :id="toSlug(data.mediaTitle)">
                     {{ data.mediaTitle }}
                   </h2>
-                  <h2 v-else id="default-gallery">Default Gallery</h2>
+                  <h2 v-else id="photo-gallery">Photo Gallery</h2>
                   <div v-if="!isMounted"><ThePageLoader /></div>
                   <div v-if="mdAndUp && isMounted">
                     <MediaSlider
@@ -40,6 +63,13 @@
                       :key="Math.random()"
                     ></MediaSlider>
                   </div>
+                </div>
+                <div
+                  class="text-right mt-10 pr-5"
+                  style="font-weight: 700; font-size: 12px"
+                >
+                  Page last updated:
+                  {{ moment(data.updatedAt).fromNow() }}
                 </div>
               </div>
             </v-col>
@@ -66,12 +96,12 @@
         ></v-container>
       </div>
     </div>
-    {{ data }}
   </div>
 </template>
 
 <script setup>
 import { useDisplay } from "vuetify";
+import moment from "moment";
 // let slugify = require("slugify");
 import slugify from "slugify";
 definePageMeta({

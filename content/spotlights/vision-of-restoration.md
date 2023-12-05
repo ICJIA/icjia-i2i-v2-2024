@@ -1,16 +1,18 @@
 ---
 title: "Vision of Restoration "
 slug: vision-of-restoration
+tagline: null
+cohortURL: http://www.vorhelp.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: "Vision of Restoration strives to advance the welfare, quality of life,
   and unity of children and adults by providing comprehensive, rehabilitative
   programs and services within the community. their scope of programs includes
   mental health and social services, career development and enrichment, housing
   assistance, economic development, and educational services. "
 createdAt: 2023-12-04T19:04:09.837Z
-updatedAt: 2023-12-04T19:04:10.705Z
+updatedAt: 2023-12-05T13:35:32.573Z
 publishedAt: 2023-12-04T19:04:10.699Z
 searchMeta: null
 logo:
@@ -36,7 +38,7 @@ logo:
           url: /uploads/thumbnail_logo_image_804c56dbac.png
 splash:
   data: null
-mediaTitle: Gallery
+mediaTitle: Photo Gallery
 media:
   data: []
 logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_804c56dbac.png

@@ -18,12 +18,11 @@
                   <template #not-found>Document not found</template>
                 </ContentDoc>
 
-                {{ data.mediaTitle }}
                 <div v-if="data.media.data && data.media.data.length > 0">
                   <h2 v-if="data.mediaTitle" :id="toSlug(data.mediaTitle)">
                     {{ data.mediaTitle }}
                   </h2>
-                  <h2 v-else id="default-gallery">Default Gallery</h2>
+                  <h2 v-else id="photo-gallery">Photo Gallery</h2>
                   <div v-if="!isMounted"><ThePageLoader /></div>
                   <div v-if="mdAndUp && isMounted">
                     <MediaSlider
