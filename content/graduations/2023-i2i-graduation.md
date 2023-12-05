@@ -3,7 +3,7 @@ title: "2023 i2i Graduation "
 slug: 2023-i2i-graduation
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: We are thrilled to celebrate the successful completion of Phase 1 for
   the state’s first-ever capacity-building hub for state-wide community-based
   organizations, i2i! In 6 months, our dedicated cohort underwent intensive
@@ -426,13 +426,13 @@ url: https://i2i.icjia.dev/graduations/2023-i2i-graduation
 We are thrilled to celebrate the successful completion of Phase 1 for the state's first-ever capacity-building hub for state-wide community-based organizations, i2i! In 6 months, our dedicated cohort underwent intensive training, covering a wide range of crucial topics that have empowered them to drive positive change in their communities.
 During this transformative journey, our cohort delved into essential areas, including:
 
-- Planning 
+- Planning
 
-- Administration 
+- Administration
 
-- Resources 
+- Resources
 
-- Learning 
+- Learning
 
 - Optimization
 

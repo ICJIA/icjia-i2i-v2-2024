@@ -7,7 +7,7 @@
       style="background: #fe702b"
       @click="routeTo(`/spotlights/${data.slug}`)"
     >
-      <v-sheet
+      <div
         class="px-10 py-10"
         style="background: #fff"
         v-if="data.logoThumbnail"
@@ -21,13 +21,13 @@
               ></v-progress-circular>
             </div> </template
         ></v-img>
-      </v-sheet>
-      <v-sheet
+      </div>
+      <div
         style="background: #fe702b; color: #fff; font-weight: 700"
         class="px-8 py-8"
       >
         {{ data.summary }}
-      </v-sheet>
+      </div>
     </v-card>
   </div>
 </template>

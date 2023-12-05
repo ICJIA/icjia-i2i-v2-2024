@@ -6,7 +6,9 @@
           ><v-row
             ><v-col cols="12" :md="cols">
               <div v-if="data" class="mt-6 px-5">
-                <h1 :id="data.slug">{{ data.title.toUpperCase() }}</h1>
+                <h1 :id="toSlug(data.title)">
+                  {{ data.title.toUpperCase() }}
+                </h1>
                 <ContentDoc
                   :key="data?.title"
                   :value="data"
@@ -15,7 +17,13 @@
                   <template #empty>Document not found</template>
                   <template #not-found>Document not found</template>
                 </ContentDoc>
+
+                {{ data.mediaTitle }}
                 <div v-if="data.media.data && data.media.data.length > 0">
+                  <h2 v-if="data.mediaTitle" :id="toSlug(data.mediaTitle)">
+                    {{ data.mediaTitle }}
+                  </h2>
+                  <h2 v-else id="default-gallery">Default Gallery</h2>
                   <div v-if="!isMounted"><ThePageLoader /></div>
                   <div v-if="mdAndUp && isMounted">
                     <MediaSlider
@@ -65,6 +73,8 @@
 
 <script setup>
 import { useDisplay } from "vuetify";
+// let slugify = require("slugify");
+import slugify from "slugify";
 definePageMeta({
   // middleware: ["is-valid-content"],
 });
@@ -94,6 +104,22 @@ let model = ref(0);
 const clickSlide = (n) => {
   model.value = n;
 };
+
+const toSlug = (str) => {
+  return slugify(str, {
+    lower: true,
+    strict: true,
+  });
+};
+
+const computedTitle = computed(() => {
+  if (data.mediaTitle && data.mediaTitle.length > 0) {
+    return data.mediaTitle;
+  } else {
+    return "Default Title";
+  }
+  return "test";
+});
 
 onMounted(() => {
   console.log("Breakpoints: ", mobile.value, mdAndUp.value);

@@ -1,10 +1,13 @@
 <template>
   <div>
-    <h2 id="graduation-gallery">
+    <!-- <h2 :id="toSlug(computedTitle)">
       {{ computedTitle }}
-    </h2>
+    </h2> -->
 
-    <v-sheet class="mx-auto mt-0" elevation="10">
+    <v-sheet
+      class="mx-auto mt-0 d-flex align-center justify-center"
+      elevation="10"
+    >
       <v-slide-group
         v-model="model"
         class="pa-4"
@@ -20,6 +23,7 @@
             cover
             height="150"
             width="150"
+            :max-width="150"
             @click="clickSlide(n - 1)"
             :src="`https://i2i.icjia-api.cloud${props.data.media.data[index].attributes.formats.thumbnail.url}`"
             class="info-card mx-4"
@@ -51,9 +55,10 @@
         style="background: #fff; min-height: 200px"
         class="text-center mt-6 py-3 elevation-0"
       >
-        <div class="align-center justify-center">
+        <div class="d-flex align-center justify-center">
           <v-img
             elevation="10"
+            :max-width="1024"
             cover
             :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
             :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
@@ -83,6 +88,7 @@
 </template>
 
 <script setup>
+import slugify from "slugify";
 const props = defineProps({
   data: {
     type: Object,
@@ -109,6 +115,13 @@ const computedTitle = computed(() => {
   }
   return "test";
 });
+
+const toSlug = (str) => {
+  return slugify(str, {
+    lower: true,
+    strict: true,
+  });
+};
 </script>
 
 <style lang="scss" scoped></style>

@@ -63,6 +63,7 @@
     "request": "^2.88.2",
     "sass": "^1.69.5",
     "sitemap": "^7.1.1",
+    "slugify": "^1.6.6",
     "uuid": "^9.0.1",
     "vite-plugin-vuetify": "^1.0.2",
     "vue-chartjs": "^5.2.0",
