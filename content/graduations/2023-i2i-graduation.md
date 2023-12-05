@@ -3,14 +3,14 @@ title: "2023 i2i Graduation "
 slug: 2023-i2i-graduation
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: We are thrilled to celebrate the successful completion of Phase 1 for
   the state’s first-ever capacity-building hub for state-wide community-based
   organizations, i2i! In 6 months, our dedicated cohort underwent intensive
   training, covering a wide range of crucial topics that have empowered them to
   drive positive change in their communities.
 createdAt: 2023-11-30T21:01:41.842Z
-updatedAt: 2023-12-04T15:20:48.471Z
+updatedAt: 2023-12-05T13:55:19.186Z
 publishedAt: 2023-11-30T21:05:04.520Z
 searchMeta: null
 mediaTitle: Graduation Gallery

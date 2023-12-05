@@ -42,6 +42,13 @@
                   </div>
                 </div>
               </div>
+              <div
+                class="text-right mt-10 pr-12"
+                style="font-weight: 700; font-size: 12px"
+              >
+                Page last updated:
+                {{ moment(data.updatedAt).fromNow() }}
+              </div>
               <!-- <div v-else>{{ redirect() }}</div> -->
             </v-col>
 
@@ -72,7 +79,7 @@
 
 <script setup>
 import { useDisplay } from "vuetify";
-// let slugify = require("slugify");
+import moment from "moment";
 import slugify from "slugify";
 definePageMeta({
   // middleware: ["is-valid-content"],

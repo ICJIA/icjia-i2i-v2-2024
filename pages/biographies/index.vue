@@ -17,8 +17,8 @@
             <v-sheet
               class="text-center pt-5"
               style="
-                font-size: 18px;
-                background: #dfdfdf;
+                font-size: 20px;
+                background: #eee;
                 min-height: 200px;
                 margin-top: -25px;
               "
@@ -57,8 +57,13 @@
 
             <v-card-text
               v-if="query[n - 1].description"
-              class="text-center pt-8 pb-12 px-5"
-              style="font-size: 14px"
+              class="text-center pt-8 pb-12 px-5 fill-height"
+              style="
+                font-size: 15px;
+                background: #fe6f28;
+                color: #fff;
+                font-weight: 700;
+              "
               v-html="query[n - 1].description"
             ></v-card-text>
           </v-card>
