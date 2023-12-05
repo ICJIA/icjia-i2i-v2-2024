@@ -12,7 +12,7 @@ summary: "Vision of Restoration strives to advance the welfare, quality of life,
   mental health and social services, career development and enrichment, housing
   assistance, economic development, and educational services. "
 createdAt: 2023-12-04T19:04:09.837Z
-updatedAt: 2023-12-05T13:35:32.573Z
+updatedAt: 2023-12-05T14:38:55.627Z
 publishedAt: 2023-12-04T19:04:10.699Z
 searchMeta: null
 logo:
@@ -72,6 +72,9 @@ url: https://i2i.icjia.dev/spotlights/vision-of-restoration
 Vision of Restoration strives to advance the welfare, quality of life, and unity of children and adults by providing comprehensive, rehabilitative programs and services within the community. their scope of programs includes mental health and social services, career development and enrichment, housing assistance, economic development, and educational services.  
   
 ## Mission
+
+<img src="https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_804c56dbac.png" alt="Logo" width="200"  style="float: left; padding-right: 10px;"/> 
+
 
 Vision of Restoration is committed to enhancing the well-being, quality of life, and unity of children and adults through comprehensive rehabilitative programs. Their diverse offerings include mental health services, career development, housing assistance, economic development, and education.   
   

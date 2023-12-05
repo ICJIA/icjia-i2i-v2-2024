@@ -13,7 +13,7 @@ summary: "Public Narrative was founded out of the belief that a free and
   community with the media, teaches journalists better issue reporting, and
   promotes news that matters to the community. "
 createdAt: 2023-12-04T18:21:12.491Z
-updatedAt: 2023-12-05T13:35:11.971Z
+updatedAt: 2023-12-05T14:35:45.729Z
 publishedAt: 2023-12-04T18:21:13.558Z
 searchMeta: "cohort spotlight "
 logo:
@@ -72,6 +72,9 @@ Public Narrative was founded out of the belief that a free and informed press, a
  
 ## About
  
+<img src="https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_2_cf70b85008.png" alt="Logo" width="150"  style="float: left; padding-right: 10px;"/> 
+ 
+
 Their work diversifies voices in the news, equips community organizations with media literacy training and resources, connects the community with the media, teaches journalists better issue reporting, and promotes news that matters to the community. Through their work, Public Narrative focuses on shifting narratives around public health, safety, and education. 
 
 ## Mission

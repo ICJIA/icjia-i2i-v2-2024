@@ -13,7 +13,7 @@ summary: "True Believers Community Connections (TBCC) is an organization deeply
   leaders, focusing on Mentoring, Youth Development, Leadership Development, and
   Workforce Development.  "
 createdAt: 2023-12-04T18:02:02.805Z
-updatedAt: 2023-12-05T13:35:28.228Z
+updatedAt: 2023-12-05T14:37:11.966Z
 publishedAt: 2023-12-04T18:02:04.862Z
 searchMeta: "cohort spotlight "
 logo:
@@ -461,6 +461,9 @@ url: https://i2i.icjia.dev/spotlights/true-believers-community-connections-tbcc
 True Believers Community Connections (TBCC) is an organization deeply committed to empowering individuals through education and training, serving as a catalyst for leadership development. With a strong vision, TBCC aims to become a cornerstone resource and a primary service provider for emerging leaders, focusing on Mentoring, Youth Development, Leadership Development, and Workforce Development.  
 
 ## Mission
+
+<img src="https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_6_e080d46bcd.png" alt="Logo" width="200"  style="float: left; padding-right: 10px;"/> 
+ 
 
 TBCC's mission is to foster community relations throughout the local community by collaborating with community partners to offer supportive services for youth/young adults aged 11 to 24 in the Auburn Gresham and Englewood communities.  
   
