@@ -29,7 +29,7 @@
             cols="12"
             md="4"
             class="fill-height text-center info-card py-12"
-            ><v-img src="/logos/image-bcc.png" :height="300"
+            ><v-img src="/logos/image-bcc.png" @click="openBlankPage()" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -42,7 +42,7 @@
                 </v-row> </template></v-img
           ></v-col>
           <v-col cols="12" md="4" class="fill-heighttext-center info-card py-12"
-            ><v-img src="/logos/image-chmbt.png" :height="300"
+            ><v-img src="/logos/image-chmbt.png" @click="openBlankPage()" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -58,7 +58,7 @@
             cols="12"
             md="4"
             class="fill-height text-center info-card py-12"
-            ><v-img src="/logos/image-equiticity.jpg" :height="300"
+            ><v-img src="/logos/image-equiticity.jpg" @click="openBlankPage()" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -74,7 +74,7 @@
             cols="12"
             md="4"
             class="fill-height text-center info-card py-12"
-            ><v-img src="/logos/image-meoc.jpg" :height="300"
+            ><v-img src="/logos/image-meoc.jpg" @click="openBlankPage()" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -91,7 +91,7 @@
             md="4"
             class="fill-height text-center info-card py-12"
             ><v-img
-              src="/logos/image-nation-youth-art-movement.jpg"
+              src="/logos/image-nation-youth-art-movement.jpg" @click="openBlankPage()"
               :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
@@ -108,7 +108,7 @@
             cols="12"
             md="4"
             class="fill-height text-center info-card py-12"
-            ><v-img src="/logos/image-public-narrative.png" :height="300"
+            ><v-img src="/logos/image-public-narrative.png" @click="openBlankPage()" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -124,7 +124,7 @@
             cols="12"
             md="4"
             class="fill-height text-center info-card py-12"
-            ><v-img src="/logos/image-ret-in-k.png" :height="300"
+            ><v-img src="/logos/image-ret-in-k.png" @click="openBlankPage()" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -140,7 +140,7 @@
             cols="12"
             md="4"
             class="fill-height text-center info-card py-12"
-            ><v-img src="/logos/image-urban-male-network.png" :height="300"
+            ><v-img src="/logos/image-urban-male-network.png" @click="openBlankPage()" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -156,7 +156,7 @@
             cols="12"
             md="4"
             class="fill-height text-center info-card py-12"
-            ><v-img src="/logos/image-vision-of-restoration.png" :height="300"
+            ><v-img src="/logos/image-vision-of-restoration.png" @click="openBlankPage()" :height="300"
               ><template #placeholder>
                 <v-row class="fill-height ma-0" align="center" justify="center">
                   <v-progress-circular
@@ -173,7 +173,12 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+const openBlankPage = () => {
+  window.open('','_blank');
+}
+
+</script>
 
 <style scoped>
 .h2-home {
