@@ -14,13 +14,13 @@
           <v-card
             elevation="10"
             class="rounded-xl fill-height mx-2"
-            style="max-height: 650px; max-width: 800px"
+            style="max-height: 650px; max-width: 600px"
           >
             <v-sheet
               class="text-center pt-5"
               style="
                 font-size: 18px;
-                background: #eee;
+                background: #f2f2f2;
                 min-height: 200px;
                 margin-top: -25px;
               "

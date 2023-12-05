@@ -13,12 +13,16 @@
           <!-- <div class="text-right rounded-0" style="margin-top: -130px">
             <v-btn variant="text"><v-icon>mdi-link</v-icon></v-btn>
           </div> -->
-          <v-card elevation="10" class="rounded-xl fill-height mx-2">
+          <v-card
+            elevation="10"
+            class="rounded-xl fill-height hover mx-2"
+            @click="routeTo(`/biographies/${query[n - 1].slug}`)"
+          >
             <v-sheet
               class="text-center pt-5"
               style="
                 font-size: 20px;
-                background: #eee;
+                background: #f2f2f2;
                 min-height: 200px;
                 margin-top: -25px;
               "
@@ -36,12 +40,9 @@
                 :width="130"
                 src="/headshot.png"
               /> -->
-              <v-card-title
-                class="hover"
-                style="font-weight: 900"
-                @click="routeTo(`/biographies/${query[n - 1].slug}`)"
-                >{{ query[n - 1].title }}</v-card-title
-              >
+              <v-card-title class="hover" style="font-weight: 900">{{
+                query[n - 1].title
+              }}</v-card-title>
               <v-card-subtitle
                 v-if="query[n - 1].position"
                 class="pb-10"
