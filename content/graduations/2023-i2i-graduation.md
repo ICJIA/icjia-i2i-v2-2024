@@ -10,10 +10,10 @@ summary: We are thrilled to celebrate the successful completion of Phase 1 for
   training, covering a wide range of crucial topics that have empowered them to
   drive positive change in their communities.
 createdAt: 2023-11-30T21:01:41.842Z
-updatedAt: 2023-12-05T13:55:19.186Z
+updatedAt: 2023-12-05T14:58:54.585Z
 publishedAt: 2023-11-30T21:05:04.520Z
 searchMeta: null
-mediaTitle: Graduation Gallery
+mediaTitle: Graduation 2023 Gallery
 media:
   data:
     - id: "45"

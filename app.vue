@@ -9,7 +9,7 @@
       <NuxtLoadingIndicator color="blue" />
       <!-- <ThePageLoader v-if="!isMounted && isHome"> </ThePageLoader> -->
 
-      <v-main class="markdown-body" style="min-height: 90vh !important">
+      <v-main class="markdown-body" style="min-height: 80vh !important">
         <TheBreadcrumbBar v-if="!isHome"></TheBreadcrumbBar>
 
         <NuxtPage></NuxtPage>

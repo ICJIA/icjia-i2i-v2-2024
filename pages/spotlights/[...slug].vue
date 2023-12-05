@@ -64,8 +64,9 @@
                     ></MediaSlider>
                   </div>
                 </div>
+
                 <div
-                  class="text-right mt-10 pr-5"
+                  class="text-right pt-10 pr-5"
                   style="font-weight: 700; font-size: 12px"
                 >
                   Page last updated:
