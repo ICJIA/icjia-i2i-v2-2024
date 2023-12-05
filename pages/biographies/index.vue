@@ -22,7 +22,7 @@
               class="text-center pt-5"
               style="
                 font-size: 20px;
-                background: #f2f2f2;
+                background: #ededed;
                 min-height: 200px;
                 margin-top: -25px;
               "
