@@ -5,14 +5,14 @@ tagline: "Driving Racial Equity through Advocacy and Community Empowerment  "
 cohortURL: https://www.retinc.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: true
+showTableOfContents: false
 summary: R.E.T. is an advocacy and education platform for individuals in the
   fight against addiction, as well as their loved ones and community members.
   Through this platform, R.E.T. aims for the goal of long-term recovery for all
   its members and a community that no longer fears or stigmatizes the recovering
   or mentally challenged person but treats them with dignity and respect.
 createdAt: 2023-12-04T18:59:38.304Z
-updatedAt: 2023-12-05T14:34:05.169Z
+updatedAt: 2023-12-06T15:07:46.253Z
 publishedAt: 2023-12-04T18:59:46.432Z
 searchMeta: null
 logo:
@@ -201,7 +201,6 @@ R.E.T. is an advocacy and education platform for individuals in the fight agains
 
 ## Mission
 
-<img src="https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_3_b4d454a05f.png" alt="Logo" width="200"  style="float: left; padding-right: 10px;"/> 
 
 
 

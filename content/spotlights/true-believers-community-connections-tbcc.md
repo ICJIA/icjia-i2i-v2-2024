@@ -13,7 +13,7 @@ summary: "True Believers Community Connections (TBCC) is an organization deeply
   leaders, focusing on Mentoring, Youth Development, Leadership Development, and
   Workforce Development.  "
 createdAt: 2023-12-04T18:02:02.805Z
-updatedAt: 2023-12-06T14:45:48.288Z
+updatedAt: 2023-12-06T15:15:29.487Z
 publishedAt: 2023-12-04T18:02:04.862Z
 searchMeta: "cohort spotlight "
 logo:
@@ -434,25 +434,6 @@ media:
             height: 1000
             size: 171.21
             url: /uploads/large_TBCCIMG_1751_7c1150dafd.jpg
-    - id: "83"
-      attributes:
-        caption: null
-        updatedAt: 2023-12-04T18:17:18.386Z
-        url: /uploads/logo_image_6_e080d46bcd.png
-        width: 235
-        height: 214
-        size: 6.28
-        formats:
-          thumbnail:
-            name: thumbnail_logo-image-6.png
-            hash: thumbnail_logo_image_6_e080d46bcd
-            ext: .png
-            mime: image/png
-            path: null
-            width: 171
-            height: 156
-            size: 14.23
-            url: /uploads/thumbnail_logo_image_6_e080d46bcd.png
 logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_image_6_2d42861b73.png
 logoFull: https://i2i.icjia-api.cloud/uploads/image_6_2d42861b73.png
 rawText: "true believers community connections tbcc is an organization deeply

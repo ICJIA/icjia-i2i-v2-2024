@@ -13,7 +13,7 @@ summary: "Public Narrative was founded out of the belief that a free and
   community with the media, teaches journalists better issue reporting, and
   promotes news that matters to the community. "
 createdAt: 2023-12-04T18:21:12.491Z
-updatedAt: 2023-12-06T14:45:55.575Z
+updatedAt: 2023-12-06T15:14:07.678Z
 publishedAt: 2023-12-04T18:21:13.558Z
 searchMeta: "cohort spotlight "
 logo:
@@ -41,26 +41,7 @@ splash:
   data: null
 mediaTitle: Gallery
 media:
-  data:
-    - id: "80"
-      attributes:
-        caption: null
-        updatedAt: 2023-12-04T18:18:52.338Z
-        url: /uploads/logo_image_2_cf70b85008.png
-        width: 225
-        height: 225
-        size: 6.28
-        formats:
-          thumbnail:
-            name: thumbnail_logo-image-2.png
-            hash: thumbnail_logo_image_2_cf70b85008
-            ext: .png
-            mime: image/png
-            path: null
-            width: 156
-            height: 156
-            size: 14.55
-            url: /uploads/thumbnail_logo_image_2_cf70b85008.png
+  data: []
 logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_2_cf70b85008.png
 logoFull: https://i2i.icjia-api.cloud/uploads/logo_image_2_cf70b85008.png
 rawText: "public narrative was founded out of the belief that a free and
