@@ -7,7 +7,7 @@ node_modules
 .env
 dist
 /public/siteMeta.json
-/public/appRoutes.json
+
 /public/biographies.json
 /public/announcements.json
 /public/graduations.json
