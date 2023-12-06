@@ -2,44 +2,6 @@
   <div>
     <div class="pb-12">
       <div>
-        <!-- <v-container
-          fluid
-          class="text-center"
-          style="
-            margin: 0;
-
-            margin-top: -5px;
-            margin-left: -5px;
-            padding-right: 0;
-            width: 100%;
-          "
-          ><v-row>
-            <v-col
-              :cols="showToc ? 9 : 12"
-              style="background: #fe6f28; color: #fff"
-            >
-              <div v-if="data" class="mt-6 px-5">
-                <h1 :id="toSlug(data.title)">
-                  {{ data.title.toUpperCase() }}
-                </h1>
-
-                <div
-                  style="
-                    font-size: 20px;
-                    margin-top: -30px;
-                    font-style: italic;
-                    font-weight: 900;
-                    color: #fff;
-                  "
-                  v-if="data && data.tagline && data.tagline.length > 0"
-                  class="mb-12"
-                >
-                  {{ data.tagline }}
-                </div>
-              </div></v-col
-            ></v-row
-          ></v-container
-        > -->
         <v-container fluid>
           <v-row
             ><v-col cols="12" :md="cols" class="">
@@ -77,7 +39,7 @@
                     >
                       {{ data.tagline }}
                     </div>
-                    <div class="pt-8 pb-8" v-if="data && data.logo">
+                    <div class="pt-8 pb-12" v-if="data && data.logo">
                       <v-avatar
                         size="100px"
                         style="margin-top: -25px; background: #ddd !important"
