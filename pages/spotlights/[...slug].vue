@@ -2,9 +2,47 @@
   <div>
     <div class="pb-12">
       <div>
-        <v-container fluid style="margin: 0; padding: 0"
-          ><v-row
-            ><v-col cols="12" :md="cols">
+        <!-- <v-container
+          fluid
+          class="text-center"
+          style="
+            margin: 0;
+
+            margin-top: -5px;
+            margin-left: -5px;
+            padding-right: 0;
+            width: 100%;
+          "
+          ><v-row>
+            <v-col
+              :cols="showToc ? 9 : 12"
+              style="background: #fe6f28; color: #fff"
+            >
+              <div v-if="data" class="mt-6 px-5">
+                <h1 :id="toSlug(data.title)">
+                  {{ data.title.toUpperCase() }}
+                </h1>
+
+                <div
+                  style="
+                    font-size: 20px;
+                    margin-top: -30px;
+                    font-style: italic;
+                    font-weight: 900;
+                    color: #fff;
+                  "
+                  v-if="data && data.tagline && data.tagline.length > 0"
+                  class="mb-12"
+                >
+                  {{ data.tagline }}
+                </div>
+              </div></v-col
+            ></v-row
+          ></v-container
+        > -->
+        <v-container fluid>
+          <v-row
+            ><v-col cols="12" :md="cols" class="">
               <div v-if="data" class="mt-6 px-5">
                 <h1 :id="toSlug(data.title)">
                   {{ data.title.toUpperCase() }}
@@ -23,6 +61,7 @@
                 >
                   {{ data.tagline }}
                 </div>
+
                 <ContentDoc
                   :key="data?.title"
                   :value="data"
@@ -82,13 +121,9 @@
               style="
                 min-height: 110vh !important;
                 background: #fafafa;
-                margin-top: 12px;
-                margin-bottom: -35px;
-                border-left: 1px solid #ddd;
-                z-index: 1;
-                margin-left: -20px;
-                margin-right: 0;
-                padding-right: 0;
+                margin-top: -4px;
+                margin-bottom: -65px;
+                border-left: 1px solid #eee;
               "
               class="hidden-sm-and-down elevation-0"
             >

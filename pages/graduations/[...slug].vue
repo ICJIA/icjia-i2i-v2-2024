@@ -2,7 +2,7 @@
   <div>
     <div class="pb-12">
       <div>
-        <v-container fluid style="margin: 0; padding: 0"
+        <v-container fluid
           ><v-row
             ><v-col cols="12" :md="cols">
               <div v-if="data" class="mt-6 px-5">
@@ -59,13 +59,9 @@
               style="
                 min-height: 110vh !important;
                 background: #fafafa;
-                margin-top: 12px;
-                margin-bottom: -35px;
+                margin-top: -4px;
+                margin-bottom: -65px;
                 border-left: 1px solid #ddd;
-                z-index: 1;
-                margin-left: -20px;
-                margin-right: 0;
-                padding-right: 0;
               "
               class="hidden-sm-and-down elevation-0"
             >

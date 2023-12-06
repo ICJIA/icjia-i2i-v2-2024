@@ -4,7 +4,7 @@
       background: #0e4474;
       border-bottom: 1px solid #aaa;
       font-size: 13px;
-      z-index: 99999;
+      z-index: 99999 !important;
     "
     class="text-left pr-5 pl-5 py-1 elevation-0"
   >
