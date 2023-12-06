@@ -58,8 +58,7 @@
       >
         <div class="d-flex align-center justify-center">
           <v-img
-            :max-width="900"
-            cover
+            :max-width="data.media.data[model].attributes.width"
             :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
             :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
             class="mx-4"

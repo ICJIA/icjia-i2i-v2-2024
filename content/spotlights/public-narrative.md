@@ -5,7 +5,7 @@ tagline: "Empowering Democracy Through Informed Voices "
 cohortURL: https://publicnarrative.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: true
+showTableOfContents: false
 summary: "Public Narrative was founded out of the belief that a free and
   informed press, as well as an educated public, are the cornerstones of
   democracy. Their work diversifies voices in the news, equips community
@@ -13,7 +13,7 @@ summary: "Public Narrative was founded out of the belief that a free and
   community with the media, teaches journalists better issue reporting, and
   promotes news that matters to the community. "
 createdAt: 2023-12-04T18:21:12.491Z
-updatedAt: 2023-12-05T14:35:45.729Z
+updatedAt: 2023-12-06T14:45:55.575Z
 publishedAt: 2023-12-04T18:21:13.558Z
 searchMeta: "cohort spotlight "
 logo:
@@ -41,7 +41,26 @@ splash:
   data: null
 mediaTitle: Gallery
 media:
-  data: []
+  data:
+    - id: "80"
+      attributes:
+        caption: null
+        updatedAt: 2023-12-04T18:18:52.338Z
+        url: /uploads/logo_image_2_cf70b85008.png
+        width: 225
+        height: 225
+        size: 6.28
+        formats:
+          thumbnail:
+            name: thumbnail_logo-image-2.png
+            hash: thumbnail_logo_image_2_cf70b85008
+            ext: .png
+            mime: image/png
+            path: null
+            width: 156
+            height: 156
+            size: 14.55
+            url: /uploads/thumbnail_logo_image_2_cf70b85008.png
 logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_2_cf70b85008.png
 logoFull: https://i2i.icjia-api.cloud/uploads/logo_image_2_cf70b85008.png
 rawText: "public narrative was founded out of the belief that a free and
@@ -72,7 +91,11 @@ Public Narrative was founded out of the belief that a free and informed press, a
  
 ## About
  
+ <!--
+ 
 <img src="https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_2_cf70b85008.png" alt="Logo" width="150"  style="float: left; padding-right: 10px;"/> 
+
+-->
  
 
 Their work diversifies voices in the news, equips community organizations with media literacy training and resources, connects the community with the media, teaches journalists better issue reporting, and promotes news that matters to the community. Through their work, Public Narrative focuses on shifting narratives around public health, safety, and education. 
