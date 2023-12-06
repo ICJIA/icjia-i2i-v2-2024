@@ -16,6 +16,7 @@ dist
 /public/routesBiographies.json
 /public/routesPages.json
 /public/routesSpotlights.json
+/public/sitemap.xml
 /public/routesAnnouncements.json
 /assets/json/searchIndex.json
 /assets/json/appRoutes.json
