@@ -5,12 +5,12 @@ tagline: "Transforming Lives Through Racial Equity "
 cohortURL: https://www.equiticity.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: true
+showTableOfContents: false
 summary: "Equiticity is a powerhouse in the racial equity movement, employing
   research, advocacy, and social enterprises to uplift Black, Brown, and
   Indigenous communities.  "
 createdAt: 2023-12-02T15:33:01.371Z
-updatedAt: 2023-12-05T14:37:26.515Z
+updatedAt: 2023-12-06T15:08:11.910Z
 publishedAt: 2023-12-02T15:33:03.026Z
 searchMeta: "cohort spotlight "
 logo:
@@ -167,8 +167,6 @@ url: https://i2i.icjia.dev/spotlights/equiticity
 ---
 
 ## Mission
-
-<img src="https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_4e42b4b070.jpg" alt="Logo" width="200"  style="float: left; padding-right: 10px;"/> 
 
 
 Born out of North Lawndale, a vibrant neighborhood located on Chicago’s West Side—Equiticity is a 501(c)(3) non-profit organization and racial equity movement, operationalizing racial equity by harnessing their collective power through research, advocacy, programs, Community Mobility Rituals, and social enterprises to improve the lives of Black, Brown, and Indigenous people in their society.  

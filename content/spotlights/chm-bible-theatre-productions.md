@@ -10,7 +10,7 @@ summary: "CHM Bible Theatre Productions (CHMBT) is a faith-based organization to
   provides quality theatrical experiences and valuable life skills training to
   students and young adults. "
 createdAt: 2023-12-02T14:45:04.010Z
-updatedAt: 2023-12-06T14:46:52.839Z
+updatedAt: 2023-12-06T15:14:56.471Z
 publishedAt: 2023-12-02T14:45:06.250Z
 searchMeta: "cohort spotlight "
 logo:
@@ -382,35 +382,6 @@ media:
             height: 1000
             size: 158.42
             url: /uploads/large_chm_IMG_0450_21d5fa078e.jpg
-    - id: "86"
-      attributes:
-        caption: null
-        updatedAt: 2023-12-04T18:17:18.763Z
-        url: /uploads/logo_image_7_8a03c1a446.png
-        width: 720
-        height: 620
-        size: 67.08
-        formats:
-          thumbnail:
-            name: thumbnail_logo-image-7.png
-            hash: thumbnail_logo_image_7_8a03c1a446
-            ext: .png
-            mime: image/png
-            path: null
-            width: 181
-            height: 156
-            size: 20.84
-            url: /uploads/thumbnail_logo_image_7_8a03c1a446.png
-          small:
-            name: small_logo-image-7.png
-            hash: small_logo_image_7_8a03c1a446
-            ext: .png
-            mime: image/png
-            path: null
-            width: 500
-            height: 431
-            size: 113.37
-            url: /uploads/small_logo_image_7_8a03c1a446.png
 logoThumbnail: https://i2i.icjia-api.cloud/uploads/thumbnail_chm_logo_image_7_4d4237f4ca.png
 logoFull: https://i2i.icjia-api.cloud/uploads/chm_logo_image_7_4d4237f4ca.png
 rawText: " chm bible theatre productions chmbt is a faith based organization to

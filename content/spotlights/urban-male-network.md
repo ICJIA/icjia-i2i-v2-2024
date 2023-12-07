@@ -5,12 +5,12 @@ tagline: "Empowering Through Mentorship and Community Engagement  "
 cohortURL: https://www.urbanmalenetwork.org/
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: true
+showTableOfContents: false
 summary: "The Urban Male Network is a nationally recognized organization for
   young men in urban areas, focusing on community service, personal development,
   and mentorship to eliminate barriers to success for minority men.  "
 createdAt: 2023-12-04T18:26:36.499Z
-updatedAt: 2023-12-05T14:35:02.502Z
+updatedAt: 2023-12-06T15:07:28.193Z
 publishedAt: 2023-12-04T18:26:37.417Z
 searchMeta: "cohort spotlight "
 logo:
@@ -69,7 +69,6 @@ The Urban Male Network is a nationally recognized organization for young men in 
 
 ## Mission
 
-<img src="https://i2i.icjia-api.cloud/uploads/thumbnail_logo_image_5_420f3b13ce.png" alt="Logo" width="200"  style="float: left; padding-right: 10px;"/> 
 
 
 The Urban Male Network (UMN) is a mentoring program for minority men who live in an urban area. Through community service, personal and professional development, and mentorship programs they seek to eliminate barriers to success for minority men and provide positive male role models that have achieved personal, professional, and academic success.  
