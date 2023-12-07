@@ -2,44 +2,6 @@
   <div>
     <div class="pb-12">
       <div>
-        <!-- <v-container
-          fluid
-          class="text-center"
-          style="
-            margin: 0;
-
-            margin-top: -5px;
-            margin-left: -5px;
-            padding-right: 0;
-            width: 100%;
-          "
-          ><v-row>
-            <v-col
-              :cols="showToc ? 9 : 12"
-              style="background: #fe6f28; color: #fff"
-            >
-              <div v-if="data" class="mt-6 px-5">
-                <h1 :id="toSlug(data.title)">
-                  {{ data.title.toUpperCase() }}
-                </h1>
-
-                <div
-                  style="
-                    font-size: 20px;
-                    margin-top: -30px;
-                    font-style: italic;
-                    font-weight: 900;
-                    color: #fff;
-                  "
-                  v-if="data && data.tagline && data.tagline.length > 0"
-                  class="mb-12"
-                >
-                  {{ data.tagline }}
-                </div>
-              </div></v-col
-            ></v-row
-          ></v-container
-        > -->
         <v-container fluid>
           <v-row
             ><v-col cols="12" :md="cols" class="">
@@ -56,30 +18,42 @@
                       color: #fff;
                       background: #fe6f28;
                     "
-                    class="pt-5"
+                    class="pt-2"
                   >
                     <h1 :id="toSlug(data.title)">
                       {{ data.title.toUpperCase() }}
                     </h1>
-                  </div>
-                  <div
-                    style="
-                      font-size: 18px;
-                      margin-top: -30px;
-                      font-style: italic;
-                      font-weight: 900;
-                      color: #fff;
-                      background: #fe6f28;
-                      margin-left: -20px;
-                      margin-right: -20px;
-                    "
-                    v-if="data && data.tagline && data.tagline.length > 0"
-                    class="px-10 pb-10"
-                  >
-                    {{ data.tagline }}
+                    <div
+                      v-if="data && data.tagline && data.tagline.length > 0"
+                      style="
+                        font-size: 20px;
+                        margin-top: -30px;
+                        font-style: italic;
+                        font-weight: 900;
+                        color: #fff;
+                        background: #fe6f28;
+                        margin-left: -20px;
+                        margin-right: -20px;
+                      "
+                      class="mb-4"
+                    >
+                      {{ data.tagline }}
+                    </div>
+                    <div class="pt-8 pb-12" v-if="data && data.logo">
+                      <v-avatar
+                        size="100px"
+                        style="margin-top: -25px; background: #ddd !important"
+                      >
+                        <v-img
+                          alt="Avatar"
+                          :src="`https://i2i.icjia-api.cloud${data.logo.data.attributes.url}`"
+                          style="background: #ddd !important"
+                        ></v-img>
+                      </v-avatar>
+                    </div>
                   </div>
                 </div>
-                <div class="px-5 py-5">
+                <div class="px-5 py-3">
                   <ContentDoc
                     :key="data?.title"
                     :value="data"
