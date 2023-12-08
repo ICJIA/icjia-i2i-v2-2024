@@ -23,11 +23,12 @@
     "create:biographies": "node ./creators/createMarkdownBiographies.js",
     "create:graduations": "node ./creators/createMarkdownGraduations.js",
     "create:spotlights": "node ./creators/createMarkdownSpotlights.js",
+    "create:announcements": "node ./creators/createMarkdownAnnouncements.js",
     "create:searchIndex": "node  ./creators/createSearchIndex.mjs",
     "create:contentDirectory": "node ./creators/createContentDirectory.js",
     "create:sitemap": "node ./creators/createSitemap.mjs",
     "clear:cache": "rm -rf .nuxt .output",
-    "scripts": "yarn create:contentDirectory && yarn create:pages && yarn create:biographies && yarn create:graduations && yarn create:spotlights && yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
+    "scripts": "yarn create:contentDirectory && yarn create:pages && yarn create:announcements && yarn create:biographies && yarn create:graduations && yarn create:spotlights && yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
     "scripts:dev": "yarn create:contentDirectory && yarn create:routes"
   },
   "devDependencies": {

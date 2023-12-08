@@ -6,9 +6,17 @@ const pages = require("../public/pages.json");
 const biographies = require("../public/biographies.json");
 const graduations = require("../public/graduations.json");
 const spotlights = require("../public/spotlights.json");
+const announcements = require("../public/announcements.json");
+const dotenv = require("dotenv");
 // const posts = require("../public/posts.json");
 
-const site = [...pages, ...biographies, ...graduations, ...spotlights];
+const site = [
+  ...pages,
+  ...biographies,
+  ...graduations,
+  ...spotlights,
+  ...announcements,
+];
 
 const searchIndex = site.map((item) => {
   // console.log(item.attributes);
