@@ -1,6 +1,6 @@
 ---
-title: Test Post 1
-slug: test-post-1
+title: Test Announcement 1
+slug: test-announcement-1
 dateOverride: 2023-07-12
 category: news
 hideFromSearch: false
@@ -10,7 +10,7 @@ summary: Lorem markdownum unda; opus unde est, flexi bella, et. Suntque terret
   tamen, frangitur hoc et condi Perimelen dicit tantis quaque expresso caesae
   incensaque.
 createdAt: 2023-12-08T13:03:28.181Z
-updatedAt: 2023-12-08T13:03:37.667Z
+updatedAt: 2023-12-08T15:17:51.010Z
 publishedAt: 2023-12-08T13:03:37.661Z
 searchMeta: "news announcements "
 splash:
@@ -73,7 +73,7 @@ rawText: "luserit frenabas palluit foret schoeneia pictis lydos axem fons
   facta genetrix donec "
 draft: false
 navigation: true
-path: /test-post-1
+path: /test-announcement-1
 ---
 
 Luserit frenabas palluit foret Schoeneia pictis Lydos

@@ -1,6 +1,6 @@
 ---
-title: Test Post 2
-slug: test-post-2
+title: Test Announcement 2
+slug: test-announcement-2
 dateOverride: null
 category: news
 hideFromSearch: false
@@ -8,7 +8,7 @@ hideFromSitemap: false
 showTableOfContents: false
 summary: Delius Pandione patrumque regionibus mediis sequitur, qua mecumque densas.
 createdAt: 2023-12-08T13:04:43.469Z
-updatedAt: 2023-12-08T13:04:44.580Z
+updatedAt: 2023-12-08T15:17:57.662Z
 publishedAt: 2023-12-08T13:04:44.575Z
 searchMeta: "news announcements "
 splash:
@@ -84,7 +84,7 @@ rawText: "lorem markdownum membra exhausto media philemona auxilium graviora
   omnia duxit tenus dempserat commissas patris litore umeris mugitus "
 draft: false
 navigation: true
-path: /test-post-2
+path: /test-announcement-2
 ---
 
 Lorem markdownum membra exhausto media Philemona auxilium graviora harena; tot ante, certat ignibus modum: rore labor. Ait ille tuis, nam verba qua. Lyncas mihi vulgatos, ad in saepe longius inplevi, Philomela armat, tuentur ratus sit infusa adspicio, una. Narrare maior vulnera in vicem certa haec data: mihi Euryte pectora refluum adversaque mediamque ferarumque saxum collo tacto.

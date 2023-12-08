@@ -1,5 +1,5 @@
 ---
-title: Test Post 3
+title: Test Announcement 3
 slug: test-post-3
 dateOverride: 2023-06-14
 category: news
@@ -8,7 +8,7 @@ hideFromSitemap: false
 showTableOfContents: false
 summary: Lorem markdownum atque, moliturque corporis puellae vastarumque recens silvas.
 createdAt: 2023-12-08T13:06:49.850Z
-updatedAt: 2023-12-08T14:11:51.037Z
+updatedAt: 2023-12-08T15:18:03.081Z
 publishedAt: 2023-12-08T13:06:51.096Z
 searchMeta: "news announcements "
 splash:
