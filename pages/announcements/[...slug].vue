@@ -19,7 +19,7 @@
           </v-col></v-row
         >
       </v-container>
-      <v-container
+      <v-container v-if="data?.attachments?.data?.length > 0"
         ><v-row
           ><v-col><h2>Attachments</h2></v-col></v-row
         ></v-container
