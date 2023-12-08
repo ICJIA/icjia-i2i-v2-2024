@@ -1,6 +1,7 @@
 <template>
-  <div>
-    <pre class="elevation-2 px-5 py-5">
+  <div style="mt-5">
+    <h2 class="px-3" style="border: none">Debug:</h2>
+    <pre class="elevation-10 px-5 py-5">
     
     {{ data }}</pre
     >
