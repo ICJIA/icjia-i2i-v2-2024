@@ -11,6 +11,254 @@ createdAt: 2023-12-08T13:06:49.850Z
 updatedAt: 2023-12-08T15:22:34.182Z
 publishedAt: 2023-12-08T13:06:51.096Z
 searchMeta: "news announcements "
+mediaTitle: null
+media:
+  data:
+    - id: "75"
+      attributes:
+        caption: null
+        updatedAt: 2023-12-04T18:00:25.756Z
+        url: /uploads/TBCCIMG_1772_59c23f4363.jpg
+        width: 3024
+        height: 4032
+        size: 803.76
+        formats:
+          thumbnail:
+            name: thumbnail_TBCCIMG_1772.jpg
+            hash: thumbnail_TBCCIMG_1772_59c23f4363
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 117
+            height: 156
+            size: 5.72
+            url: /uploads/thumbnail_TBCCIMG_1772_59c23f4363.jpg
+          small:
+            name: small_TBCCIMG_1772.jpg
+            hash: small_TBCCIMG_1772_59c23f4363
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 375
+            height: 500
+            size: 39.54
+            url: /uploads/small_TBCCIMG_1772_59c23f4363.jpg
+          large:
+            name: large_TBCCIMG_1772.jpg
+            hash: large_TBCCIMG_1772_59c23f4363
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 750
+            height: 1000
+            size: 119.26
+            url: /uploads/large_TBCCIMG_1772_59c23f4363.jpg
+          medium:
+            name: medium_TBCCIMG_1772.jpg
+            hash: medium_TBCCIMG_1772_59c23f4363
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 563
+            height: 750
+            size: 75.72
+            url: /uploads/medium_TBCCIMG_1772_59c23f4363.jpg
+    - id: "76"
+      attributes:
+        caption: null
+        updatedAt: 2023-12-04T18:00:26.624Z
+        url: /uploads/TBCCIMG_1752_11c9bd4d20.jpg
+        width: 4032
+        height: 3024
+        size: 1416.58
+        formats:
+          thumbnail:
+            name: thumbnail_TBCCIMG_1752.jpg
+            hash: thumbnail_TBCCIMG_1752_11c9bd4d20
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 208
+            height: 156
+            size: 9.93
+            url: /uploads/thumbnail_TBCCIMG_1752_11c9bd4d20.jpg
+          small:
+            name: small_TBCCIMG_1752.jpg
+            hash: small_TBCCIMG_1752_11c9bd4d20
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 500
+            height: 375
+            size: 48.19
+            url: /uploads/small_TBCCIMG_1752_11c9bd4d20.jpg
+          medium:
+            name: medium_TBCCIMG_1752.jpg
+            hash: medium_TBCCIMG_1752_11c9bd4d20
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 750
+            height: 563
+            size: 97.12
+            url: /uploads/medium_TBCCIMG_1752_11c9bd4d20.jpg
+          large:
+            name: large_TBCCIMG_1752.jpg
+            hash: large_TBCCIMG_1752_11c9bd4d20
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 1000
+            height: 750
+            size: 161.96
+            url: /uploads/large_TBCCIMG_1752_11c9bd4d20.jpg
+    - id: "74"
+      attributes:
+        caption: null
+        updatedAt: 2023-12-04T18:00:25.638Z
+        url: /uploads/TBCCIMG_1753_dd85850b94.jpg
+        width: 4032
+        height: 3024
+        size: 921.1
+        formats:
+          thumbnail:
+            name: thumbnail_TBCCIMG_1753.jpg
+            hash: thumbnail_TBCCIMG_1753_dd85850b94
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 208
+            height: 156
+            size: 8.14
+            url: /uploads/thumbnail_TBCCIMG_1753_dd85850b94.jpg
+          small:
+            name: small_TBCCIMG_1753.jpg
+            hash: small_TBCCIMG_1753_dd85850b94
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 500
+            height: 375
+            size: 34.72
+            url: /uploads/small_TBCCIMG_1753_dd85850b94.jpg
+          large:
+            name: large_TBCCIMG_1753.jpg
+            hash: large_TBCCIMG_1753_dd85850b94
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 1000
+            height: 750
+            size: 113.84
+            url: /uploads/large_TBCCIMG_1753_dd85850b94.jpg
+          medium:
+            name: medium_TBCCIMG_1753.jpg
+            hash: medium_TBCCIMG_1753_dd85850b94
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 750
+            height: 563
+            size: 68.15
+            url: /uploads/medium_TBCCIMG_1753_dd85850b94.jpg
+    - id: "71"
+      attributes:
+        caption: null
+        updatedAt: 2023-12-04T18:00:21.903Z
+        url: /uploads/TBCC_4_709920929d.jpg
+        width: 760
+        height: 1024
+        size: 139.26
+        formats:
+          thumbnail:
+            name: thumbnail_TBCC4.jpg
+            hash: thumbnail_TBCC_4_709920929d
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 116
+            height: 156
+            size: 6.19
+            url: /uploads/thumbnail_TBCC_4_709920929d.jpg
+          small:
+            name: small_TBCC4.jpg
+            hash: small_TBCC_4_709920929d
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 371
+            height: 500
+            size: 44.46
+            url: /uploads/small_TBCC_4_709920929d.jpg
+          medium:
+            name: medium_TBCC4.jpg
+            hash: medium_TBCC_4_709920929d
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 557
+            height: 750
+            size: 84.23
+            url: /uploads/medium_TBCC_4_709920929d.jpg
+          large:
+            name: large_TBCC4.jpg
+            hash: large_TBCC_4_709920929d
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 742
+            height: 1000
+            size: 132.92
+            url: /uploads/large_TBCC_4_709920929d.jpg
+    - id: "65"
+      attributes:
+        caption: null
+        updatedAt: 2023-12-08T17:16:20.611Z
+        url: /uploads/20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
+        width: 2500
+        height: 1786
+        size: 535.19
+        formats:
+          thumbnail:
+            name: thumbnail_20230520_equticity_bike_ride_1871.jpg
+            hash: thumbnail_20230520_equticity_bike_ride_1871_5eb7f063dc
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 218
+            height: 156
+            size: 11.95
+            url: /uploads/thumbnail_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
+          small:
+            name: small_20230520_equticity_bike_ride_1871.jpg
+            hash: small_20230520_equticity_bike_ride_1871_5eb7f063dc
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 500
+            height: 357
+            size: 43.15
+            url: /uploads/small_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
+          large:
+            name: large_20230520_equticity_bike_ride_1871.jpg
+            hash: large_20230520_equticity_bike_ride_1871_5eb7f063dc
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 1000
+            height: 714
+            size: 128.44
+            url: /uploads/large_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
+          medium:
+            name: medium_20230520_equticity_bike_ride_1871.jpg
+            hash: medium_20230520_equticity_bike_ride_1871_5eb7f063dc
+            ext: .jpg
+            mime: image/jpeg
+            path: null
+            width: 750
+            height: 536
+            size: 81.26
+            url: /uploads/medium_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
 splash:
   data: null
 attachments:

@@ -30,7 +30,22 @@ const query = `query {
         createdAt
         updatedAt
         publishedAt
-        searchMeta  
+        searchMeta
+        mediaTitle
+          media {
+            data {
+              id
+              attributes {
+                caption
+                updatedAt
+                url
+                width
+                height
+                size
+                formats
+              }
+            }
+          } 
         splash {
           data {
             id

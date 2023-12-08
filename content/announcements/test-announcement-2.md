@@ -8,11 +8,59 @@ hideFromSitemap: false
 showTableOfContents: false
 summary: Delius Pandione patrumque regionibus mediis sequitur, qua mecumque densas.
 createdAt: 2023-12-08T13:04:43.469Z
-updatedAt: 2023-12-08T15:17:57.662Z
+updatedAt: 2023-12-08T17:16:30.168Z
 publishedAt: 2023-12-08T13:04:44.575Z
 searchMeta: "news announcements "
+mediaTitle: null
+media:
+  data: []
 splash:
-  data: null
+  data:
+    id: "65"
+    attributes:
+      caption: null
+      name: 20230520_equticity_bike_ride_1871.jpg
+      formats:
+        thumbnail:
+          name: thumbnail_20230520_equticity_bike_ride_1871.jpg
+          hash: thumbnail_20230520_equticity_bike_ride_1871_5eb7f063dc
+          ext: .jpg
+          mime: image/jpeg
+          path: null
+          width: 218
+          height: 156
+          size: 11.95
+          url: /uploads/thumbnail_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
+        small:
+          name: small_20230520_equticity_bike_ride_1871.jpg
+          hash: small_20230520_equticity_bike_ride_1871_5eb7f063dc
+          ext: .jpg
+          mime: image/jpeg
+          path: null
+          width: 500
+          height: 357
+          size: 43.15
+          url: /uploads/small_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
+        large:
+          name: large_20230520_equticity_bike_ride_1871.jpg
+          hash: large_20230520_equticity_bike_ride_1871_5eb7f063dc
+          ext: .jpg
+          mime: image/jpeg
+          path: null
+          width: 1000
+          height: 714
+          size: 128.44
+          url: /uploads/large_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
+        medium:
+          name: medium_20230520_equticity_bike_ride_1871.jpg
+          hash: medium_20230520_equticity_bike_ride_1871_5eb7f063dc
+          ext: .jpg
+          mime: image/jpeg
+          path: null
+          width: 750
+          height: 536
+          size: 81.26
+          url: /uploads/medium_20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
 attachments:
   data: []
 postDate: 2023-12-08T07:04:44-06:00
