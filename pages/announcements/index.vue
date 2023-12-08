@@ -1,7 +1,81 @@
 <template>
-  <div>This is the index page for all announcements</div>
+  <div style="background: #eee; height: 100%" class="pb-12">
+    <v-container
+      ><v-row
+        ><v-col cols="12">
+          <h1 style="text-transform: uppercase" id="special-announcements">
+            Special Announcements
+          </h1>
+        </v-col></v-row
+      ></v-container
+    >
+    <v-container class="">
+      <v-row>
+        <v-col v-for="n in query.length" :key="n" cols="12" md="4" class="">
+          <v-card
+            class="mx-auto rounded-xl fill-height hover info-card flexcard px-5 py-3"
+            style="height: 100%"
+            @click="router.push(`/announcements/${query[n - 1].slug}`)"
+          >
+            <v-card-item>
+              <div>
+                <v-card-title class="hover" style="font-weight: 900">{{
+                  query[n - 1].title.toUpperCase()
+                }}</v-card-title>
+                <div class="text-caption">
+                  <div v-html="query[n - 1].summary"></div>
+                </div>
+              </div>
+            </v-card-item>
+            <v-spacer></v-spacer>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <div style="font-size: 14px; font-weight: 700">
+                {{ formatDate(query[n - 1].postDate) }}
+              </div>
+            </v-card-actions>
+          </v-card>
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
-<script setup></script>
+<script setup>
+import moment from "moment";
 
-<style lang="scss" scoped></style>
+// import moment from "moment";
+// import _ from "lodash";
+const { path } = useRoute();
+const router = useRouter();
+
+const { data: query } = await useAsyncData("announcements", () =>
+  queryContent("/announcements/").sort({ postDate: -1 }).find()
+);
+
+const formatDate = (date) => {
+  // return new Date(date).toLocaleDateString();
+  return moment(date).format("MMM Do YYYY");
+};
+
+useHead({
+  title: "Announcements",
+});
+
+const routeTo = (url) => {
+  router.push({ path: url });
+};
+</script>
+
+<style lang="scss" scoped>
+.v-card-text {
+  flex-grow: 1 !important;
+}
+</style>
+
+<style lang="scss" scoped>
+.flexcard {
+  display: flex;
+  flex-direction: column;
+}
+</style>

@@ -1,21 +1,21 @@
 ---
 title: Test Post 3
 slug: test-post-3
-dateOverride: 2023-12-13
+dateOverride: 2023-06-14
 category: news
 hideFromSearch: false
 hideFromSitemap: false
 showTableOfContents: false
 summary: Lorem markdownum atque, moliturque corporis puellae vastarumque recens silvas.
 createdAt: 2023-12-08T13:06:49.850Z
-updatedAt: 2023-12-08T13:06:51.102Z
+updatedAt: 2023-12-08T14:11:51.037Z
 publishedAt: 2023-12-08T13:06:51.096Z
 searchMeta: "news announcements "
 splash:
   data: null
 attachments:
   data: []
-postDate: 2023-12-13T00:00:00-06:00
+postDate: 2023-06-14T00:00:00-05:00
 markdown: >-
   Iunctarum imago vola signaverat
 
