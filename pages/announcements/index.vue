@@ -55,7 +55,7 @@ const { data: query } = await useAsyncData("announcements", () =>
 
 const formatDate = (date) => {
   // return new Date(date).toLocaleDateString();
-  return moment(date).format("MMM Do YYYY");
+  return moment(date).format("MMM D, YYYY");
 };
 
 useHead({
