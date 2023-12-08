@@ -13,11 +13,14 @@
       <v-row>
         <v-col v-for="n in query.length" :key="n" cols="12" md="4" class="">
           <v-card
-            class="mx-auto rounded-xl fill-height hover info-card flexcard px-5 py-3 elevation-10"
+            class="mx-auto rounded-xl fill-height hover info-card flexcard px-3 py-3 elevation-10"
             style="height: 100%"
             @click="router.push(`/announcements/${query[n - 1].slug}`)"
           >
             <v-card-item>
+              <div style="font-size: 12px; color: #888; font-weight: 900">
+                {{ query[n - 1].category.toUpperCase() }}
+              </div>
               <div>
                 <v-card-title class="hover" style="font-weight: 900">{{
                   query[n - 1].title.toUpperCase()
