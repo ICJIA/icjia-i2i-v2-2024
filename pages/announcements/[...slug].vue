@@ -17,12 +17,25 @@
               <template #not-found>Document not found</template>
             </ContentDoc>
           </v-col></v-row
-        ><v-row
-          ><v-col cols="12">
-            <div
-              v-if="data.media.data && data.media.data.length > 0"
-              class="mt-12"
-            >
+        >
+      </v-container>
+      <v-container v-if="data?.attachments?.data?.length > 0">
+        <v-row
+          ><v-col style="margin-top: -25px">
+            <attachments
+              :attachments="data.attachments.data"
+              :links="data.link"
+              :showTableDisplay="true"
+              style="
+                font-size: 14px;
+                margin-left: -10px;
+                margin-top: 0px;
+              " /></v-col></v-row
+      ></v-container>
+      <v-container v-if="data.media.data && data.media.data.length > 0">
+        <v-row
+          ><v-col cols="12" style="margin-top: -25px">
+            <div class="mt-0">
               <h2 v-if="data.mediaTitle" :id="toSlug(data.mediaTitle)">
                 {{ data.mediaTitle }}
               </h2>
