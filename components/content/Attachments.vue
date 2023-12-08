@@ -5,7 +5,6 @@
     <div>{{ props.links }}</div> -->
 
     <div v-if="props.showTableDisplay">
-      <h2>{{ props.attachmentHeading }}</h2>
       <v-table class="markdown-body dataTable" density="compact">
         <thead>
           <tr>
@@ -16,7 +15,7 @@
         </thead>
         <tbody>
           <tr
-            v-for="(attachment, index) in props.attachments"
+            v-for="(attachment, index) in sorted"
             :key="attachment.attributes.url"
           >
             <td>
@@ -109,12 +108,8 @@ const props = defineProps({
   },
 });
 
-// const sorted = _.orderBy(
-//   props.attachments,
-//   ["props.attributes.updatedAt"],
-//   ["desc"]
-// );
-// console.table(sorted);
+const sorted = _.orderBy(props.attachments, ["attributes.updatedAt"], ["asc"]);
+console.dir(sorted);
 
 const niceBytes = (bytes, si = false, dp = 1) => {
   const thresh = si ? 1000 : 1024;
