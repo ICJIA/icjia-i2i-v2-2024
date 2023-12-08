@@ -30,139 +30,79 @@
             md="4"
             class="fill-height text-center info-card py-12 border-orange remove-background rounded-image"
             
-            ><v-img src="/logos/image-bcc.png" @click="routeToExternal('https://www.truebelieverscc.org/')" :height="300"
+            ><v-img src="/logos/image-bcc.png" @click="routeToExternal('https://www.truebelieverscc.org/')" :height="150"
             > 
               </v-img>  
-                <p class="h2-title">True Believers</p> </v-col>
+                <v-card-title>True Believers</v-card-title>
+                </v-col>
           <v-col cols="12" md="4" class="fill-height text-center info-card py-12 border-ash rounded-image"
-            ><p class="h2-title1">CHM Bible Theatre Productions,Inc.</p>
-            <v-img src="/logos/image-chmbt.png" color="grey-lighten-4" @click="routeToExternal('https://www.chmbibletheatre.org/')" :height="294"
+            >
+            <v-img src="/logos/image-chmbt.png" color="grey-lighten-4" @click="routeToExternal('https://www.chmbibletheatre.org/')" :height="118"
               > 
-              <template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Contact Us: Loading"
-                  ></v-progress-circular>
-                </v-row> </template></v-img
-          ></v-col>
+              </v-img
+          ><v-card-text>CMH Bible Teatre Production, Inc</v-card-text>
+          </v-col>
           <v-col
             cols="12"
             md="4"
             class="fill-height text-center info-card py-12 border-ash rounded-image"
-            ><v-img src="/logos/image-equiticity.jpg" @click="routeToExternal('https://www.equiticity.org/')" :height="300"
-              ><template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Contact Us: Loading"
-                  ></v-progress-circular>
-                </v-row> </template></v-img
-          ><p class="h2-title">Equiticity</p></v-col>
+            ><v-img src="/logos/image-equiticity.jpg" @click="routeToExternal('https://www.equiticity.org/')" :height="150"
+              ></v-img
+          ><v-card-title>Equiticity</v-card-title></v-col>
+          <v-col
+            cols="10"
+            md="4"
+            class="fill-height text-center info-card py-12 border-red rounded-image"
+            >
+            <v-img src="/logos/image-meoc.jpg" @click="routeToExternal('https://www.meoc618.org/')" :height="120"
+              ></v-img
+          ><v-card-text>Metro East Organizing coalition(MEOC)</v-card-text></v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-red"
-            ><v-img src="/logos/image-meoc.jpg" @click="routeToExternal('https://www.meoc618.org/')" :height="300"
-              ><template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Contact Us: Loading"
-                  ></v-progress-circular>
-                </v-row> </template></v-img
-          ></v-col>
-          <v-col
-            cols="12"
-            md="4"
-            class="fill-height text-center info-card py-12 border-ash"
-            ><v-img
+            class="fill-height text-center info-card py-12 border-ash rounded-image"
+            >
+            <v-img
               src="/logos/image-nation-youth-art-movement.jpg" @click="routeToExternal('https://www.nationalyouthartmovement.org/')"
-              :height="300"
-              ><template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Contact Us: Loading"
-                  ></v-progress-circular>
-                </v-row> </template></v-img
-          ></v-col>
+              :height="140"
+              ></v-img
+          >
+          <v-card-text>National Youth Art Movement</v-card-text></v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-orange"
-            ><v-img src="/logos/image-public-narrative.png" @click="routeToExternal('https://publicnarrative.org/')" :height="300"
-              ><template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Contact Us: Loading"
-                  ></v-progress-circular>
-                </v-row> </template></v-img
-          ></v-col>
+            class="fill-height text-center info-card py-12 border-orange rounded-image"
+            >
+            <v-img src="/logos/image-public-narrative.png" @click="routeToExternal('https://publicnarrative.org/')" :height="150"
+              ></v-img
+          ><v-card-title>Public Narrative</v-card-title></v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-ash"
-            ><v-img src="/logos/image-ret-in-k.png" @click="routeToExternal('https://www.retinc.org/')" :height="300"
-              ><template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Contact Us: Loading"
-                  ></v-progress-circular>
-                </v-row> </template></v-img
-          ></v-col>
+            class="fill-height text-center info-card py-12 border-ash rounded-image"
+            >
+            <v-img src="/logos/image-ret-in-k.png" @click="routeToExternal('https://www.retinc.org/')" :height="125"
+              ></v-img
+          ><v-card-text>Reassemble Education & Training Inc(RETINC)</v-card-text>
+          </v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-orange"
-            ><v-img src="/logos/image-urban-male-network.png" @click="routeToExternal('https://www.urbanmalenetwork.org/')" :height="300"
-              ><template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Contact Us: Loading"
-                  ></v-progress-circular>
-                </v-row> </template></v-img
-          ></v-col>
+            class="fill-height text-center info-card py-12 border-orange rounded-image"
+            >
+            <v-img src="/logos/image-urban-male-network.png" @click="routeToExternal('https://www.urbanmalenetwork.org/')" :height="155"
+              ></v-img
+          ><v-card-title>Urban Male Network</v-card-title>
+          </v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-red"
-            ><v-img src="/logos/image-vision-of-restoration.png" @click="routeToExternal('http://www.vorhelp.org/')" :height="300"
-              ><template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Contact Us: Loading"
-                  ></v-progress-circular>
-                </v-row> </template></v-img
-          ></v-col> </v-row
+            class="fill-height text-center info-card py-12 border-red rounded-image"
+            >
+            <v-img src="/logos/image-vision-of-restoration.png" @click="routeToExternal('http://www.vorhelp.org/')" :height="150"
+              ></v-img
+          ><v-card-text>Vision of Restoration, INC</v-card-text>
+          </v-col> </v-row
       ></v-container>
     </div>
   </div>
@@ -170,7 +110,6 @@
 
 <script setup>
 const routeToExternal = (URL) => {
-  console.log('opening URL:',URL);
   window.open(URL,'_blank');
 }
 
@@ -195,7 +134,11 @@ const routeToExternal = (URL) => {
   font-weight: 900;
   font-size: 17px;
 }
-
+.h2-title2 {
+  border: none;
+  font-weight: 500;
+  font-size: 15px;
+}
 .heavy-900 {
   font-weight: 900;
 }
@@ -214,7 +157,7 @@ const routeToExternal = (URL) => {
 
 }
 .border-red {
-  border: 3rem solid red;
+  border: 3rem solid rgb(255, 51, 120);
   padding: 8 px;
   text-align: bottom;
 }
@@ -231,5 +174,6 @@ const routeToExternal = (URL) => {
 .rounded-image {
   border-radius: 20px;
 }
+
 
 </style>
