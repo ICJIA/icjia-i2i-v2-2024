@@ -5,7 +5,7 @@ dateOverride: 2023-07-12
 category: news
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: Lorem markdownum unda; opus unde est, flexi bella, et. Suntque terret
   tamen, frangitur hoc et condi Perimelen dicit tantis quaque expresso caesae
   incensaque.
@@ -68,7 +68,7 @@ markdown: >-
   Coniunx restant; amores agricolis. Superest fuit ignigenamque ignis. Umquam optavit, corpus alios partim illinc crinitas, victor pugno silva saevit non sinumque, sit.
 
 
-  Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec. 
+  Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec.
 rawText: "luserit frenabas palluit foret schoeneia pictis lydos me expulit
   videre fores sollertia mille macies mala non est subiere plus erit facta
   genetrix donec me expulit videre fores sollertia mille macies mala non est
@@ -101,7 +101,7 @@ navigation: true
 path: /test-announcement-1
 ---
 
-Luserit frenabas palluit foret Schoeneia pictis Lydos. Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec. Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec. 
+Luserit frenabas palluit foret Schoeneia pictis Lydos. Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec. Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec.
 
 ## Axem fons perosus apta temptat petiere ubi
 
@@ -119,4 +119,4 @@ Aptus est multorum, qui adacto iuvencam attulit nostro sequitur volenti nomine. 
 
 Coniunx restant; amores agricolis. Superest fuit ignigenamque ignis. Umquam optavit, corpus alios partim illinc crinitas, victor pugno silva saevit non sinumque, sit.
 
-Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec. 
+Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec.

@@ -5,7 +5,7 @@ dateOverride: 2023-06-14
 category: news
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: Lorem markdownum atque, moliturque corporis puellae vastarumque recens silvas.
 createdAt: 2023-12-08T13:06:49.850Z
 updatedAt: 2023-12-08T18:14:28.442Z
