@@ -8,7 +8,7 @@ hideFromSitemap: false
 showTableOfContents: true
 summary: Lorem markdownum atque, moliturque corporis puellae vastarumque recens silvas.
 createdAt: 2023-12-08T13:06:49.850Z
-updatedAt: 2023-12-08T18:14:28.442Z
+updatedAt: 2023-12-09T16:28:11.464Z
 publishedAt: 2023-12-08T13:06:51.096Z
 searchMeta: "news announcements "
 mediaTitle: null

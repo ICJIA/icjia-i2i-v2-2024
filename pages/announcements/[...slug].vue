@@ -15,6 +15,18 @@
               {{ data?.title }}
             </h1>
 
+            <div
+              class="mb-12 pl-2"
+              style="
+                font-size: 16px;
+                font-weight: 900;
+                margin-top: -35px;
+                color: #555;
+              "
+            >
+              {{ formatDate(data.postDate) }}
+            </div>
+
             <ContentDoc
               :key="data?.title"
               :value="data"
@@ -80,56 +92,12 @@
           </v-col>
         </v-row>
       </v-container>
-      <!-- <v-container v-if="data?.attachments?.data?.length > 0"
-        ><v-row
-          ><v-col><h2 id="attachments">Attachments</h2></v-col></v-row
-        ></v-container
-      >
-      <v-container v-if="data?.attachments?.data?.length > 0">
-        <v-row
-          ><v-col style="margin-top: -25px" class="px-12">
-            <attachments
-              :attachments="data.attachments.data"
-              :links="data.link"
-              :showTableDisplay="true"
-              style="
-                font-size: 14px;
-                margin-left: -10px;
-                margin-top: 0px;
-              " /></v-col></v-row
-      ></v-container>
-      <v-container v-if="data.media.data && data.media.data.length > 0">
-        <v-row
-          ><v-col cols="12" style="margin-top: -25px">
-            <div class="mt-0">
-              <h2 v-if="data.mediaTitle" :id="toSlug(data.mediaTitle)">
-                {{ data.mediaTitle }}
-              </h2>
-              <h2 v-else id="photo-gallery">Photo Gallery</h2>
-              <div v-if="!isMounted"><ThePageLoader /></div>
-              <div v-if="mdAndUp && isMounted" class="px-12 mt-10">
-                <MediaSlider
-                  :data="data"
-                  :isMounted="isMounted"
-                  :title="data?.mediaTitle"
-                  :key="Math.random()"
-                ></MediaSlider>
-              </div>
-              <div v-if="smAndDown && isMounted">
-                <MediaSlider
-                  :data="data"
-                  :title="data?.mediaTitle"
-                  :isMounted="isMounted"
-                  :key="Math.random()"
-                ></MediaSlider>
-              </div>
-            </div> </v-col></v-row
-      ></v-container> -->
     </div>
   </div>
 </template>
 
 <script setup>
+import moment from "moment";
 import slugify from "slugify";
 import { useDisplay } from "vuetify";
 const { path } = useRoute();
@@ -147,6 +115,11 @@ const { data } = await useAsyncData(`announcement-${path}`, async () => {
   const item = await queryContent().where({ _path: path }).findOne();
   return item;
 });
+
+const formatDate = (date) => {
+  // return new Date(date).toLocaleDateString();
+  return moment(date).format("MMM D, YYYY");
+};
 
 const toSlug = (str) => {
   return slugify(str, {
