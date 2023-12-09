@@ -12,19 +12,20 @@
         <v-row
           ><v-col cols="12" :md="cols">
             <h1 :id="toSlug(data.title)">
-              {{ data?.title }}
+              {{ data?.title.toUpperCase() }}
             </h1>
 
             <div
               class="mb-12 pl-2"
               style="
-                font-size: 16px;
+                font-size: 12px;
                 font-weight: 900;
-                margin-top: -35px;
+                margin-top: -30px;
                 color: #555;
               "
             >
-              {{ formatDate(data.postDate) }}
+              {{ data.category.toUpperCase() }} |
+              {{ formatDate(data.postDate).toUpperCase() }}
             </div>
 
             <ContentDoc
