@@ -84,7 +84,9 @@ axios
       obj.attributes.path = `/${section}/${item.attributes.slug}`;
       obj.attributes.url = `${SITE_URL}${obj.attributes.path}`;
 
-      if (obj?.attributes?.headshot?.data?.attributes?.formats) {
+      if (
+        obj?.attributes?.headshot?.data?.attributes?.formats?.thumbnail?.url
+      ) {
         obj.attributes.headshotURL = `${API}${obj.attributes.headshot.data.attributes.formats.thumbnail.url}`;
       } else {
         obj.attributes.headshotURL = "https://i2i.icjia.dev/headshot.png";
