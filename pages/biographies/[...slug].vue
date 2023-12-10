@@ -73,6 +73,9 @@
 <script setup>
 const { path } = useRoute();
 const router = useRouter();
+definePageMeta({
+  middleware: ["is-valid-content"],
+});
 const isMounted = ref(false);
 console.log("bio path: ", path);
 const { data: query } = await useAsyncData(`content-${path}`, async () => {

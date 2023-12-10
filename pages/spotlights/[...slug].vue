@@ -134,7 +134,7 @@ import moment from "moment";
 // let slugify = require("slugify");
 import slugify from "slugify";
 definePageMeta({
-  // middleware: ["is-valid-content"],
+  middleware: ["is-valid-content"],
 });
 
 const { path } = useRoute();

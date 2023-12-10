@@ -117,6 +117,10 @@ let sections = ref([]);
 let myToc = [];
 let myTocObj = {};
 
+definePageMeta({
+  middleware: ["is-valid-content"],
+});
+
 //console.log("announcement path: ", path);
 const { data } = await useAsyncData(`announcement-${path}`, async () => {
   const item = await queryContent().where({ _path: path }).findOne();

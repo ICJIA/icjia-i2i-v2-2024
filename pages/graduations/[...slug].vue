@@ -74,12 +74,12 @@
 </template>
 
 <script setup>
+definePageMeta({
+  middleware: ["is-valid-content"],
+});
 import { useDisplay } from "vuetify";
 import moment from "moment";
 import slugify from "slugify";
-definePageMeta({
-  // middleware: ["is-valid-content"],
-});
 
 const { path } = useRoute();
 const router = useRouter();

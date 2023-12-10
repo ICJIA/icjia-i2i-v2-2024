@@ -1,6 +1,6 @@
 <script setup>
 definePageMeta({
-  // middleware: ["is-valid-content"],
+  middleware: ["is-valid-content"],
 });
 
 const { path } = useRoute();
