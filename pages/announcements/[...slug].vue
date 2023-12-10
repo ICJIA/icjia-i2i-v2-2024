@@ -11,22 +11,21 @@
       <v-container fluid v-if="data">
         <v-row
           ><v-col cols="12" :md="cols">
-            <h1 :id="toSlug(data.title)">
-              {{ data?.title.toUpperCase() }}
-            </h1>
-
             <div
-              class="mb-12 pl-2"
+              class="mt-5 mb-12 pl-1"
               style="
-                font-size: 12px;
+                font-size: 14px;
                 font-weight: 900;
-                margin-top: -30px;
-                color: #555;
+
+                color: #333;
               "
             >
               {{ data.category.toUpperCase() }} |
               {{ formatDate(data.postDate).toUpperCase() }}
             </div>
+            <h1 :id="toSlug(data.title)" style="margin-top: -43px">
+              {{ data?.title.toUpperCase() }}
+            </h1>
 
             <ContentDoc
               :key="data?.title"
@@ -72,6 +71,13 @@
                   :key="Math.random()"
                 ></MediaSlider>
               </div>
+            </div>
+            <div
+              class="text-right pt-10 pr-5"
+              style="font-weight: 700; font-size: 12px"
+            >
+              Page last updated:
+              {{ moment(data.updatedAt).fromNow() }}
             </div>
           </v-col>
           <v-col
