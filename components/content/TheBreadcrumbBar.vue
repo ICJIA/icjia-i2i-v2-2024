@@ -11,17 +11,38 @@
     <nuxt-link to="/" class="breadcrumb-link" style="color: white"
       >i2i HOME</nuxt-link
     >
-    <span style="color: #fff" class="breadcrumb-link"
-      >&nbsp;&nbsp;>&nbsp;&nbsp;</span
-    >
-    <span class="breadcrumb-link" style="color: #fff">{{
-      makeTitle(route.path.toUpperCase())
-    }}</span>
+
+    <span v-for="(section, index) in sections" :key="section.url">
+      <span style="color: #fff" class="breadcrumb-link"
+        >&nbsp;&nbsp;>&nbsp;&nbsp;</span
+      >
+
+      <nuxt-link
+        :to="section.url"
+        class="breadcrumb-link"
+        style="color: white"
+        v-if="index < sections.length - 1"
+        >{{ makeTitle(section.name) }}
+      </nuxt-link>
+      <span style="color: #fff" v-else>{{ makeTitle(section.name) }}</span>
+    </span>
   </div>
 </template>
 
 <script setup>
 const route = useRoute();
+const path = route.path;
+const router = useRouter();
+
+const dirs = path.split("/");
+const sections = [];
+while (dirs.length) {
+  sections.unshift({ url: dirs.join("/"), name: dirs.pop() });
+}
+
+sections.shift();
+
+console.log("split path: ", sections);
 
 const makeTitle = (slug) => {
   // remove initial slash

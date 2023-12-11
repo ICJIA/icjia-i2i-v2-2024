@@ -10,7 +10,7 @@
       <!-- <ThePageLoader v-if="!isMounted && isHome"> </ThePageLoader> -->
 
       <v-main class="markdown-body" style="min-height: 80vh !important">
-        <TheBreadcrumbBar v-if="!isHome"></TheBreadcrumbBar>
+        <TheBreadcrumbBar v-if="!isHome" :key="routePath"></TheBreadcrumbBar>
 
         <NuxtPage></NuxtPage>
       </v-main>
