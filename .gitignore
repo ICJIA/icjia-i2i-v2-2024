@@ -19,5 +19,3 @@ dist
 /public/sitemap.xml
 /public/routesAnnouncements.json
 /public/routesGraduations.json
-
-/assets/json/appRoutes.json
