@@ -111,7 +111,7 @@ rawText: "iunctarum imago vola signaverat lorem markdownum atque moliturque
   "
 draft: false
 navigation: true
-path: /test-announcement-3
+path: /announcements/test-announcement-3
 ---
 
 Iunctarum imago vola signaverat

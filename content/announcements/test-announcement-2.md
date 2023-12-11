@@ -132,7 +132,7 @@ rawText: "lorem markdownum membra exhausto media philemona auxilium graviora
   omnia duxit tenus dempserat commissas patris litore umeris mugitus "
 draft: false
 navigation: true
-path: /test-announcement-2
+path: /announcements/test-announcement-2
 ---
 
 Lorem markdownum membra exhausto media Philemona auxilium graviora harena; tot ante, certat ignibus modum: rore labor. Ait ille tuis, nam verba qua. Lyncas mihi vulgatos, ad in saepe longius inplevi, Philomela armat, tuentur ratus sit infusa adspicio, una. Narrare maior vulnera in vicem certa haec data: mihi Euryte pectora refluum adversaque mediamque ferarumque saxum collo tacto.

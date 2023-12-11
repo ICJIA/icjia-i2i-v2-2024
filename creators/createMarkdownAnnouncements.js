@@ -119,7 +119,7 @@ axios
       // obj.attributes.description = item.attributes.summary;
       obj.attributes.navigation = true;
 
-      obj.attributes.path = `/${item.attributes.slug}`;
+      obj.attributes.path = `/announcements/${item.attributes.slug}`;
       console.log(
         "Markdown content created: ",
         `/announcements/${obj.attributes.path}`

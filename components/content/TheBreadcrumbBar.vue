@@ -21,7 +21,7 @@
         :to="section.url"
         class="breadcrumb-link"
         style="color: white"
-        v-if="index < sections.length - 1"
+        v-if="index < sections.length - 1 && section.name !== 'graduations'"
         >{{ makeTitle(section.name) }}
       </nuxt-link>
       <span style="color: #fff" v-else>{{ makeTitle(section.name) }}</span>

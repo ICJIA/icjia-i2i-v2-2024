@@ -175,7 +175,7 @@ rawText: "luserit frenabas palluit foret schoeneia pictis lydos me expulit
   subiere plus erit facta genetrix donec "
 draft: false
 navigation: true
-path: /test-announcement-1
+path: /announcements/test-announcement-1
 ---
 
 Luserit frenabas palluit foret Schoeneia pictis Lydos. Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec. Me expulit videre fores sollertia mille macies, mala non est. Subiere plus erit facta genetrix donec. 
