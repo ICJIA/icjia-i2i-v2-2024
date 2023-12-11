@@ -1,6 +1,6 @@
 ---
 title: "Reassemble, Education, & Training Inc (R.E.T)  "
-slug: reassemble-education-and-training-inc-r-e-t
+slug: reassemble-education-and-training
 tagline: "Driving Racial Equity through Advocacy and Community Empowerment  "
 cohortURL: https://www.retinc.org/
 hideFromSearch: false
@@ -12,7 +12,7 @@ summary: R.E.T. is an advocacy and education platform for individuals in the
   its members and a community that no longer fears or stigmatizes the recovering
   or mentally challenged person but treats them with dignity and respect.
 createdAt: 2023-12-04T18:59:38.304Z
-updatedAt: 2023-12-06T15:07:46.253Z
+updatedAt: 2023-12-11T14:18:54.629Z
 publishedAt: 2023-12-04T18:59:46.432Z
 searchMeta: null
 logo:
@@ -193,8 +193,8 @@ rawText: "r e t is an advocacy and education platform for individuals in the
   sustained impact and growth "
 draft: false
 navigation: true
-path: /spotlights/reassemble-education-and-training-inc-r-e-t
-url: https://i2i.icjia.dev/spotlights/reassemble-education-and-training-inc-r-e-t
+path: /spotlights/reassemble-education-and-training
+url: https://i2i.icjia.dev/spotlights/reassemble-education-and-training
 ---
 
 R.E.T. is an advocacy and education platform for individuals in the fight against addiction, as well as their loved ones and community members. Through this platform, R.E.T. aims for the goal of long-term recovery for all its members and a community that no longer fears or stigmatizes the recovering or mentally challenged person but treats them with dignity and respect.  

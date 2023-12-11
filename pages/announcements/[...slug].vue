@@ -18,6 +18,7 @@
                 font-weight: 900;
 
                 color: #333;
+                display: block;
               "
             >
               {{ data.category.toUpperCase() }} |
@@ -77,7 +78,9 @@
               style="font-weight: 700; font-size: 12px"
             >
               Page last updated:
-              {{ moment(data.updatedAt).fromNow() }}
+              <span style="font-weight: 900">{{
+                moment(data.updatedAt).fromNow()
+              }}</span>
             </div>
           </v-col>
           <v-col

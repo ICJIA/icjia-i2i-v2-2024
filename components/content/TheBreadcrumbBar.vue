@@ -24,7 +24,9 @@
         v-if="index < sections.length - 1 && section.name !== 'graduations'"
         >{{ makeTitle(section.name) }}
       </nuxt-link>
-      <span style="color: #fff" v-else>{{ makeTitle(section.name) }}</span>
+      <span style="color: #fff" v-else>{{
+        truncateString(makeTitle(section.name))
+      }}</span>
     </span>
   </div>
 </template>
@@ -39,6 +41,16 @@ const sections = [];
 while (dirs.length) {
   sections.unshift({ url: dirs.join("/"), name: dirs.pop() });
 }
+
+const truncateString = function (str, num = 25) {
+  // If the length of str is less than or equal to num
+  // just return str--don't truncate it.
+  if (str.length <= num) {
+    return str;
+  }
+  // Return str truncated with '...' concatenated to the end of str.
+  return str.slice(0, num) + "...";
+};
 
 sections.shift();
 
