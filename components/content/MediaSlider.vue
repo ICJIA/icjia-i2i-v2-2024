@@ -73,13 +73,20 @@
                 ></v-progress-circular>
               </v-row> </template
           ></v-img>
-          <div
-            class="d-flex align-center justify-center pl-3 mt-2 mb-5"
+          <!-- <div
+            class="pl-3 mt-2 mb-5"
             style="font-weight: 900; font-size: 12px"
             v-if="data?.media?.data[model]?.attributes?.caption"
           >
             {{ data.media.data[model].attributes.caption }}
-          </div>
+          </div> -->
+        </div>
+        <div
+          class="pl-3 mt-4 mb-0"
+          style="font-weight: 900; font-size: 12px"
+          v-if="data?.media?.data[model]?.attributes?.caption"
+        >
+          {{ data.media.data[model].attributes.caption }}
         </div>
       </v-sheet>
     </v-expand-transition>
