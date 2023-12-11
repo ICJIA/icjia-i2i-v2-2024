@@ -33,6 +33,7 @@ const PUBLIC_FILES_TO_REMOVE = [
   "hub.json",
   "biographies.json",
   "announcements.json",
+  "appRoutes.json",
   "searchIndex.json",
 ];
 
