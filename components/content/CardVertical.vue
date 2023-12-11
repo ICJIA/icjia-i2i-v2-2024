@@ -12,7 +12,7 @@
         style="background: #fff"
         v-if="data.logoThumbnail"
       >
-        <v-img :src="data.logoThumbnail" :height="150">
+        <v-img :src="data.logoThumbnail" :height="100">
           <template v-slot:placeholder>
             <div class="d-flex align-center justify-center fill-height">
               <v-progress-circular
