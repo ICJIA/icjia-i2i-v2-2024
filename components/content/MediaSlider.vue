@@ -54,7 +54,7 @@
     <v-expand-transition>
       <v-sheet
         style="background: #fff; min-height: 200px"
-        class="text-center mt-6 py-8 elevation-0"
+        class="text-center mt-6 py-8 elevation-10"
       >
         <div class="d-flex align-center justify-center">
           <v-img
@@ -73,16 +73,9 @@
                 ></v-progress-circular>
               </v-row> </template
           ></v-img>
-          <!-- <div
-            class="pl-3 mt-2 mb-5"
-            style="font-weight: 900; font-size: 12px"
-            v-if="data?.media?.data[model]?.attributes?.caption"
-          >
-            {{ data.media.data[model].attributes.caption }}
-          </div> -->
         </div>
         <div
-          class="pl-3 mt-4 mb-0"
+          class="mt-5 mb-0"
           style="font-weight: 900; font-size: 12px"
           v-if="data?.media?.data[model]?.attributes?.caption"
         >
