@@ -41,8 +41,8 @@
                     </div>
                     <div class="pt-8 pb-12" v-if="data && data.logo">
                       <v-avatar
-                        size="100px"
-                        style="margin-top: -25px; background: #ddd !important"
+                        size="130px"
+                        style="margin-top: -25px; background: #333 !important"
                       >
                         <v-img
                           alt="Avatar"
