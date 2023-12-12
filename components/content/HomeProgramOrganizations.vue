@@ -7,7 +7,7 @@
         padding-bottom: 50px !important;
       "
     >
-      <v-container>
+      <v-container fluid>
         <v-row>
           <v-col cols="12" class="text-center"
             ><h2 class="h2-home">Program Organizations</h2>
@@ -24,84 +24,103 @@
       >
 
       <v-container class="mt-12" md="4"
-        ><v-row class="remove-background"> 
+        ><v-row align="center"> 
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-orange remove-background rounded-image"
-            
-            ><v-img src="/logos/image-bcc.png" @click="routeToExternal('https://www.truebelieverscc.org/')" :height="150"
+            class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column justify-space-between ga-10 pb-3 px-14"
+            style="
+                width: 100%;
+                background: orangered;
+                color:black;"
+            ><v-img  src="/logos/image-bcc.png" @click="routeToExternal('https://www.truebelieverscc.org/')" :height="150"
             > 
-              </v-img>  
-                <v-card-title>True Believers</v-card-title>
+              </v-img>
+                <v-card-title style="background: orangered">True Believers</v-card-title>
                 </v-col>
-          <v-col cols="12" md="4" class="fill-height text-center info-card py-12 border-ash rounded-image"
+          <v-col cols="12" md="4" class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column ga-10 pb-3 px-14"
+          style="
+            width:100%;
+            background: solid rgb(203, 200, 199)"
             >
-            <v-img src="/logos/image-chmbt.png" color="grey-lighten-4" @click="routeToExternal('https://www.chmbibletheatre.org/')" :height="118"
+            <v-img src="/logos/image-chmbt.png" @click="routeToExternal('https://www.chmbibletheatre.org/')" :height="150"
               > 
               </v-img
-          ><v-card-text>CMH Bible Teatre Production, Inc</v-card-text>
+          ><v-card-title style="background:solid rgb(203, 200, 199)s">CMH Bible Theatre Production, Inc</v-card-title>
           </v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-ash rounded-image"
+            class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column ga-10 pb-3 px-14"
+            style="background : solid rgb(203, 200, 199);
+                    width:100%;"
             ><v-img src="/logos/image-equiticity.jpg" @click="routeToExternal('https://www.equiticity.org/')" :height="150"
               ></v-img
-          ><v-card-title>Equiticity</v-card-title></v-col>
-          <v-col
-            cols="10"
-            md="4"
-            class="fill-height text-center info-card py-12 border-red rounded-image"
-            >
-            <v-img src="/logos/image-meoc.jpg" @click="routeToExternal('https://www.meoc618.org/')" :height="120"
-              ></v-img
-          ><v-card-text>Metro East Organizing coalition(MEOC)</v-card-text></v-col>
+          ><v-card-title style="background : solid rgb(203, 200, 199)">Equiticity</v-card-title></v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-ash rounded-image"
+            class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column ga-10 pb-3 px-14"
+            style="background : rgb(255, 0, 60);
+                    width:100%;"
+            >
+            <v-img src="/logos/image-meoc.jpg" @click="routeToExternal('https://www.meoc618.org/')" :height="150"
+              ></v-img
+          ><v-card-title style="background : solid rgb(203, 200, 199)">Metro East Organizing coalition(MEOC)</v-card-title></v-col>
+          <v-col
+            cols="12"
+            md="4"
+            class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column ga-10 pb-3 px-14"
+            style="background:solid rgb(203, 200, 199)
+                    width:100%;"
             >
             <v-img
               src="/logos/image-nation-youth-art-movement.jpg" @click="routeToExternal('https://www.nationalyouthartmovement.org/')"
-              :height="140"
+              :height="150"
               ></v-img
           >
-          <v-card-text>National Youth Art Movement</v-card-text></v-col>
+          <v-card-title style="background:solid rgb(203, 200, 199)">National Youth Art Movement</v-card-title></v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-orange rounded-image"
+            class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column ga-10 pb-3 px-14"
+            style="background:orangered;
+            width:100%"
             >
             <v-img src="/logos/image-public-narrative.png" @click="routeToExternal('https://publicnarrative.org/')" :height="150"
               ></v-img
-          ><v-card-title>Public Narrative</v-card-title></v-col>
+          ><v-card-title style="background:orangered">Public Narrative</v-card-title></v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-ash rounded-image"
+            class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column ga-10 pb-3 px-14"
+            style="background:orangered;
+                    width:100%;"
             >
-            <v-img src="/logos/image-ret-in-k.png" @click="routeToExternal('https://www.retinc.org/')" :height="125"
+            <v-img src="/logos/image-ret-in-k.png" @click="routeToExternal('https://www.retinc.org/')" :height="150"
               ></v-img
-          ><v-card-text>Reassemble Education & Training Inc(RETINC)</v-card-text>
+          ><v-card-title style="background:orangered">Reassemble Education & Training Inc(RETINC)</v-card-title>
           </v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-orange rounded-image"
+            class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column ga-10 pb-3 px-14"
+            style="background:orangered;
+                    width:100%"
             >
-            <v-img src="/logos/image-urban-male-network.png" @click="routeToExternal('https://www.urbanmalenetwork.org/')" :height="155"
+            <v-img src="/logos/image-urban-male-network.png" @click="routeToExternal('https://www.urbanmalenetwork.org/')" :height="150"
               ></v-img
-          ><v-card-title>Urban Male Network</v-card-title>
+          ><v-card-title style="background:orangered">Urban Male Network</v-card-title>
           </v-col>
           <v-col
             cols="12"
             md="4"
-            class="fill-height text-center info-card py-12 border-red rounded-image"
+            class="mx-auto rounded-xl text-center elevation-10 d-flex flex-column ga-10 pb-3 px-14"
+            style="background:rgb(255, 0, 60)"
             >
             <v-img src="/logos/image-vision-of-restoration.png" @click="routeToExternal('http://www.vorhelp.org/')" :height="150"
               ></v-img
-          ><v-card-text>Vision of Restoration, INC</v-card-text>
+          ><v-card-title style="background:rgb(255, 0, 60)">Vision of Restoration, INC</v-card-title>
           </v-col> </v-row
       ></v-container>
     </div>
@@ -151,29 +170,4 @@ const routeToExternal = (URL) => {
   font-size: 24px;
   line-height: 38px;
 }
-.border-ash {
-  border: 3rem solid rgb(203, 200, 199);
-  padding: 8 px;
-
-}
-.border-red {
-  border: 3rem solid rgb(255, 51, 120);
-  padding: 8 px;
-  text-align: bottom;
-}
-.border-orange {
-  border: 3rem solid orangered;
-  padding: 8 px;
-  text-align: bottom;
-}
-
-.remove-background {
-  background-color: transparent;
-}
-
-.rounded-image {
-  border-radius: 20px;
-}
-
-
 </style>

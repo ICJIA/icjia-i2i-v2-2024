@@ -101,7 +101,7 @@ media:
     - id: "65"
       attributes:
         caption: null
-        updatedAt: 2023-12-02T15:29:53.352Z
+        updatedAt: 2023-12-08T17:16:20.611Z
         url: /uploads/20230520_equticity_bike_ride_1871_5eb7f063dc.jpg
         width: 2500
         height: 1786

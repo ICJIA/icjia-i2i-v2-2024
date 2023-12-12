@@ -1,20 +1,36 @@
 ---
 title: Test Announcement 3
-slug: test-post-3
+slug: test-announcement-3
 dateOverride: 2023-06-14
 category: news
 hideFromSearch: false
 hideFromSitemap: false
-showTableOfContents: false
+showTableOfContents: true
 summary: Lorem markdownum atque, moliturque corporis puellae vastarumque recens silvas.
 createdAt: 2023-12-08T13:06:49.850Z
-updatedAt: 2023-12-08T15:18:03.081Z
+updatedAt: 2023-12-10T14:41:58.398Z
 publishedAt: 2023-12-08T13:06:51.096Z
 searchMeta: "news announcements "
 splash:
   data: null
 attachments:
-  data: []
+  data:
+    - attributes:
+        createdAt: 2023-12-08T17:56:24.280Z
+        updatedAt: 2023-12-08T17:56:24.280Z
+        name: cohort spotlight text.docx
+        alternativeText: null
+        url: /uploads/cohort_spotlight_text_fab3394a1d.docx
+        ext: .docx
+        size: 25.26
+    - attributes:
+        createdAt: 2022-12-11T20:41:13.227Z
+        updatedAt: 2022-12-11T20:41:13.227Z
+        name: ARISFY_23_Expansion_Grants_NOFO_Instructions_547a9d0288.pdf
+        alternativeText: null
+        url: /uploads/ARISFY_23_Expansion_Grants_NOFO_Instructions_547a9d0288_d74efb9364.pdf
+        ext: .pdf
+        size: 623.67
 postDate: 2023-06-14T00:00:00-05:00
 markdown: >-
   Iunctarum imago vola signaverat
@@ -92,7 +108,7 @@ rawText: "iunctarum imago vola signaverat lorem markdownum atque moliturque
   "
 draft: false
 navigation: true
-path: /test-post-3
+path: /test-announcement-3
 ---
 
 Iunctarum imago vola signaverat

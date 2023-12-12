@@ -1,6 +1,6 @@
 ---
 title: "True Believers Community Connections (TBCC) "
-slug: true-believers-community-connections-tbcc
+slug: true-believers-community-connections
 tagline: "Empowering Tomorrow's Leaders "
 cohortURL: https://www.truebelieverscc.org/
 hideFromSearch: false
@@ -13,7 +13,7 @@ summary: "True Believers Community Connections (TBCC) is an organization deeply
   leaders, focusing on Mentoring, Youth Development, Leadership Development, and
   Workforce Development.  "
 createdAt: 2023-12-04T18:02:02.805Z
-updatedAt: 2023-12-06T15:15:29.487Z
+updatedAt: 2023-12-11T14:18:42.405Z
 publishedAt: 2023-12-04T18:02:04.862Z
 searchMeta: "cohort spotlight "
 logo:
@@ -454,8 +454,8 @@ rawText: "true believers community connections tbcc is an organization deeply
   truth on gala november 3 2023 "
 draft: false
 navigation: true
-path: /spotlights/true-believers-community-connections-tbcc
-url: https://i2i.icjia.dev/spotlights/true-believers-community-connections-tbcc
+path: /spotlights/true-believers-community-connections
+url: https://i2i.icjia.dev/spotlights/true-believers-community-connections
 ---
 
 True Believers Community Connections (TBCC) is an organization deeply committed to empowering individuals through education and training, serving as a catalyst for leadership development. With a strong vision, TBCC aims to become a cornerstone resource and a primary service provider for emerging leaders, focusing on Mentoring, Youth Development, Leadership Development, and Workforce Development.  
