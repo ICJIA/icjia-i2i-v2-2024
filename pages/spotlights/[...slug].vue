@@ -41,9 +41,15 @@
                     </div>
                     <div class="pt-8 pb-12" v-if="data && data.logo">
                       <v-avatar
+                        class="elevation-10 info-card"
                         size="130px"
                         style="margin-top: -25px; background: #333 !important"
+                        @click="routeToExternal(data.cohortURL)"
                       >
+                        <v-tooltip activator="parent" location="bottom"
+                          >Click to visit the
+                          {{ data.title }} website</v-tooltip
+                        >
                         <v-img
                           alt="Avatar"
                           :src="`https://i2i.icjia-api.cloud${data.logo.data.attributes.url}`"
@@ -161,6 +167,10 @@ let isMounted = ref(false);
 let model = ref(0);
 const clickSlide = (n) => {
   model.value = n;
+};
+
+const routeToExternal = (URL) => {
+  window.open(URL, "_blank");
 };
 
 const toSlug = (str) => {
