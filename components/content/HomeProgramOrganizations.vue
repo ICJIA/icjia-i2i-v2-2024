@@ -27,17 +27,16 @@
         <v-row>
           <v-col cols="12" md="4">
             <v-img
+            class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-orange"
               src="/logos/image-bcc.png" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 bg-orangered"
               height="300"
              
-              @click="routeToExternal('https://www.truebelieverscc.org/')"></v-img>
-                          
+              @click="routeToExternal('https://www.truebelieverscc.org/')"></v-img>         
           </v-col>
           <v-col cols="12" md="4">
             <v-img
               src="/logos/image-chmbt.png" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-ash"
               height="300"
               
               @click="routeToExternal('https://www.chmbibletheatre.org/')"></v-img>
@@ -45,7 +44,7 @@
           <v-col cols="12" md="4">
             <v-img
               src="/logos/image-equiticity.jpg" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-ash"
               height="300"
               
               @click="routeToExternal('https://www.equiticity.org/')"></v-img>
@@ -54,7 +53,7 @@
           <v-col cols="12" md="4">
             <v-img
               src="/logos/image-meoc2.jpg" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-red"
               height="300"
               cover
               @click="routeToExternal('https://www.meoc618.org/')"></v-img>
@@ -62,7 +61,7 @@
           <v-col cols="12" md="4">
             <v-img
               src="/logos/image-nation-youth-art-movement.jpg" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-ash"
               height="300"
               cover
               @click="routeToExternal('https://www.nationalyouthmovement.org/')"></v-img>
@@ -70,7 +69,7 @@
           <v-col cols="12" md="4">
             <v-img
               src="/logos/image-public-narrative.png" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-orange"
               height="300"
               cover
               @click="routeToExternal('https://www.publicnarrative.org/')"></v-img>
@@ -78,7 +77,7 @@
           <v-col cols="12" md="4" class="d-flex">
             <v-img
               src="/logos/image-ret-in-k.png" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-ash"
               height="300"
               
               @click="routeToExternal('https://www.retinc.org/')"></v-img>
@@ -86,13 +85,13 @@
           <v-col cols="12" md="4" class="d-flex">
             <v-img
               src="/logos/image-urban-male-network.png" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-orange"
               @click="routeToExternal('https://www.urbanmalenetwork.org/')"></v-img>
           </v-col>
           <v-col cols="12" md="4" class="d-flex">
             <v-img
               src="/logos/image-vision-of-restoration.png" 
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
+              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-red"
               @click="routeToExternal('https://www.vorhelp.org/')"></v-img>
           </v-col>
           
@@ -145,7 +144,7 @@ const routeToExternal = (URL) => {
 }
 .border-ash {
   border: 3rem solid rgb(203, 200, 199);
-  padding: 8 px;
+  padding: 5 px;
 }
 .border-red {
   border: 3rem solid rgb(255, 51, 81);
@@ -154,15 +153,8 @@ const routeToExternal = (URL) => {
 }
 .border-orange {
   border: 3rem solid orangered;
-  padding: 8 px;
-  text-align: bottom;
+  border-radius: 5px;
+  padding:5px
 }
 
-.orange-background{
-  background-color: orangered;
-}
-
-.rounded-image {
-  border-radius: 20px;
-}
 </style>
