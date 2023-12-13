@@ -33,7 +33,7 @@
         src="/i2iSmallFB.png"
         width="55"
         height="55"
-        @click="$router.push('/')"
+        @click="scrollToTop()"
       />
       <div class="hover hidden-sm-and-down">
         <span
@@ -43,7 +43,7 @@
             letter-spacing: 0.004em;
           "
           class="agency app-title"
-          @click="$router.push('/')"
+          @click="scrollToTop()"
           >INSTITUTE 2 INNOVATE</span
         >
       </div>
@@ -262,6 +262,15 @@ const goToTranslate = () => {
 const openTranslationModal = () => {
   const toggleState = useTranslateToggle();
   toggleState.value = true;
+};
+
+const scrollToTop = () => {
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "smooth",
+  });
+  // router.push({ path: "/" });
 };
 
 const scrollTo = async (id) => {

@@ -33,7 +33,7 @@
         src="/i2iSmallFB.png"
         width="55"
         height="55"
-        @click="$router.push('/')"
+        @click="routeToHome()"
       />
       <div class="hover hidden-sm-and-down">
         <span
@@ -43,7 +43,7 @@
             letter-spacing: 0.004em;
           "
           class="agency app-title"
-          @click="$router.push('/')"
+          @click="routeToHome()"
           >INSTITUTE 2 INNOVATE<span class="hidden-md-and-down">
             | <span style="color: #ff6f28; font-size: 30px">i2i</span></span
           ></span
@@ -118,7 +118,7 @@
             </v-btn>
           </span>
         </span>
-        <v-btn
+        <!-- <v-btn
           variant="text"
           size="default"
           class="hidden-md-and-down navItem"
@@ -129,7 +129,7 @@
           <v-tooltip activator="parent" location="bottom">
             Debug: View i2i Wireframe
           </v-tooltip>
-        </v-btn>
+        </v-btn> -->
         <!-- <v-btn
           variant="text"
           size="default"
@@ -220,6 +220,17 @@ const isExternalUrl = (url) => {
   return true;
 };
 
+const routeToHome = () => {
+  console.log("Click logo");
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "smooth",
+  });
+
+  router.push({ path: "/" });
+};
+
 onMounted(() => {
   isMounted.value = true;
 });
@@ -238,13 +249,6 @@ const openTranslationModal = () => {
   const toggleState = useTranslateToggle();
   toggleState.value = true;
 };
-
-const items = ref([
-  { title: "Click Me" },
-  { title: "Click Me" },
-  { title: "Click Me" },
-  { title: "Click Me 2" },
-]);
 </script>
 
 <style lang="scss" scoped>
