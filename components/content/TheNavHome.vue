@@ -101,6 +101,22 @@
           </span>
           <span v-else class="d-flex">
             <v-btn
+              v-if="menu?.scrollToID"
+              @click="scrollTo(menu?.scrollToID)"
+              :href="menu?.external ? menu.link : null"
+              :target="menu?.external ? '_blank' : null"
+              :aria-label="menu.main"
+              variant="text"
+              size="default"
+              class="hidden-sm-and-down navItem"
+              style="font-weight: 900 !important; font-size: 16px"
+              >{{ menu.main }}&nbsp;
+              <v-icon v-if="menu.icon" right small color="black">{{
+                menu.icon
+              }}</v-icon>
+            </v-btn>
+            <v-btn
+              v-else
               :to="menu?.external ? null : menu?.link"
               :href="menu?.external ? menu.link : null"
               :target="menu?.external ? '_blank' : null"

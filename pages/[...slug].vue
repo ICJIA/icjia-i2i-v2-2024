@@ -80,7 +80,7 @@ useHead({
 <template>
   <div class="pb-12">
     <div>
-      <v-container fluid
+      <v-container fluid style=""
         ><v-row
           ><v-col cols="12" :md="cols">
             <div v-if="data" class="mt-6 px-5">

@@ -44,7 +44,9 @@
           "
           class="agency app-title"
           @click="$router.push('/')"
-          >INSTITUTE 2 INNOVATE</span
+          >INSTITUTE 2 INNOVATE<span class="hidden-md-and-down">
+            | <span style="color: #ff6f28; font-size: 30px">i2i</span></span
+          ></span
         >
       </div>
 
@@ -116,18 +118,7 @@
             </v-btn>
           </span>
         </span>
-        <!-- <v-btn
-          variant="text"
-          size="default"
-          class="hidden-md-and-down navItem"
-          style="font-weight: 900 !important; font-size: 16px"
-          to="/program-overview"
-          >Overview
-          <v-tooltip activator="parent" location="bottom">
-            i2i Overview and History
-          </v-tooltip>
-        </v-btn> -->
-        <!-- <v-btn
+        <v-btn
           variant="text"
           size="default"
           class="hidden-md-and-down navItem"
@@ -138,7 +129,7 @@
           <v-tooltip activator="parent" location="bottom">
             Debug: View i2i Wireframe
           </v-tooltip>
-        </v-btn> -->
+        </v-btn>
         <!-- <v-btn
           variant="text"
           size="default"
@@ -248,24 +239,12 @@ const openTranslationModal = () => {
   toggleState.value = true;
 };
 
-const scrollTo = async (id) => {
-  if (!isMounted.value) {
-    console.log("Not ready to scroll yet");
-    return;
-  }
-  await nextTick();
-
-  // console.log("scrolling to", id);
-  const el = document.querySelector(`#${id}`);
-  console.log("nav el scrollTo: ", el);
-  window.scrollTo({
-    behavior: "smooth",
-    top:
-      el.getBoundingClientRect().top -
-      document.body.getBoundingClientRect().top -
-      65,
-  });
-};
+const items = ref([
+  { title: "Click Me" },
+  { title: "Click Me" },
+  { title: "Click Me" },
+  { title: "Click Me 2" },
+]);
 </script>
 
 <style lang="scss" scoped>
