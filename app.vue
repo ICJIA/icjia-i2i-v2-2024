@@ -1,7 +1,8 @@
 <template>
   <div>
     <v-app id="app-top">
-      <TheNav></TheNav>
+      <TheNav v-if="!isHome"></TheNav>
+      <TheNavHome v-if="isHome"></TheNavHome>
 
       <TheSidebar></TheSidebar>
       <!-- <TheTranslationModal v-if="isTranslationEnabled"></TheTranslationModal> -->

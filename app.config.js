@@ -17,5 +17,25 @@ export default defineAppConfig({
       link: "/",
       nudgeLeft: "78px",
     },
+    {
+      main: "Overview",
+      link: "/program-overview",
+      nudgeLeft: "78px",
+    },
+    {
+      main: "Approach",
+      link: "/program-approach",
+      nudgeLeft: "78px",
+    },
+    {
+      main: "Organizations",
+      link: "/program-organizations",
+      nudgeLeft: "78px",
+    },
+    {
+      main: "Resources",
+      link: "/resources",
+      nudgeLeft: "78px",
+    },
   ],
 });
