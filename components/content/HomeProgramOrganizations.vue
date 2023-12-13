@@ -86,12 +86,14 @@
             <v-img
               src="/logos/image-urban-male-network.png" 
               class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-orange"
+              height="300"
               @click="routeToExternal('https://www.urbanmalenetwork.org/')"></v-img>
           </v-col>
           <v-col cols="12" md="4" class="d-flex">
             <v-img
               src="/logos/image-vision-of-restoration.png" 
               class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3 border-red"
+              height="300"
               @click="routeToExternal('https://www.vorhelp.org/')"></v-img>
           </v-col>
           
