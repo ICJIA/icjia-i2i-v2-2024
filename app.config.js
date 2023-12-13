@@ -8,6 +8,44 @@ export default defineAppConfig({
     {
       main: "Home",
       link: "/",
+      nudgeLeft: "78px",
+      scrollToID: "app-top",
+    },
+    {
+      main: "Program Overview",
+      link: "/program-overview",
+      nudgeLeft: "78px",
+      scrollToID: "program-overview",
+    },
+    {
+      main: "Program Approach",
+      link: "/program-approach",
+      nudgeLeft: "78px",
+      scrollToID: "program-approach",
+    },
+    {
+      main: "Organizations",
+      link: "/program-organizations",
+      nudgeLeft: "78px",
+      scrollToID: "program-organizations",
+    },
+    {
+      main: "Resources",
+      link: "/resources",
+      nudgeLeft: "78px",
+      scrollToID: "resources",
+    },
+    {
+      main: "Meet the Team",
+      link: "/biographies",
+      nudgeLeft: "78px",
+      scrollToID: "meat-the-team",
+    },
+    {
+      main: "Cohort Spotlights",
+      link: "/spotlights",
+      nudgeLeft: "78px",
+      scrollToID: "spotlights",
     },
   ],
 

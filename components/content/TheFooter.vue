@@ -1,12 +1,12 @@
 <template>
   <div>
-    <!-- <the-context-footer></the-context-footer> -->
+    <the-context-footer></the-context-footer>
     <v-footer dark class="" style="margin: 0; padding: 0; z-index: 999999">
       <v-card
         flat
         tile
         width="100%"
-        class="text-center markdown-body pb-4"
+        class="text-center markdown-body pb-4 rounded-0"
         style="background: #0e4474"
       >
         <v-container class="mt-0" fill-height>

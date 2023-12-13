@@ -5,7 +5,7 @@
       class="text-center pt-3 pb-3 footer-bg"
       style="justify-content: space-around"
     >
-      <span v-for="(item, index) in navMenu" :key="index">
+      <span v-for="(item, index) in navMenu" :key="`context-bar-${index}`">
         <NuxtLink
           :to="item.link"
           class="context-link px-2"
