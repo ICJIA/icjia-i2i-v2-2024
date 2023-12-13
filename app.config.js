@@ -38,14 +38,14 @@ export default defineAppConfig({
     {
       main: "Meet the Team",
       link: "/biographies",
-      nudgeLeft: "78px",
-      scrollToID: "meat-the-team",
+    },
+    {
+      main: "Special Announcements",
+      link: "/announcements",
     },
     {
       main: "Cohort Spotlights",
       link: "/spotlights",
-      nudgeLeft: "78px",
-      scrollToID: "spotlights",
     },
   ],
 

@@ -8,6 +8,16 @@
       "
       class="pb-12"
     >
+      <div v-if="data?.splash?.data?.attributes?.formats.large.url">
+        <v-img
+          :src="`https://i2i.icjia-api.cloud${data?.splash?.data?.attributes?.formats.large.url}`"
+          :max-height="1100"
+          cover
+        ></v-img>
+        <div class="text-center mt-3" style="font-weight: 700">
+          {{ data?.splash?.data?.attributes?.caption }}
+        </div>
+      </div>
       <v-container fluid v-if="data">
         <v-row
           ><v-col cols="12" :md="cols">
@@ -162,4 +172,11 @@ onMounted(() => {
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.splash-caption {
+  font-size: 12px;
+  margin-top: -15px;
+  margin-bottom: 25px;
+  color: #777;
+}
+</style>
