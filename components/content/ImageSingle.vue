@@ -9,6 +9,7 @@
       >
         <img
           cover
+          aspect-ratio="16/9"
           :src="props.url"
           :alt="props.alt"
           :max-height="props.maxHeight ? props.maxHeight : 'auto'"
@@ -39,12 +40,13 @@
           align-items: center;
         "
       >
-        <img
+        <v-img
           :src="props.url"
           :alt="props.alt"
           :width="props.width ? props.width : null"
           :height="props.height ? props.height : null"
           contain
+          aspect-ratio="16/9"
           class="d-flex align-center justify-center"
         />
 
@@ -70,12 +72,13 @@
           align-items: center;
         "
       >
-        <img
+        <v-img
           :src="props.url"
           :alt="props.alt"
           :width="props.width ? props.width : null"
           :height="props.height ? props.height : null"
           contain
+          aspect-ratio="16/9"
           class="d-flex align-center justify-center"
         />
         <div
@@ -94,7 +97,7 @@
 const props = defineProps({
   url: {
     type: String,
-    default: "/icjia-logo.png",
+    default: "https://i2i.icjia.dev/icjia-logo.png",
   },
   alt: {
     type: String,
