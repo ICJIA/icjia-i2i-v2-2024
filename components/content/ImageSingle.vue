@@ -5,27 +5,23 @@
     <div>
       <div
         v-if="!props.float && isMounted"
-        class="text-center flex-row align-center justify-center my-10"
+        class="d-flex text-center flex-row align-center justify-center mt-10"
       >
         <img
-          cover
-          aspect-ratio="16/9"
           :src="props.url"
           :alt="props.alt"
-          :max-height="props.maxHeight ? props.maxHeight : 'auto'"
-          :width="props.width ? props.width : 'auto'"
-          style="object-fit: cover; object-position: bottom"
+          :width="props.width"
+          :max-width="props.maxWidth"
+          :height="props.height"
+          class="d-flex align-center justify-center"
         />
-
-        <div
-          class="d-flex flex-row align-center justify-center mt-1 mb-1"
-          :style="`font-size: 12px; font-weight: 900; max-width: ${
-            props.width - 25
-          }px`"
-          v-if="props.caption"
-        >
-          {{ props.caption }}
-        </div>
+      </div>
+      <div
+        class="d-flex flex-row align-center justify-center mt-2 mb-12"
+        :style="`font-size: 12px; font-weight: 900; min-width: ${props.width}px`"
+        v-if="!props.float && isMounted && props.caption"
+      >
+        {{ props.caption }}
       </div>
       <div
         v-if="props.float === 'left' && isMounted"
@@ -126,12 +122,12 @@ const props = defineProps({
     default: null,
   },
   width: {
-    type: Number,
-    default: 200,
+    type: [Number, String],
+    default: null,
   },
   "max-width": {
-    type: Number,
-    default: null,
+    type: [Number, String],
+    default: 1024,
   },
   "max-height": {
     type: Number,
