@@ -4,10 +4,11 @@
       ><v-row
         ><v-col>
           <div>
-            <!-- <ImageSingle
+            <ImageSingle
               url="https://i2i.icjia.dev/dvfr-splash-01-min.jpg"
               alt="i2i Splash Image"
-            ></ImageSingle> -->
+              caption="This is a test caption"
+            ></ImageSingle>
           </div>
           <p>
             <ImageSingle
@@ -15,7 +16,7 @@
               alt="i2i Splash Image"
               float="left"
               caption="This is a test caption"
-              :width="300"
+              :width="200"
             ></ImageSingle>
 
             Lorem markdownum paulatimque, omnes cervix lacertosi manusque

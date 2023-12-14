@@ -3,7 +3,7 @@
     <!-- <pre>{{ props }}</pre> -->
 
     <div>
-      <div v-if="!props.float && isMounted">
+      <div v-if="!props.float && isMounted" class="my-10">
         <v-img
           :src="props.url"
           :alt="props.alt"
@@ -20,14 +20,22 @@
               ></v-progress-circular>
             </div> </template
         ></v-img>
+        <div
+          class="d-flex align-center justify-center text-center mt-1 mb-1"
+          style="font-size: 12px; font-weight: 900"
+          v-if="props.caption"
+        >
+          {{ props.caption }}
+        </div>
       </div>
       <div
         v-if="props.float === 'left' && isMounted"
         :class="props.alignment"
+        class="text-center d-flex align-center justify-center"
         style="
           float: left;
-          padding-right: 20px;
-          padding-bottom: 0px;
+          padding-right: 10px;
+          padding-bottom: -0px;
           padding-top: 15px;
           display: flex;
           flex-direction: column;
@@ -64,7 +72,7 @@
         :class="props.alignment"
         style="
           float: right;
-          padding-left: 20px;
+          padding-left: 10px;
           padding-bottom: 0px;
           padding-top: 15px;
           display: flex;
