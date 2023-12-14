@@ -1,27 +1,23 @@
 <template>
-  <ClientOnly fallback-tag="span" fallback="Loading content ...">
+  <ClientOnly>
     <!-- <pre>{{ props }}</pre> -->
 
     <div>
-      <div v-if="!props.float && isMounted" class="my-10">
-        <v-img
+      <div
+        v-if="!props.float && isMounted"
+        class="text-center flex-row align-center justify-center my-10"
+      >
+        <img
+          cover
           :src="props.url"
           :alt="props.alt"
-          :max-height="props.maxHeight ? props.maxHeight : 800"
-          :max-width="props.maxWidth ? props.maxWidth : null"
-          :width="props.width ? props.width : null"
-          :height="props.height ? props.height : null"
-          contain
-          ><template v-slot:placeholder>
-            <div class="d-flex align-center justify-center fill-height">
-              <v-progress-circular
-                color="grey-lighten-4"
-                indeterminate
-              ></v-progress-circular>
-            </div> </template
-        ></v-img>
+          :max-height="props.maxHeight ? props.maxHeight : 'auto'"
+          :width="props.width ? props.width : 'auto'"
+          style="object-fit: cover; object-position: bottom"
+        />
+
         <div
-          class="d-flex align-center justify-center text-center mt-1 mb-1"
+          class="d-flex flex-row align-center justify-center mt-1 mb-1"
           style="font-size: 12px; font-weight: 900"
           v-if="props.caption"
         >
@@ -43,22 +39,15 @@
           align-items: center;
         "
       >
-        <v-img
+        <img
           :src="props.url"
           :alt="props.alt"
           :width="props.width ? props.width : null"
           :height="props.height ? props.height : null"
           contain
           class="d-flex align-center justify-center"
-        >
-          <template v-slot:placeholder>
-            <div class="d-flex align-center justify-center fill-height">
-              <v-progress-circular
-                color="grey-lighten-4"
-                indeterminate
-              ></v-progress-circular>
-            </div> </template
-        ></v-img>
+        />
+
         <div
           class="d-flex align-center justify-center text-center mt-1 mb-1"
           style="font-size: 12px; font-weight: 900"
@@ -81,21 +70,14 @@
           align-items: center;
         "
       >
-        <v-img
+        <img
           :src="props.url"
           :alt="props.alt"
           :width="props.width ? props.width : null"
           :height="props.height ? props.height : null"
           contain
           class="d-flex align-center justify-center"
-          ><template v-slot:placeholder>
-            <div class="d-flex align-center justify-center fill-height">
-              <v-progress-circular
-                color="grey-lighten-4"
-                indeterminate
-              ></v-progress-circular>
-            </div> </template
-        ></v-img>
+        />
         <div
           class="d-flex align-center justify-center text-center mt-1 mb-1"
           style="font-size: 12px; font-weight: 900"

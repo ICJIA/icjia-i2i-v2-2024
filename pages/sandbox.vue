@@ -3,11 +3,12 @@
     <v-container fluid
       ><v-row
         ><v-col>
-          <div>
+          <div class="text-center d-flex align-center justify-center">
             <ImageSingle
               url="https://i2i.icjia.dev/dvfr-splash-01-min.jpg"
               alt="i2i Splash Image"
               caption="This is a test caption"
+              :width="1000"
             ></ImageSingle>
           </div>
           <p>
