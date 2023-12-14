@@ -50,12 +50,12 @@ export default defineAppConfig({
   ],
 
   navMenu: [
-    {
-      main: "Home",
-      link: "/",
-      nudgeLeft: "78px",
-      scrollToID: "app-top",
-    },
+    // {
+    //   main: "Home",
+    //   link: "/",
+    //   nudgeLeft: "78px",
+    //   scrollToID: "app-top",
+    // },
     {
       main: "Overview",
       link: "/program-overview",
