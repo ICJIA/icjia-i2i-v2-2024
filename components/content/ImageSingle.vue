@@ -19,7 +19,9 @@
 
         <div
           class="d-flex flex-row align-center justify-center mt-1 mb-1"
-          style="font-size: 12px; font-weight: 900"
+          :style="`font-size: 12px; font-weight: 900; max-width: ${
+            props.width - 25
+          }px`"
           v-if="props.caption"
         >
           {{ props.caption }}
@@ -40,7 +42,7 @@
           align-items: center;
         "
       >
-        <v-img
+        <img
           :src="props.url"
           :alt="props.alt"
           :width="props.width ? props.width : null"
@@ -52,7 +54,9 @@
 
         <div
           class="d-flex align-center justify-center text-center mt-1 mb-1"
-          style="font-size: 12px; font-weight: 900"
+          :style="`font-size: 12px; font-weight: 900; max-width: ${
+            props.width - 20
+          }px`"
           v-if="props.caption"
         >
           {{ props.caption }}
@@ -72,10 +76,10 @@
           align-items: center;
         "
       >
-        <v-img
+        <img
           :src="props.url"
           :alt="props.alt"
-          :width="props.width ? props.width : null"
+          :width="props.width ? props.width : 150"
           :height="props.height ? props.height : null"
           contain
           aspect-ratio="16/9"
@@ -83,7 +87,9 @@
         />
         <div
           class="d-flex align-center justify-center text-center mt-1 mb-1"
-          style="font-size: 12px; font-weight: 900"
+          :style="`font-size: 12px; font-weight: 900; max-width: ${
+            props.width - 20
+          }px`"
           v-if="props.caption"
         >
           {{ props.caption }}
@@ -121,7 +127,7 @@ const props = defineProps({
   },
   width: {
     type: Number,
-    default: null,
+    default: 200,
   },
   "max-width": {
     type: Number,

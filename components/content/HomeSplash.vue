@@ -1,6 +1,6 @@
 <template>
   <v-img
-    src="/splash.svg"
+    src="/splash-large.svg"
     lazy-src="/thumbnail_splash_min_super.png"
     cover
     alt="Splash image"

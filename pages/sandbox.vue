@@ -7,7 +7,9 @@
             <ImageSingle
               url="https://i2i.icjia.dev/dvfr-splash-01-min.jpg"
               alt="i2i Splash Image"
-              caption="This is a test caption"
+              caption="Lorem markdownum paulatimque, omnes cervix lacertosi manusque
+            tegumenque acumine deterritus ad verba eratque ne in qui credunt
+            ultor et!"
               :width="1000"
             ></ImageSingle>
           </div>
@@ -16,7 +18,9 @@
               url="https://i2i.icjia.dev/dvfr-splash-02-min.jpg"
               alt="i2i Splash Image"
               float="left"
-              caption="This is a test caption"
+              caption="Lorem markdownum paulatimque, omnes cervix lacertosi manusque
+            tegumenque acumine deterritus ad verba eratque ne in qui credunt
+            ultor et!"
               :width="200"
             ></ImageSingle>
 
@@ -40,7 +44,9 @@
               url="https://i2i.icjia.dev/dvfr-splash-02-min.jpg"
               alt="i2i Splash Image"
               float="right"
-              caption="This is a test caption This is a test caption"
+              caption="Lorem markdownum paulatimque, omnes cervix lacertosi manusque
+            tegumenque acumine deterritus ad verba eratque ne in qui credunt
+            ultor et!"
               :width="200"
             ></ImageSingle>
 
