@@ -157,24 +157,23 @@ useHead({
     {
       hid: "og-image",
       property: "og:image",
-      content:
-        "https://i2i.icjia-api.cloud/uploads/i2i_small_transparent_a1ee5b48a7.png",
+      content: "https://i2i.illinois.gov/i2iSmallFB.png",
     },
     {
       hid: "og-image-width",
       property: "og:image:width",
-      content: "391",
+      content: "1200",
     },
-    {
-      hid: "og-image-height",
-      property: "og:image:height",
-      content: "400",
-    },
-    {
-      hid: "description",
-      name: "description",
-      content: desc,
-    },
+    // {
+    //   hid: "og-image-height",
+    //   property: "og:image:height",
+    //   content: "600",
+    // },
+    // {
+    //   hid: "description",
+    //   name: "description",
+    //   content: desc,
+    // },
     {
       hid: "og-desc",
       property: "og:description",
