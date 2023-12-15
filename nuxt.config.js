@@ -25,12 +25,7 @@ export default defineNuxtConfig({
           property: "og:title",
           content: "Institute to Innovate",
         },
-        {
-          hid: "og-desc",
-          property: "og:description",
-          content:
-            "Institute to Innovate (i2i): Investing in Public Safety by Investing in You.",
-        },
+
         {
           hid: "og-image",
           property: "og:image",

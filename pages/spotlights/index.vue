@@ -25,8 +25,26 @@ const { data: query } = await useAsyncData("spotlights", () =>
   queryContent("/spotlights/").sort({ title: 1 }).find()
 );
 
+const desc = ref("Cohort Spotlights");
+const title = ref("Cohort Spotlights");
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  title: title.value,
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
+  description: desc.value,
+  ogDescription: desc.value,
+});
 useHead({
-  title: "Cohort Spotlights",
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
+    },
+  ],
 });
 </script>
 

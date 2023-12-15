@@ -145,31 +145,22 @@ onMounted(() => {
 
 const desc = ref(data.value.summary);
 const title = ref(data.value.title);
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  title: title.value,
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
 
+  ogDescription: desc.value,
+});
 useHead({
-  title: title,
   link: [
     {
       rel: "icon",
       type: "image/png",
       href: "/favicon.ico",
-    },
-  ],
-  meta: [
-    {
-      hid: "description",
-      name: "description",
-      content: desc,
-    },
-    {
-      hid: "og-desc",
-      property: "og:description",
-      content: desc,
-    },
-    {
-      hid: "og-title",
-      property: "og:title",
-      content: title,
     },
   ],
 });

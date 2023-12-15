@@ -105,8 +105,26 @@
 </template>
 
 <script setup>
+const desc = ref("Contact i2i");
+const title = ref("Contact i2i");
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  title: title.value,
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
+  description: desc.value,
+  ogDescription: desc.value,
+});
 useHead({
-  title: "Contact",
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
+    },
+  ],
 });
 </script>
 

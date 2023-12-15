@@ -223,34 +223,24 @@ onMounted(() => {
 });
 
 const desc = ref(data.value.summary);
+const title = ref(`Spotlight on ${data.value.title}`);
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
 
+  ogDescription: desc.value,
+  title: "Spotlight",
+});
 useHead({
-  meta: [
+  title: "Spotlight",
+  link: [
     {
-      hid: "og-image",
-      property: "og:image",
-      content:
-        "https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_logo_text_small_3c874143bd.png?updated_at=2022-12-06T17:57:54.755Z",
-    },
-    {
-      hid: "og-image-width",
-      property: "og:image:width",
-      content: "1200",
-    },
-    {
-      hid: "og-image-height",
-      property: "og:image:height",
-      content: "630",
-    },
-    {
-      hid: "description",
-      name: "description",
-      content: desc,
-    },
-    {
-      hid: "og-desc",
-      property: "og:description",
-      content: desc,
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
     },
   ],
 });

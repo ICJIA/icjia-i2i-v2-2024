@@ -56,10 +56,10 @@ watchEffect(() => {
     isHome.value = false;
   }
 });
-let fullPath = `https://i2i.icjia.dev${routePath.value}`;
+// let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
 useHead({
   meta: [
-    { name: "og:url", content: fullPath },
+    // { name: "og:url", content: fullPath.value },
     {
       hid: "og-image",
       property: "og:image",

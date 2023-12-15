@@ -82,6 +82,28 @@ const { data: query } = await useAsyncData(`content-${path}`, async () => {
   const item = await queryContent().where({ _path: path }).findOne();
   return item;
 });
+
+const desc = ref(query.value.summary);
+const title = ref(query.value.title);
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  title: title.value,
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
+
+  ogDescription: desc.value,
+});
+useHead({
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
+    },
+  ],
+});
 </script>
 
 <style lang="scss" scoped></style>
