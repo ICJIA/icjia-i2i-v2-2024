@@ -212,11 +212,6 @@ export default {
           ),
         };
 
-        // let dbResponse = await dbInsert(this.form);
-        // console.log("dbinsert: ", dbResponse);
-
-        // console.table(axiosDBSubmitData);
-
         let axiosHeaders = {
           mode: "cors",
           headers: {
@@ -231,17 +226,20 @@ export default {
           form: myForm,
         };
 
-        // try {
-        //   await api.post(
-        //     `https://infonet.icjia-api.cloud/api/forms`,
-        //     JSON.stringify({ data: axiosDBSubmitData }),
-        //     axiosHeaders
-        //   );
-        //   console.log("db insert success");
-        // } catch (e) {
-        //   console.log(e);
-        //   console.log("db insert failure");
-        // }
+        // First, insert form data into i2i database
+
+        try {
+          await api.post(
+            `https://i2i.icjia-api.cloud/api/forms`,
+            JSON.stringify({ data: axiosDBSubmitData }),
+            axiosHeaders
+          );
+          console.log("db insert success");
+        } catch (e) {
+          console.log(e);
+          console.log("db insert failure");
+        }
+
         // TODO: Wire up to mailer here
 
         let emailData = {
@@ -254,7 +252,7 @@ export default {
           url: "https://mail.icjia.cloud/internet/i2i",
         };
 
-        console.log("form email: ", axiosDBSubmitData);
+        // console.log("form email: ", axiosDBSubmitData);
 
         // try {
         //   console.log("Sending...");
@@ -266,9 +264,9 @@ export default {
         //   console.log("nodemailer failure");
         // }
 
-        // this.successfullySubmitted = true;
+        this.successfullySubmitted = true;
 
-        // console.log("submitForm ", this.valid);
+        console.log("submitForm ", this.valid);
       }
     },
     /**
