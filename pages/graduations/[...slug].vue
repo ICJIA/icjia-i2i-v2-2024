@@ -144,8 +144,10 @@ onMounted(() => {
 });
 
 const desc = ref(data.value.summary);
+const title = ref(data.value.title);
 
 useHead({
+  title: title,
   link: [
     {
       rel: "icon",
@@ -154,21 +156,6 @@ useHead({
     },
   ],
   meta: [
-    // {
-    //   hid: "og-image",
-    //   property: "og:image",
-    //   content: "https://i2i.icjia.dev/og-template.png",
-    // },
-    // {
-    //   hid: "og-image-width",
-    //   property: "og:image:width",
-    //   content: "1200",
-    // },
-    // {
-    //   hid: "og-image-height",
-    //   property: "og:image:height",
-    //   content: "630",
-    // },
     {
       hid: "description",
       name: "description",
@@ -178,6 +165,11 @@ useHead({
       hid: "og-desc",
       property: "og:description",
       content: desc,
+    },
+    {
+      hid: "og-title",
+      property: "og:title",
+      content: title,
     },
   ],
 });
