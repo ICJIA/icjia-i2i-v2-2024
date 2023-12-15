@@ -19,7 +19,6 @@ dist
 /public/sitemap.xml
 /public/routesAnnouncements.json
 /public/routesGraduations.json
-/src/searchIndex.json
 
 
 /content/*
