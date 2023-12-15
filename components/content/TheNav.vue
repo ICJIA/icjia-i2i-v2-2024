@@ -44,10 +44,12 @@
           "
           class="agency app-title"
           @click="routeToHome()"
-          >INSTITUTE 2 INNOVATE<span class="hidden-md-and-down">
-            | <span style="color: #ff6f28; font-size: 30px">i2i</span></span
-          ></span
-        >
+          >INSTITUTE 2 INNOVATE
+          <!-- <span class="hidden-md-and-down">
+            | <span style="color: #ff6f28; font-size: 30px">i2i
+            </span>
+            </span> -->
+        </span>
       </div>
 
       <v-spacer></v-spacer>
