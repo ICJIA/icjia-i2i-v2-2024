@@ -249,20 +249,20 @@ export default {
         let options = {
           method: "POST",
           data: JSON.stringify(emailData.form),
-          url: "https://mail.icjia.cloud/internet/i2i",
+          url: "https://mail.icjia.cloud/test",
         };
 
-        // console.log("form email: ", axiosDBSubmitData);
+        console.log("form email: ", axiosDBSubmitData);
 
-        // try {
-        //   console.log("Sending...");
-        //   let res = await axios(options);
-        //   //this.success(res);
-        //   console.log("Email sent: ", res);
-        // } catch (err) {
-        //   console.log(err.message);
-        //   console.log("nodemailer failure");
-        // }
+        try {
+          console.log("Sending...");
+          let res = await axios(options);
+          //this.success(res);
+          console.log("Email sent: ", res);
+        } catch (err) {
+          console.log(err.message);
+          console.log("nodemailer failure");
+        }
 
         this.successfullySubmitted = true;
 
