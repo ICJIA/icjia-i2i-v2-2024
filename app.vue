@@ -58,7 +58,24 @@ watchEffect(() => {
 });
 let fullPath = `https://i2i.icjia.dev${routePath.value}`;
 useHead({
-  meta: [{ name: "og:url", content: fullPath }],
+  meta: [
+    { name: "og:url", content: fullPath },
+    {
+      hid: "og-image",
+      property: "og:image",
+      content: "https://i2i.icjia.dev/og-template.png",
+    },
+    {
+      hid: "og-image-width",
+      property: "og:image:width",
+      content: "1200",
+    },
+    {
+      hid: "og-image-height",
+      property: "og:image:height",
+      content: "630",
+    },
+  ],
   htmlAttrs: {
     lang: "en",
   },
