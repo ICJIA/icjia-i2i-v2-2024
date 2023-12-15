@@ -1,135 +1,148 @@
 <template>
   <div>
-    <div class="pb-12">
-      <div>
-        <v-container fluid>
-          <v-row
-            ><v-col cols="12" :md="cols" class="">
-              <div v-if="data">
-                <div style="margin: 0; padding: 0" class="text-center">
-                  <div
-                    style="
-                      font-size: 24px;
-                      margin-top: -17px;
-                      margin-left: -20px;
-                      margin-right: -20px;
+    <div v-if="!isMounted" class="text-center">
+      <ThePageLoader></ThePageLoader>
+    </div>
+    <div v-else>
+      <ClientOnly>
+        <div class="pb-12">
+          <div>
+            <v-container fluid>
+              <v-row
+                ><v-col cols="12" :md="cols" class="">
+                  <div v-if="data">
+                    <div style="margin: 0; padding: 0" class="text-center">
+                      <div
+                        style="
+                          font-size: 24px;
+                          margin-top: -17px;
+                          margin-left: -20px;
+                          margin-right: -20px;
 
-                      font-weight: 900;
-                      color: #fff;
-                      background: #fe6f28;
-                    "
-                    class="pt-2"
-                  >
-                    <h1 :id="toSlug(data.title)">
-                      {{ data.title.toUpperCase() }}
-                    </h1>
-                    <div
-                      v-if="data && data.tagline && data.tagline.length > 0"
-                      style="
-                        font-size: 20px;
-                        margin-top: -30px;
-                        font-style: italic;
-                        font-weight: 900;
-                        color: #fff;
-                        background: #fe6f28;
-                        margin-left: -20px;
-                        margin-right: -20px;
-                      "
-                      class="mb-4"
-                    >
-                      {{ data.tagline }}
-                    </div>
-                    <div class="pt-8 pb-12" v-if="data && data.logo">
-                      <v-avatar
-                        class="elevation-10 info-card"
-                        size="130px"
-                        style="margin-top: -25px; background: #333 !important"
-                        @click="routeToExternal(data.cohortURL)"
+                          font-weight: 900;
+                          color: #fff;
+                          background: #fe6f28;
+                        "
+                        class="pt-2"
                       >
-                        <v-tooltip activator="parent" location="bottom"
-                          >Click to visit the
-                          {{ data.title }} website</v-tooltip
+                        <h1 :id="toSlug(data.title)">
+                          {{ data.title.toUpperCase() }}
+                        </h1>
+                        <div
+                          v-if="data && data.tagline && data.tagline.length > 0"
+                          style="
+                            font-size: 20px;
+                            margin-top: -30px;
+                            font-style: italic;
+                            font-weight: 900;
+                            color: #fff;
+                            background: #fe6f28;
+                            margin-left: -20px;
+                            margin-right: -20px;
+                          "
+                          class="mb-4"
                         >
-                        <v-img
-                          alt="Avatar"
-                          :src="`https://i2i.icjia-api.cloud${data.logo.data.attributes.url}`"
-                          style="background: #ddd !important"
-                        ></v-img>
-                      </v-avatar>
+                          {{ data.tagline }}
+                        </div>
+                        <div class="pt-8 pb-12" v-if="data && data.logo">
+                          <v-avatar
+                            class="elevation-10 info-card"
+                            size="130px"
+                            style="
+                              margin-top: -25px;
+                              background: #333 !important;
+                            "
+                            @click="routeToExternal(data.cohortURL)"
+                          >
+                            <v-tooltip activator="parent" location="bottom"
+                              >Click to visit the
+                              {{ data.title }} website</v-tooltip
+                            >
+                            <v-img
+                              alt="Avatar"
+                              :src="`https://i2i.icjia-api.cloud${data.logo.data.attributes.url}`"
+                              style="background: #ddd !important"
+                            ></v-img>
+                          </v-avatar>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="px-5 py-3">
+                      <ContentDoc
+                        :key="data?.title"
+                        :value="data"
+                        class="markdown-body mt-8 mb-5"
+                      >
+                        <template #empty>Document not found</template>
+                        <template #not-found>Document not found</template>
+                      </ContentDoc>
+                      <h2 id="website">Website</h2>
+                      <div>
+                        <a :href="data.cohortURL" target="_blank">{{
+                          data.cohortURL
+                        }}</a>
+                      </div>
+
+                      <div
+                        v-if="data.media.data && data.media.data.length > 0"
+                        class="mt-12"
+                      >
+                        <h2
+                          v-if="data.mediaTitle"
+                          :id="toSlug(data.mediaTitle)"
+                        >
+                          {{ data.mediaTitle }}
+                        </h2>
+                        <h2 v-else id="photo-gallery">Photo Gallery</h2>
+                        <div v-if="!isMounted"><ThePageLoader /></div>
+                        <div v-if="mdAndUp && isMounted" class="px-12 mt-10">
+                          <MediaSlider
+                            :data="data"
+                            :isMounted="isMounted"
+                            :title="data?.mediaTitle"
+                            :key="Math.random()"
+                          ></MediaSlider>
+                        </div>
+                        <div v-if="smAndDown && isMounted">
+                          <MediaSlider
+                            :data="data"
+                            :title="data?.mediaTitle"
+                            :isMounted="isMounted"
+                            :key="Math.random()"
+                          ></MediaSlider>
+                        </div>
+                      </div>
+
+                      <div
+                        class="text-right pt-10 pr-5"
+                        style="font-weight: 700; font-size: 12px"
+                      >
+                        Page last updated:
+                        {{ moment(data.updatedAt).fromNow() }}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div class="px-5 py-3">
-                  <ContentDoc
-                    :key="data?.title"
-                    :value="data"
-                    class="markdown-body mt-8 mb-5"
-                  >
-                    <template #empty>Document not found</template>
-                    <template #not-found>Document not found</template>
-                  </ContentDoc>
-                  <h2 id="website">Website</h2>
-                  <div>
-                    <a :href="data.cohortURL" target="_blank">{{
-                      data.cohortURL
-                    }}</a>
-                  </div>
+                </v-col>
 
-                  <div
-                    v-if="data.media.data && data.media.data.length > 0"
-                    class="mt-12"
-                  >
-                    <h2 v-if="data.mediaTitle" :id="toSlug(data.mediaTitle)">
-                      {{ data.mediaTitle }}
-                    </h2>
-                    <h2 v-else id="photo-gallery">Photo Gallery</h2>
-                    <div v-if="!isMounted"><ThePageLoader /></div>
-                    <div v-if="mdAndUp && isMounted" class="px-12 mt-10">
-                      <MediaSlider
-                        :data="data"
-                        :isMounted="isMounted"
-                        :title="data?.mediaTitle"
-                        :key="Math.random()"
-                      ></MediaSlider>
-                    </div>
-                    <div v-if="smAndDown && isMounted">
-                      <MediaSlider
-                        :data="data"
-                        :title="data?.mediaTitle"
-                        :isMounted="isMounted"
-                        :key="Math.random()"
-                      ></MediaSlider>
-                    </div>
-                  </div>
-
-                  <div
-                    class="text-right pt-10 pr-5"
-                    style="font-weight: 700; font-size: 12px"
-                  >
-                    Page last updated:
-                    {{ moment(data.updatedAt).fromNow() }}
-                  </div>
-                </div>
-              </div>
-            </v-col>
-
-            <v-col
-              v-if="showTOC"
-              cols="12"
-              md="3"
-              style="
-                min-height: 110vh !important;
-                background: #fafafa;
-                margin-top: -4px;
-                margin-bottom: -65px;
-                border-left: 1px solid #eee;
-              "
-              class="hidden-sm-and-down elevation-0"
-            >
-              <TheTableOfContents :data="myTocObj" class="toc" />
-            </v-col> </v-row
-        ></v-container>
-      </div>
+                <v-col
+                  v-if="showTOC"
+                  cols="12"
+                  md="3"
+                  style="
+                    min-height: 110vh !important;
+                    background: #fafafa;
+                    margin-top: -4px;
+                    margin-bottom: -65px;
+                    border-left: 1px solid #eee;
+                  "
+                  class="hidden-sm-and-down elevation-0"
+                >
+                  <TheTableOfContents :data="myTocObj" class="toc" />
+                </v-col> </v-row
+            ></v-container>
+          </div>
+        </div>
+      </ClientOnly>
     </div>
   </div>
 </template>
