@@ -56,8 +56,9 @@ watchEffect(() => {
     isHome.value = false;
   }
 });
+let fullPath = `https://i2i.icjia.dev${routePath.value}`;
 useHead({
-  meta: [{ name: "og:url", content: routePath }],
+  meta: [{ name: "og:url", content: fullPath }],
   htmlAttrs: {
     lang: "en",
   },
