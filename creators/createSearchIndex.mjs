@@ -38,20 +38,27 @@ const siteMeta = site.map((item) => {
   return obj;
 });
 
-jsonfile.writeFileSync(
-  `./assets/json/searchIndex.json`,
-  searchIndex,
-  function (err) {
-    if (err) {
-      console.error(err);
-    }
+// jsonfile.writeFileSync(
+//   `./assets/json/searchIndex.json`,
+//   searchIndex,
+//   function (err) {
+//     if (err) {
+//       console.error(err);
+//     }
+//   }
+// );
+
+jsonfile.writeFileSync(`./src/searchIndex.json`, searchIndex, function (err) {
+  if (err) {
+    console.error(err);
   }
-);
+});
+
 jsonfile.writeFileSync(`public/siteMeta.json`, siteMeta, function (err) {
   if (err) {
     console.error(err);
   }
 });
 
-console.log("searchIndex.json created in /assets/json/");
+console.log("searchIndex.json created in /src/json/");
 console.log("siteMeta.json created in ../public/siteMeta.json");
