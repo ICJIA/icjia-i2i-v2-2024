@@ -25,7 +25,7 @@ useHead({
   meta: [
     {
       name: "description",
-      content: "Page not found",
+      content: "404 - Page not found",
     },
   ],
 });

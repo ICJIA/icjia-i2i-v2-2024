@@ -146,22 +146,29 @@ onMounted(() => {
 const desc = ref(data.value.summary);
 
 useHead({
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
+    },
+  ],
   meta: [
     {
       hid: "og-image",
       property: "og:image",
       content:
-        "https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_logo_text_small_3c874143bd.png?updated_at=2022-12-06T17:57:54.755Z",
+        "https://i2i.icjia-api.cloud/uploads/i2i_small_transparent_a1ee5b48a7.png",
     },
     {
       hid: "og-image-width",
       property: "og:image:width",
-      content: "1200",
+      content: "391",
     },
     {
       hid: "og-image-height",
       property: "og:image:height",
-      content: "630",
+      content: "400",
     },
     {
       hid: "description",
