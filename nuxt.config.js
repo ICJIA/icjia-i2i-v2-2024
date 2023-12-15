@@ -77,7 +77,12 @@ export default defineNuxtConfig({
     transpile: ["vuetify"],
   },
 
-  vite: {},
+  vite: {
+    // See: https://github.com/nuxt/nuxt/issues/24196
+    optimizeDeps: {
+      include: ["axios", "moment", "dompurify", "fuse.js", "lodash"],
+    },
+  },
 
   runtimeConfig: {
     // The private keys which are only available within server-side

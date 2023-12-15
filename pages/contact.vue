@@ -92,12 +92,11 @@
         </v-col>
         <v-col cols="12" md="4" class="mt-5">
           <v-btn
+            to="/email"
             size="x-large"
             class="ma-2 info-card"
             color="orange-darken-3"
             style="text-transform: none"
-            href="/"
-            target="_blank"
             >Send an email&nbsp;&nbsp;<v-icon right icon="mdi-email"></v-icon>
           </v-btn>
         </v-col> </v-row
