@@ -26,7 +26,7 @@
       <v-container>
         <v-row>
           <v-col cols="12" md="4">
-          <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-orange">
+          <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-blue">
             <v-img
               src="/logos/image-bcc.png" 
               height="150"
@@ -36,7 +36,7 @@
                
           </v-col>
           <v-col cols="12" md="4">
-            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash">
+            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-blue">
             <v-img
               src="/logos/image-chmbt.png"
               height="150"
@@ -45,7 +45,7 @@
             </v-card>
           </v-col>
           <v-col cols="12" md="4">
-            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash">
+            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-blue">
             <v-img
               src="/logos/image-equiticity.jpg" 
               height="150"
@@ -54,7 +54,7 @@
             </v-card>  
           </v-col>
           <v-col cols="12" md="4">
-            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-red">
+            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash">
             <v-img
               src="/logos/image-meoc2.jpg" 
               height="150"
@@ -74,7 +74,7 @@
             </v-card>
           </v-col>
           <v-col cols="12" md="4">
-            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-orange">
+            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash">
             <v-img
               src="/logos/image-public-narrative.png" 
               height="150"
@@ -84,16 +84,16 @@
             </v-card>
           </v-col>
           <v-col cols="12" md="4">
-            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash">
+            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-blue">
             <v-img
               src="/logos/image-ret-in-k.png" 
               height="150"
               @click="routeToExternal('https://www.retinc.org/')"></v-img>
-              <v-card-text class="large-text resource-title">Reassemble Education & Training Inc</v-card-text>
+              <v-card-text class="large-text resource-title">Reassemble Education</v-card-text>
             </v-card>
           </v-col>
           <v-col cols="12" md="4">
-            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-orange">
+            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-blue">
             <v-img
               src="/logos/image-urban-male-network.png" 
               height="150"
@@ -102,7 +102,7 @@
             </v-card>
           </v-col>
           <v-col cols="12" md="4">
-            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-red">
+            <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-blue">
             <v-img
               src="/logos/image-vision-of-restoration.png" 
               height="150"
@@ -155,18 +155,12 @@ const routeToExternal = (URL) => {
   flex-grow:1 !important;
 }
 .border-ash {
-  border: 4rem solid rgb(203, 200, 199);
+  border: 4rem solid rgb(236, 138, 18);
   border-radius: 5px;
   padding: 5 px;
 }
-.border-red {
-  border: 4rem solid rgb(255, 51, 81);
-  border-radius: 5px;
-  padding: 5 px;
-  text-align: bottom;
-}
-.border-orange {
-  border: 4rem solid orangered;
+.border-blue {
+  border: 4rem solid rgba(34, 115, 236, 0.967);
   border-radius: 5px;
   padding: 5px;
 }

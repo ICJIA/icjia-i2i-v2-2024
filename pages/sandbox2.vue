@@ -29,21 +29,52 @@
                   cover
                   width="300"
                   height="200"
-                  @click="clickSlide(n - 1)"
-                  src="/gallerySquare.jpg"
-                  lazy-src="/gallerySquare.jpg"
+                  @click="openModal(n)"
+                  src="/gallerySquare${n}.jpg"
+                  lazy-src="/gallerySquare${n}.jpg"
                   class="info-card mx-4"
+                  :class="{ [selectedClass]:isSelected}"
                 >
                 </v-img>
               </v-slide-group-item>
             </v-slide-group>
+            <modal v-if="isModalOpen" @click="closeModal">
+              <v-img
+                  cover
+                  width="300"
+                  height="200"
+                  @click="openModal(n)"
+                  src="/gallerySquare${model}.jpg"
+                  lazy-src="/gallerySquare${model}.jpg"
+                  class="info-card mx-4"
+                ></v-img>
+            </modal>
           </v-sheet> </v-col></v-row
     ></v-container>
   </div>
 </template>
-<script setup>
-const model = ref(0);
+<script>
 
+export default {
+data()
+{
+  return {
+    isModalOpen:false,
+    model:0,
+  };
+},
+methods:{
+  openModal(index){
+    this.model=index;
+    this.isModalOpen=true;
+  },
+  closeModal(){
+    this.isModalOpen=false;
+
+  },
+},
+};
+const model = ref(0);
 const clickSlide = (n) => {
   model.value = n;
 };
