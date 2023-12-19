@@ -42,8 +42,8 @@
           ></v-col>
           <v-col cols="12" md="8">
             <div style="font-size: 24px; color: #fff" class="px-5">
-              The Illinois Criminal Justice Information Authority (ICJIA) is
-              launching a new capacity-building hub for statewide community-
+              The Illinois Criminal Justice Information Authority (ICJIA) has
+              laucnhed a new capacity-building hub for statewide community-
               based organizations entitled Institute 2 Innovate (i2i). The i2i
               staff will help organizations strengthen infrastructure, increase
               sustainability, and address capacity needs. Cohort members will

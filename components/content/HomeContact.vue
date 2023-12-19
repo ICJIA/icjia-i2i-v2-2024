@@ -96,8 +96,7 @@
             class="ma-2 info-card"
             color="orange-darken-3"
             style="text-transform: none"
-            href="/"
-            target="_blank"
+            to="/email"
             >Send an email&nbsp;&nbsp;<v-icon right icon="mdi-email"></v-icon>
           </v-btn>
         </v-col> </v-row

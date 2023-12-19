@@ -91,6 +91,11 @@
           </v-form>
         </v-col>
       </v-row>
+      <v-row
+        ><v-col
+          ><div class="text-center">cja.i2i@illinois.gov</div></v-col
+        ></v-row
+      >
     </v-container>
     <div style="height: 75px" class="hidden-md-and-up"></div>
   </div>
