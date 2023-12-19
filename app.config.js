@@ -47,6 +47,10 @@ export default defineAppConfig({
       main: "Cohort Spotlights",
       link: "/spotlights",
     },
+    {
+      main: "Contact",
+      link: "/contact",
+    },
   ],
 
   navMenu: [

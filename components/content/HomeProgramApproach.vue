@@ -31,7 +31,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="
                 width: 100%;
-                background: #fa0544;
+                background: #1950a0;
                 color: #fff;
                 font-family: 'Caveat Brush', san-serif;
               "
@@ -54,7 +54,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="
                 width: 100%;
-                background: #fa0544;
+                background: #1950a0;
                 color: #fff;
                 font-family: 'Caveat Brush', san-serif;
               "
@@ -76,7 +76,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="
                 width: 100%;
-                background: #fa0544;
+                background: #1950a0;
                 color: #fff;
                 font-family: 'Caveat Brush', san-serif;
               "
@@ -98,7 +98,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="
                 width: 100%;
-                background: #fa0544;
+                background: #1950a0;
                 color: #fff;
                 font-family: 'Caveat Brush', san-serif;
               "
@@ -118,7 +118,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="
                 width: 100%;
-                background: #fa0544;
+                background: #1950a0;
                 color: #fff;
                 font-family: 'Caveat Brush', san-serif;
               "
@@ -141,7 +141,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="
                 width: 100%;
-                background: #fa0544;
+                background: #1950a0;
                 color: #fff;
                 font-family: 'Caveat Brush', san-serif;
               "
