@@ -17,12 +17,12 @@ export default defineAppConfig({
       nudgeLeft: "78px",
       scrollToID: "program-overview",
     },
-    {
-      main: "Program Approach",
-      link: "/program-approach",
-      nudgeLeft: "78px",
-      scrollToID: "program-approach",
-    },
+    // {
+    //   main: "Program Approach",
+    //   link: "/program-approach",
+    //   nudgeLeft: "78px",
+    //   scrollToID: "program-approach",
+    // },
     {
       main: "Organizations",
       link: "/program-organizations",
@@ -62,12 +62,13 @@ export default defineAppConfig({
       nudgeLeft: "78px",
       scrollToID: "program-overview",
     },
-    {
-      main: "Approach",
-      link: "/program-approach",
-      nudgeLeft: "78px",
-      scrollToID: "program-approach",
-    },
+    // {
+    //   main: "Approach",
+    //   link: "/program-approach",
+    //   nudgeLeft: "78px",
+    //   scrollToID: "program-approach",
+    // },
+
     {
       main: "Organizations",
       link: "/program-organizations",
@@ -79,6 +80,11 @@ export default defineAppConfig({
       link: "/resources",
       nudgeLeft: "78px",
       scrollToID: "resources",
+    },
+    {
+      main: "Meet the Team",
+      link: "/biographies",
+      nudgeLeft: "78px",
     },
   ],
 });

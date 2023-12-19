@@ -39,6 +39,9 @@
           <div class="contact-sub">Contact Us.</div></v-col
         >
         <v-col cols="12" md="4" class="mt-3">
+          <div class="mb-5" style="font-size: 18px">
+            <a href="mailto:i2i@illinois.gov">cja.i2i@illinois.gov</a>
+          </div>
           <v-btn
             class="ma-2 info-card"
             color="blue-darken-3"
