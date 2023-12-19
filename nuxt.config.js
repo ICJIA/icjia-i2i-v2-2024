@@ -25,12 +25,7 @@ export default defineNuxtConfig({
           property: "og:title",
           content: "Institute to Innovate",
         },
-        {
-          hid: "og-desc",
-          property: "og:description",
-          content:
-            "Institute to Innovate (i2i): Investing in Public Safety by Investing in You.",
-        },
+
         {
           hid: "og-image",
           property: "og:image",
@@ -77,7 +72,12 @@ export default defineNuxtConfig({
     transpile: ["vuetify"],
   },
 
-  vite: {},
+  vite: {
+    // See: https://github.com/nuxt/nuxt/issues/24196
+    optimizeDeps: {
+      include: ["axios", "moment", "dompurify", "fuse.js", "lodash"],
+    },
+  },
 
   runtimeConfig: {
     // The private keys which are only available within server-side

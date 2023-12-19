@@ -1,4 +1,5 @@
 <template>
+<<<<<<< HEAD
   <div>
     <v-container
       ><v-row
@@ -79,3 +80,11 @@ const clickSlide = (n) => {
   model.value = n;
 };
 </script>
+=======
+  <div>test</div>
+</template>
+
+<script setup></script>
+
+<style lang="scss" scoped></style>
+>>>>>>> main

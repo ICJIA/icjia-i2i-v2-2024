@@ -14,10 +14,9 @@
 
             <div style="font-size: 24px; color: #333" class="px-5">
               The participating organizations will receive training (i.e.,
-              webinars, receive training (i.e., webinars, workshops, in-person
-              workshops, in-person consultation, etc.) on various consultation,
-              etc.) on various topics to strengthen their topics to strengthen
-              their organization's infrastructure.
+              webinars, workshops, in-person workshops, in-person consultation,
+              etc.) on various topics to strengthen their organization's
+              infrastructure.
             </div>
           </v-col></v-row
         ></v-container
@@ -26,6 +25,7 @@
       <v-container>
         <v-row>
           <v-col cols="12" md="4">
+<<<<<<< HEAD
           <v-card class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-blue">
             <v-img
               src="/logos/image-bcc.png" 
@@ -108,9 +108,141 @@
               height="150"
               @click="routeToExternal('https://www.vorhelp.org/')"></v-img>
               <v-card-text class="heavy-900 resource-title">Vision of Restoration</v-card-text>
+=======
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-orange"
+            >
+              <v-img
+                src="/logos/image-bcc.png"
+                height="300"
+                @click="routeToExternal('https://www.truebelieverscc.org/')"
+              ></v-img>
+              <v-card-text class="heavy-900 resource-title"
+                >True Believers</v-card-text
+              >
             </v-card>
           </v-col>
-      </v-row>
+          <v-col cols="12" md="4">
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash"
+            >
+              <v-img
+                src="/logos/image-chmbt.png"
+                height="300"
+                @click="routeToExternal('https://www.chmbibletheatre.org/')"
+              ></v-img>
+              <v-card-text class="large-text resource-title"
+                >CHM Bible Theatre Productions,Inc.</v-card-text
+              >
+            </v-card>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash"
+            >
+              <v-img
+                src="/logos/image-equiticity.jpg"
+                height="300"
+                @click="routeToExternal('https://www.equiticity.org/')"
+              ></v-img>
+              <v-card-text class="heavy-900 resource-title"
+                >Equiticity</v-card-text
+              >
+            </v-card>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-red"
+            >
+              <v-img
+                src="/logos/image-meoc2.jpg"
+                height="300"
+                cover
+                @click="routeToExternal('https://www.meoc618.org/')"
+              ></v-img>
+              <v-card-text class="large-text resource-title"
+                >Metro East Organizing coalition(MEOC)</v-card-text
+              >
+            </v-card>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash"
+            >
+              <v-img
+                src="/logos/image-nation-youth-art-movement.jpg"
+                height="300"
+                cover
+                @click="
+                  routeToExternal('https://www.nationalyouthmovement.org/')
+                "
+              ></v-img>
+              <v-card-text class="large-text resource-title"
+                >National Youth Art Movement</v-card-text
+              >
+            </v-card>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-orange"
+            >
+              <v-img
+                src="/logos/image-public-narrative.png"
+                height="300"
+                cover
+                @click="routeToExternal('https://www.publicnarrative.org/')"
+              ></v-img>
+              <v-card-text class="heavy-900 resource-title"
+                >Public Narrative</v-card-text
+              >
+            </v-card>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-ash"
+            >
+              <v-img
+                src="/logos/image-ret-in-k.png"
+                height="300"
+                @click="routeToExternal('https://www.retinc.org/')"
+              ></v-img>
+              <v-card-text class="large-text resource-title"
+                >Reassemble Education & Training Inc (RETINC)</v-card-text
+              >
+>>>>>>> main
+            </v-card>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-orange"
+            >
+              <v-img
+                src="/logos/image-urban-male-network.png"
+                height="300"
+                @click="routeToExternal('https://www.urbanmalenetwork.org/')"
+              ></v-img>
+              <v-card-text
+                class="heavy-900 resource-title"
+                style="white-space: normal"
+                >Urban Male Network</v-card-text
+              >
+            </v-card>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-card
+              class="d-flex flex-column elevation-10 text-center info-card rounded-xl border-red"
+            >
+              <v-img
+                src="/logos/image-vision-of-restoration.png"
+                height="300"
+                @click="routeToExternal('https://www.vorhelp.org/')"
+              ></v-img>
+              <v-card-text class="heavy-900 resource-title"
+                >Vision of Restoration</v-card-text
+              >
+            </v-card>
+          </v-col>
+        </v-row>
       </v-container>
     </div>
   </div>
@@ -151,8 +283,8 @@ const routeToExternal = (URL) => {
 }
 
 .large-text {
-  font-weight:600;
-  flex-grow:1 !important;
+  font-weight: 600;
+  flex-grow: 1 !important;
 }
 .border-ash {
   border: 4rem solid rgb(236, 138, 18);
@@ -165,7 +297,6 @@ const routeToExternal = (URL) => {
   padding: 5px;
 }
 .resource-title {
-    font-size: 18px;
-  }
-
+  font-size: 18px;
+}
 </style>

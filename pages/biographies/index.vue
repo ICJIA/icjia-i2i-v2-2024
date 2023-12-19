@@ -91,8 +91,26 @@ const { data: query } = await useAsyncData("biographies", () =>
   queryContent("/biographies/").sort({ lastName: 1 }).find()
 );
 
+const desc = ref("Meet the Team");
+const title = ref("Meet the Team");
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  title: title.value,
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
+
+  ogDescription: desc.value,
+});
 useHead({
-  title: "Biographies",
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
+    },
+  ],
 });
 
 const routeTo = (url) => {
