@@ -19,4 +19,14 @@ const referrer = ref(
   query.referrer ? decodeURIComponent(query.referrer) : null
 );
 const goHome = () => router.push("/");
+
+useHead({
+  title: "404 Page Not Found",
+  meta: [
+    {
+      name: "description",
+      content: "404 - Page not found",
+    },
+  ],
+});
 </script>

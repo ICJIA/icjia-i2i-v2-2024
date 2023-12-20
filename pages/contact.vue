@@ -92,12 +92,11 @@
         </v-col>
         <v-col cols="12" md="4" class="mt-5">
           <v-btn
+            to="/email"
             size="x-large"
             class="ma-2 info-card"
             color="orange-darken-3"
             style="text-transform: none"
-            href="/"
-            target="_blank"
             >Send an email&nbsp;&nbsp;<v-icon right icon="mdi-email"></v-icon>
           </v-btn>
         </v-col> </v-row
@@ -106,8 +105,26 @@
 </template>
 
 <script setup>
+const desc = ref("Contact i2i");
+const title = ref("Contact i2i");
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  title: title.value,
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
+  description: desc.value,
+  ogDescription: desc.value,
+});
 useHead({
-  title: "Contact",
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
+    },
+  ],
 });
 </script>
 

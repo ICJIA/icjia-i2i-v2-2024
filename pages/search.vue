@@ -77,10 +77,28 @@
 
 <script setup>
 import Fuse from "fuse.js";
-import searchIndex from "~/assets/json/searchIndex.json";
+import searchIndex from "~/src/searchIndex.json";
 
+const desc = ref("Search i2i");
+const title = ref("Search i2i");
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  title: title.value,
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
+  description: desc.value,
+  ogDescription: desc.value,
+});
 useHead({
-  title: "Search",
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
+    },
+  ],
 });
 
 const options = {
