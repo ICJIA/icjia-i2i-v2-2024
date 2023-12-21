@@ -256,10 +256,11 @@ export default {
         let options = {
           method: "POST",
           data: JSON.stringify(emailData.form),
-          url: "https://mail.icjia.cloud/test",
+          url: "https://mail.icjia.cloud/internet/i2i",
         };
 
         console.log("form email: ", axiosDBSubmitData);
+        console.log("form options: ", options);
 
         try {
           console.log("Sending...");
