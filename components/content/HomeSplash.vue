@@ -19,8 +19,8 @@
       </v-row>
     </template>
   </v-img>
-  <!-- <v-img
-    src="/splash.svg"
+  <v-img
+    src="/splash-new.svg"
     lazy-src="/thumbnail_splash_min_super.png"
     cover
     alt="Splash image"
@@ -38,7 +38,7 @@
         ></v-progress-circular>
       </v-row>
     </template>
-  </v-img> -->
+  </v-img>
 </template>
 
 <script setup lang="ts">
