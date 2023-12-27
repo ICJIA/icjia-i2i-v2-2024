@@ -14,8 +14,7 @@
 
             <div style="font-size: 24px; color: #333" class="px-5">
               The participating organizations will receive training (i.e.,
-              webinars, receive training (i.e., webinars, workshops, in-person
-              workshops, in-person consultation, etc.) on various consultation,
+              webinars, workshops, in-person workshops, in-person consultation,
               etc.) on various topics to strengthen their topics to strengthen
               their organization's infrastructure.
             </div>
