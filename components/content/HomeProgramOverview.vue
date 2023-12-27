@@ -94,14 +94,7 @@
                 <li>Strategic relationships</li>
               </ul>
             </div>
-            <div
-              class="text-left"
-              style="font-size: 32px; font-weight: 900; margin-top: 40px"
-            >
-              “Our commitment to public safety begins with our commitment to
-              investing in you”
-            </div></v-col
-          >
+          </v-col>
           <v-col cols="12" md="4"
             ><v-img
               class="align-end text-white rounded-xl elevation-10"
@@ -125,6 +118,19 @@
               </template> </v-img
           ></v-col> </v-row
       ></v-container>
+      <v-container
+        ><v-row
+          ><v-col cols="12"
+            ><div
+              class="text-center"
+              style="font-size: 38px; font-weight: 900; margin-top: 40px"
+            >
+              “Our commitment to public safety begins with our commitment to
+              investing in you”
+            </div></v-col
+          ></v-row
+        ></v-container
+      >
     </div>
   </div>
 </template>
