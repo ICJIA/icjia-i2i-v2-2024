@@ -81,8 +81,8 @@ useHead({
   },
 });
 
-const page = useCurrentPage({ slug: "slug-here" });
-console.log(page);
+// const page = useCurrentPage({ slug: "slug-here" });
+// console.log(page);
 
 let isMounted = ref(false);
 const scrollToTop = () => {
