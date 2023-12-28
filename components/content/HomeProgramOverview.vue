@@ -3,7 +3,7 @@
     <div
       style="
         min-height: 400px;
-        background-color: #ff9e03;
+        background-color: #fea30c;
         padding-bottom: 50px !important;
       "
       class="pt-0"
@@ -41,9 +41,9 @@
               </template> </v-img
           ></v-col>
           <v-col cols="12" md="8">
-            <div style="font-size: 24px; color: #000" class="px-5">
+            <div style="font-size: 24px; color: #fff" class="px-5">
               The Illinois Criminal Justice Information Authority (ICJIA) has
-              laucnhed a new capacity-building hub for statewide community-
+              launched a new capacity-building hub for statewide community-
               based organizations entitled Institute 2 Innovate (i2i). The i2i
               staff will help organizations strengthen infrastructure, increase
               sustainability, and address capacity needs. Cohort members will
@@ -69,7 +69,7 @@
       <v-container class="mt-3">
         <v-row>
           <v-col cols="12" md="8">
-            <div style="font-size: 24px; color: #000" class="px-5">
+            <div style="font-size: 24px; color: #fff" class="px-5">
               Capacity building often gets overlooked or postponed in an
               organization’s drive to produce visible results. But this is a
               mistake, says the National Council of Nonprofits. “Capacity
