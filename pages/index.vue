@@ -21,7 +21,7 @@ onMounted(() => {
   isMounted.value = true;
 });
 
-const title = ref("i2i Home");
+const title = ref("Home");
 const desc = ref(
   "The Illinois Criminal Justice Information Authority (ICJIA) has launched a new capacity-building hub for statewide community- based organizations entitled Institute 2 Innovate (i2i)."
 );
