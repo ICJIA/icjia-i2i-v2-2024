@@ -10,7 +10,7 @@
       <v-container>
         <v-row>
           <v-col cols="12" class="text-center"
-            ><h2 class="h2-home">i2i Inaugural Cohort</h2>
+            ><h2 class="h2-home" id="cohorts">i2i Inaugural Cohort</h2>
 
             <div style="font-size: 24px; color: #333" class="px-5">
               The participating organizations will receive training (i.e.,

@@ -91,7 +91,7 @@
                 </template>
               </v-img>
               <v-card-title class="heavy-900"
-                >Program Organizations</v-card-title
+                >i2i Inaugural Cohorts</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
 
@@ -229,7 +229,7 @@ const scrollTo = async (id) => {
     top:
       el.getBoundingClientRect().top -
       document.body.getBoundingClientRect().top -
-      65,
+      95,
   });
 };
 
