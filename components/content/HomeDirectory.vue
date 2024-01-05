@@ -91,7 +91,7 @@
                 </template>
               </v-img>
               <v-card-title class="heavy-900"
-                >i2i Inaugural Cohorts</v-card-title
+                >i2i Inaugural Cohort</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
 
