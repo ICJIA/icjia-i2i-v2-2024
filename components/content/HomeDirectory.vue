@@ -66,7 +66,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
-              @click.prevent.stop="scrollTo('program-organizations')"
+              @click.prevent.stop="scrollTo('cohorts')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -106,7 +106,7 @@
                 <v-btn
                   color="orange"
                   class="heavy-900"
-                  @click.prevent.stop="scrollTo('program-organizations')"
+                  @click.prevent.stop="scrollTo('cohorts')"
                   >Check it out&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>

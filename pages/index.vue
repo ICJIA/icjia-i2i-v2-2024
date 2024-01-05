@@ -5,7 +5,7 @@
       <HomeDirectory> </HomeDirectory>
       <HomeProgramOverview></HomeProgramOverview>
       <HomeProgramApproach></HomeProgramApproach>
-      <HomeProgramOrganizations></HomeProgramOrganizations>
+      <HomeCohorts></HomeCohorts>
       <HomeResources></HomeResources>
       <HomeContact></HomeContact>
     </div>

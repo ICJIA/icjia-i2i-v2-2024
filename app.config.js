@@ -24,10 +24,10 @@ export default defineAppConfig({
     //   scrollToID: "program-approach",
     // },
     {
-      main: "Organizations",
-      link: "/program-organizations",
+      main: "Cohorts",
+      link: "/cohorts",
       nudgeLeft: "78px",
-      scrollToID: "program-organizations",
+      scrollToID: "cohorts",
     },
     {
       main: "Resources",
@@ -74,10 +74,10 @@ export default defineAppConfig({
     // },
 
     {
-      main: "Organizations",
-      link: "/program-organizations",
+      main: "i2i Innaugural Chort",
+      link: "/cohorts",
       nudgeLeft: "78px",
-      scrollToID: "program-organizations",
+      scrollToID: "i2i-cohort",
     },
     {
       main: "Resources",

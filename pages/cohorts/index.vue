@@ -1,6 +1,6 @@
 <template>
   <div>
-    <HomeProgramOrganizations />
+    <HomeCohorts />
   </div>
 </template>
 
