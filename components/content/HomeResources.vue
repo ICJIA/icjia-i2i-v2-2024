@@ -20,7 +20,7 @@
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
                   <v-card-title class="heavy-900 resource-title"
-                    >Meet the team</v-card-title
+                    >Meet the Coaches</v-card-title
                   >
                   <v-spacer></v-spacer>
                   <v-card-actions>
@@ -168,7 +168,7 @@
               width="100%"
               class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
               @click.stop.prevent="
-                routeTo('/ training-and-technical-assistance')
+                routeTo('/training-and-technical-assistance')
               "
             >
               <div class="d-flex flex-no-wrap justify-space-between">
@@ -262,7 +262,7 @@
             </v-card>
           </v-col>
 
-          <v-col cols="12" md="12" class="d-flex">
+          <v-col cols="12" md="6" class="d-flex">
             <v-card
               color="#fff"
               width="100%"

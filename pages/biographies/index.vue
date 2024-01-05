@@ -3,7 +3,7 @@
     <v-container
       ><v-row
         ><v-col cols="12">
-          <h1 style="text-transform: uppercase">Meet the Team</h1>
+          <h1 style="text-transform: uppercase">Meet the Coaches</h1>
         </v-col></v-row
       ></v-container
     >

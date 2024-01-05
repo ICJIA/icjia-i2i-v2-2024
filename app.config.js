@@ -36,7 +36,7 @@ export default defineAppConfig({
       scrollToID: "resources",
     },
     {
-      main: "Meet the Team",
+      main: "Meet the Coaches",
       link: "/biographies",
     },
     {
