@@ -24,7 +24,7 @@ export default defineAppConfig({
     //   scrollToID: "program-approach",
     // },
     {
-      main: "Cohorts",
+      main: "Innaugural Cohorts",
       link: "/cohorts",
       nudgeLeft: "78px",
       scrollToID: "cohorts",
@@ -74,7 +74,7 @@ export default defineAppConfig({
     // },
 
     {
-      main: "i2i Innaugural Chort",
+      main: "i2i Innaugural Corhort",
       link: "/cohorts",
       nudgeLeft: "78px",
       scrollToID: "i2i-cohort",
