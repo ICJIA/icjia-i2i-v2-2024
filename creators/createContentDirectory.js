@@ -43,4 +43,4 @@ PUBLIC_FILES_TO_REMOVE.forEach((fileName) => {
   fs.rmSync(`${srcDir}/${fileName}`, { force: true });
 });
 
-console.log("Files removed in /public/: ", PUBLIC_FILES_TO_REMOVE);
+console.log("Files removed: ", PUBLIC_FILES_TO_REMOVE);

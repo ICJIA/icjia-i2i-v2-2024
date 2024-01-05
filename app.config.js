@@ -43,10 +43,10 @@ export default defineAppConfig({
       main: "Special Announcements",
       link: "/announcements",
     },
-    {
-      main: "Cohort Spotlights",
-      link: "/spotlights",
-    },
+    // {
+    //   main: "Cohort Spotlights",
+    //   link: "/spotlights",
+    // },
     {
       main: "Contact",
       link: "/contact",
@@ -85,10 +85,10 @@ export default defineAppConfig({
       nudgeLeft: "78px",
       scrollToID: "resources",
     },
-    {
-      main: "Meet the Team",
-      link: "/biographies",
-      nudgeLeft: "78px",
-    },
+    // {
+    //   main: "Meet the Team",
+    //   link: "/biographies",
+    //   nudgeLeft: "78px",
+    // },
   ],
 });

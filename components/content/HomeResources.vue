@@ -63,7 +63,7 @@
               </div>
             </v-card>
           </v-col>
-
+          <!-- 
           <v-col cols="12" md="6" class="d-flex">
             <v-card
               color="#fff"
@@ -111,7 +111,7 @@
                 </v-avatar>
               </div>
             </v-card>
-          </v-col>
+          </v-col> -->
 
           <v-col cols="12" md="6" class="d-flex">
             <v-card
@@ -167,12 +167,14 @@
               color="#fff"
               width="100%"
               class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click.stop.prevent="routeTo('/training-opportunities')"
+              @click.stop.prevent="
+                routeTo('/ training-and-technical-assistance')
+              "
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
                   <v-card-title class="heavy-900 resource-title"
-                    >Training opportunities</v-card-title
+                    >Training & Technical Assistance</v-card-title
                   >
                   <v-spacer></v-spacer>
                   <v-card-actions>
@@ -180,7 +182,7 @@
                       class="ms-2 resource-action"
                       variant="text"
                       style="color: orange; font-weight: 900"
-                      to="/training-opportunities"
+                      to="/training-and-technical-assistance"
                       >Register here&nbsp;&raquo;</v-btn
                     >
                   </v-card-actions>
@@ -260,7 +262,7 @@
             </v-card>
           </v-col>
 
-          <v-col cols="12" md="6" class="d-flex">
+          <v-col cols="12" md="12" class="d-flex">
             <v-card
               color="#fff"
               width="100%"
