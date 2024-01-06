@@ -4,6 +4,14 @@ export default defineAppConfig({
   api: "https://i2i.icjia-api.cloud",
   root: "i2i.illinois.gov",
   isTranslationEnabled: true,
+  // strapiMaps: {
+  //   cohorts: {
+  //     "1st Cohort": {
+  //       heading: "1st Cohort",
+  //       slug: "1st-cohort",
+  //     },
+  //   },
+  // },
   footerMenu: [
     {
       main: "Home",

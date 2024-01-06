@@ -11,17 +11,19 @@ dotenv.config();
 
 // const myManualRoutes = ["/search", "/translate", "/contact"];
 const myManualRoutes = JSON.parse(process.env.NUXT_MANUAL_ROUTES);
+const routesToRemove = ("/spotlights", "/cohorts");
 
 const appRoutes = Array.from(
   new Set([
     ...pageRoutes,
     ...bioRoutes,
     ...gradRoutes,
-
     ...announcementRoutes,
     ...myManualRoutes,
   ])
 );
+
+console.log("App Routes: ", appRoutes);
 
 jsonfile.writeFileSync(`public/appRoutes.json`, appRoutes, function (err) {
   if (err) {
@@ -34,5 +36,3 @@ jsonfile.writeFileSync(`assets/json/appRoutes.json`, appRoutes, function (err) {
     console.error(err);
   }
 });
-
-console.log("public/appRoutes.json created:\n", appRoutes);

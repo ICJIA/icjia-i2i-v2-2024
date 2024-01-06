@@ -13,71 +13,87 @@ const SITE_URL = process.env.NUXT_PUBLIC_BASE_URL;
 const API = process.env.NUXT_PUBLIC_API_BASE_URL;
 
 const query = `query {
-    spotlights {
-      data {
-        id
-        attributes {
-          title
-          slug
-          tagline
-          cohortURL
-          hideFromSearch
-          hideFromSitemap
-          showTableOfContents
-          summary
-          body
-          createdAt
-          updatedAt
-          publishedAt
-          searchMeta
-          logo {
-            data {
-              id
-              attributes {
-                caption
-                updatedAt
-                url
-                width
-                height
-                size
-                formats
-                
-              }
+  spotlights {
+    data {
+      id
+      attributes {
+        title
+        slug
+        tagline
+        cohortURL
+        hideFromSearch
+        hideFromSitemap
+        showTableOfContents
+        summary
+        body
+        createdAt
+        updatedAt
+        publishedAt
+        searchMeta
+        cohort {
+          data {
+            id
+            attributes {
+              title
+              slug
+              year
+              cohortNumber
+              summary
+              createdAt
+              updatedAt
+              publishedAt
             }
           }
-          splash {
-            data {
-              id
-              attributes {
-                caption
-                updatedAt
-                url
-                width
-                height
-                size
-                formats
-              }
+        }
+
+        logo {
+          data {
+            id
+            attributes {
+              caption
+              updatedAt
+              url
+              width
+              height
+              size
+              formats
             }
           }
-          mediaTitle
-          media {
-            data {
-              id
-              attributes {
-                caption
-                updatedAt
-                url
-                width
-                height
-                size
-                formats
-              }
+        }
+        splash {
+          data {
+            id
+            attributes {
+              caption
+              updatedAt
+              url
+              width
+              height
+              size
+              formats
+            }
+          }
+        }
+        mediaTitle
+        media {
+          data {
+            id
+            attributes {
+              caption
+              updatedAt
+              url
+              width
+              height
+              size
+              formats
             }
           }
         }
       }
     }
-  }`;
+  }
+}
+`;
 function formatMarkdown(content) {
   const { body } = content;
   delete content.body;

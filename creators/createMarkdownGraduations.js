@@ -13,40 +13,56 @@ const SITE_URL = process.env.NUXT_PUBLIC_BASE_URL;
 const API = process.env.NUXT_PUBLIC_API_BASE_URL;
 
 const query = `query {
-    graduations {
-      data {
-        id
-        attributes {
-          title
-          slug
-          hideFromSearch
-          hideFromSitemap
-          showTableOfContents
-          summary
-          body
-          createdAt
-          updatedAt
-          publishedAt
-          searchMeta
-          mediaTitle
-          media {
-            data {
-              id
-              attributes {
-                caption
-                updatedAt
-                url
-                width
-                height
-                size
-                formats
-              }
+  graduations {
+    data {
+      id
+      attributes {
+        title
+        slug
+        hideFromSearch
+        hideFromSitemap
+        showTableOfContents
+        summary
+        body
+        createdAt
+        updatedAt
+        publishedAt
+        searchMeta
+        mediaTitle
+        cohort {
+          data {
+            id
+            attributes {
+              title
+              slug
+              year
+              cohortNumber
+              summary
+              createdAt
+              updatedAt
+              publishedAt
+            }
+          }
+        }
+        media {
+          data {
+            id
+            attributes {
+              caption
+              updatedAt
+              url
+              width
+              height
+              size
+              formats
             }
           }
         }
       }
     }
-  }`;
+  }
+}
+`;
 function formatMarkdown(content) {
   const { body } = content;
   delete content.body;
