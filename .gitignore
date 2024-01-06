@@ -19,6 +19,6 @@ dist
 /public/sitemap.xml
 /public/routesAnnouncements.json
 /public/routesGraduations.json
-
+/src/cohorts.json
 
 /content/*

@@ -107,21 +107,16 @@ axios
       return `/${section}/${item.attributes.slug}`;
     });
     console.log("Routes: ", routes);
-    jsonfile.writeFileSync(
-      `./public/routesCohorts.json`,
-      routes,
-      function (err) {
-        if (err) {
-          console.error(err);
-        }
-        // eslint-disable-next-line prettier/prettier
-      }
-    );
-    jsonfile.writeFileSync(`./public/cohorts.json`, site, function (err) {
+    // jsonfile.writeFileSync(`./src/routesCohorts.json`, routes, function (err) {
+    //   if (err) {
+    //     console.error(err);
+    //   }
+    //   // eslint-disable-next-line prettier/prettier
+    // });
+    jsonfile.writeFileSync(`./src/cohorts.json`, site, function (err) {
       if (err) {
         console.error(err);
       }
-      console.log("cohorts.json created in /public/");
     });
     site.forEach((item) => {
       section = "cohorts";
