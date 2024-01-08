@@ -28,6 +28,7 @@ const query = `query {
             attributes {
               title
               slug
+              summary
               createdAt
               publishedAt
               updatedAt

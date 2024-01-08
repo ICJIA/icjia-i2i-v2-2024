@@ -1,9 +1,5 @@
 <template>
   <div>
-    <!-- <h2 :id="toSlug(computedTitle)">
-      {{ computedTitle }}
-    </h2> -->
-
     <v-sheet
       class="mx-auto mt-0 d-flex align-center justify-center"
       elevation="3"

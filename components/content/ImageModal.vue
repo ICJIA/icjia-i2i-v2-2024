@@ -1,7 +1,7 @@
 <template>
   <div class="text-center">
     <div id="myModal" class="modal" @click="closeModal">
-      <div class="modal-content">
+      <!-- <div class="modal-content">
         <v-img :src="url" :lazy-src="thumbnail" :alt="`Image: ${caption}`"
           ><template v-slot:placeholder>
             <div class="d-flex align-center justify-center fill-height">
@@ -18,7 +18,9 @@
         >
           {{ caption }}
         </div>
-      </div>
+      </div>-->
+
+      test
     </div>
   </div>
 </template>
@@ -31,8 +33,8 @@ let thumbnail = ref();
 let modal = ref(null);
 //console.log("ImageModal.vue loaded.");
 useListen("modal:gallery", (e) => {
-  //console.log("Event data: ", e);
-  //console.log(e.url, e.caption);
+  console.log("useListen data: ", e);
+
   url.value = e.url;
   caption.value = e.caption || null;
   thumbnail.value = e.thumbnail;
@@ -53,7 +55,7 @@ onMounted(() => {
 });
 
 const closeModal = () => {
-  console.log("closeModal");
+  console.log("useListen closeModal");
   modal.style.display = "none";
   dialog.value = false;
   url.value = "";
@@ -69,7 +71,7 @@ watchEffect(() => {
 const constructURL = (f) => {
   let temp = toRaw(f);
   console.log("temp: ", temp);
-  return `https://infonet.icjia-api.cloud/uploads/medium_benjamin_rascoe_a_CF_Yb_Y_Tyji_Q_unsplash_589892737c.jpg`;
+  return `https://i2i.icjia-api.cloud/uploads/medium_benjamin_rascoe_a_CF_Yb_Y_Tyji_Q_unsplash_589892737c.jpg`;
 };
 </script>
 
