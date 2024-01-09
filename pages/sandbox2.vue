@@ -7,7 +7,7 @@
         style="background: #fafafa"
       >
         <v-slide-group
-          v-model="model"
+          v-model="photoIdx"
           class="pa-4"
           selected-class="bg-primary"
           show-arrows
@@ -42,17 +42,19 @@
           </v-slide-group-item>
         </v-slide-group>
       </v-sheet>
-      {{ data.media.data[model].attributes }}
+
+      photoIdx: {{ photoIdx }}<br />
+      {{ data.media.data[photoIdx].attributes }}
     </div>
   </div>
 </template>
 
 <script setup>
 let path = "/graduations/2023-i2i-graduation";
-let model = ref(0);
+let photoIdx = ref(0);
 let isMounted = ref(false);
-const clickSlide = (n) => {
-  model.value = n;
+const clickSlide = (idx) => {
+  photoIdx.value = idx;
 };
 const { data } = await useAsyncData(`content-graduation-${path}`, async () => {
   const post = await queryContent().where({ _path: path }).findOne();

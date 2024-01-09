@@ -3,8 +3,8 @@
     <v-app id="app-top">
       <TheNav v-if="!isHome"></TheNav>
       <TheNavHome v-if="isHome"></TheNavHome>
-      <LazyImageModal></LazyImageModal>
-      <LazyTextModal></LazyTextModal>
+      <!-- <ImageModal></ImageModal> -->
+      <!-- <LazyTextModal></LazyTextModal> -->
 
       <TheSidebar></TheSidebar>
       <!-- <TheTranslationModal v-if="isTranslationEnabled"></TheTranslationModal> -->

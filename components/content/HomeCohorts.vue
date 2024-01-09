@@ -36,7 +36,7 @@
               "
             >
               <v-img
-                src="/logos/image-bcc.png"
+                src="/logos/image-TBCC2.jpg"
                 height="150"
                 @click="routeToExternal('https://www.truebelieverscc.org/')"
               ></v-img>
