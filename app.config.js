@@ -69,7 +69,7 @@ export default defineAppConfig({
     },
 
     {
-      main: "Inaugural  Corhort",
+      main: "Inaugural  cohort",
       link: "/cohorts",
       nudgeLeft: "78px",
       scrollToID: "i2i-cohort",
@@ -124,7 +124,7 @@ export default defineAppConfig({
     },
 
     {
-      main: "Inaugural  Corhort",
+      main: "Inaugural  cohort",
       link: "/cohorts",
       nudgeLeft: "78px",
       scrollToID: "i2i-cohort",
