@@ -19,6 +19,7 @@ const query = `query {
       attributes {
         title
         slug
+        dateOverride
         hideFromSearch
         hideFromSitemap
         showTableOfContents
@@ -103,10 +104,9 @@ axios
     const site = items.map((item) => {
       const obj = { ...item };
       let rawText;
-      // console.log(
-      //   "card image: ",
-      //   obj?.attributes?.cardImage?.data?.attributes?.formats.small?.url
-      // );
+      obj.attributes.postDate = obj.attributes.dateOverride
+        ? moment(obj.attributes.dateOverride).format()
+        : moment(obj.attributes.publishedAt).format();
       rawText = obj.attributes?.body
         ?.replace(/<[^>]*>?/gm, "")
         .replace(/[^a-z0-9]/gi, " ");

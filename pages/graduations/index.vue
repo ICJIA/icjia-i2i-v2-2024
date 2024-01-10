@@ -55,12 +55,12 @@
               </div>
             </v-card-item>
             <v-spacer></v-spacer>
-            <!-- <v-card-actions>
+            <v-card-actions>
               <v-spacer></v-spacer>
               <div style="font-size: 14px; font-weight: 700" class="pr-8">
-                {{ formatDate(query[n - 1].publishedAt) }}
+                {{ formatDate(query[n - 1].postDate) }}
               </div>
-            </v-card-actions> -->
+            </v-card-actions>
           </v-card>
         </v-col>
       </v-row>
@@ -77,12 +77,12 @@ const { path } = useRoute();
 const router = useRouter();
 
 const { data: query } = await useAsyncData("graduations", () =>
-  queryContent("/graduations/").sort({ publishedAt: -1 }).find()
+  queryContent("/graduations/").sort({ postDate: -1 }).find()
 );
 
 const formatDate = (date) => {
   // return new Date(date).toLocaleDateString();
-  return moment(date).format("MMM D, YYYY");
+  return moment(date).format("MMMM YYYY");
 };
 
 const desc = ref("I2I graduations");
