@@ -29,6 +29,20 @@ const query = `query {
         publishedAt
         searchMeta
         mediaTitle
+        cardImage {
+          data {
+            id
+            attributes {
+              caption
+              updatedAt
+              url
+              width
+              height
+              size
+              formats
+            }
+          }
+        }
         cohort {
           data {
             id
@@ -80,12 +94,19 @@ axios
   })
   .then((res) => {
     const items = res.data.data.graduations.data;
-
+    // console.log(
+    //   "card image: ",
+    //   res.data.data.graduations.data[0].attributes.cardImage.data.attributes
+    //     .formats.small.url
+    // );
     let section;
     const site = items.map((item) => {
       const obj = { ...item };
       let rawText;
-
+      // console.log(
+      //   "card image: ",
+      //   obj?.attributes?.cardImage?.data?.attributes?.formats.small?.url
+      // );
       rawText = obj.attributes?.body
         ?.replace(/<[^>]*>?/gm, "")
         .replace(/[^a-z0-9]/gi, " ");
@@ -98,7 +119,9 @@ axios
       section = "graduations";
       obj.attributes.path = `/${section}/${item.attributes.slug}`;
       obj.attributes.url = `${SITE_URL}${obj.attributes.path}`;
-
+      obj.attributes.previewThumbnail = `${API}${obj.attributes.cardImage.data.attributes.formats.thumbnail.url}`;
+      obj.attributes.previewImage = `${API}${obj.attributes.cardImage.data.attributes.formats.small.url}`;
+      // console.log(obj.attributes.previewImage);
       console.log("Markdown content created: ", obj.attributes.path);
       return obj;
     });

@@ -2,17 +2,111 @@
   <div>
     <v-container
       ><v-row
-        ><v-col
-          ><h1>Graduations</h1>
-          <h2 style="border: none">
-            More graduations coming soon. Stay tuned!
-          </h2></v-col
-        ></v-row
+        ><v-col cols="12">
+          <h1 style="text-transform: uppercase" id="graduations">
+            Graduations
+          </h1>
+        </v-col></v-row
       ></v-container
     >
+
+    <v-container style="margin-bottom: 100px">
+      <v-row>
+        <v-col v-for="n in query.length" :key="n" cols="12" md="6" class="">
+          <v-card
+            class="mx-auto rounded-xl fill-height hover info-card flexcard px-3 py-3 elevation-10"
+            style="height: 100%"
+            @click="router.push(`/graduations/${query[n - 1].slug}`)"
+          >
+            <v-card-item>
+              <v-img
+                class="align-end text-white rounded-xl"
+                height="300"
+                :src="query[n - 1].previewImage"
+                :lazy-src="query[n - 1].previewThumbnail"
+                cover
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Contact Us: Loading"
+                    ></v-progress-circular>
+                  </v-row>
+                </template>
+              </v-img>
+
+              <div>
+                <v-card-title class="hover mt-3" style="font-weight: 900">{{
+                  query[n - 1].title.toUpperCase()
+                }}</v-card-title>
+                <div class="text-caption pt-2">
+                  <div v-html="query[n - 1].summary"></div>
+                </div>
+              </div>
+            </v-card-item>
+            <v-spacer></v-spacer>
+            <!-- <v-card-actions>
+              <v-spacer></v-spacer>
+              <div style="font-size: 14px; font-weight: 700" class="pr-8">
+                {{ formatDate(query[n - 1].publishedAt) }}
+              </div>
+            </v-card-actions> -->
+          </v-card>
+        </v-col>
+      </v-row>
+    </v-container>
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import moment from "moment";
+
+// import moment from "moment";
+// import _ from "lodash";
+const { path } = useRoute();
+const router = useRouter();
+
+const { data: query } = await useAsyncData("graduations", () =>
+  queryContent("/graduations/").sort({ publishedAt: -1 }).find()
+);
+
+const formatDate = (date) => {
+  // return new Date(date).toLocaleDateString();
+  return moment(date).format("MMM D, YYYY");
+};
+
+const desc = ref("I2I graduations");
+const title = ref("graduations");
+const route = useRoute();
+const routePath = ref(route.path);
+let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+useSeoMeta({
+  title: title.value,
+  ogTitle: title.value,
+  ogUrl: fullPath.value,
+  description: desc.value,
+  ogDescription: desc.value,
+});
+useHead({
+  link: [
+    {
+      rel: "icon",
+      type: "image/png",
+      href: "/favicon.ico",
+    },
+  ],
+});
+
+const routeTo = (url) => {
+  router.push({ path: url });
+};
+</script>
 
 <style lang="scss" scoped></style>

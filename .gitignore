@@ -6,16 +6,18 @@ node_modules
 .output
 .env
 dist
-/public/siteMeta.json
+# /public/siteMeta.json
 
 /public/biographies.json
 /public/announcements.json
 /public/graduations.json
 /public/spotlights.json
 /public/pages.json
+/public/cohorts.json
 /public/routesBiographies.json
 /public/routesPages.json
 /public/routesSpotlights.json
+/public/routesCohorts.json
 /public/sitemap.xml
 /public/routesAnnouncements.json
 /public/routesGraduations.json
