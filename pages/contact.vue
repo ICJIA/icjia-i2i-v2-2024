@@ -4,13 +4,21 @@
     class="pt-0 pb-12"
     id="contact-us"
   >
-    <v-img
+    <!-- <v-img
       src="https://i2i.icjia-api.cloud/uploads/contact_cropped_56288c4e5d.jpg"
       lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_contact_cropped_56288c4e5d.jpg"
       cover
       alt="Contact Us image"
       class="mt-0"
       style="height: 750px"
+    > -->
+    <v-img
+      src="https://i2i.icjia-api.cloud/uploads/medium_i_Stock_1048839226_f673093c52.jpg"
+      lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1048839226_f673093c52.jpg"
+      cover
+      alt="Contact Us image"
+      class="mt-0"
+      style="height: 1024px"
     >
       <template #placeholder>
         <v-row class="fill-height ma-0" align="center" justify="center">

@@ -23,8 +23,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="https://i2i.icjia-api.cloud/uploads/small_directory_screenshot_overview_11_28_at_11_min_f8715ccfc7.png"
-                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_directory_screenshot_overview_11_28_at_11_min_f8715ccfc7.png"
+                src="https://i2i.icjia-api.cloud/uploads/small_i_Stock_547428764_e70b5b71d1.jpg"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_547428764_e70b5b71d1.jpg"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -68,8 +68,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="https://i2i.icjia-api.cloud/uploads/small_directory_screenshot_orgs_11_28_at_11_min_4f97c47c46.png"
-                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_directory_screenshot_orgs_11_28_at_11_min_4f97c47c46.png"
+                src="https://i2i.icjia-api.cloud/uploads/small_i_Stock_1503273500_9ddbe44ca2.jpg"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1503273500_9ddbe44ca2.jpg"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -115,8 +115,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="https://i2i.icjia-api.cloud/uploads/small_directory_screenshot_resources_11_28_at_11_min_1a6bd242a0.png"
-                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_directory_screenshot_resources_11_28_at_11_min_1a6bd242a0.png"
+                src="https://i2i.icjia-api.cloud/uploads/small_i_Stock_1447429801_38b65b9861.jpg"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1447429801_38b65b9861.jpgg"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -159,8 +159,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="https://i2i.icjia-api.cloud/uploads/small_directory_screenshot_contact_11_28_at_11_min_c00c15a248.png"
-                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_directory_screenshot_contact_11_28_at_11_min_c00c15a248.png"
+                src="https://i2i.icjia-api.cloud/uploads/medium_i_Stock_1048839226_f673093c52.jpg"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1048839226_f673093c52.jpg"
                 cover
                 ><template #placeholder>
                   <v-row
