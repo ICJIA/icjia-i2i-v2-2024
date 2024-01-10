@@ -159,8 +159,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="https://i2i.icjia-api.cloud/uploads/small_julian_hochgesang_ps_GV_5_Khidl_Y_unsplash_04840f6247.jpg"
-                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_julian_hochgesang_ps_GV_5_Khidl_Y_unsplash_04840f6247.jpg"
+                src="https://i2i.icjia-api.cloud/uploads/medium_istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
                 cover
                 ><template #placeholder>
                   <v-row
