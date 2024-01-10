@@ -60,26 +60,13 @@ export default defineAppConfig({
       link: "/contact",
     },
   ],
-
-  navMenu: [
-    // {
-    //   main: "Home",
-    //   link: "/",
-    //   nudgeLeft: "78px",
-    //   scrollToID: "app-top",
-    // },
+  sidebarMenu: [
     {
       main: "Overview",
       link: "/program-overview",
       nudgeLeft: "78px",
       scrollToID: "program-overview",
     },
-    // {
-    //   main: "Approach",
-    //   link: "/program-approach",
-    //   nudgeLeft: "78px",
-    //   scrollToID: "program-approach",
-    // },
 
     {
       main: "Inaugural  Corhort",
@@ -87,16 +74,100 @@ export default defineAppConfig({
       nudgeLeft: "78px",
       scrollToID: "i2i-cohort",
     },
+    // {
+    //   main: "Resources",
+    //   link: "/resources",
+    //   nudgeLeft: "78px",
+    //   scrollToID: "resources",
+    // },
     {
       main: "Resources",
       link: "/resources",
+      children: [
+        // {
+        //   "section": "Illinois Statistical Analysis Center (SAC)"
+        // },
+        {
+          title: "Announcements",
+          link: "/announcements",
+        },
+
+        {
+          title: "Training",
+          link: "/training-and-technical-assistance",
+        },
+        {
+          title: "Meet the Coaches",
+          link: "/biographies",
+        },
+        {
+          title: "Grant Opportunities",
+          link: "/grant-opportunities",
+        },
+
+        {
+          divider: true,
+        },
+        {
+          title: "2023 I2I Graduation",
+          link: "/graduations/2023-i2i-graduation",
+        },
+      ],
+    },
+  ],
+  navMenu: [
+    {
+      main: "Overview",
+      link: "/program-overview",
       nudgeLeft: "78px",
-      scrollToID: "resources",
+      scrollToID: "program-overview",
+    },
+
+    {
+      main: "Inaugural  Corhort",
+      link: "/cohorts",
+      nudgeLeft: "78px",
+      scrollToID: "i2i-cohort",
     },
     // {
-    //   main: "Meet the Team",
-    //   link: "/biographies",
+    //   main: "Resources",
+    //   link: "/resources",
     //   nudgeLeft: "78px",
+    //   scrollToID: "resources",
     // },
+    {
+      main: "Resources",
+      link: "/resources",
+      children: [
+        // {
+        //   "section": "Illinois Statistical Analysis Center (SAC)"
+        // },
+        {
+          title: "Special Announcements",
+          link: "/announcements",
+        },
+
+        {
+          title: "Training & Technical Assistance ",
+          link: "/training-and-technical-assistance",
+        },
+        {
+          title: "Meet the Coaches",
+          link: "/biographies",
+        },
+        {
+          title: "Grant Opportunities",
+          link: "/grant-opportunities",
+        },
+
+        {
+          divider: true,
+        },
+        {
+          title: "2023 I2I Graduation",
+          link: "/graduations/2023-i2i-graduation",
+        },
+      ],
+    },
   ],
 });

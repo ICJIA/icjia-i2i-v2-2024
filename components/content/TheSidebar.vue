@@ -37,10 +37,12 @@
                 <v-list-item
                   v-if="child.title"
                   exact
-                  style="margin-top: 0px; font-weight: 400; color: #555"
+                  style="margin-top: 0px; font-weight: 700; color: #555"
                   :to="child.link"
                 >
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ child.title }}</span>
+                  <span style="font-size: 16px"
+                    >&nbsp;&nbsp;{{ child.title }}</span
+                  >
                 </v-list-item>
               </div>
             </v-list-group>
@@ -84,7 +86,7 @@
 <script setup>
 const { isTranslationEnabled } = useAppConfig();
 const appConfig = useAppConfig();
-const navMenu = JSON.parse(JSON.stringify(appConfig.navMenu));
+const navMenu = JSON.parse(JSON.stringify(appConfig.sidebarMenu));
 const isMounted = ref(false);
 const drawer = ref(false);
 const open = ref([]);

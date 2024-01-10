@@ -91,7 +91,8 @@
                     :href="child?.external ? child?.link : null"
                     :target="child?.external ? '_blank' : null"
                   >
-                    <v-list-item-title style="font-size: 12px !important"
+                    <v-list-item-title
+                      style="font-size: 14px !important; font-weight: 400"
                       >{{ child.title }}
                       <span v-if="child?.external">External</span>
                       <v-icon v-if="child.icon" small right color="black">{{

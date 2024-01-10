@@ -1,8 +1,9 @@
 <template>
   <div>
     <v-app id="app-top">
-      <TheNav v-if="!isHome"></TheNav>
-      <TheNavHome v-if="isHome"></TheNavHome>
+      <TheNav></TheNav>
+      <!-- <TheNav v-if="!isHome"></TheNav>
+      <TheNavHome v-if="isHome"></TheNavHome> -->
       <!-- <ImageModal></ImageModal> -->
       <!-- <LazyTextModal></LazyTextModal> -->
 
