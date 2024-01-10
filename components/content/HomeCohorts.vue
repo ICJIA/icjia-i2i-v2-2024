@@ -35,7 +35,22 @@
                 border: 16px solid #fff;
               "
             >
-              <v-img src="/logos/image-TBCC2.jpg" height="150"></v-img>
+              <v-img src="/logos/image-TBCC2.jpg" height="150" alt="TBCC">
+                <template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
+              ></v-img>
               <v-card-title class="" style="color: #000"
                 >True Believers</v-card-title
               >
@@ -52,7 +67,25 @@
                 border: 16px solid #fff;
               "
             >
-              <v-img src="/logos/image-chmbt.png" height="150"></v-img>
+              <v-img
+                src="/logos/image-chmbt.png"
+                height="150"
+                alt="CHM Bible Theatre Productions,Inc."
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
+              ></v-img>
               <v-card-title class="" style="color: #000"
                 >CHM Bible Theatre Productions,Inc.</v-card-title
               >
@@ -70,7 +103,22 @@
                 border: 16px solid #fff;
               "
             >
-              <v-img src="/logos/image-equiticity.jpg" height="150"></v-img>
+              <v-img src="/logos/image-equiticity.jpg" height="150"
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
+              ></v-img>
               <v-card-title style="color: #000">Equiticity</v-card-title>
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
             </v-card>
@@ -86,7 +134,25 @@
                 border: 16px solid #fff;
               "
             >
-              <v-img src="/logos/image-meoc2.jpg" height="150"></v-img>
+              <v-img
+                src="/logos/image-meoc2.jpg"
+                height="150"
+                alt="Metro East Organizing coalition(MEOC)"
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
+              ></v-img>
               <v-card-title style="color: #000"
                 >Metro East Organizing coalition(MEOC)</v-card-title
               >
@@ -107,6 +173,21 @@
               <v-img
                 src="/logos/image-nation-youth-art-movement.jpg"
                 height="150"
+                alt="National Youth Art Movement"
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
               ></v-img>
               <v-card-title style="color: #000"
                 >National Youth Art Movement</v-card-title
@@ -128,6 +209,21 @@
               <v-img
                 src="/logos/image-public-narrative.png"
                 height="150"
+                alt="Public Narrative"
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
               ></v-img>
               <v-card-title class="resource-title"
                 >Public Narrative</v-card-title
@@ -147,7 +243,22 @@
                 overflow: auto;
               "
             >
-              <v-img src="/logos/image-ret-in-k.png" height="150"></v-img>
+              <v-img src="/logos/image-ret-in-k.png" height="150" alt="RETINC"
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
+              ></v-img>
               <v-card-title style="color: #000"
                 >Reassemble Education & Training Inc(RETINC)</v-card-title
               >
@@ -169,6 +280,21 @@
               <v-img
                 src="/logos/image-urban-male-network.png"
                 height="150"
+                alt="Urban Male Network"
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
               ></v-img>
               <v-card-title style="color: #000"
                 >Urban Male Network</v-card-title
@@ -191,6 +317,21 @@
               <v-img
                 src="/logos/image-vision-of-restoration.png"
                 height="150"
+                alt="Vision of Restoration"
+                ><template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
               ></v-img>
               <v-card-title style="color: #000"
                 >Vision of Restoration</v-card-title
