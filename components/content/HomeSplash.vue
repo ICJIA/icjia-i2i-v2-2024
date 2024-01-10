@@ -1,6 +1,6 @@
 <template>
   <v-img
-    src="/splash-new.svg"
+    src="/splash-revised.svg"
     lazy-src="/thumbnail_splash_min_super.png"
     cover
     alt="Splash image"
@@ -20,7 +20,7 @@
     </template>
   </v-img>
   <v-img
-    src="/splash-new.svg"
+    src="/splash-revised.svg"
     lazy-src="/thumbnail_splash_min_super.png"
     cover
     alt="Splash image"
