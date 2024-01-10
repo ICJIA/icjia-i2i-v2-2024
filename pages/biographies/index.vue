@@ -1,13 +1,13 @@
 <template>
   <div style="background: #fff" class="pb-12">
-    <v-container
+    <v-container fluid
       ><v-row
         ><v-col cols="12">
           <h1 style="text-transform: uppercase">Meet the Coaches</h1>
         </v-col></v-row
       ></v-container
     >
-    <v-container class="">
+    <v-container class="" fluid>
       <v-row>
         <v-col v-for="n in query.length" :key="n" cols="12" md="4" class="mb-8">
           <!-- <div class="text-right rounded-0" style="margin-top: -130px">
@@ -31,7 +31,7 @@
                 class="rounded-xl mt-12"
                 :alt="query[n - 1].title"
                 :src="`${query[n - 1].headshotURL}`"
-                :height="150"
+                :height="175"
               />
               <!-- <img
                 v-else

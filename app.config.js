@@ -105,9 +105,9 @@ export default defineAppConfig({
           link: "/grant-opportunities",
         },
 
-        {
-          divider: true,
-        },
+        // {
+        //   divider: true,
+        // },
         {
           title: "2023 I2I Graduation",
           link: "/graduations/2023-i2i-graduation",
