@@ -18,7 +18,7 @@
       cover
       alt="Contact Us image"
       class="mt-0"
-      style="height: 1024px"
+      style="height: 800px"
     >
       <template #placeholder>
         <v-row class="fill-height ma-0" align="center" justify="center">
