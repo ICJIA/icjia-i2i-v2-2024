@@ -26,41 +26,34 @@
         <v-row>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0 elevation-0"
               style="
-                background: #19509f;
+                background: #fff;
                 color: white;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #19509f;
+                border: 16px solid #fff;
               "
             >
-              <v-img
-                src="/logos/image-TBCC2.jpg"
-                height="150"
-                @click="routeToExternal('https://www.truebelieverscc.org/')"
-              ></v-img>
-              <v-card-title class="resource-title">True Believers</v-card-title>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
+              <v-img src="/logos/image-TBCC2.jpg" height="150"></v-img>
+              <v-card-title class="" style="color: #000"
+                >True Believers</v-card-title
+              >
             </v-card>
           </v-col>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
-                background: #19509f;
+                background: #fff;
                 color: white;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #19509f;
+                border: 16px solid #fff;
               "
             >
-              <v-img
-                src="/logos/image-chmbt.png"
-                height="150"
-                @click="routeToExternal('https://www.chmbibletheatre.org/')"
-              ></v-img>
-              <v-card-title class="resource-title"
+              <v-img src="/logos/image-chmbt.png" height="150"></v-img>
+              <v-card-title class="" style="color: #000"
                 >CHM Bible Theatre Productions,Inc.</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -68,41 +61,33 @@
           </v-col>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
-                background: #19509f;
+                background: #fff;
                 color: white;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #19509f;
+                border: 16px solid #fff;
               "
             >
-              <v-img
-                src="/logos/image-equiticity.jpg"
-                height="150"
-                @click="routeToExternal('https://www.equiticity.org/')"
-              ></v-img>
-              <v-card-title class="resource-title">Equiticity</v-card-title>
+              <v-img src="/logos/image-equiticity.jpg" height="150"></v-img>
+              <v-card-title style="color: #000">Equiticity</v-card-title>
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
             </v-card>
           </v-col>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
-                background: #fea30b;
+                background: #fff;
                 color: black;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #fea30b;
+                border: 16px solid #fff;
               "
             >
-              <v-img
-                src="/logos/image-meoc2.jpg"
-                height="150"
-                @click="routeToExternal('https://www.meoc618.org/')"
-              ></v-img>
-              <v-card-title class="resource-title"
+              <v-img src="/logos/image-meoc2.jpg" height="150"></v-img>
+              <v-card-title style="color: #000"
                 >Metro East Organizing coalition(MEOC)</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -110,23 +95,20 @@
           </v-col>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
-                background: #fea30b;
+                background: #fff;
                 color: black;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #fea30b;
+                border: 16px solid #fff;
               "
             >
               <v-img
                 src="/logos/image-nation-youth-art-movement.jpg"
                 height="150"
-                @click="
-                  routeToExternal('https://www.nationalyouthmovement.org/')
-                "
               ></v-img>
-              <v-card-title class="resource-title"
+              <v-card-title style="color: #000"
                 >National Youth Art Movement</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -134,19 +116,18 @@
           </v-col>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
-                background: #fea30b;
+                background: #fff;
                 color: black;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #fea30b;
+                border: 16px solid #fff;
               "
             >
               <v-img
                 src="/logos/image-public-narrative.png"
                 height="150"
-                @click="routeToExternal('https://www.publicnarrative.org/')"
               ></v-img>
               <v-card-title class="resource-title"
                 >Public Narrative</v-card-title
@@ -156,22 +137,18 @@
           </v-col>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
-                background: #19509f;
+                background: #fff;
                 color: white;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #19509f;
+                border: 16px solid #fff;
                 overflow: auto;
               "
             >
-              <v-img
-                src="/logos/image-ret-in-k.png"
-                height="150"
-                @click="routeToExternal('https://www.retinc.org/')"
-              ></v-img>
-              <v-card-title class="resource-title"
+              <v-img src="/logos/image-ret-in-k.png" height="150"></v-img>
+              <v-card-title style="color: #000"
                 >Reassemble Education & Training Inc(RETINC)</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -179,22 +156,21 @@
           </v-col>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
-                background: #19509f;
+                background: #fff;
                 color: white;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #19509f;
+                border: 16px solid #fff;
                 overflow: auto;
               "
             >
               <v-img
                 src="/logos/image-urban-male-network.png"
                 height="150"
-                @click="routeToExternal('https://www.urbanmalenetwork.org/')"
               ></v-img>
-              <v-card-title class="resource-title"
+              <v-card-title style="color: #000"
                 >Urban Male Network</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -202,22 +178,21 @@
           </v-col>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl info-card elevation-10 d-flex flex-column pb-3 px-3 pt-4"
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
-                background: #19509f;
+                background: #fff;
                 color: white;
                 text-align: center;
                 height: 300px;
-                border: 16px solid #19509f;
+                border: 16px solid #fff;
                 overflow: auto;
               "
             >
               <v-img
                 src="/logos/image-vision-of-restoration.png"
                 height="150"
-                @click="routeToExternal('https://www.vorhelp.org/')"
               ></v-img>
-              <v-card-title class="resource-title"
+              <v-card-title style="color: #000"
                 >Vision of Restoration</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->

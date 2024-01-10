@@ -33,7 +33,7 @@
         src="/i2iSmallFB.png"
         width="55"
         height="55"
-        @click="scrollToTop()"
+        @click="routeToHome()"
       />
       <div class="hover hidden-sm-and-down">
         <span
@@ -43,9 +43,13 @@
             letter-spacing: 0.004em;
           "
           class="agency app-title"
-          @click="scrollToTop()"
-          >INSTITUTE 2 INNOVATE</span
-        >
+          @click="routeToHome()"
+          >INSTITUTE 2 INNOVATE
+          <!-- <span class="hidden-md-and-down">
+            | <span style="color: #ff6f28; font-size: 30px">i2i
+            </span>
+            </span> -->
+        </span>
       </div>
 
       <v-spacer></v-spacer>
@@ -101,22 +105,6 @@
           </span>
           <span v-else class="d-flex">
             <v-btn
-              v-if="menu?.scrollToID"
-              @click="scrollTo(menu?.scrollToID)"
-              :href="menu?.external ? menu.link : null"
-              :target="menu?.external ? '_blank' : null"
-              :aria-label="menu.main"
-              variant="text"
-              size="default"
-              class="hidden-sm-and-down navItem"
-              style="font-weight: 900 !important; font-size: 16px"
-              >{{ menu.main }}&nbsp;
-              <v-icon v-if="menu.icon" right small color="black">{{
-                menu.icon
-              }}</v-icon>
-            </v-btn>
-            <v-btn
-              v-else
               :to="menu?.external ? null : menu?.link"
               :href="menu?.external ? menu.link : null"
               :target="menu?.external ? '_blank' : null"
@@ -132,17 +120,6 @@
             </v-btn>
           </span>
         </span>
-        <!-- <v-btn
-          variant="text"
-          size="default"
-          class="hidden-md-and-down navItem"
-          style="font-weight: 900 !important; font-size: 16px"
-          to="/program-overview"
-          >Overview
-          <v-tooltip activator="parent" location="bottom">
-            i2i Overview and History
-          </v-tooltip>
-        </v-btn> -->
         <!-- <v-btn
           variant="text"
           size="default"
@@ -245,6 +222,17 @@ const isExternalUrl = (url) => {
   return true;
 };
 
+const routeToHome = () => {
+  console.log("Click logo");
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "smooth",
+  });
+
+  router.push({ path: "/" });
+};
+
 onMounted(() => {
   isMounted.value = true;
 });
@@ -262,34 +250,6 @@ const goToTranslate = () => {
 const openTranslationModal = () => {
   const toggleState = useTranslateToggle();
   toggleState.value = true;
-};
-
-const scrollToTop = () => {
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: "smooth",
-  });
-  // router.push({ path: "/" });
-};
-
-const scrollTo = async (id) => {
-  if (!isMounted.value) {
-    console.log("Not ready to scroll yet");
-    return;
-  }
-  await nextTick();
-
-  // console.log("scrolling to", id);
-  const el = document.querySelector(`#${id}`);
-  console.log("nav el scrollTo: ", el);
-  window.scrollTo({
-    behavior: "smooth",
-    top:
-      el.getBoundingClientRect().top -
-      document.body.getBoundingClientRect().top -
-      65,
-  });
 };
 </script>
 

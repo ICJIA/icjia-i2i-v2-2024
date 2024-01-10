@@ -3,11 +3,11 @@
     <div v-if="isMounted">
       <HomeSplash></HomeSplash>
       <HomeDirectory> </HomeDirectory>
-      <HomeProgramOverview></HomeProgramOverview>
+      <!-- <HomeProgramOverview></HomeProgramOverview>
       <HomeProgramApproach></HomeProgramApproach>
       <HomeCohorts></HomeCohorts>
       <HomeResources></HomeResources>
-      <HomeContact></HomeContact>
+      <HomeContact></HomeContact> -->
     </div>
     <div v-else>
       <ThePageLoader></ThePageLoader>
