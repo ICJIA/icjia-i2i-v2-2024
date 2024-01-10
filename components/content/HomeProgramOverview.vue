@@ -108,8 +108,8 @@
           <v-col cols="12" md="4"
             ><v-img
               class="align-end text-white rounded-xl elevation-10"
-              src="https://i2i.icjia-api.cloud/uploads/overview_Screenshot_2023_11_01_at_10_18_36_PM_bfbf7bfdc0.png"
-              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_overview_Screenshot_2023_11_01_at_10_18_36_PM_bfbf7bfdc0.png"
+              src="https://i2i.icjia-api.cloud/uploads/medium_i_Stock_1403897238_e54a92a14b.jpg"
+              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1403897238_e54a92a14b.jpg"
               cover
               :height="600"
               width="100%"
