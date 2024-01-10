@@ -26,38 +26,6 @@
         <v-row>
           <v-col cols="12" md="4">
             <v-card
-              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0 elevation-0"
-              style="
-                background: #fff;
-                color: white;
-                text-align: center;
-                height: 300px;
-                border: 16px solid #fff;
-              "
-            >
-              <v-img src="/logos/image-TBCC2.jpg" height="150" alt="TBCC">
-                <template #placeholder>
-                  <v-row
-                    class="fill-height ma-0"
-                    align="center"
-                    justify="center"
-                  >
-                    <v-progress-circular
-                      indeterminate
-                      :size="70"
-                      :width="7"
-                      color="purple"
-                      aria-label="Loading image"
-                    ></v-progress-circular>
-                  </v-row> </template
-              ></v-img>
-              <v-card-title class="" style="color: #000"
-                >True Believers</v-card-title
-              >
-            </v-card>
-          </v-col>
-          <v-col cols="12" md="4">
-            <v-card
               class="d-flex flex-column pb-3 px-3 pt-4 elevation-0"
               style="
                 background: #fff;
@@ -86,7 +54,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title class="" style="color: #000"
+              <v-card-title class="resource-title" style="color: #000"
                 >CHM Bible Theatre Productions,Inc.</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -119,7 +87,9 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title style="color: #000">Equiticity</v-card-title>
+              <v-card-title style="color: #000" class="resource-title"
+                >Equiticity</v-card-title
+              >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
             </v-card>
           </v-col>
@@ -153,7 +123,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title style="color: #000"
+              <v-card-title style="color: #000" class="resource-title"
                 >Metro East Organizing coalition(MEOC)</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -189,7 +159,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title style="color: #000"
+              <v-card-title style="color: #000" class="resource-title"
                 >National Youth Art Movement</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -259,10 +229,42 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title style="color: #000"
+              <v-card-title style="color: #000" class="resource-title"
                 >Reassemble Education & Training Inc(RETINC)</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
+            </v-card>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-card
+              class="rounded-xl d-flex flex-column pb-3 px-3 pt-4 elevation-0 elevation-0"
+              style="
+                background: #fff;
+                color: white;
+                text-align: center;
+                height: 300px;
+                border: 16px solid #fff;
+              "
+            >
+              <v-img src="/logos/image-TBCC2.jpg" height="150" alt="TBCC">
+                <template #placeholder>
+                  <v-row
+                    class="fill-height ma-0"
+                    align="center"
+                    justify="center"
+                  >
+                    <v-progress-circular
+                      indeterminate
+                      :size="70"
+                      :width="7"
+                      color="purple"
+                      aria-label="Loading image"
+                    ></v-progress-circular>
+                  </v-row> </template
+              ></v-img>
+              <v-card-title class="resource-title" style="color: #000"
+                >True Believers</v-card-title
+              >
             </v-card>
           </v-col>
           <v-col cols="12" md="4">
@@ -296,7 +298,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title style="color: #000"
+              <v-card-title style="color: #000" class="resource-title"
                 >Urban Male Network</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -333,7 +335,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title style="color: #000"
+              <v-card-title style="color: #000" class="resource-title"
                 >Vision of Restoration</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
