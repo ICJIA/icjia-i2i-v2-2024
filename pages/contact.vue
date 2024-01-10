@@ -13,7 +13,7 @@
       style="height: 750px"
     > -->
     <v-img
-      src="https://i2i.icjia-api.cloud/uploads/large_istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
+      src="https://i2i.icjia-api.cloud/uploads/istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
       lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
       cover
       alt="Contact Us image"
