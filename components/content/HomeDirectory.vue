@@ -18,7 +18,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
-              @click.prevent.stop="scrollTo('program-overview')"
+              @click="routeTo('/program-overview')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -53,10 +53,7 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn
-                  color="orange"
-                  class="heavy-900"
-                  @click.prevent.stop="scrollTo('program-overview')"
+                <v-btn color="orange" class="heavy-900"
                   >Start Learning&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -66,7 +63,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
-              @click.prevent.stop="scrollTo('cohorts')"
+              @click="routeTo('/cohorts')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -103,10 +100,7 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn
-                  color="orange"
-                  class="heavy-900"
-                  @click.prevent.stop="scrollTo('cohorts')"
+                <v-btn color="orange" class="heavy-900"
                   >Check it out&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -116,7 +110,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
-              @click.prevent.stop="scrollTo('resources')"
+              @click="routeTo('/resources')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -150,10 +144,7 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn
-                  color="orange"
-                  class="heavy-900"
-                  @click.prevent.stop="scrollTo('resources')"
+                <v-btn color="orange" class="heavy-900"
                   >Get ahead&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -163,7 +154,7 @@
             <v-card
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4 info-card"
               style="width: 100%"
-              @click.prevent.stop="scrollTo('contact-us')"
+              @click="routeTo('/contact')"
             >
               <v-img
                 class="align-end text-white rounded-xl"
@@ -196,10 +187,7 @@
 
               <v-card-actions class="justify-center">
                 <div>
-                  <v-btn
-                    color="orange"
-                    class="heavy-900"
-                    @click.prevent.stop="scrollTo('contact-us')"
+                  <v-btn color="orange" class="heavy-900"
                     >Let's hear it&nbsp;&raquo;</v-btn
                   >
                 </div>
@@ -214,23 +202,10 @@
 
 <script setup>
 let isMounted = ref(false);
-const scrollTo = async (id) => {
-  if (!isMounted.value) {
-    console.log("Not ready to scroll yet");
-    return;
-  }
-  await nextTick();
+const router = useRouter();
 
-  // console.log("scrolling to", id);
-  const el = document.querySelector(`#${id}`);
-  console.log("scrolling el: ", el);
-  window.scrollTo({
-    behavior: "smooth",
-    top:
-      el.getBoundingClientRect().top -
-      document.body.getBoundingClientRect().top -
-      95,
-  });
+const routeTo = (path) => {
+  router.push(path);
 };
 
 onMounted(async () => {
