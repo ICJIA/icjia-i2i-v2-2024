@@ -7,8 +7,8 @@ dotenv.config();
 
 const require = createRequire(import.meta.url);
 const siteIndex = require("../public/siteMeta.json");
-
-const myManualRoutes = JSON.parse(process.env.NUXT_MANUAL_ROUTES);
+// const myManualRoutes = require("../public/routesManual.json");
+// const myManualRoutes = JSON.parse(process.env.NUXT_MANUAL_ROUTES);
 const sitemap = new SitemapStream({
   hostname: `${process.env.NUXT_PUBLIC_BASE_URL}`,
 });
@@ -23,10 +23,10 @@ siteIndex.forEach((item) => {
   }
 });
 
-myManualRoutes.forEach((item) => {
-  const url = `${process.env.NUXT_PUBLIC_BASE_URL}${item}`;
-  sitemap.write({ url, changefreq: "weekly", priority: 0.3 });
-});
+// myManualRoutes.forEach((item) => {
+//   const url = `${process.env.NUXT_PUBLIC_BASE_URL}${item}`;
+//   sitemap.write({ url, changefreq: "weekly", priority: 0.3 });
+// });
 
 sitemap.end();
 

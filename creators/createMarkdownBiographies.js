@@ -80,6 +80,13 @@ axios
 
       obj.attributes.navigation = true;
 
+      if (item.attributes.searchMeta) {
+        obj.attributes.searchMeta =
+          "meet coaches team bios " + item.attributes.searchMeta;
+      } else {
+        obj.attributes.searchMeta = "meet coaches team bios ";
+      }
+
       section = "biographies";
       obj.attributes.path = `/${section}/${item.attributes.slug}`;
       obj.attributes.url = `${SITE_URL}${obj.attributes.path}`;

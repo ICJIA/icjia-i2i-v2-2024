@@ -27,8 +27,9 @@
     "create:searchIndex": "node  ./creators/createSearchIndex.mjs",
     "create:contentDirectory": "node ./creators/createContentDirectory.js",
     "create:sitemap": "node ./creators/createSitemap.mjs",
+    "create:manualPages": "node ./creators/createManualPages.js",
     "clear:cache": "rm -rf .nuxt .output",
-    "scripts": "yarn create:contentDirectory && yarn create:pages && yarn create:spotlights && yarn create:announcements && yarn create:biographies && yarn create:graduations &&  yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
+    "scripts": "yarn create:contentDirectory && yarn create:manualPages && yarn create:pages && yarn create:spotlights && yarn create:announcements && yarn create:biographies && yarn create:graduations &&  yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
     "scripts:dev": "yarn create:contentDirectory && yarn create:routes"
   },
   "devDependencies": {

@@ -14,13 +14,21 @@ dist
 /public/spotlights.json
 /public/pages.json
 /public/cohorts.json
+/public/manual.json
+
 /public/routesBiographies.json
 /public/routesPages.json
 /public/routesSpotlights.json
 /public/routesCohorts.json
-/public/sitemap.xml
 /public/routesAnnouncements.json
 /public/routesGraduations.json
+/public/routesManual.json
+
+
+/public/sitemap.xml
+
 /src/cohorts.json
+
+
 
 /content/*

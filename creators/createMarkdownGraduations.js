@@ -7,6 +7,7 @@ const axios = require("axios");
 const moment = require("moment");
 const jsonfile = require("jsonfile");
 const _ = require("lodash");
+const { v4: uuidv4 } = require("uuid");
 const yaml = require("yaml");
 const contentDir = path.join(__dirname, "../content");
 const SITE_URL = process.env.NUXT_PUBLIC_BASE_URL;
@@ -78,6 +79,7 @@ const query = `query {
   }
 }
 `;
+
 function formatMarkdown(content) {
   const { body } = content;
   delete content.body;
