@@ -24,11 +24,7 @@
                   width="120"
                   style="border: 0px solid #ddd; display: inline"
                   class="hover"
-                  @click="
-                    $router.push('/').catch((err) => {
-                      $vuetify.goTo(0);
-                    })
-                  "
+                  @click="routeToExternal('https://icjia.illinois.gov')"
                 />
               </div>
               <div class="pb-6">
@@ -134,12 +130,21 @@ export default {
       const toggleState = useTranslateToggle();
       toggleState.value = true;
     };
+    const routeToExternal = (URL) => {
+      window.open(URL, "_blank");
+    };
 
     const routeToSite = () => {
       // open new site in new tab
       window.open("https://icjia.illinois.gov", "_blank");
     };
-    return { routeToSite, scrollTop, translate, isTranslationEnabled };
+    return {
+      routeToSite,
+      routeToExternal,
+      scrollTop,
+      translate,
+      isTranslationEnabled,
+    };
   },
 };
 </script>
