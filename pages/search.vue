@@ -12,6 +12,7 @@
                 id="textfield"
                 ref="textfield"
                 v-model="query"
+                autocomplete="off"
                 clearable
                 label="Search i2i"
                 placeholder="Enter search term"
