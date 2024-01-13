@@ -115,8 +115,8 @@
               <v-img
                 class="align-end text-white rounded-xl"
                 height="300"
-                src="https://i2i.icjia-api.cloud/uploads/small_i_Stock_1447429801_38b65b9861.jpg"
-                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1447429801_38b65b9861.jpgg"
+                src="https://i2i.icjia-api.cloud/uploads/i_Stock_1447429801_38b65b9861.jpg"
+                lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1447429801_38b65b9861.jpg"
                 cover
                 ><template #placeholder>
                   <v-row
