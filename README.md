@@ -5,11 +5,11 @@ The Illinois Criminal Justice Information Authority (ICJIA) has launched a new c
 ## Install
 
 ```bash
-git clone https://github.com/ICJIA/dev-i2i-nuxt3
-cd dev-i2i-nuxt3
+git clonehttps://github.com/ICJIA/icjia-i2i-v2-2024.git
+cd icjia-i2i-v2-2024
+nvm use
 cp .env.sample .env
 yarn install
-nvm use
 ```
 
 > Note: If you don't have `nvm` installed, you can install it with `brew install nvm` or `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash`
@@ -40,12 +40,6 @@ yarn generate:serve
 
 ```bash
 yarn scripts
-```
-
-## Manually run build scripts for a local API (i.e., no backend -- all local data)
-
-```bash
-yarn scripts:local
 ```
 
 ## Production
