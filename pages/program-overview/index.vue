@@ -1,5 +1,6 @@
 <template>
   <div>
+    <HomeProgramHistory />
     <HomeProgramOverview />
     <HomeProgramApproach />
   </div>
