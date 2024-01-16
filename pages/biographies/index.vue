@@ -3,7 +3,7 @@
     <v-container fluid
       ><v-row
         ><v-col cols="12">
-          <h1 style="text-transform: uppercase">Meet the Coaches</h1>
+          <h1 style="text-transform: uppercase">Meet the Team</h1>
         </v-col></v-row
       ></v-container
     >
@@ -61,8 +61,8 @@
               class="text-center pt-8 pb-12 px-5 fill-height"
               style="
                 font-size: 15px;
-                background: #fe6f28;
-                color: #fff;
+                background: #ffc658;
+                color: #000;
                 font-weight: 700;
               "
               v-html="query[n - 1].description"

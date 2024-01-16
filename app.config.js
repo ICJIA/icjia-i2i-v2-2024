@@ -44,7 +44,7 @@ export default defineAppConfig({
       scrollToID: "resources",
     },
     {
-      main: "Meet the Coaches",
+      main: "Meet the Team",
       link: "/biographies",
     },
     {
@@ -97,7 +97,7 @@ export default defineAppConfig({
           link: "/training-and-technical-assistance",
         },
         {
-          title: "Meet the Coaches",
+          title: "Meet the Team",
           link: "/biographies",
         },
         {
@@ -152,7 +152,7 @@ export default defineAppConfig({
           link: "/training-and-technical-assistance",
         },
         {
-          title: "Meet the Coaches",
+          title: "Meet the Team",
           link: "/biographies",
         },
         {

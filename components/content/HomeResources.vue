@@ -20,7 +20,7 @@
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
                   <v-card-title class="heavy-900 resource-title"
-                    >Meet the Coaches</v-card-title
+                    >Meet the Team</v-card-title
                   >
                   <v-spacer></v-spacer>
                   <v-card-actions>
