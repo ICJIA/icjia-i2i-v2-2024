@@ -3,7 +3,7 @@
     <div
       style="
         min-height: 400px;
-        background-color: #fea30c;
+        background-color: #ffc658;
         padding-bottom: 50px !important;
       "
       class="pt-0"
@@ -93,7 +93,8 @@
               i2i will provide support to “grassroots” organizations and
               community groups by strengthening their capacity in the following
               dimensions:
-
+              <br /><br />
+              <strong>Capacity Building Services:</strong>
               <ul class="mt-3">
                 <li>Vision and Impact</li>
                 <li>Governance and leadership</li>
@@ -135,8 +136,8 @@
               class="text-center"
               style="font-size: 38px; font-weight: 900; margin-top: 40px"
             >
-              “Our commitment to public safety begins with our commitment to
-              investing in you”
+              "Our commitment to public safety starts with an ongoing investment
+              in you, ensuring lasting impact."
             </div></v-col
           ></v-row
         ></v-container

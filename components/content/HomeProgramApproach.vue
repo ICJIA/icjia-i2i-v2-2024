@@ -38,7 +38,7 @@
 
               <v-card-text class="mt-5">
                 <div class="large-text">
-                  Develop a mission, vision, and strategic plan.
+                  Mission, Vision, and Strategic Plan Development
                 </div>
               </v-card-text>
             </v-card></v-col
@@ -56,7 +56,7 @@
 
               <v-card-text class="mt-5">
                 <div class="large-text">
-                  Establish board and executive staff.
+                  Board and Executive Staff Establishment
                 </div>
               </v-card-text>
             </v-card></v-col
@@ -73,7 +73,7 @@
 
               <v-card-text class="mt-5">
                 <div class="large-text">
-                  Create proven fiscal management and financial standards
+                  Proven Fiscal Management and Financial Standards
                 </div>
               </v-card-text>
             </v-card></v-col
@@ -89,7 +89,9 @@
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
 
               <v-card-text class="mt-5">
-                <div class="large-text">Access human capital / staff needs</div>
+                <div class="large-text">
+                  Human Capital/Staff Needs Assessment
+                </div>
               </v-card-text>
             </v-card></v-col
           >
@@ -105,8 +107,7 @@
 
               <v-card-text class="mt-5">
                 <div class="large-text">
-                  Develop protocols that assess effectiveness and program
-                  outcomes.
+                  Protocols for Effectiveness and Program Outcomes
                 </div>
               </v-card-text>
             </v-card></v-col
@@ -123,7 +124,7 @@
 
               <v-card-text class="mt-5">
                 <div class="large-text">
-                  Expand external networks and connect with new partners.
+                  Expansion of External Networks and Partnerships
                 </div>
               </v-card-text>
             </v-card></v-col
