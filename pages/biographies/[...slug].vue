@@ -50,7 +50,7 @@
             <v-card-text
               v-if="query.description"
               class="text-center pt-8 pb-12 px-5 fill-height"
-              style="font-size: 15px; background: #fe6f28; color: #fff"
+              style="font-size: 15px; background: #ffc658; color: #000"
               v-html="query.description"
             ></v-card-text>
           </v-card> </v-col></v-row
