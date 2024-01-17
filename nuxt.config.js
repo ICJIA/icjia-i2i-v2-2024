@@ -97,6 +97,7 @@ export default defineNuxtConfig({
   },
 
   modules: [
+    "nuxt-gtag",
     "@nuxtjs/google-fonts",
 
     // "@nuxt/image-edge",
@@ -111,6 +112,10 @@ export default defineNuxtConfig({
       });
     },
   ],
+
+  gtag: {
+    id: "G-DVJ6R097SW",
+  },
 
   content: {
     documentDriven: false,
