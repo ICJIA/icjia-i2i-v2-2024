@@ -23,7 +23,12 @@
         color="primary"
         elevation="8"
         @click.stop.prevent="scrollToTop()"
-        style="font-size: 30px; margin-bottom: 30px; margin-right: 30px"
+        style="
+          font-size: 30px;
+          margin-bottom: 30px;
+          margin-right: 30px;
+          z-index: 9999;
+        "
         position="fixed"
         location="bottom right"
         class="hidden-sm-and-down"
