@@ -19,9 +19,9 @@
         <NuxtPage></NuxtPage>
       </v-main>
 
-      <TheFooter v-if="isMounted" style="margin-top: -88px"></TheFooter>
+      <TheFooter v-if="isMounted"></TheFooter>
 
-      <v-layout-item
+      <!-- <v-layout-item
         model-value
         position="bottom"
         class="text-end hidden-sm-and-down"
@@ -40,7 +40,19 @@
           >
           </v-btn>
         </div>
-      </v-layout-item>
+      </v-layout-item> -->
+      <v-btn
+        icon="mdi-menu-up"
+        size="large"
+        color="primary"
+        elevation="8"
+        @click.stop.prevent="scrollToTop()"
+        style="font-size: 20px; margin-bottom: 30px; margin-right: 30px"
+        position="fixed"
+        location="bottom right"
+        class="hidden-sm-and-down"
+      >
+      </v-btn>
     </v-app>
   </div>
 </template>
