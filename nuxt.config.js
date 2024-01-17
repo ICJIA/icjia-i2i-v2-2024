@@ -43,11 +43,11 @@ export default defineNuxtConfig({
         //   type: "text/javascript",
         //   async: true,
         // },
-        // {
-        //   src: "https://analytics.icjia-api.cloud/js/plausible.js",
-        //   "data-domain": "i2i.illinois.gov",
-        //   defer: true,
-        // },
+        {
+          src: "https://plausible.icjia.cloud/js/script.js",
+          "data-domain": "i2i.illinois.gov",
+          defer: true,
+        },
         // {
         //   src: "https://www.googletagmanager.com/gtag/js?id=G-DVJ6R097SW",
         //   async: true,
