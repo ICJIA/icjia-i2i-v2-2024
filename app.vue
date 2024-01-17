@@ -2,13 +2,8 @@
   <div>
     <v-app id="app-top">
       <TheNav></TheNav>
-      <!-- <TheNav v-if="!isHome"></TheNav>
-      <TheNavHome v-if="isHome"></TheNavHome> -->
-      <!-- <ImageModal></ImageModal> -->
-      <!-- <LazyTextModal></LazyTextModal> -->
 
       <TheSidebar></TheSidebar>
-      <!-- <TheTranslationModal v-if="isTranslationEnabled"></TheTranslationModal> -->
 
       <NuxtLoadingIndicator color="blue" />
       <!-- <ThePageLoader v-if="!isMounted && isHome"> </ThePageLoader> -->
@@ -21,33 +16,14 @@
 
       <TheFooter v-if="isMounted"></TheFooter>
 
-      <!-- <v-layout-item
-        model-value
-        position="bottom"
-        class="text-end hidden-sm-and-down"
-        size="88"
-        v-if="isMounted"
-        style="z-index: 1 !important"
-      >
-        <div class="ma-4">
-          <v-btn
-            icon="mdi-menu-up"
-            size="large"
-            color="primary"
-            elevation="8"
-            @click.stop.prevent="scrollToTop()"
-            style="font-size: 20px"
-          >
-          </v-btn>
-        </div>
-      </v-layout-item> -->
       <v-btn
+        v-if="isMounted"
         icon="mdi-menu-up"
         size="large"
         color="primary"
         elevation="8"
         @click.stop.prevent="scrollToTop()"
-        style="font-size: 20px; margin-bottom: 30px; margin-right: 30px"
+        style="font-size: 30px; margin-bottom: 30px; margin-right: 30px"
         position="fixed"
         location="bottom right"
         class="hidden-sm-and-down"
