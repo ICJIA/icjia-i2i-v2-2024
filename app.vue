@@ -59,14 +59,14 @@ watchEffect(() => {
     isHome.value = false;
   }
 });
-// let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+// let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
 useHead({
   meta: [
     // { name: "og:url", content: fullPath.value },
     {
       hid: "og-image",
       property: "og:image",
-      content: "https://i2i.icjia.dev/og-template.png",
+      content: "https://i2i.illinois.gov/og-template.png",
     },
     {
       hid: "og-image-width",

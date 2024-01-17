@@ -95,7 +95,7 @@ const desc = ref("Meet the Team");
 const title = ref("Meet the Team");
 const route = useRoute();
 const routePath = ref(route.path);
-let fullPath = ref(`https://i2i.icjia.dev${routePath.value}`);
+let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
 useSeoMeta({
   title: title.value,
   ogTitle: title.value,

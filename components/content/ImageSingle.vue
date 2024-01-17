@@ -99,7 +99,7 @@
 const props = defineProps({
   url: {
     type: String,
-    default: "https://i2i.icjia.dev/icjia-logo.png",
+    default: "https://i2i.illinois.gov/icjia-logo.png",
   },
   alt: {
     type: String,

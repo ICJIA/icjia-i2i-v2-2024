@@ -96,7 +96,7 @@ axios
       ) {
         obj.attributes.headshotURL = `${API}${obj.attributes.headshot.data.attributes.formats.thumbnail.url}`;
       } else {
-        obj.attributes.headshotURL = "https://i2i.icjia.dev/headshot.png";
+        obj.attributes.headshotURL = "https://i2i.illinois.gov/headshot.png";
       }
       // if (page.attributes.section !== "root") {
       //   section = page.attributes.section.toLowerCase();
