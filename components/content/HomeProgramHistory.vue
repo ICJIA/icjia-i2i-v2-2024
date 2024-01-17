@@ -18,7 +18,7 @@
 
       <v-container
         ><v-row
-          ><v-col cols="12">
+          ><v-col cols="12" md="8">
             <div style="font-size: 24px; color: #000" class="px-5">
               In the diverse landscape of the State of Illinois, thousands of
               organizations diligently engage with communities, striving to make
@@ -26,6 +26,7 @@
               challenge, exacerbated by historical disinvestment that has left
               many "grassroots" organizations vulnerable and at risk of
               dissolution.<br /><br />
+
               These organizations face fundamental challenges and organizational
               needs that demand urgent attention. i2i emerged as a response to
               this pressing issue, aiming to be a transformative force. Its
@@ -40,18 +41,46 @@
               and assistance, these “grassroots” organizations can not only
               weather the storm but thrive.
               <br /><br />
-
+            </div>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-img
+              class="align-end text-white rounded-xl elevation-10"
+              src="https://i2i.icjia-api.cloud/uploads/medium_max_bender_p_MWK_9_Fx_Vri_E_unsplash_1c068f4c5a.jpeg"
+              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_max_bender_p_MWK_9_Fx_Vri_E_unsplash_1c068f4c5a.jpeg"
+              cover
+              :height="600"
+              width="100%"
+              alt="Program Overview image"
+            >
+              <template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="purple"
+                    aria-label="Progress bar: Loading"
+                  ></v-progress-circular>
+                </v-row>
+              </template>
+            </v-img>
+          </v-col>
+          <v-col cols="12">
+            <div
+              style="font-size: 24px; color: #000; margin-top: -5px"
+              class="px-5"
+            >
               i2i focuses on grassroots organizations dedicated to changing the
               circumstances of violence in their communities. By providing
               essential support, i2i becomes a resource to ensure that their
               capacity is not merely sustained but elevated, guiding them on a
-              path to sustainability.
-              <br /><br />
+              path to sustainability. <br /><br />
               Together, we shape a future where capacity is not a barrier but a
               steppingstone to sustained impact.
-            </div>
-          </v-col></v-row
-        ></v-container
+            </div></v-col
+          >
+        </v-row></v-container
       >
     </div>
   </div>
