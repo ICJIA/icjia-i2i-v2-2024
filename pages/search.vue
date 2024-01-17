@@ -18,6 +18,7 @@
                 placeholder="Enter search term"
                 style="font-weight: 900"
                 @input="instantSearch"
+                @keypress.enter.prevent
               />
             </v-form>
 
