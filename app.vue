@@ -24,9 +24,10 @@
       <v-layout-item
         model-value
         position="bottom"
-        class="text-end"
+        class="text-end hidden-sm-and-down"
         size="88"
         v-if="isMounted"
+        style="z-index: 1 !important"
       >
         <div class="ma-4">
           <v-btn
@@ -35,7 +36,7 @@
             color="primary"
             elevation="8"
             @click.stop.prevent="scrollToTop()"
-            style="z-index: 0; font-size: 20px"
+            style="font-size: 20px"
           >
           </v-btn>
         </div>

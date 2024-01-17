@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="z-index: 999999 !important">
     <div
       variant="text"
       class="text-center pt-3 pb-3 footer-bg"
