@@ -1,6 +1,6 @@
 <template>
   <div>
-    <HomeSplash></HomeSplash>
+    <HomeSplash :key="Math.random()"></HomeSplash>
     <div v-if="isMounted">
       <HomeDirectory> </HomeDirectory>
       <!-- <HomeProgramOverview></HomeProgramOverview>
