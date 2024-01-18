@@ -1,47 +1,49 @@
 <template>
   <div>
-    <v-img
-      src="/splash-revised_compressed.svg"
-      lazy-src="/thumbnail_splash_min_super.png"
-      cover
-      alt="Splash image"
-      class="mt-0 hidden-sm-and-down"
-      style="max-height: 950px"
-      v-if="isMounted"
-    >
-      <template #placeholder>
-        <v-row class="fill-height ma-0" align="center" justify="center">
-          <v-progress-circular
-            indeterminate
-            :size="70"
-            :width="7"
-            color="purple"
-            aria-label="Progress bar: Loading"
-          ></v-progress-circular>
-        </v-row>
-      </template>
-    </v-img>
-    <v-img
-      src="/thumbnail_splash_min_super.png"
-      lazy-src="/thumbnail_splash_min_super.png"
-      cover
-      alt="Splash image"
-      class="mt-0 hidden-sm-and-down"
-      style="max-height: 950px"
-      v-else
-    >
-      <template #placeholder>
-        <v-row class="fill-height ma-0" align="center" justify="center">
-          <v-progress-circular
-            indeterminate
-            :size="70"
-            :width="7"
-            color="purple"
-            aria-label="Progress bar: Loading"
-          ></v-progress-circular>
-        </v-row>
-      </template>
-    </v-img>
+    <client-only>
+      <v-img
+        src="/splash-revised_compressed.svg"
+        lazy-src="/thumbnail_splash_min_super.png"
+        cover
+        alt="Splash image"
+        class="mt-0 hidden-sm-and-down"
+        style="max-height: 950px"
+        v-if="isMounted"
+      >
+        <template #placeholder>
+          <v-row class="fill-height ma-0" align="center" justify="center">
+            <v-progress-circular
+              indeterminate
+              :size="70"
+              :width="7"
+              color="purple"
+              aria-label="Progress bar: Loading"
+            ></v-progress-circular>
+          </v-row>
+        </template>
+      </v-img>
+      <v-img
+        src="/thumbnail_splash_min_super.png"
+        lazy-src="/thumbnail_splash_min_super.png"
+        cover
+        alt="Splash image"
+        class="mt-0 hidden-sm-and-down"
+        style="max-height: 950px"
+        v-else
+      >
+        <template #placeholder>
+          <v-row class="fill-height ma-0" align="center" justify="center">
+            <v-progress-circular
+              indeterminate
+              :size="70"
+              :width="7"
+              color="purple"
+              aria-label="Progress bar: Loading"
+            ></v-progress-circular>
+          </v-row>
+        </template>
+      </v-img>
+    </client-only>
   </div>
 </template>
 
