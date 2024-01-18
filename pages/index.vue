@@ -1,7 +1,7 @@
 <template>
   <div>
+    <HomeSplash></HomeSplash>
     <div v-if="isMounted">
-      <HomeSplash></HomeSplash>
       <HomeDirectory> </HomeDirectory>
       <!-- <HomeProgramOverview></HomeProgramOverview>
       <HomeProgramApproach></HomeProgramApproach>

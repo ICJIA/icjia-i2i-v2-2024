@@ -1,6 +1,6 @@
 <template>
   <v-img
-    src="https://i2i.icjia-api.cloud/uploads/splash_revised_abc44aab85.svg"
+    src="/splash-revised_compressed.svg"
     lazy-src="/thumbnail_splash_min_super.png"
     cover
     alt="Splash image"
@@ -20,7 +20,7 @@
     </template>
   </v-img>
   <v-img
-    src="https://i2i.icjia-api.cloud/uploads/splash_revised_abc44aab85.svg"
+    src="/splash-revised_compressed.svg"
     lazy-src="/thumbnail_splash_min_super.png"
     cover
     alt="Splash image"
