@@ -5087,7 +5087,7 @@ nuxt-gtag@^1.1.2:
     defu "^6.1.3"
     pathe "^1.1.1"
 
-nuxt@^3.9.3:
+nuxt@^3.9.1:
   version "3.9.3"
   resolved "https://registry.yarnpkg.com/nuxt/-/nuxt-3.9.3.tgz#02b49790c81849112fe8337c47ca6d1842397656"
   integrity sha512-IzBJAJImqCGfspVZzvznrALnFIJ5rPe+VJvY8OiccwRzWT8sEygVRjh3Mc64yWV6P59rz497wp9RBBBhuV2MVA==
