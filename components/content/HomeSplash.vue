@@ -22,6 +22,27 @@
       </template>
     </v-img>
     <v-img
+      src="/splash-revised_compressed.png"
+      lazy-src="/thumbnail_splash_min_super.png"
+      cover
+      alt="Splash image"
+      class="mt-0 hidden-md-and-up"
+      style="max-height: 950px"
+      v-if="isMounted"
+    >
+      <template #placeholder>
+        <v-row class="fill-height ma-0" align="center" justify="center">
+          <v-progress-circular
+            indeterminate
+            :size="70"
+            :width="7"
+            color="purple"
+            aria-label="Progress bar: Loading"
+          ></v-progress-circular>
+        </v-row>
+      </template>
+    </v-img>
+    <!-- <v-img
       src="/thumbnail_splash_min_super.png"
       lazy-src="/thumbnail_splash_min_super.png"
       cover
@@ -41,7 +62,7 @@
           ></v-progress-circular>
         </v-row>
       </template>
-    </v-img>
+    </v-img> -->
   </div>
 </template>
 
