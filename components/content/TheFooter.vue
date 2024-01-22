@@ -79,7 +79,7 @@
               </div>
               <div style="font-size: 12px; font-weight: 400">
                 <strong
-                  >&#169; 2023
+                  >&#169; {{ new Date().getFullYear() }}
                   <a
                     href="https://icjia.illinois.gov"
                     target="_blank"
