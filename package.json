@@ -32,6 +32,9 @@
     "scripts": "yarn create:contentDirectory && yarn create:manualPages && yarn create:pages && yarn create:spotlights && yarn create:announcements && yarn create:biographies && yarn create:graduations &&  yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
     "scripts:dev": "yarn create:contentDirectory && yarn create:routes"
   },
+  "resolutions": {
+    "string-width": "4.2.3"
+  },
   "devDependencies": {
     "@nuxt/content": "^2.10.0",
     "@nuxt/devtools": "1.0.8",
