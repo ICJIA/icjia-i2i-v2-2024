@@ -21,9 +21,9 @@
         </v-row>
       </template>
     </v-img>
-    <!-- <v-img
+    <v-img
       src="/splash-revised_compressed.png"
-      lazy-src="/thumbnail_splash_min_super.png"
+      lazy-src="/splash-revised_compressed-min.png"
       cover
       alt="Splash image"
       class="mt-0 hidden-md-and-up"
@@ -41,7 +41,7 @@
           ></v-progress-circular>
         </v-row>
       </template>
-    </v-img> -->
+    </v-img>
     <!-- <v-img
       src="/thumbnail_splash_min_super.png"
       lazy-src="/thumbnail_splash_min_super.png"
