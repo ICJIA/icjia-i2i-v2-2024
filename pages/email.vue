@@ -131,29 +131,29 @@ function sanitizeString(str) {
  * @return {Promise} A Promise that resolves with the result of the insert operation or rejects with an error.
  */
 
-const dbInsert = async function ({ type, email, ...form }) {
-  let axiosHeaders = {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  };
-  let axiosDBSubmitData = {
-    type,
-    email,
-    form,
-  };
-  try {
-    return await api.post(
-      `https://infonet.icjia-api.cloud/api/forms`,
-      JSON.stringify(axiosDBSubmitData),
-      axiosHeaders
-    );
-  } catch (e) {
-    console.log(e);
+// const dbInsert = async function ({ type, email, ...form }) {
+//   let axiosHeaders = {
+//     headers: {
+//       "Content-Type": "application/json",
+//     },
+//   };
+//   let axiosDBSubmitData = {
+//     type,
+//     email,
+//     form,
+//   };
+//   try {
+//     return await api.post(
+//       `https://infonet.icjia-api.cloud/api/forms`,
+//       axiosDBSubmitData,
+//       axiosHeaders
+//     );
+//   } catch (e) {
+//     console.log(e);
 
-    return `${e}`;
-  }
-};
+//     return `${e}`;
+//   }
+// };
 
 export default {
   name: "RegisterForm",
@@ -238,7 +238,7 @@ export default {
         try {
           await api.post(
             `https://i2i.icjia-api.cloud/api/forms`,
-            JSON.stringify({ data: axiosDBSubmitData }),
+            { data: axiosDBSubmitData },
             axiosHeaders
           );
           console.log("db insert success");
@@ -255,7 +255,7 @@ export default {
 
         let options = {
           method: "POST",
-          data: JSON.stringify(emailData.form),
+          data: emailData.form,
           url: "https://mail.icjia.cloud/internet/i2i",
         };
 
