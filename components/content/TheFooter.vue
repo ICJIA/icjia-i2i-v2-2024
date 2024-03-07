@@ -97,6 +97,12 @@
                 &nbsp;|&nbsp;
                 <nuxt-link to="/contact" style="color: #fff; background: none"
                   >Contact</nuxt-link
+                >&nbsp;|&nbsp;
+                <nuxt-link
+                  href="https://lp.constantcontactpages.com/su/XY9X6Rb"
+                  target="_blank"
+                  style="color: #fff; background: none"
+                  >Newsletter</nuxt-link
                 >&nbsp;
 
                 <span>
