@@ -4,6 +4,7 @@ export default defineAppConfig({
   api: "https://i2i.icjia-api.cloud",
   root: "i2i.illinois.gov",
   isTranslationEnabled: true,
+  underConstruction: false,
   // strapiMaps: {
   //   cohorts: {
   //     "1st Cohort": {
