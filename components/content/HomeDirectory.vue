@@ -182,7 +182,10 @@
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
 
               <v-card-text>
-                <div>Reach out to us with any questions and/or inquiries!</div>
+                <div>
+                  Reach out to us with any questions or subscribe to our
+                  newsletter!
+                </div>
               </v-card-text>
 
               <v-card-actions class="justify-center">

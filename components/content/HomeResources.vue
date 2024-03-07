@@ -63,55 +63,6 @@
               </div>
             </v-card>
           </v-col>
-          <!-- 
-          <v-col cols="12" md="6" class="d-flex">
-            <v-card
-              color="#fff"
-              width="100%"
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click.stop.prevent="routeTo('/spotlights')"
-            >
-              <div class="d-flex flex-no-wrap justify-space-between">
-                <div>
-                  <v-card-title class="heavy-900 resource-title"
-                    >Cohort spotlights</v-card-title
-                  >
-                  <v-spacer></v-spacer>
-                  <v-card-actions>
-                    <v-btn
-                      class="ms-2 resource-action"
-                      variant="text"
-                      style="color: orange; font-weight: 900"
-                      to="/spotlights"
-                      >Read more&nbsp;&raquo;</v-btn
-                    >
-                  </v-card-actions>
-                </div>
-
-                <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
-                  <v-img
-                    src="https://i2i.icjia-api.cloud/uploads/thumbnail_resources_Spotlight_fd8c3e0f33.png"
-                    cover
-                  >
-                    <template #placeholder>
-                      <v-row
-                        class="fill-height ma-0"
-                        align="center"
-                        justify="center"
-                      >
-                        <v-progress-circular
-                          indeterminate
-                          :size="70"
-                          :width="7"
-                          color="purple"
-                          aria-label="Progress bar: Loading"
-                        ></v-progress-circular>
-                      </v-row> </template
-                  ></v-img>
-                </v-avatar>
-              </div>
-            </v-card>
-          </v-col> -->
 
           <v-col cols="12" md="6" class="d-flex">
             <v-card
