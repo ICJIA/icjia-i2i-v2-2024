@@ -60,6 +60,11 @@ export default defineAppConfig({
       main: "Contact",
       link: "/contact",
     },
+    {
+      main: "Newsletter",
+      external: true,
+      link: "https://lp.constantcontactpages.com/su/XY9X6Rb",
+    },
   ],
   sidebarMenu: [
     {
@@ -69,12 +74,12 @@ export default defineAppConfig({
       scrollToID: "program-overview",
     },
 
-    {
-      main: "Inaugural  cohort",
-      link: "/cohorts",
-      nudgeLeft: "78px",
-      scrollToID: "i2i-cohort",
-    },
+    // {
+    //   main: "Inaugural  cohort",
+    //   link: "/cohorts",
+    //   nudgeLeft: "78px",
+    //   scrollToID: "i2i-cohort",
+    // },
     // {
     //   main: "Resources",
     //   link: "/resources",
@@ -110,10 +115,19 @@ export default defineAppConfig({
         //   divider: true,
         // },
         {
-          title: "2023 I2I Graduation",
+          title: "Inaugural  cohort",
+          link: "/cohorts",
+        },
+        {
+          title: "I2I Graduation",
           link: "/graduations/2023-i2i-graduation",
         },
       ],
+    },
+    {
+      main: "Newsletter",
+      external: true,
+      link: "https://lp.constantcontactpages.com/su/XY9X6Rb",
     },
   ],
   navMenu: [
@@ -124,12 +138,12 @@ export default defineAppConfig({
       scrollToID: "program-overview",
     },
 
-    {
-      main: "Inaugural  cohort",
-      link: "/cohorts",
-      nudgeLeft: "78px",
-      scrollToID: "i2i-cohort",
-    },
+    // {
+    //   main: "Inaugural  cohort",
+    //   link: "/cohorts",
+    //   nudgeLeft: "78px",
+    //   scrollToID: "i2i-cohort",
+    // },
     // {
     //   main: "Resources",
     //   link: "/resources",
@@ -165,10 +179,19 @@ export default defineAppConfig({
           divider: true,
         },
         {
+          title: "2023 Inaugural  cohort",
+          link: "/cohorts",
+        },
+        {
           title: "2023 I2I Graduation",
           link: "/graduations/2023-i2i-graduation",
         },
       ],
+    },
+    {
+      main: "Newsletter",
+      external: true,
+      link: "https://lp.constantcontactpages.com/su/XY9X6Rb",
     },
   ],
 });

@@ -52,7 +52,18 @@
               style="font-weight: 900 !important"
               :to="menu.link"
               class="hover"
+              v-if="!menu.external"
               >{{ menu.main }}</v-list-item
+            >
+            <v-list-item
+              style="font-weight: 900 !important"
+              :href="menu.link"
+              target="_blank"
+              class="hover"
+              v-if="menu.external"
+              >{{ menu.main }}&nbsp;<v-icon size="x-small"
+                >mdi-open-in-new</v-icon
+              ></v-list-item
             >
           </div>
         </div>

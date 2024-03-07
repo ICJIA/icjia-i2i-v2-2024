@@ -7,7 +7,16 @@
     >
       <span v-for="(item, index) in navMenu" :key="`context-bar-${index}`">
         <NuxtLink
+          v-if="!item.external"
           :to="item.link"
+          class="context-link px-2"
+          style="font-size: 12px"
+          >{{ item.main }}</NuxtLink
+        >
+        <NuxtLink
+          v-else
+          :href="item.link"
+          target="_blank"
           class="context-link px-2"
           style="font-size: 12px"
           >{{ item.main }}</NuxtLink

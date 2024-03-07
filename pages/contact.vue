@@ -97,6 +97,15 @@
             YouTube
             <v-icon end icon="mdi-youtube"></v-icon>
           </v-btn>
+          <v-btn
+            class="ma-2 info-card mb-4"
+            style="background: #0d4474; color: white; text-transform: none"
+            href="https://lp.constantcontactpages.com/su/XY9X6Rb"
+            target="_blank"
+          >
+            Subscribe to the I2I Newsletter
+            <v-icon end icon="mdi-email-newsletter"></v-icon>
+          </v-btn>
         </v-col>
         <v-col cols="12" md="4" class="mt-5">
           <v-btn

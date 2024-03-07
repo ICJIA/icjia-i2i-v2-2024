@@ -118,6 +118,9 @@
               <v-icon v-if="menu.icon" right small color="black">{{
                 menu.icon
               }}</v-icon>
+              <v-icon v-if="menu.external" right size="x-small" color="black"
+                >mdi-open-in-new</v-icon
+              >
             </v-btn>
           </span>
         </span>
