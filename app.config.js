@@ -194,7 +194,7 @@ export default defineAppConfig({
       variant: "tonal",
       elevation: 1,
       link: "https://lp.constantcontactpages.com/su/XY9X6Rb",
-      background: "#FEA30C",
+      background: "#ffab05",
       color: "#fff",
     },
   ],
