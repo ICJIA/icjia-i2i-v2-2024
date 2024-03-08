@@ -106,6 +106,30 @@
           </span>
           <span v-else class="d-flex">
             <v-btn
+              v-if="menu?.background"
+              :to="menu?.external ? null : menu?.link"
+              :href="menu?.external ? menu.link : null"
+              :target="menu?.external ? '_blank' : null"
+              :aria-label="menu.main"
+              :variant="menu?.variant || 'text'"
+              :elevation="menu?.elevation || '0'"
+              color="#5865f2"
+              size="small"
+              class="hidden-sm-and-down navItem rounded-lg"
+              :style="`
+                font-weight: 900 !important;
+                font-size: 16px;
+                background: ${menu?.background};
+                color: #222 !important;
+              `"
+              >{{ menu.main }}&nbsp;
+              <v-icon v-if="menu.icon" right small>{{ menu.icon }}</v-icon>
+              <v-icon v-if="menu.external" right size="x-small" color="#222"
+                >mdi-open-in-new</v-icon
+              >
+            </v-btn>
+            <v-btn
+              v-else
               :to="menu?.external ? null : menu?.link"
               :href="menu?.external ? menu.link : null"
               :target="menu?.external ? '_blank' : null"
@@ -114,8 +138,8 @@
               :elevation="menu?.elevation || '0'"
               color="#5865f2"
               size="default"
-              class="hidden-sm-and-down navItem"
-              style="font-weight: 900 !important; font-size: 16px"
+              class="hidden-sm-and-down navItem rounded-lg"
+              :style="`font-weight: 900 !important; font-size: 16px`"
               >{{ menu.main }}&nbsp;
               <v-icon v-if="menu.icon" right small color="black">{{
                 menu.icon

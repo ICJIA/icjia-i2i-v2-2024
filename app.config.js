@@ -192,8 +192,10 @@ export default defineAppConfig({
       main: "Newsletter",
       external: true,
       variant: "tonal",
-      elevation: 3,
+      elevation: 1,
       link: "https://lp.constantcontactpages.com/su/XY9X6Rb",
+      background: "#FEA30C",
+      color: "#fff",
     },
   ],
 });
