@@ -112,6 +112,7 @@
               :aria-label="menu.main"
               :variant="menu?.variant || 'text'"
               :elevation="menu?.elevation || '0'"
+              color="#5865f2"
               size="default"
               class="hidden-sm-and-down navItem"
               style="font-weight: 900 !important; font-size: 16px"
