@@ -5,7 +5,7 @@ The Illinois Criminal Justice Information Authority (ICJIA) has launched a new c
 ## Install
 
 ```bash
-git clonehttps://github.com/ICJIA/icjia-i2i-v2-2024.git
+git clone https://github.com/ICJIA/icjia-i2i-v2-2024.git
 cd icjia-i2i-v2-2024
 nvm use
 cp .env.sample .env
