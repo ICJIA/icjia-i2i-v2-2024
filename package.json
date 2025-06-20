@@ -30,7 +30,7 @@
     "create:manualPages": "node ./creators/createManualPages.js",
     "create:documentation": "node ./creators/createDocumentationHTML.js",
     "clear:cache": "rm -rf .nuxt .output",
-    "scripts": "yarn create:contentDirectory && yarn create:manualPages && yarn create:documentation && yarn create:pages && yarn create:spotlights && yarn create:announcements && yarn create:biographies && yarn create:graduations &&  yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
+    "scripts": "yarn create:contentDirectory && yarn create:manualPages && yarn create:pages && yarn create:spotlights && yarn create:announcements && yarn create:biographies && yarn create:graduations &&  yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
     "scripts:dev": "yarn create:contentDirectory && yarn create:routes"
   },
   "resolutions": {
