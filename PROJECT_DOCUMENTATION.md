@@ -22,6 +22,8 @@
 
 **Repository:** https://github.com/ICJIA/icjia-i2i-v2-2024.git
 
+**Website:** https://i2i.illinois.gov
+
 The **Institute to Innovate (I2I)** is a capacity-building hub launched by the Illinois Criminal Justice Information Authority (ICJIA) for statewide community-based organizations. The I2I staff helps organizations strengthen infrastructure, increase sustainability, and address capacity needs. This is the second version of the I2I website, built in 2024 as a modern Nuxt.js application.
 
 ### Purpose and Goals
