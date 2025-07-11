@@ -1,20 +1,23 @@
 # ICJIA I2I v2 2024 Project Documentation
 
+> **Quick Start for New Developers**: If you're new to this project, start with [Setup Instructions](#setup-instructions) and then review the [Development Workflow](#development-workflow) section.
+
 ## Table of Contents
 
 1. [Project Overview](#project-overview)
-2. [Technology Stack](#technology-stack)
-3. [Architecture Overview](#architecture-overview)
-4. [Directory Structure](#directory-structure)
-5. [Key Components](#key-components)
-6. [API Documentation](#api-documentation)
-7. [Database Schema](#database-schema)
-8. [Setup Instructions](#setup-instructions)
-9. [Development Workflow](#development-workflow)
-10. [Build and Deployment](#build-and-deployment)
-11. [Configuration](#configuration)
-12. [Troubleshooting](#troubleshooting)
-13. [Node.js Development Guide for New Developers](#nodejs-development-guide-for-new-developers)
+2. [Quick Start Guide](#quick-start-guide)
+3. [Setup Instructions](#setup-instructions)
+4. [Technology Stack](#technology-stack)
+5. [Architecture Overview](#architecture-overview)
+6. [Directory Structure](#directory-structure)
+7. [Development Workflow](#development-workflow)
+8. [Key Components](#key-components)
+9. [API Documentation](#api-documentation)
+10. [Database Schema](#database-schema)
+11. [Build and Deployment](#build-and-deployment)
+12. [Configuration](#configuration)
+13. [Troubleshooting](#troubleshooting)
+14. [Node.js Development Guide for New Developers](#nodejs-development-guide-for-new-developers)
 
 ---
 
@@ -43,58 +46,533 @@ The **Institute to Innovate (I2I)** is a capacity-building hub launched by the I
 
 ---
 
+## Quick Start Guide
+
+> **⚡ For experienced developers who want to get up and running quickly**
+
+### Prerequisites Check
+
+- **Operating System**: macOS, Linux, or Windows with WSL2 (Windows native is NOT supported)
+- **Node.js**: v18.12.1 (use nvm for version management)
+- **Package Manager**: Yarn v1.22.22
+- **Git**: Latest version
+
+### 5-Minute Setup
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/ICJIA/icjia-i2i-v2-2024.git
+cd icjia-i2i-v2-2024
+
+# 2. Use correct Node.js version
+nvm use
+
+# 3. Copy environment variables
+cp .env.sample .env
+
+# 4. Install dependencies
+yarn install
+
+# 5. Start development server
+yarn dev
+```
+
+The development server will start at `http://localhost:8000` and automatically open in your browser.
+
+### What Happens During Setup
+
+- **Content Generation**: Creator scripts fetch data from Strapi CMS and generate static content
+- **Route Generation**: Dynamic routes are created for all content types
+- **Search Index**: Full-text search index is built for client-side search
+- **Asset Processing**: Images, fonts, and styles are optimized
+
+### Next Steps
+
+- Review the [Development Workflow](#development-workflow) for daily development tasks
+- Check [Key Components](#key-components) to understand the codebase structure
+- See [Troubleshooting](#troubleshooting) if you encounter any issues
+
+---
+
+## Setup Instructions
+
+### Platform Requirements
+
+⚠️ **CRITICAL PLATFORM COMPATIBILITY WARNING** ⚠️
+
+This project is **NOT compatible with vanilla Windows** (native Windows without WSL2). Development requires one of these supported platforms:
+
+#### Supported Platforms
+
+1. **Windows with WSL2** (Windows Subsystem for Linux 2) - **MANDATORY** for Windows users
+2. **macOS** (Apple Silicon M1/M2/M3/M4 preferred over Intel for better performance)
+3. **Linux** (Debian/Ubuntu distributions recommended, other distributions may work but are not supported)
+
+#### Why Unix-like Systems are Required
+
+**Technical Reasoning**: Node.js development tools, file system operations, and build processes work more reliably on Unix-like systems because:
+
+- Many npm packages have native dependencies that don't compile properly on Windows
+- File watchers and build tools perform poorly on Windows file systems
+- Path resolution and symlink handling differ significantly from Unix systems
+- Unix-like environments provide better compatibility with shell scripts and build processes
+- The project's creator scripts rely on Unix-style file operations and permissions
+
+#### Unsupported Platforms
+
+- **Native Windows (Command Prompt/PowerShell)**: Not supported, will cause build failures
+- **Windows Git Bash**: Not supported, lacks proper Unix environment
+- **Windows with Node.js directly installed**: Not supported, compatibility issues guaranteed
+
+### Prerequisites
+
+#### Required Software
+
+1. **Node.js v18.12.1** (exact version required)
+
+   - **Why this version?** The project is locked to this specific version for stability
+   - **Installation**: Use nvm (Node Version Manager) for easy version switching
+   - **Verification**: Run `node --version` to confirm
+
+2. **nvm (Node Version Manager)**
+
+   - **Purpose**: Manages multiple Node.js versions on your system
+   - **Required for**: Switching to the exact Node.js version specified in `.nvmrc`
+
+3. **Yarn v1.22.22** (package manager)
+
+   - **Why Yarn?** Better dependency resolution and faster installs than npm
+   - **Version Lock**: Project is configured for this specific version
+   - **Installation**: `npm install -g yarn@1.22.22`
+
+4. **Git** (version control)
+   - **Minimum Version**: Git 2.20+
+   - **Required for**: Cloning repository and version control
+
+#### Optional but Recommended
+
+- **VS Code** with recommended extensions:
+  - Vue Language Features (Volar)
+  - TypeScript Vue Plugin (Volar)
+  - ESLint
+  - Prettier
+  - Auto Rename Tag
+  - Bracket Pair Colorizer
+
+### Platform-Specific Setup
+
+#### macOS Setup
+
+**Step 1: Install Homebrew** (if not already installed)
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+**Step 2: Install nvm**
+
+```bash
+# Install nvm via Homebrew
+brew install nvm
+
+# Add nvm to your shell profile
+echo 'export NVM_DIR="$HOME/.nvm"' >> ~/.zshrc
+echo '[ -s "/opt/homebrew/share/nvm/nvm.sh" ] && \. "/opt/homebrew/share/nvm/nvm.sh"' >> ~/.zshrc
+echo '[ -s "/opt/homebrew/share/nvm/bash_completion" ] && \. "/opt/homebrew/share/nvm/bash_completion"' >> ~/.zshrc
+
+# Reload shell configuration
+source ~/.zshrc
+```
+
+**Step 3: Install Node.js and Yarn**
+
+```bash
+# Install and use the correct Node.js version
+nvm install 18.12.1
+nvm use 18.12.1
+nvm alias default 18.12.1
+
+# Install Yarn
+npm install -g yarn@1.22.22
+
+# Verify installations
+node --version  # Should output: v18.12.1
+yarn --version  # Should output: 1.22.22
+```
+
+#### Linux (Ubuntu/Debian) Setup
+
+**Step 1: Update system packages**
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+**Step 2: Install nvm**
+
+```bash
+# Download and install nvm
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+
+# Reload shell configuration
+source ~/.bashrc
+```
+
+**Step 3: Install Node.js and Yarn**
+
+```bash
+# Install and use the correct Node.js version
+nvm install 18.12.1
+nvm use 18.12.1
+nvm alias default 18.12.1
+
+# Install Yarn
+npm install -g yarn@1.22.22
+
+# Verify installations
+node --version  # Should output: v18.12.1
+yarn --version  # Should output: 1.22.22
+```
+
+#### Windows with WSL2 Setup
+
+**Step 1: Install WSL2**
+
+1. Enable WSL2 on Windows 10/11:
+
+   ```powershell
+   # Run in PowerShell as Administrator
+   wsl --install
+   ```
+
+2. Install Ubuntu distribution:
+
+   ```powershell
+   # Install Ubuntu 22.04 LTS (recommended)
+   wsl --install -d Ubuntu-22.04
+   ```
+
+3. Restart your computer when prompted
+
+4. Open Ubuntu from Start Menu and complete initial setup
+
+**Step 2: Configure WSL2 Environment**
+
+```bash
+# Update Ubuntu packages
+sudo apt update && sudo apt upgrade -y
+
+# Install essential build tools
+sudo apt install -y curl wget git build-essential
+```
+
+**Step 3: Install nvm, Node.js, and Yarn**
+
+```bash
+# Install nvm
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+source ~/.bashrc
+
+# Install Node.js
+nvm install 18.12.1
+nvm use 18.12.1
+nvm alias default 18.12.1
+
+# Install Yarn
+npm install -g yarn@1.22.22
+
+# Verify installations
+node --version  # Should output: v18.12.1
+yarn --version  # Should output: 1.22.22
+```
+
+**Step 4: Configure VS Code for WSL2**
+
+1. Install "Remote - WSL" extension in VS Code
+2. Open WSL2 terminal and navigate to your project
+3. Run `code .` to open VS Code in WSL2 mode
+
+### Project Setup
+
+#### Step 1: Clone Repository
+
+```bash
+# Clone the repository
+git clone https://github.com/ICJIA/icjia-i2i-v2-2024.git
+
+# Navigate to project directory
+cd icjia-i2i-v2-2024
+```
+
+#### Step 2: Environment Configuration
+
+```bash
+# Copy environment variables template
+cp .env.sample .env
+
+# Edit environment variables if needed (optional for development)
+# The default values in .env.sample work for local development
+```
+
+**Environment Variables Explained:**
+
+- `NUXT_PUBLIC_API_BASE_URL`: Strapi CMS API endpoint (default: https://i2i.icjia-api.cloud)
+- `NUXT_PUBLIC_BASE_URL`: Site base URL (default: https://i2i.illinois.gov)
+- `PLAUSIBLE_DOMAIN`: Analytics domain
+- `PLAUSIBLE_API_HOST`: Analytics script URL
+
+#### Step 3: Node.js Version Management
+
+```bash
+# Use the project's specified Node.js version
+nvm use
+
+# This reads the .nvmrc file and switches to v18.12.1
+# If you see an error, install the version first:
+# nvm install 18.12.1
+```
+
+#### Step 4: Install Dependencies
+
+```bash
+# Install all project dependencies
+yarn install
+
+# This process may take 2-5 minutes depending on your internet connection
+# and system performance
+```
+
+**What happens during `yarn install`:**
+
+- Downloads all npm packages specified in package.json
+- Creates yarn.lock file (if not present) to lock dependency versions
+- Runs postinstall scripts (including `nuxt prepare`)
+- Sets up Nuxt.js development environment
+
+#### Step 5: Initial Build and Development Server
+
+```bash
+# Start development server
+yarn dev
+
+# This command:
+# 1. Clears cache (.nuxt and .output directories)
+# 2. Runs creator scripts to generate content
+# 3. Starts Nuxt.js development server on port 8000
+# 4. Opens browser automatically
+```
+
+**Expected Output:**
+
+```
+✅ Created documentation directory
+✅ Documentation HTML created successfully
+✅ Read PROJECT_DOCUMENTATION.md successfully
+✅ Converted markdown to HTML
+...
+✔ Vite server built in 2408ms
+✔ Nuxt Nitro server built in 388 ms
+  ➜ Local:    http://localhost:8000/
+  ➜ Network:  use --host to expose
+```
+
+### Verification Steps
+
+#### 1. Verify Development Server
+
+- Open `http://localhost:8000` in your browser
+- You should see the I2I homepage
+- Navigation should work properly
+- Search functionality should be available
+
+#### 2. Verify Content Generation
+
+```bash
+# Check that content files were generated
+ls -la content/
+ls -la public/*.json
+
+# You should see:
+# - content/announcements/
+# - content/biographies/
+# - content/graduations/
+# - content/spotlights/
+# - public/announcements.json
+# - public/biographies.json
+# - etc.
+```
+
+#### 3. Verify Build Process
+
+```bash
+# Test production build
+yarn generate
+
+# This should complete without errors and create .output/public/
+```
+
+### Common Setup Issues and Solutions
+
+#### Issue: "nvm: command not found"
+
+**Solution:**
+
+```bash
+# Reload shell configuration
+source ~/.bashrc  # Linux
+source ~/.zshrc   # macOS with zsh
+
+# Or restart your terminal
+```
+
+#### Issue: "Node.js version mismatch"
+
+**Solution:**
+
+```bash
+# Check current version
+node --version
+
+# Switch to correct version
+nvm use 18.12.1
+
+# If version not installed
+nvm install 18.12.1
+nvm alias default 18.12.1
+```
+
+#### Issue: "Yarn command not found"
+
+**Solution:**
+
+```bash
+# Install Yarn globally
+npm install -g yarn@1.22.22
+
+# Verify installation
+yarn --version
+```
+
+#### Issue: "Permission denied" errors on Linux/macOS
+
+**Solution:**
+
+```bash
+# Fix npm permissions
+sudo chown -R $(whoami) ~/.npm
+sudo chown -R $(whoami) /usr/local/lib/node_modules
+
+# Or use nvm (recommended)
+nvm use 18.12.1
+```
+
+#### Issue: "Build fails with native dependency errors"
+
+**Solution:**
+
+```bash
+# Install build tools (Linux)
+sudo apt install build-essential python3
+
+# Install build tools (macOS)
+xcode-select --install
+
+# Clear cache and reinstall
+yarn cache clean
+rm -rf node_modules yarn.lock
+yarn install
+```
+
+#### Issue: "Port 8000 already in use"
+
+**Solution:**
+
+```bash
+# Kill process using port 8000
+yarn kill-port 8000
+
+# Or use different port
+yarn dev --port 3000
+```
+
+### Development Environment Verification
+
+After successful setup, verify your environment:
+
+```bash
+# Check versions
+node --version    # Should be v18.12.1
+yarn --version    # Should be 1.22.22
+git --version     # Should be 2.20+
+
+# Check project structure
+ls -la            # Should show all project directories
+
+# Test all build commands
+yarn scripts      # Should run without errors
+yarn dev          # Should start development server
+yarn generate     # Should build static site
+```
+
+---
+
 ## Technology Stack
 
 ### Core Framework
 
-- **Nuxt.js 3.13.2** - Vue.js meta-framework for SSG/SSR
-- **Vue.js 3** - Progressive JavaScript framework
-- **Node.js** - JavaScript runtime (managed via nvm)
+- **Nuxt.js 3.13.2** - Vue.js meta-framework for static site generation (SSG)
+- **Vue.js 3.5.12** - Progressive JavaScript framework with Composition API
+- **Node.js 18.12.1** - JavaScript runtime (version locked via .nvmrc)
 
 ### UI Framework & Styling
 
-- **Vuetify 3.7.2** - Material Design component framework
-- **Material Design Icons (MDI) 7.4.47** - Icon library
-- **SCSS/Sass 1.79.3** - CSS preprocessor
-- **Google Fonts** - Web fonts (Roboto, Lato, Raleway, Caveat Brush)
+- **Vuetify 3.7.2** - Material Design 3 component framework for Vue
+- **Material Design Icons (MDI) 7.4.47** - Comprehensive icon library (7,000+ icons)
+- **SCSS/Sass 1.79.3** - CSS preprocessor with advanced features
+- **Google Fonts** - Web fonts: Roboto (body), Lato (headings), Raleway (display), Caveat Brush (accent)
 
-### Content Management
+### Content Management & Data
 
-- **Nuxt Content 2.13.2** - File-based CMS with Markdown support
-- **Strapi (Headless CMS)** - External API for dynamic content
-- **GraphQL** - API query language for Strapi integration
-- **Markdown-it 14.1.0** - Markdown parser with custom attributes
+- **Nuxt Content 2.13.2** - File-based CMS with Markdown support and frontmatter
+- **Strapi v4 (Headless CMS)** - External API for dynamic content management
+- **REST API** - RESTful API integration with Strapi backend
+- **Markdown-it 14.1.0** - Markdown parser with plugins for attributes and anchors
+- **JSON Data Files** - Generated static data files for search and navigation
 
 ### Build Tools & Development
 
-- **Vite** - Build tool and dev server
-- **Yarn 1.22.22** - Package manager (version locked in package.json)
-- **TypeScript** - Type checking (partial implementation)
-- **ESLint** - Code linting
-- **Prettier 3.3.3** - Code formatting
-- **Nuxt DevTools 1.5.1** - Development debugging tools
-- **VueUse 11.1.0** - Vue composition utilities
+- **Vite 5.4.8** - Fast build tool and development server with HMR
+- **Yarn 1.22.22** - Package manager (version locked for consistency)
+- **TypeScript 5.6.2** - Type checking and enhanced IDE support
+- **ESLint 9.12.0** - Code linting with Vue and TypeScript rules
+- **Prettier 3.3.3** - Opinionated code formatting
+- **Nuxt DevTools 1.5.1** - Development debugging and inspection tools
+- **VueUse 11.1.0** - Collection of Vue composition utilities
 
 ### Search & Utilities
 
-- **Fuse.js 7.0.0** - Fuzzy search library
-- **Axios 1.7.7** - HTTP client for API requests
-- **Moment.js 2.30.1** - Date manipulation
-- **DOMPurify 3.1.6** - HTML sanitization
-- **Slugify 1.6.6** - URL-friendly string generation
-- **UUID 10.0.0** - Unique identifier generation
-- **YAML 2.5.1** - YAML parsing for frontmatter
-- **Sitemap 8.0.0** - XML sitemap generation
+- **Fuse.js 7.0.0** - Fuzzy search library for client-side search functionality
+- **Axios 1.7.7** - Promise-based HTTP client for API requests to Strapi
+- **Moment.js 2.30.1** - Date parsing, validation, manipulation, and formatting
+- **DOMPurify 3.1.6** - XSS sanitizer for HTML content from CMS
+- **Slugify 1.6.6** - URL-friendly string generation for routes and IDs
+- **UUID 10.0.0** - RFC4122 compliant unique identifier generation
+- **YAML 2.5.1** - YAML parsing for frontmatter in Markdown files
+- **@nuxtjs/sitemap 6.1.1** - Automatic XML sitemap generation
 
 ### Analytics & Monitoring
 
-- **Google Analytics (gtag)** - Web analytics (ID: G-DVJ6R097SW)
-- **Plausible Analytics** - Privacy-focused analytics (plausible.icjia.cloud)
+- **Google Analytics 4 (gtag)** - Web analytics and user behavior tracking
+- **Plausible Analytics** - Privacy-focused, GDPR-compliant analytics
+  - Domain: `i2i.illinois.gov`
+  - Script: `https://analytics.icjia-api.cloud/js/plausible.js`
 
-### Deployment & Hosting
+### Deployment & Infrastructure
 
-- **Netlify** - Static site hosting and deployment
-- **Netlify Edge Functions** - Serverless functions (optional)
+- **Netlify** - Static site hosting with automatic deployments from Git
+- **Netlify Build Plugins** - Automated optimization and processing
+- **Custom Domain** - `i2i.illinois.gov` with SSL/TLS encryption
+- **CDN** - Global content delivery network for fast loading
 
 ---
 
@@ -392,287 +870,313 @@ The application uses Strapi CMS as its content management system. While we don't
 
 ---
 
-## Setup Instructions
-
-### Platform Requirements
-
-⚠️ **CRITICAL PLATFORM COMPATIBILITY WARNING** ⚠️
-
-This project is **NOT compatible with vanilla Windows** (native Windows without WSL2). Development requires one of these supported platforms:
-
-#### Supported Platforms
-
-1. **Windows with WSL2** (Windows Subsystem for Linux 2) - **MANDATORY** for Windows users
-2. **macOS** (Apple Silicon M1/M2/M3/M4 preferred over Intel for better performance)
-3. **Linux** (Debian/Ubuntu distributions recommended, other distributions may work but are not supported)
-
-#### Why Unix-like Systems are Required
-
-**Technical Reasoning**: Node.js development tools, file system operations, and build processes work more reliably on Unix-like systems because:
-
-- Many npm packages have native dependencies that don't compile properly on Windows
-- File watchers and build tools perform poorly on Windows file systems
-- Path resolution and symlink handling differ significantly from Unix systems
-- Unix-like environments provide better compatibility with shell scripts and build processes
-- The project's creator scripts rely on Unix-style file operations and permissions
-
-#### Unsupported Platforms
-
-- **Native Windows (Command Prompt/PowerShell)**: Not supported, will cause build failures
-- **Windows Git Bash**: Not supported, lacks proper Unix environment
-- **Windows with Node.js directly installed**: Not supported, compatibility issues guaranteed
-
-### Prerequisites
-
-- **Node.js**: Version 18.12.1 (managed by `.nvmrc` file)
-- **nvm**: Node Version Manager
-- **Yarn**: Package manager (v1.22.22)
-- **Git**: Version control
-
-### Platform-Specific Setup
-
-#### Windows Users (WSL2 Required)
-
-**Step 1: Install WSL2**
-
-1. Enable WSL2 on Windows 10/11:
-
-   ```powershell
-   # Run in PowerShell as Administrator
-   wsl --install
-   ```
-
-2. Install Ubuntu distribution:
-
-   ```powershell
-   wsl --install -d Ubuntu
-   ```
-
-3. Set WSL2 as default version:
-   ```powershell
-   wsl --set-default-version 2
-   ```
-
-**Step 2: Configure WSL2 Environment**
-
-1. Open Ubuntu terminal from Start menu
-2. Update package manager:
-
-   ```bash
-   sudo apt update && sudo apt upgrade -y
-   ```
-
-3. Install essential build tools:
-   ```bash
-   sudo apt install build-essential curl git -y
-   ```
-
-**Step 3: Install Node.js in WSL2**
-
-1. Install nvm (Node Version Manager):
-
-   ```bash
-   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
-   source ~/.bashrc
-   ```
-
-2. Install and use Node.js 18.12.1:
-
-   ```bash
-   nvm install 18.12.1
-   nvm use 18.12.1
-   nvm alias default 18.12.1
-   ```
-
-3. Install Yarn:
-   ```bash
-   npm install -g yarn@1.22.22
-   ```
-
-**Step 4: VS Code Integration**
-
-1. Install "Remote - WSL" extension in VS Code
-2. Open project in WSL2:
-   ```bash
-   # From WSL2 terminal in project directory
-   code .
-   ```
-
-**Important WSL2 Notes:**
-
-- Store projects in WSL2 file system (`/home/username/`) for best performance
-- Avoid storing projects in Windows file system (`/mnt/c/`) as it causes performance issues
-- Use WSL2 terminal for all development commands
-
-#### macOS Users
-
-1. Install Homebrew (if not already installed):
-
-   ```bash
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-   ```
-
-2. Install nvm:
-
-   ```bash
-   brew install nvm
-   ```
-
-3. Add nvm to shell profile:
-
-   ```bash
-   echo 'export NVM_DIR="$HOME/.nvm"' >> ~/.zshrc
-   echo '[ -s "/opt/homebrew/bin/nvm" ] && \. "/opt/homebrew/bin/nvm"' >> ~/.zshrc
-   echo '[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"' >> ~/.zshrc
-   source ~/.zshrc
-   ```
-
-4. Install Node.js and Yarn:
-   ```bash
-   nvm install 18.12.1
-   nvm use 18.12.1
-   nvm alias default 18.12.1
-   npm install -g yarn@1.22.22
-   ```
-
-#### Linux Users (Debian/Ubuntu)
-
-1. Update package manager:
-
-   ```bash
-   sudo apt update && sudo apt upgrade -y
-   ```
-
-2. Install build essentials:
-
-   ```bash
-   sudo apt install build-essential curl git -y
-   ```
-
-3. Install nvm:
-
-   ```bash
-   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
-   source ~/.bashrc
-   ```
-
-4. Install Node.js and Yarn:
-   ```bash
-   nvm install 18.12.1
-   nvm use 18.12.1
-   nvm alias default 18.12.1
-   npm install -g yarn@1.22.22
-   ```
-
-### Installation Steps
-
-1. **Clone the Repository**
-
-   ```bash
-   git clone https://github.com/ICJIA/icjia-i2i-v2-2024.git
-   cd icjia-i2i-v2-2024
-   ```
-
-2. **Set Node Version**
-
-   ```bash
-   nvm use
-   ```
-
-   > If nvm is not installed: `brew install nvm` (macOS) or follow [nvm installation guide](https://github.com/nvm-sh/nvm)
-
-3. **Environment Configuration**
-
-   ```bash
-   cp .env.sample .env
-   ```
-
-   Configure the following environment variables:
-
-   ```env
-   NUXT_PUBLIC_API_BASE_URL=https://i2i.icjia-api.cloud
-   NUXT_PUBLIC_BASE_URL=https://i2i.illinois.gov
-   PLAUSIBLE_DOMAIN=i2i.illinois.gov
-   PLAUSIBLE_API_HOST=https://analytics.icjia-api.cloud/js/plausible.js
-   NUXT_THUMBOR_KEY=your_thumbor_key_here
-   NUXT_MANUAL_ROUTES=["search","translate","contact"]
-   ```
-
-4. **Install Dependencies**
-
-   ```bash
-   yarn install
-   ```
-
-5. **Generate Content and Start Development**
-   ```bash
-   yarn dev
-   ```
-   This will:
-   - Clear cache and generated content
-   - Run all creator scripts to fetch and process content
-   - Start the development server on http://localhost:8000
-
-### Verification
-
-- Navigate to http://localhost:8000
-- Verify that content loads properly
-- Check that search functionality works
-- Test responsive design on different screen sizes
-
----
-
 ## Development Workflow
 
-### Git Workflow
+> **New Developer Note**: This section covers the day-to-day development workflow. Make sure you've completed the [Setup Instructions](#setup-instructions) first.
 
-- **Main Branch**: `main` (default and production branch)
-- **Feature Branches**: Create feature branches for new development
-- **Deployment**: Automatic deployment to Netlify on push to main
+### Daily Development Commands
+
+```bash
+# Start your development session
+cd icjia-i2i-v2-2024
+nvm use                    # Ensure correct Node.js version
+yarn dev                   # Start development server (http://localhost:8000)
+
+# Update content from CMS (when content changes)
+yarn scripts               # Fetch latest content from Strapi CMS
+
+# Test production build
+yarn generate              # Generate static site for production
+yarn preview               # Preview the generated site locally
+```
+
+### Git Workflow & Branching Strategy
+
+#### Branch Structure
+
+- **`main`** - Production branch (auto-deploys to i2i.illinois.gov)
+- **`feature/feature-name`** - Feature development branches
+- **`hotfix/issue-description`** - Critical bug fixes
+
+#### Standard Workflow
+
+```bash
+# 1. Start new feature
+git checkout main
+git pull origin main
+git checkout -b feature/new-feature-name
+
+# 2. Make changes and commit
+git add .
+git commit -m "feat: add new feature description"
+
+# 3. Push and create pull request
+git push origin feature/new-feature-name
+# Create PR on GitHub for code review
+
+# 4. After approval, merge to main
+git checkout main
+git pull origin main
+git branch -d feature/new-feature-name
+```
+
+#### Commit Message Conventions
+
+```bash
+feat: add new feature
+fix: resolve bug in component
+docs: update documentation
+style: format code with prettier
+refactor: restructure component logic
+test: add unit tests
+chore: update dependencies
+```
 
 ### Content Development Process
 
-1. **Content Creation**: Add/edit content in Strapi CMS
-2. **Content Generation**: Run `yarn scripts` to fetch latest content
-3. **Local Testing**: Use `yarn dev` for development server
-4. **Build Testing**: Use `yarn generate` to test static generation
-5. **Deployment**: Push to main branch for automatic deployment
+#### Working with Strapi CMS Content
 
-### Code Standards
+1. **Content Creation/Updates**:
 
-- **ESLint**: Configured for Vue.js and JavaScript
-- **Prettier**: Code formatting (3.3.3)
-- **File Naming**: kebab-case for files, PascalCase for components
-- **Component Structure**: `<template>`, `<script setup>`, `<style>` order
+   - Access Strapi admin panel (contact admin for credentials)
+   - Create or modify content (pages, announcements, biographies, etc.)
+   - Publish changes in Strapi
 
-### Testing Approach
+2. **Sync Content Locally**:
 
-- **Manual Testing**: No automated test suite currently implemented
-- **Build Testing**: Verify static generation works correctly
-- **Content Validation**: Ensure all content types render properly
-- **Cross-browser Testing**: Test on major browsers and devices
+   ```bash
+   yarn scripts              # Fetches all content from Strapi API
+   yarn dev                  # Restart dev server to see changes
+   ```
+
+3. **Content Types Available**:
+   - **Pages**: Static pages (about, contact, etc.)
+   - **Announcements**: News and updates
+   - **Biographies**: Team member profiles
+   - **Spotlights**: Organization features
+   - **Graduations**: Cohort completion stories
+
+#### Working with Local Markdown Content
+
+1. **Create new Markdown file** in appropriate `content/` subdirectory
+2. **Add frontmatter** with required metadata:
+   ```yaml
+   ---
+   title: "Page Title"
+   description: "Page description for SEO"
+   slug: "url-friendly-slug"
+   date: "2024-01-15"
+   ---
+   ```
+3. **Run content generation**:
+   ```bash
+   yarn scripts              # Regenerates routes and search index
+   ```
+
+### Code Standards & Best Practices
+
+#### File Organization
+
+```
+components/
+├── Base/                 # Reusable base components
+├── Layout/              # Layout-specific components
+├── Content/             # Content display components
+└── UI/                  # UI-specific components
+
+pages/
+├── index.vue            # Homepage
+├── [...slug].vue        # Dynamic pages from CMS
+└── search.vue           # Search page
+
+assets/
+├── scss/                # Global styles
+└── images/              # Static images
+```
+
+#### Vue.js Component Standards
+
+```vue
+<template>
+  <!-- Use semantic HTML -->
+  <article class="component-name">
+    <h1>{{ title }}</h1>
+    <!-- Use Vuetify components when possible -->
+    <v-btn color="primary" @click="handleClick"> Click me </v-btn>
+  </article>
+</template>
+
+<script setup>
+// Use Composition API
+import { ref, computed } from "vue";
+
+// Props definition
+const props = defineProps({
+  title: {
+    type: String,
+    required: true,
+  },
+});
+
+// Reactive data
+const isLoading = ref(false);
+
+// Computed properties
+const displayTitle = computed(() => {
+  return props.title.toUpperCase();
+});
+
+// Methods
+const handleClick = () => {
+  isLoading.value = true;
+  // Handle click logic
+};
+</script>
+
+<style scoped>
+.component-name {
+  /* Component-specific styles */
+  padding: 1rem;
+}
+</style>
+```
+
+#### Naming Conventions
+
+- **Files**: `kebab-case.vue` (e.g., `user-profile.vue`)
+- **Components**: `PascalCase` (e.g., `UserProfile`)
+- **Variables**: `camelCase` (e.g., `userName`)
+- **Constants**: `UPPER_SNAKE_CASE` (e.g., `API_BASE_URL`)
+
+### Testing & Quality Assurance
+
+#### Manual Testing Checklist
+
+- [ ] **Responsive Design**: Test on mobile, tablet, desktop
+- [ ] **Cross-Browser**: Chrome, Firefox, Safari, Edge
+- [ ] **Navigation**: All links work correctly
+- [ ] **Search**: Search functionality returns relevant results
+- [ ] **Content**: All content displays properly
+- [ ] **Performance**: Page load times are acceptable
+- [ ] **Accessibility**: Keyboard navigation works
+
+#### Build Testing
+
+```bash
+# Test static site generation
+yarn generate
+
+# Check for build errors
+yarn generate --verbose
+
+# Preview generated site
+yarn preview
+
+# Test specific routes
+curl http://localhost:3000/
+curl http://localhost:3000/about
+curl http://localhost:3000/search
+```
 
 ### Common Development Tasks
 
 #### Adding a New Page
 
-1. Create content in Strapi CMS or add Markdown file to `content/`
-2. Run `yarn scripts` to regenerate routes and content
-3. Test locally with `yarn dev`
+**Option 1: Via Strapi CMS**
+
+1. Create new page in Strapi admin
+2. Add content and metadata
+3. Publish the page
+4. Run `yarn scripts` to sync locally
+
+**Option 2: Via Local Markdown**
+
+1. Create file in `content/` directory:
+   ```bash
+   touch content/new-page.md
+   ```
+2. Add frontmatter and content:
+
+   ```markdown
+   ---
+   title: "New Page"
+   description: "Description for SEO"
+   slug: "new-page"
+   ---
+
+   # New Page Content
+
+   Your content here...
+   ```
+
+3. Regenerate content:
+   ```bash
+   yarn scripts
+   ```
 
 #### Modifying Navigation
 
-1. Edit `app.config.js` navigation menus
-2. Update both `navMenu` and `sidebarMenu` arrays
-3. Test responsive behavior
+1. **Edit navigation configuration**:
 
-#### Adding New Components
+   ```bash
+   # Edit the main navigation
+   code app.config.js
+   ```
 
-1. Create component in `components/` directory
-2. Follow Vue 3 Composition API patterns
-3. Use Vuetify components for consistency
+2. **Update navigation arrays**:
 
-#### Updating Styles
+   ```javascript
+   export default defineAppConfig({
+     navMenu: [
+       { title: "Home", to: "/" },
+       { title: "About", to: "/about" },
+       // Add new menu item
+       { title: "New Page", to: "/new-page" },
+     ],
+   });
+   ```
+
+3. **Test responsive behavior**:
+   - Desktop navigation bar
+   - Mobile hamburger menu
+   - Tablet navigation
+
+#### Adding New Vue Components
+
+1. **Create component file**:
+
+   ```bash
+   touch components/UI/NewComponent.vue
+   ```
+
+2. **Implement component**:
+
+   ```vue
+   <template>
+     <div class="new-component">
+       <!-- Component template -->
+     </div>
+   </template>
+
+   <script setup>
+   // Component logic
+   </script>
+
+   <style scoped>
+   .new-component {
+     /* Component styles */
+   }
+   </style>
+   ```
+
+3. **Use in pages or other components**:
+   ```vue
+   <template>
+     <NewComponent />
+   </template>
+   ```
+
+#### Updating Styles and Theming
 
 1. Global styles: Edit `assets/css/app.css`
 2. Component styles: Use scoped styles in components
