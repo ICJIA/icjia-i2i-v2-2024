@@ -7,7 +7,7 @@
       <v-container fluid>
         <v-row>
           <v-col cols="12" class="text-center"
-            ><h2 class="h2-home">Directory</h2></v-col
+            ><h1 class="h2-home">Directory</h1></v-col
           ></v-row
         ></v-container
       >
@@ -25,6 +25,7 @@
                 height="300"
                 src="https://i2i.icjia-api.cloud/uploads/small_i_Stock_547428764_e70b5b71d1.jpg"
                 lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_547428764_e70b5b71d1.jpg"
+                alt="People collaborating in a community meeting discussing program overview and organizational history"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -70,6 +71,7 @@
                 height="300"
                 src="https://i2i.icjia-api.cloud/uploads/small_i_Stock_1503273500_9ddbe44ca2.jpg"
                 lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1503273500_9ddbe44ca2.jpg"
+                alt="Diverse group of community organization members participating in the inaugural cohort training program"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -117,6 +119,7 @@
                 height="300"
                 src="https://i2i.icjia-api.cloud/uploads/i_Stock_1447429801_38b65b9861.jpg"
                 lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1447429801_38b65b9861.jpg"
+                alt="Stack of educational resources and training materials for community organizations"
                 cover
                 ><template #placeholder>
                   <v-row
@@ -161,6 +164,7 @@
                 height="300"
                 src="https://i2i.icjia-api.cloud/uploads/medium_istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
                 lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
+                alt="Professional team members ready to assist with questions and provide support to community organizations"
                 cover
                 ><template #placeholder>
                   <v-row

@@ -97,7 +97,7 @@ export default defineNuxtConfig({
   },
 
   modules: [
-    "nuxt-gtag",
+    // "nuxt-gtag",
     "@nuxtjs/google-fonts",
 
     // "@nuxt/image-edge",
@@ -172,4 +172,6 @@ export default defineNuxtConfig({
   devtools: {
     enabled: true,
   },
+
+  compatibilityDate: "2025-09-06",
 });

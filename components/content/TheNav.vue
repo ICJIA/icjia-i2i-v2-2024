@@ -72,7 +72,7 @@
                   <v-icon right small>mdi-menu-down</v-icon></v-btn
                 >
               </template>
-              <v-list nav density="compact" elevation="2">
+              <v-list nav density="compact" elevation="2" role="menu">
                 <span
                   v-for="(child, index) in menu.children"
                   :key="`child-${index}`"
@@ -90,6 +90,7 @@
                     :to="child?.external ? null : child?.link"
                     :href="child?.external ? child?.link : null"
                     :target="child?.external ? '_blank' : null"
+                    role="menuitem"
                   >
                     <v-list-item-title
                       style="font-size: 14px !important; font-weight: 400"
@@ -188,22 +189,28 @@
           <v-icon>mdi-dots-vertical</v-icon>
         </v-btn> -->
         <span class="">
-          <v-tooltip activator="parent" location="bottom"> More </v-tooltip>
+          <v-tooltip
+            activator="parent"
+            location="bottom"
+            aria-label="More options"
+          >
+            More
+          </v-tooltip>
           <v-menu>
             <template #activator="{ props }">
-              <v-btn v-bind="props">
+              <v-btn v-bind="props" aria-label="More options menu">
                 <v-icon>mdi-dots-vertical</v-icon>
               </v-btn>
             </template>
 
-            <v-list>
-              <v-list-item exact to="/contact">
+            <v-list role="menu">
+              <v-list-item exact to="/contact" role="menuitem">
                 <v-list-item-title style="font-size: 16px; font-weight: 700"
                   ><v-icon size="x-small" icon="mdi-email" left></v-icon
                   >&nbsp;&nbsp;Contact</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item exact to="/search">
+              <v-list-item exact to="/search" role="menuitem">
                 <v-list-item-title style="font-size: 16px; font-weight: 700"
                   ><v-icon size="x-small" icon="mdi-magnify" left></v-icon
                   >&nbsp;&nbsp;Search</v-list-item-title
@@ -214,6 +221,7 @@
                 exact
                 style="cursor: pointer"
                 to="/translate"
+                role="menuitem"
               >
                 <v-list-item-title style="font-size: 16px; font-weight: 700"
                   ><v-icon size="x-small" icon="mdi-web" left></v-icon

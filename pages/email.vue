@@ -13,6 +13,7 @@
                   :rules="subjectRules"
                   label="Subject"
                   required
+                  aria-required="true"
                   :disabled="successfullySubmitted"
                   style="font-weight: 700 !important"
                 ></v-text-field>
@@ -24,6 +25,7 @@
                   label="First Name"
                   :disabled="successfullySubmitted"
                   required
+                  aria-required="true"
                 ></v-text-field>
               </v-col>
               <v-col cols="12" md="6">
@@ -33,6 +35,7 @@
                   label="Last Name"
                   :disabled="successfullySubmitted"
                   required
+                  aria-required="true"
                 ></v-text-field>
               </v-col>
             </v-row>
@@ -44,6 +47,7 @@
                   :disabled="successfullySubmitted"
                   label="Email"
                   required
+                  aria-required="true"
                 ></v-text-field>
               </v-col>
               <v-col cols="12" md="6">
@@ -53,6 +57,7 @@
                   :disabled="successfullySubmitted"
                   :rules="phoneRules"
                   required
+                  aria-required="true"
                 ></v-text-field>
               </v-col>
 
@@ -65,6 +70,7 @@
                   :disabled="successfullySubmitted"
                   auto-grow
                   required
+                  aria-required="true"
                 ></v-textarea>
               </v-col>
             </v-row>

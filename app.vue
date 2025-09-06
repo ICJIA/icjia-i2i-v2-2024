@@ -1,6 +1,7 @@
 <template>
   <div>
     <v-app id="app-top">
+      <TheSkipLinks></TheSkipLinks>
       <TheNav></TheNav>
 
       <TheSidebar></TheSidebar>
@@ -8,7 +9,12 @@
       <NuxtLoadingIndicator color="blue" />
       <!-- <ThePageLoader v-if="!isMounted && isHome"> </ThePageLoader> -->
 
-      <v-main class="markdown-body" style="min-height: 80vh !important">
+      <v-main
+        id="main-content"
+        class="markdown-body"
+        style="min-height: 80vh !important"
+        tabindex="-1"
+      >
         <TheBreadcrumbBar v-if="!isHome" :key="routePath"></TheBreadcrumbBar>
 
         <NuxtPage></NuxtPage>
@@ -22,6 +28,7 @@
         size="large"
         color="primary"
         elevation="8"
+        aria-label="Scroll to top of page"
         @click.stop.prevent="scrollToTop()"
         style="
           font-size: 30px;

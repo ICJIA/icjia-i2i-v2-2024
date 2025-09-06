@@ -6,7 +6,14 @@
       temporary
       style="background: #fff"
     >
-      <v-list v-model:opened="open" density="compact">
+      <v-list
+        id="main-navigation"
+        v-model:opened="open"
+        density="compact"
+        role="navigation"
+        aria-label="Main navigation"
+        tabindex="-1"
+      >
         <div
           v-for="(menu, index) in navMenu"
           :key="`sidebar-accordion-${index}`"
@@ -17,6 +24,7 @@
                 <v-list-item
                   v-bind="props"
                   style="font-weight: 900 !important"
+                  role="presentation"
                   >{{ menu.main }}</v-list-item
                 >
               </template>
@@ -25,6 +33,7 @@
                 <v-list-item
                   v-if="child.section"
                   style="margin-top: 0px; font-weight: 900; color: #555"
+                  role="presentation"
                 >
                   {{ child.section }}
                 </v-list-item>
@@ -70,7 +79,11 @@
         <!-- <v-list-item exact to="/contact" style="font-weight: 900 !important">
           Contact</v-list-item
         > -->
-        <v-divider class="my-3"></v-divider>
+        <v-divider
+          class="my-3"
+          role="separator"
+          aria-orientation="horizontal"
+        ></v-divider>
 
         <v-list-item exact to="/contact">
           <v-icon left icon="mdi-email" size="x-small"></v-icon

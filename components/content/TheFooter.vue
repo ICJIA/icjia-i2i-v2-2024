@@ -1,7 +1,13 @@
 <template>
   <div>
     <the-context-footer></the-context-footer>
-    <v-footer dark class="" style="margin: 0; padding: 0">
+    <v-footer
+      id="footer"
+      dark
+      class=""
+      style="margin: 0; padding: 0"
+      tabindex="-1"
+    >
       <v-card
         flat
         tile
