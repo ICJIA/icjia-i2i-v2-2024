@@ -165,13 +165,15 @@ export default defineNuxtConfig({
     },
   },
 
-  generate: {
-    routes: appRoutes,
+  nitro: {
+    prerender: {
+      routes: appRoutes,
+    },
   },
 
   devtools: {
     enabled: true,
   },
 
-  compatibilityDate: "2025-09-06",
+  compatibilityDate: "2025-10-15",
 });
