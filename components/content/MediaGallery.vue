@@ -11,6 +11,7 @@
           cover
           @click="clickSlide(n - 1)"
           :src="`https://i2i.icjia-api.cloud${props.data.media.data[index].attributes.formats.thumbnail.url}`"
+          :alt="`${props.data.title || 'Graduation'} photo ${index + 1} of ${props.data.media.data.length}`"
           class="info-card mx-4"
         >
           <template #placeholder>

@@ -24,6 +24,7 @@
                 height="300"
                 :src="query[n - 1].previewImage"
                 :lazy-src="query[n - 1].previewThumbnail"
+                :alt="`${query[n - 1].title} - ${query[n - 1].cohort.data.attributes.title} graduation ceremony`"
                 cover
                 ><template #placeholder>
                   <v-row

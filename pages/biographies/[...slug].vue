@@ -1,12 +1,8 @@
 <template>
   <div>
-    <!-- <v-container
-      ><v-row
-        ><v-col class="d-flex align-center justify-center">{{
-          query.title
-        }}</v-col></v-row
-      ></v-container
-    > -->
+    <!-- Add H1 heading for accessibility -->
+    <h1 class="sr-only">{{ query.title }}</h1>
+
     <v-container class="mt-12"
       ><v-row
         ><v-col class="d-flex align-center justify-center">
@@ -106,4 +102,16 @@ useHead({
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>

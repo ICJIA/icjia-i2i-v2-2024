@@ -54,7 +54,7 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn color="orange" class="heavy-900"
+                <v-btn color="black" class="heavy-900"
                   >Start Learning&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -102,7 +102,7 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn color="orange" class="heavy-900"
+                <v-btn color="black" class="heavy-900"
                   >Check it out&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -147,7 +147,7 @@
               </v-card-text>
               <v-spacer></v-spacer>
               <v-card-actions class="justify-center">
-                <v-btn color="orange" class="heavy-900"
+                <v-btn color="black" class="heavy-900"
                   >Get ahead&nbsp;&raquo;</v-btn
                 >
               </v-card-actions>
@@ -193,11 +193,9 @@
               </v-card-text>
 
               <v-card-actions class="justify-center">
-                <div>
-                  <v-btn color="orange" class="heavy-900"
-                    >Let's hear it&nbsp;&raquo;</v-btn
-                  >
-                </div>
+                <v-btn color="black" class="heavy-900"
+                  >Let's hear it&nbsp;&raquo;</v-btn
+                >
               </v-card-actions>
             </v-card></v-col
           >

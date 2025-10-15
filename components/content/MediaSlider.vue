@@ -23,6 +23,7 @@
             :max-width="150"
             @click="clickSlide(n - 1)"
             :src="`https://i2i.icjia-api.cloud${props.data.media.data[index].attributes.formats.thumbnail.url}`"
+            :alt="`${props.data.title || 'Graduation'} photo ${index + 1} of ${props.data.media.data.length}`"
             class="info-card mx-4"
           >
             <template #placeholder>
@@ -57,6 +58,7 @@
             :max-width="data.media.data[model].attributes.width"
             :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
             :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
+            :alt="`${data.title || 'Graduation'} photo ${model + 1} - ${data.media.data[model].attributes.caption || 'Full size view'}`"
             class="mx-4"
             ><template #placeholder>
               <v-row class="fill-height ma-0" align="center" justify="center">

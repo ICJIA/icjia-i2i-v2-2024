@@ -35,7 +35,7 @@
     <v-container fluid>
       <v-row>
         <v-col cols="12" class="text-center"
-          ><h2 class="h2-home">Contact Us</h2></v-col
+          ><h1 class="h2-home">Contact Us</h1></v-col
         ></v-row
       ></v-container
     >

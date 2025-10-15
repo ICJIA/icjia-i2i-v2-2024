@@ -1,5 +1,5 @@
 <template>
-  <div id="program-overview">
+  <div id="program-history">
     <div
       style="
         min-height: 400px;

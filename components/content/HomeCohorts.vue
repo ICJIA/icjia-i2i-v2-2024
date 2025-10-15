@@ -10,7 +10,7 @@
       <v-container>
         <v-row>
           <v-col cols="12" class="text-center"
-            ><h2 class="h2-home" id="cohorts">i2i Inaugural Cohort</h2>
+            ><h1 class="h2-home" id="cohorts">i2i Inaugural Cohort</h1>
 
             <div style="font-size: 24px; color: #333" class="px-5">
               The participating organizations will receive training (i.e.,
@@ -71,7 +71,10 @@
                 border: 16px solid #fff;
               "
             >
-              <v-img src="/logos/image-equiticity.jpg" height="150"
+              <v-img
+                src="/logos/image-equiticity.jpg"
+                height="150"
+                alt="Equiticity"
                 ><template #placeholder>
                   <v-row
                     class="fill-height ma-0"

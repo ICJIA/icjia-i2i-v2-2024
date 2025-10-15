@@ -1,0 +1,218 @@
+[
+  {
+    "route": "/",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.887Z"
+  },
+  {
+    "route": "/privacy",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/privacy\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/privacy\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.923Z"
+  },
+  {
+    "route": "/training-and-technical-assistance",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/training-and-technical-assistance\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/training-and-technical-assistance\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.926Z"
+  },
+  {
+    "route": "/grant-opportunities",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/grant-opportunities\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/grant-opportunities\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.932Z"
+  },
+  {
+    "route": "/biographies/clair-daney",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/clair-daney\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/clair-daney\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.934Z"
+  },
+  {
+    "route": "/biographies/cornelius-davis",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/cornelius-davis\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/cornelius-davis\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.937Z"
+  },
+  {
+    "route": "/biographies/katherine-l-staten",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/katherine-l-staten\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/katherine-l-staten\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.941Z"
+  },
+  {
+    "route": "/biographies/courtney-wade",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/courtney-wade\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/courtney-wade\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.944Z"
+  },
+  {
+    "route": "/biographies/andrea-gatewood",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/andrea-gatewood\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/andrea-gatewood\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.952Z"
+  },
+  {
+    "route": "/biographies/brandon-hilton",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/brandon-hilton\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/brandon-hilton\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.955Z"
+  },
+  {
+    "route": "/biographies/chandrea-chaiyarat",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/chandrea-chaiyarat\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/chandrea-chaiyarat\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.959Z"
+  },
+  {
+    "route": "/biographies/shyam-limachia",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/shyam-limachia\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/shyam-limachia\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.962Z"
+  },
+  {
+    "route": "/biographies/aaliyah-gaston",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/aaliyah-gaston\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/aaliyah-gaston\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.966Z"
+  },
+  {
+    "route": "/biographies/jim-blissitt-iii",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/jim-blissitt-iii\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/jim-blissitt-iii\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.969Z"
+  },
+  {
+    "route": "/biographies/demetri-alexakos",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/demetri-alexakos\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/demetri-alexakos\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.973Z"
+  },
+  {
+    "route": "/biographies/dr-tasha-williams",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies/dr-tasha-williams\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies/dr-tasha-williams\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.976Z"
+  },
+  {
+    "route": "/graduations/2023-i2i-graduation",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/graduations/2023-i2i-graduation\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/graduations/2023-i2i-graduation\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.979Z"
+  },
+  {
+    "route": "/announcements/i2i-team-growth",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/announcements/i2i-team-growth\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/announcements/i2i-team-growth\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.982Z"
+  },
+  {
+    "route": "/graduations",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/graduations\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/graduations\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.985Z"
+  },
+  {
+    "route": "/program-overview",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/program-overview\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/program-overview\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.988Z"
+  },
+  {
+    "route": "/search",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/search\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/search\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.990Z"
+  },
+  {
+    "route": "/translate",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/translate\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/translate\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.994Z"
+  },
+  {
+    "route": "/contact",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/contact\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/contact\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.996Z"
+  },
+  {
+    "route": "/biographies",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/biographies\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/biographies\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:36.999Z"
+  },
+  {
+    "route": "/announcements",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/announcements\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/announcements\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:37.003Z"
+  },
+  {
+    "route": "/resources",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/resources\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/resources\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:37.005Z"
+  },
+  {
+    "route": "/cohorts",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/cohorts\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/cohorts\", waiting until \"networkidle\"\u001b[22m\n",
+    "violations": [],
+    "passes": 0,
+    "incomplete": [],
+    "timestamp": "2025-10-15T15:11:37.008Z"
+  }
+]

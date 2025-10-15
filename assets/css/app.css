@@ -104,6 +104,47 @@ ul.cohort-list li {
   color: #e65100 !important; /* Darker orange with 4.5:1 contrast ratio */
 }
 
+/* Accessibility: Fix orange button background color contrast for WCAG AA compliance */
+.v-btn.bg-orange,
+.v-btn[style*="background-color: orange"],
+.v-btn[style*="background: orange"] {
+  background-color: #e65100 !important; /* Darker orange with 4.5:1 contrast ratio */
+}
+
+/* Accessibility: Fix Vuetify orange color prop for buttons */
+.v-btn--variant-elevated.text-orange,
+.v-btn--variant-flat.text-orange,
+.v-btn--variant-tonal.text-orange {
+  background-color: #e65100 !important; /* Darker orange with 4.5:1 contrast ratio */
+  color: #ffffff !important; /* White text for maximum contrast */
+}
+
+/* Accessibility: Override Vuetify's orange color theme for all button variants */
+.v-theme--light .v-btn.text-orange {
+  background-color: #e65100 !important;
+  color: #ffffff !important;
+}
+
+.v-theme--light .v-btn.text-orange:hover {
+  background-color: #d84315 !important; /* Slightly darker on hover */
+}
+
+.v-theme--light .v-btn.text-orange:focus {
+  background-color: #d84315 !important;
+  outline: 2px solid #1976d2 !important;
+  outline-offset: 2px !important;
+}
+
+/* Accessibility: Fix email link color contrast for WCAG AAA compliance */
+a[href="mailto:webmaster@illinois.gov"] {
+  color: #004085 !important; /* Darker blue with 7:1+ contrast ratio for AAA compliance */
+}
+
+/* Accessibility: Fix LAP Requests email link color contrast for WCAG AAA compliance */
+a[href="mailto:LAPRequests@illinois.gov"] {
+  color: #004085 !important; /* Darker blue with 7:1+ contrast ratio for AAA compliance */
+}
+
 /* Accessibility: Visible focus indicators for WCAG 2.4.7 compliance */
 /* Ensure all interactive elements have clear focus indicators */
 a:focus,
@@ -133,6 +174,94 @@ a:focus {
 .v-footer button:focus {
   outline-color: #ffffff !important;
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Accessibility: Prevent text clipping when resized to 200% (WCAG 1.4.4) */
+.v-btn {
+  white-space: normal !important; /* Allow text to wrap */
+  overflow: visible !important; /* Prevent text clipping */
+  height: auto !important; /* Allow height to expand */
+  min-height: 36px !important; /* Maintain minimum button height */
+}
+
+/* Ensure card actions can expand to accommodate larger text */
+.v-card-actions {
+  overflow: visible !important;
+  flex-wrap: wrap !important;
+}
+
+/* Ensure cards can expand vertically when text is resized */
+.info-card {
+  overflow: visible !important;
+  height: auto !important;
+}
+
+/* Accessibility: Specific fixes for contact page buttons to prevent text clipping */
+.v-btn[href*="youtube.com"],
+.v-btn[to="/email"] {
+  white-space: normal !important;
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 48px !important; /* Larger minimum for contact buttons */
+  word-wrap: break-word !important;
+  max-width: none !important;
+  width: auto !important;
+}
+
+/* Ensure contact page button containers can expand */
+.v-col .v-btn {
+  flex-shrink: 0 !important;
+}
+
+/* Additional text clipping prevention for contact page */
+#contact-us .v-btn {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  height: auto !important;
+  min-height: 48px !important;
+  padding: 12px 16px !important;
+  line-height: 1.2 !important;
+}
+
+/* Ensure button text can wrap and expand */
+#contact-us .v-btn .v-btn__content {
+  white-space: normal !important;
+  overflow: visible !important;
+  flex-wrap: wrap !important;
+  height: auto !important;
+}
+
+/* Prevent container overflow issues */
+#contact-us .v-col {
+  overflow: visible !important;
+}
+
+#contact-us .v-container {
+  overflow: visible !important;
+}
+
+/* Accessibility: Fix announcements page category text color contrast */
+.v-card-item div[style*="color: #888"] {
+  color: #333 !important; /* Darker gray with better contrast ratio for WCAG AA compliance */
+}
+
+/* Accessibility: Ensure footer social media buttons meet minimum target size (WCAG 2.5.8) */
+#footer .v-btn[href*="instagram.com"],
+#footer .v-btn[href*="facebook.com"],
+#footer .v-btn[href*="youtube.com"],
+#footer .v-btn[href*="linkedin.com"],
+#footer .v-btn[href*="twitter.com"] {
+  min-width: 44px !important; /* Minimum 44px for better touch targets */
+  min-height: 44px !important; /* Minimum 44px for better touch targets */
+  width: 44px !important;
+  height: 44px !important;
+  padding: 8px !important; /* Adequate padding for icon */
+}
+
+/* Ensure footer social media button icons are properly sized */
+#footer .v-btn .v-icon {
+  font-size: 24px !important; /* Ensure icon is large enough */
 }
 
 /* Accessibility: Hide Vuetify textarea sizer elements from screen readers */

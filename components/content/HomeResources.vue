@@ -4,7 +4,7 @@
       <v-container fluid>
         <v-row>
           <v-col cols="12" class="text-center"
-            ><h2 class="h2-home">Resources</h2></v-col
+            ><h1 class="h2-home">Resources</h1></v-col
           ></v-row
         ></v-container
       >
@@ -27,7 +27,7 @@
                     <v-btn
                       class="ms-2 resource-action"
                       variant="text"
-                      style="color: orange; font-weight: 900"
+                      style="color: black; font-weight: 900"
                       to="/biographies"
                       >Click here&nbsp;&raquo;</v-btn
                     >
@@ -42,6 +42,7 @@
                 >
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_Meet_the_Team_c494e03eaf.jpg"
+                    alt="Meet the Team"
                     cover
                   >
                     <template #placeholder>
@@ -81,7 +82,7 @@
                     <v-btn
                       class="ms-2 resource-action"
                       variant="text"
-                      style="color: orange; font-weight: 900"
+                      style="color: black; font-weight: 900"
                       to="/grant-opportunities"
                       >Apply here&nbsp;&raquo;</v-btn
                     >
@@ -91,6 +92,7 @@
                 <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/resources_Grants_b34029355c.png"
+                    alt="Grant Opportunities"
                     cover
                   >
                     <template #placeholder>
@@ -132,7 +134,7 @@
                     <v-btn
                       class="ms-2 resource-action"
                       variant="text"
-                      style="color: orange; font-weight: 900"
+                      style="color: black; font-weight: 900"
                       to="/training-and-technical-assistance"
                       >Register here&nbsp;&raquo;</v-btn
                     >
@@ -142,6 +144,7 @@
                 <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_Training_Opportunities_477b53d004.png"
+                    alt="Training Opportunities"
                     cover
                   >
                     <template #placeholder>
@@ -181,7 +184,7 @@
                     <v-btn
                       class="ms-2 resource-action"
                       variant="text"
-                      style="color: orange; font-weight: 900"
+                      style="color: black; font-weight: 900"
                       to="/graduations/2023-i2i-graduation"
                       >Read more&nbsp;&raquo;</v-btn
                     >
@@ -191,6 +194,7 @@
                 <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Graduation_25ff954e38.png"
+                    alt="I2I Graduation"
                     cover
                   >
                     <template #placeholder>
@@ -230,7 +234,7 @@
                     <v-btn
                       class="ms-2 resource-action"
                       variant="text"
-                      style="color: orange; font-weight: 900"
+                      style="color: black; font-weight: 900"
                       to="/announcements"
                       >Read more&nbsp;&raquo;</v-btn
                     >
@@ -240,6 +244,7 @@
                 <v-avatar class="ma-3 rounded-xl" size="150">
                   <v-img
                     src="https://i2i.icjia-api.cloud/uploads/Special_Announcements_9658d50701.png"
+                    alt="Special Announcements"
                     cover
                   >
                     <template #placeholder>
