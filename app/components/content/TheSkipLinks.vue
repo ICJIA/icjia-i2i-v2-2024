@@ -1,54 +1,42 @@
 <template>
-  <div class="skip-links">
-    <a 
-      href="#main-content" 
-      class="skip-link"
-      @click="skipToMain"
-    >
+  <nav aria-label="Skip navigation" class="skip-links">
+    <a href="#main-content" class="skip-link" @click="skipToMain">
       Skip to main content
     </a>
-    <a 
-      href="#main-navigation" 
-      class="skip-link"
-      @click="skipToNavigation"
-    >
+    <a href="#main-navigation" class="skip-link" @click="skipToNavigation">
       Skip to navigation
     </a>
-    <a 
-      href="#footer" 
-      class="skip-link"
-      @click="skipToFooter"
-    >
+    <a href="#footer" class="skip-link" @click="skipToFooter">
       Skip to footer
     </a>
-  </div>
+  </nav>
 </template>
 
 <script setup>
 const skipToMain = (event) => {
   event.preventDefault();
-  const mainContent = document.getElementById('main-content');
+  const mainContent = document.getElementById("main-content");
   if (mainContent) {
     mainContent.focus();
-    mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    mainContent.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 };
 
 const skipToNavigation = (event) => {
   event.preventDefault();
-  const navigation = document.getElementById('main-navigation');
+  const navigation = document.getElementById("main-navigation");
   if (navigation) {
     navigation.focus();
-    navigation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigation.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 };
 
 const skipToFooter = (event) => {
   event.preventDefault();
-  const footer = document.getElementById('footer');
+  const footer = document.getElementById("footer");
   if (footer) {
     footer.focus();
-    footer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    footer.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 };
 </script>

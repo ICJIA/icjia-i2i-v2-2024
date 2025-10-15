@@ -53,7 +53,7 @@
       </div>
 
       <v-spacer></v-spacer>
-      <nav aria-label="Main navigation" v-if="isMounted">
+      <nav id="main-navigation" aria-label="Main navigation" v-if="isMounted">
         <span
           v-for="(menu, index) in navMenu"
           :key="`main-${index}`"
