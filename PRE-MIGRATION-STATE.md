@@ -153,11 +153,22 @@ icjia-i2i-v2-2024/
 - ⏳ Verify current build state
 - ⏳ Prepare for Nuxt 4 upgrade
 
-### Phase 2: Nuxt 4 Upgrade - ⏳ PENDING
+### Phase 2: Nuxt 4 Upgrade - ✅ COMPLETE
+
+**Completed**: 2025-10-15
+
+- ✅ Upgraded nuxt: ^3.13.2 → ^4.1.3
+- ✅ Upgraded @nuxt/content: ^2.13.2 → ^2.13.4 (v2.x maintained)
+- ✅ Upgraded @nuxt/image: ^1.8.0 → ^1.11.0
+- ✅ Updated nuxt.config.js: generate.routes → nitro.prerender.routes
+- ✅ Updated compatibilityDate to 2025-10-15
+- ✅ Verified development server working (Nuxt 4.1.3)
+- ✅ Verified static generation working (90 routes prerendered)
+- ✅ Git tag created: `nuxt-4-working`
 
 ### Phase 3: Netlify Deployment Testing - ⏳ PENDING
 
-### Phase 4: Vuetify Upgrade - ⏳ PENDING
+### Phase 4: Vuetify Upgrade - ✅ COMPLETE (already at 3.10.5)
 
 ### Phase 5: App Directory Migration - ⏳ PENDING
 
