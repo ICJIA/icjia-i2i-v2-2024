@@ -6,6 +6,10 @@
     "name": "Illinois Criminal Justice Information Authority",
     "email": "cja.info@illinois.gov"
   },
+  "engines": {
+    "node": ">=20.0.0",
+    "yarn": ">=1.22.0"
+  },
   "scripts": {
     "build": "yarn clear:cache && yarn scripts && nuxt build",
     "build:serve": "yarn clear:cache && yarn scripts && nuxt build && node .output/server/index.mjs ",
