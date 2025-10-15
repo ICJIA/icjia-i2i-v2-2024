@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <section aria-label="Hero section">
     <v-img
       src="/splash-revised_compressed.svg"
       lazy-src="/splash-revised_compressed-min.png"
@@ -63,7 +63,7 @@
         </v-row>
       </template>
     </v-img> -->
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">

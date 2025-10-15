@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <section aria-label="Directory section">
     <div
       style="min-height: 400px; background-color: #f5e7de"
       class="pt-0 pb-12"
@@ -202,7 +202,7 @@
         </v-row>
       </v-container>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>

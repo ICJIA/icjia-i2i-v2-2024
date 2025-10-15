@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <footer role="contentinfo">
     <the-context-footer></the-context-footer>
     <v-footer
       id="footer"
@@ -127,7 +127,7 @@
         </v-container>
       </v-card>
     </v-footer>
-  </div>
+  </footer>
 </template>
 
 <script>

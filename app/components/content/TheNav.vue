@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <header role="banner">
     <v-app-bar
       fixed
       app
@@ -53,7 +53,7 @@
       </div>
 
       <v-spacer></v-spacer>
-      <span v-if="isMounted">
+      <nav aria-label="Main navigation" v-if="isMounted">
         <span
           v-for="(menu, index) in navMenu"
           :key="`main-${index}`"
@@ -238,11 +238,11 @@
           <v-icon icon="mdi-magnify" size="large"></v-icon>
           <div style="font-size: 10px; font-weight: 900">SEARCH</div>
         </span> -->
-      </span>
+      </nav>
 
       <span v-else class="text center ml-12"><TheLoader></TheLoader></span>
     </v-app-bar>
-  </div>
+  </header>
 </template>
 
 <script setup>
