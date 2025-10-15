@@ -170,6 +170,10 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    output: {
+      dir: ".output",
+      publicDir: ".output/public",
+    },
     prerender: {
       routes: appRoutes,
     },
