@@ -6,6 +6,10 @@ import vuetify from "vite-plugin-vuetify";
 import appRoutes from "./public/appRoutes.json";
 
 export default defineNuxtConfig({
+  future: {
+    compatibilityVersion: 4,
+  },
+
   app: {
     // baseURL: "/i2i/",
     head: {
