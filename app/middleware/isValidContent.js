@@ -1,4 +1,4 @@
-import appRoutes from "assets/json/appRoutes.json";
+import appRoutes from "@/assets/json/appRoutes.json";
 
 export default defineNuxtRouteMiddleware((to, from) => {
   const router = useRouter();
