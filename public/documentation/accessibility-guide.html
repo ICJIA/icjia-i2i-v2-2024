@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Accessibility guide for the ICJIA Institute to Innovate (I2I) v2 2024 website"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ICJIA I2I v2 2024 - Accessibility Guide</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,400;0,700;0,900;1,100&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100&family=Raleway:ital,wght@0,100;0,400;0,900;1,100&family=Caveat+Brush:wght@400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* CSS Variables for theme management */
+      :root {
+        --bg-primary: #f8f9fa;
+        --bg-secondary: #ffffff;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --border-color: #e0e0e0;
+        --accent-primary: #1976d2;
+        --accent-secondary: #1565c0;
+        --shadow: rgba(0, 0, 0, 0.1);
+        --toggle-bg: #ccc;
+        --toggle-thumb: #fff;
+        --warning-color: #ff9800;
+      }
+
+      [data-theme="dark"] {
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --text-primary: #e0e0e0;
+        --text-secondary: #b0b0b0;
+        --border-color: #404040;
+        --accent-primary: #64b5f6;
+        --accent-secondary: #42a5f5;
+        --shadow: rgba(0, 0, 0, 0.3);
+        --toggle-bg: #555;
+        --toggle-thumb: #fff;
+        --warning-color: #ffa726;
+      }
+
+      /* Base styles */
+      * {
+        box-sizing: border-box;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      body {
+        font-family:
+          "Roboto",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text-primary);
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: var(--bg-primary);
+      }
+
+      .documentation-container {
+        background: var(--bg-secondary);
+        border-radius: 8px;
+        box-shadow: 0 2px 10px var(--shadow);
+        padding: 40px;
+        margin: 20px 0;
+        position: relative;
+      }
+
+      /* Theme toggle button */
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        border-radius: 25px;
+        padding: 8px 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px var(--shadow);
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px var(--shadow);
+      }
+
+      .theme-toggle:focus {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 2px;
+      }
+
+      .toggle-switch {
+        position: relative;
+        width: 40px;
+        height: 20px;
+        background: var(--toggle-bg);
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+      }
+
+      .toggle-thumb {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        background: var(--toggle-thumb);
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+      }
+
+      [data-theme="dark"] .toggle-thumb {
+        transform: translateX(20px);
+      }
+
+      /* Breadcrumb navigation */
+      .breadcrumb {
+        background: var(--bg-secondary);
+        border-radius: 8px;
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        border: 1px solid var(--border-color);
+        font-size: 14px;
+      }
+
+      .breadcrumb a {
+        color: var(--accent-primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .breadcrumb a:hover {
+        color: var(--accent-secondary);
+        text-decoration: underline;
+      }
+
+      .breadcrumb-separator {
+        margin: 0 8px;
+        color: var(--text-secondary);
+      }
+
+      .breadcrumb-current {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Lato", sans-serif;
+        font-weight: 700;
+        margin-top: 2em;
+        margin-bottom: 1em;
+        line-height: 1.2;
+        color: var(--text-primary);
+      }
+
+      h1 {
+        color: var(--accent-primary);
+        border-bottom: 3px solid var(--accent-primary);
+        padding-bottom: 10px;
+        font-size: 2.5em;
+        margin-top: 0;
+      }
+
+      h2 {
+        color: var(--accent-secondary);
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 8px;
+        font-size: 2em;
+      }
+
+      /* Links */
+      a {
+        color: var(--accent-primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        text-decoration: underline;
+        color: var(--accent-secondary);
+      }
+
+      /* Coming soon notice */
+      .coming-soon {
+        background: rgba(255, 152, 0, 0.1);
+        border: 2px solid var(--warning-color);
+        border-radius: 8px;
+        padding: 2rem;
+        text-align: center;
+        margin: 2rem 0;
+      }
+
+      .coming-soon-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .coming-soon h2 {
+        color: var(--warning-color);
+        border: none;
+        margin: 0 0 1rem 0;
+        font-size: 1.5rem;
+      }
+
+      .coming-soon p {
+        color: var(--text-secondary);
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+        .documentation-container {
+          padding: 20px;
+        }
+        h1 {
+          font-size: 2em;
+        }
+        h2 {
+          font-size: 1.5em;
+        }
+        .theme-toggle {
+          top: 10px;
+          right: 10px;
+          padding: 6px 12px;
+          font-size: 12px;
+        }
+        .coming-soon-icon {
+          font-size: 3rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Theme toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <span class="toggle-switch">
+        <span class="toggle-thumb"></span>
+      </span>
+      <span id="theme-text">Dark</span>
+    </button>
+
+    <div class="documentation-container">
+      <!-- Breadcrumb navigation -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Documentation Portal</a>
+        <span class="breadcrumb-separator">›</span>
+        <span class="breadcrumb-current">Accessibility Guide</span>
+      </nav>
+
+      <h1 id="accessibility-guide" tabindex="-1">
+        Accessibility Guide
+      </h1>
+
+      <div class="coming-soon">
+        <span class="coming-soon-icon">🚧</span>
+        <h2>Coming Soon</h2>
+        <p>
+          This comprehensive accessibility guide is currently under development. 
+          It will include WCAG compliance guidelines, accessibility best practices, 
+          testing procedures, and implementation strategies for the i2i project.
+        </p>
+      </div>
+
+      <h2>Planned Content</h2>
+      <p>This guide will cover:</p>
+      <ul>
+        <li><strong>WCAG 2.1 AA Compliance</strong> - Meeting accessibility standards</li>
+        <li><strong>Testing Procedures</strong> - Automated and manual testing approaches</li>
+        <li><strong>Common Issues</strong> - Frequent accessibility problems and solutions</li>
+        <li><strong>Implementation Strategies</strong> - Best practices for accessible development</li>
+        <li><strong>Screen Reader Support</strong> - Ensuring compatibility with assistive technologies</li>
+        <li><strong>Keyboard Navigation</strong> - Full keyboard accessibility implementation</li>
+        <li><strong>Color and Contrast</strong> - Meeting visual accessibility requirements</li>
+      </ul>
+
+      <p>
+        <strong>Note:</strong> If you have specific accessibility questions or need immediate 
+        guidance, please refer to the <a href="project-documentation.html">Project Documentation</a> 
+        or contact the development team.
+      </p>
+    </div>
+
+    <!-- JavaScript for theme toggle -->
+    <script>
+      function toggleTheme() {
+        const html = document.documentElement;
+        const themeText = document.getElementById('theme-text');
+        const currentTheme = html.getAttribute('data-theme');
+        
+        if (currentTheme === 'dark') {
+          html.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+          themeText.textContent = 'Dark';
+        } else {
+          html.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+          themeText.textContent = 'Light';
+        }
+      }
+
+      // Initialize theme from localStorage
+      document.addEventListener('DOMContentLoaded', function() {
+        const savedTheme = localStorage.getItem('theme');
+        const themeText = document.getElementById('theme-text');
+        
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          themeText.textContent = 'Light';
+        } else {
+          themeText.textContent = 'Dark';
+        }
+      });
+    </script>
+  </body>
+</html>

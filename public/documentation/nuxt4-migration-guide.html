@@ -278,6 +278,37 @@
         color: var(--accent-primary);
       }
 
+      /* Breadcrumb navigation */
+      .breadcrumb {
+        background: var(--bg-secondary);
+        border-radius: 8px;
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        border: 1px solid var(--border-color);
+        font-size: 14px;
+      }
+
+      .breadcrumb a {
+        color: var(--accent-primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .breadcrumb a:hover {
+        color: var(--accent-secondary);
+        text-decoration: underline;
+      }
+
+      .breadcrumb-separator {
+        margin: 0 8px;
+        color: var(--text-secondary);
+      }
+
+      .breadcrumb-current {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
       /* Responsive design */
       @media (max-width: 768px) {
         body {
@@ -337,9 +368,11 @@
 
     <div class="documentation-container">
       <!-- Breadcrumb navigation -->
-      <div class="breadcrumb">
-        <a href="index.html">← Back to Documentation</a>
-      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Documentation Portal</a>
+        <span class="breadcrumb-separator">›</span>
+        <span class="breadcrumb-current">Nuxt 4.2.1 Migration Guide</span>
+      </nav>
 
       <h1 id="nuxt-4.2.1-migration-guide" tabindex="-1">
         Nuxt 4.2.1 Migration Guide
