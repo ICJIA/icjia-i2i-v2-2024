@@ -127,18 +127,22 @@ axios
       return obj;
     });
 
-    jsonfile.writeFileSync(`./public/announcements.json`, site, function (err) {
-      if (err) {
-        console.error(err);
+    jsonfile.writeFileSync(
+      `app/assets/json/announcements.json`,
+      site,
+      function (err) {
+        if (err) {
+          console.error(err);
+        }
       }
-    });
-    // console.log("announcements.json created in /public/");
+    );
+    // console.log("announcements.json created in /app/assets/json/");
     const announcementRoutes = site.map((item) => {
       return `/announcements/${item.attributes.slug}`;
     });
 
     jsonfile.writeFileSync(
-      `./public/routesAnnouncements.json`,
+      `app/assets/json/routesAnnouncements.json`,
       announcementRoutes,
       function (err) {
         if (err) {

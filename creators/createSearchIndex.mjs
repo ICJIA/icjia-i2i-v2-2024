@@ -2,12 +2,12 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const { v4: uuidv4 } = require("uuid");
 const jsonfile = require("jsonfile");
-const pages = require("../public/pages.json");
-const biographies = require("../public/biographies.json");
-const graduations = require("../public/graduations.json");
-const manualPages = require("../public/manual.json");
-// const spotlights = require("../public/spotlights.json");
-const announcements = require("../public/announcements.json");
+const pages = require("../app/assets/json/pages.json");
+const biographies = require("../app/assets/json/biographies.json");
+const graduations = require("../app/assets/json/graduations.json");
+const manualPages = require("../app/assets/json/manual.json");
+// const spotlights = require("../app/assets/json/spotlights.json");
+const announcements = require("../app/assets/json/announcements.json");
 const dotenv = require("dotenv");
 // const posts = require("../public/posts.json");
 

@@ -105,7 +105,7 @@ axios
     });
 
     jsonfile.writeFileSync(
-      `./public/routesPages.json`,
+      `app/assets/json/routesPages.json`,
       pageRoutes,
       function (err) {
         if (err) {
@@ -115,11 +115,11 @@ axios
       }
     );
 
-    jsonfile.writeFileSync(`./public/pages.json`, site, function (err) {
+    jsonfile.writeFileSync(`app/assets/json/pages.json`, site, function (err) {
       if (err) {
         console.error(err);
       }
-      console.log("pages.json created in /public/");
+      console.log("pages.json created in /app/assets/json/");
     });
 
     site.forEach((page) => {

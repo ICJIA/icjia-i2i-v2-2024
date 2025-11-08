@@ -123,7 +123,7 @@ axios
     // console.log("Routes: ", routes);
 
     jsonfile.writeFileSync(
-      `./public/routesBiographies.json`,
+      `app/assets/json/routesBiographies.json`,
       routes,
       function (err) {
         if (err) {
@@ -133,12 +133,16 @@ axios
       }
     );
 
-    jsonfile.writeFileSync(`./public/biographies.json`, site, function (err) {
-      if (err) {
-        console.error(err);
+    jsonfile.writeFileSync(
+      `app/assets/json/biographies.json`,
+      site,
+      function (err) {
+        if (err) {
+          console.error(err);
+        }
+        console.log("biographies.json created in /app/assets/json/");
       }
-      console.log("biographies.json created in /public/");
-    });
+    );
 
     site.forEach((item) => {
       section = "biographies";

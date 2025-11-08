@@ -135,7 +135,7 @@ axios
     // console.log("Routes: ", routes);
 
     jsonfile.writeFileSync(
-      `./public/routesGraduations.json`,
+      `app/assets/json/routesGraduations.json`,
       routes,
       function (err) {
         if (err) {
@@ -145,12 +145,16 @@ axios
       }
     );
 
-    jsonfile.writeFileSync(`./public/graduations.json`, site, function (err) {
-      if (err) {
-        console.error(err);
+    jsonfile.writeFileSync(
+      `app/assets/json/graduations.json`,
+      site,
+      function (err) {
+        if (err) {
+          console.error(err);
+        }
+        console.log("graduations.json created in /app/assets/json/");
       }
-      console.log("graduations.json created in /public/");
-    });
+    );
 
     site.forEach((item) => {
       section = "graduations";

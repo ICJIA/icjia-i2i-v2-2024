@@ -214,16 +214,20 @@ const routes = pages.map((item) => {
   return `/${item.attributes.slug}`;
 });
 
-jsonfile.writeFileSync(`./public/routesManual.json`, routes, function (err) {
-  if (err) {
-    console.error(err);
+jsonfile.writeFileSync(
+  `app/assets/json/routesManual.json`,
+  routes,
+  function (err) {
+    if (err) {
+      console.error(err);
+    }
+    // eslint-disable-next-line prettier/prettier
   }
-  // eslint-disable-next-line prettier/prettier
-});
+);
 
 console.log("Manual routes: ", routes);
 
-jsonfile.writeFileSync(`./public/manual.json`, pages, function (err) {
+jsonfile.writeFileSync(`app/assets/json/manual.json`, pages, function (err) {
   if (err) {
     console.error(err);
   }

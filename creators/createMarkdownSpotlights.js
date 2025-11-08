@@ -153,7 +153,7 @@ axios
     // console.log("Routes: ", routes);
 
     jsonfile.writeFileSync(
-      `./public/routesSpotlights.json`,
+      `app/assets/json/routesSpotlights.json`,
       routes,
       function (err) {
         if (err) {
@@ -163,12 +163,16 @@ axios
       }
     );
 
-    jsonfile.writeFileSync(`./public/spotlights.json`, site, function (err) {
-      if (err) {
-        console.error(err);
+    jsonfile.writeFileSync(
+      `app/assets/json/spotlights.json`,
+      site,
+      function (err) {
+        if (err) {
+          console.error(err);
+        }
+        console.log("spotlights.json created in /app/assets/json/");
       }
-      console.log("spotlights.json created in /public/");
-    });
+    );
 
     site.forEach((item) => {
       section = "spotlights";

@@ -7,6 +7,9 @@
   YARN_VERSION = "1.22.22"
   # Force Nuxt 4 behavior - cache buster
   NUXT_COMPATIBILITY_VERSION = "4"
+  # Required API environment variables for creator scripts
+  NUXT_PUBLIC_API_BASE_URL = "https://i2i.icjia-api.cloud"
+  NUXT_PUBLIC_BASE_URL = "https://i2i.icjia.dev"
 
 [[headers]]
   for = "/*"
