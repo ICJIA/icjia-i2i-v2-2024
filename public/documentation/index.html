@@ -1,23 +1,11 @@
 <!doctype html>
-<!--
-  DOCUMENTATION PORTAL - MAINTENANCE REMINDER
-
-  When updating any documentation section, remember to update the "Last updated"
-  dates in the corresponding cards below:
-
-  - Project Documentation Card: Line ~355 (card-updated)
-  - Nuxt 4.2.1 Migration Guide Card: Line ~373 (card-updated)
-  - Accessibility Guide Card: Line ~391 (card-updated)
-
-  Format: "Last updated: Month DD, YYYY" or "Placeholder created: Month DD, YYYY"
--->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Documentation portal for the ICJIA Institute to Innovate (I2I) v2 2024 website"
+      content="Comprehensive project documentation for the ICJIA Institute to Innovate (I2I) v2 2024 website"
     />
     <meta name="robots" content="noindex, nofollow" />
     <title>ICJIA I2I v2 2024 - Documentation Portal</title>
@@ -30,6 +18,16 @@
       rel="stylesheet"
     />
 
+    <!-- Syntax highlighting -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    />
+
     <style>
       /* CSS Variables for theme management */
       :root {
@@ -40,13 +38,11 @@
         --border-color: #e0e0e0;
         --accent-primary: #1976d2;
         --accent-secondary: #1565c0;
+        --code-bg: #2d3748;
+        --code-text: #e2e8f0;
         --shadow: rgba(0, 0, 0, 0.1);
-        --shadow-hover: rgba(0, 0, 0, 0.15);
         --toggle-bg: #ccc;
         --toggle-thumb: #fff;
-        --success-color: #4caf50;
-        --warning-color: #ff9800;
-        --card-hover-transform: translateY(-4px);
       }
 
       [data-theme="dark"] {
@@ -57,12 +53,11 @@
         --border-color: #404040;
         --accent-primary: #64b5f6;
         --accent-secondary: #42a5f5;
+        --code-bg: #1e1e1e;
+        --code-text: #f0f0f0;
         --shadow: rgba(0, 0, 0, 0.3);
-        --shadow-hover: rgba(0, 0, 0, 0.4);
         --toggle-bg: #555;
         --toggle-thumb: #fff;
-        --success-color: #66bb6a;
-        --warning-color: #ffa726;
       }
 
       /* Base styles */
@@ -71,9 +66,7 @@
         transition:
           background-color 0.3s ease,
           color 0.3s ease,
-          border-color 0.3s ease,
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
+          border-color 0.3s ease;
       }
 
       body {
@@ -89,7 +82,15 @@
         margin: 0 auto;
         padding: 20px;
         background-color: var(--bg-primary);
-        min-height: 100vh;
+      }
+
+      .documentation-container {
+        background: var(--bg-secondary);
+        border-radius: 8px;
+        box-shadow: 0 2px 10px var(--shadow);
+        padding: 40px;
+        margin: 20px 0;
+        position: relative;
       }
 
       /* Theme toggle button */
@@ -146,329 +147,414 @@
         transform: translateX(20px);
       }
 
-      /* Portal header */
-      .portal-header {
-        text-align: center;
-        margin-bottom: 3rem;
-        padding: 2rem 0;
-      }
-
-      .portal-title {
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
         font-family: "Lato", sans-serif;
-        font-size: 3rem;
         font-weight: 700;
+        margin-top: 2em;
+        margin-bottom: 1em;
+        line-height: 1.2;
+        color: var(--text-primary);
+      }
+
+      h1 {
         color: var(--accent-primary);
-        margin: 0 0 1rem 0;
-        text-shadow: 0 2px 4px var(--shadow);
+        border-bottom: 3px solid var(--accent-primary);
+        padding-bottom: 10px;
+        font-size: 2.5em;
+        margin-top: 0;
       }
 
-      .portal-subtitle {
-        font-size: 1.2rem;
-        color: var(--text-secondary);
-        margin: 0;
-        max-width: 600px;
-        margin: 0 auto;
+      h2 {
+        color: var(--accent-secondary);
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 8px;
+        font-size: 2em;
       }
 
-      /* Cards grid */
-      .cards-grid {
+      h3 {
+        color: var(--accent-secondary);
+        font-size: 1.5em;
+      }
+
+      h4 {
+        color: var(--text-primary);
+        font-size: 1.25em;
+      }
+
+      /* Links */
+      a {
+        color: var(--accent-primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        text-decoration: underline;
+        color: var(--accent-secondary);
+      }
+
+      /* Card-based layout styles */
+      .docs-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-        gap: 2rem;
-        margin: 2rem 0;
+        gap: 24px;
+        margin: 40px 0;
       }
 
-      /* Individual card */
       .doc-card {
         background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
         border-radius: 12px;
-        box-shadow: 0 4px 12px var(--shadow);
-        padding: 2rem;
+        padding: 24px;
         text-decoration: none;
         color: inherit;
+        transition: all 0.3s ease;
         display: block;
         position: relative;
         overflow: hidden;
-        border: 1px solid var(--border-color);
-        transition: all 0.3s ease;
       }
 
       .doc-card:hover {
-        transform: var(--card-hover-transform);
-        box-shadow: 0 8px 24px var(--shadow-hover);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px var(--shadow);
+        border-color: var(--accent-primary);
         text-decoration: none;
-        color: inherit;
       }
 
-      .doc-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(
-          90deg,
-          var(--accent-primary),
-          var(--accent-secondary)
-        );
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.3s ease;
-      }
-
-      .doc-card:hover::before {
-        transform: scaleX(1);
+      .doc-card:focus {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 2px;
       }
 
       .card-icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
+        font-size: 2.5em;
+        margin-bottom: 16px;
         display: block;
       }
 
       .card-title {
-        font-family: "Lato", sans-serif;
-        font-size: 1.5rem;
+        font-size: 1.5em;
         font-weight: 700;
-        color: var(--text-primary);
-        margin: 0 0 1rem 0;
-        line-height: 1.3;
+        margin: 0 0 12px 0;
+        color: var(--accent-primary);
+        font-family: "Lato", sans-serif;
       }
 
       .card-description {
         color: var(--text-secondary);
-        font-size: 1rem;
         line-height: 1.6;
-        margin: 0 0 1.5rem 0;
+        margin-bottom: 20px;
+        font-size: 0.95em;
       }
 
       .card-meta {
-        margin-top: auto;
         display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-color);
       }
 
       .card-status {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 0.5rem;
-        font-size: 0.9rem;
+        gap: 6px;
+        font-size: 0.85em;
         font-weight: 600;
-        padding: 0.5rem 1rem;
+        padding: 4px 12px;
         border-radius: 20px;
-        align-self: flex-start;
+      }
+
+      .status-complete {
+        background: #e8f5e8;
+        color: #2e7d32;
+      }
+
+      .status-pending {
+        background: #fff3e0;
+        color: #f57c00;
+      }
+
+      [data-theme="dark"] .status-complete {
+        background: #1b5e20;
+        color: #a5d6a7;
+      }
+
+      [data-theme="dark"] .status-pending {
+        background: #e65100;
+        color: #ffcc02;
       }
 
       .card-updated {
-        font-size: 0.85rem;
+        font-size: 0.8em;
         color: var(--text-secondary);
         font-style: italic;
       }
 
-      .status-complete {
-        background: rgba(76, 175, 80, 0.1);
-        color: var(--success-color);
-        border: 1px solid var(--success-color);
-      }
-
-      .status-pending {
-        background: rgba(255, 193, 7, 0.1);
-        color: #ff9800;
-        border: 1px solid #ff9800;
-      }
-
-      .status-coming-soon {
-        background: rgba(255, 152, 0, 0.1);
-        color: var(--warning-color);
-        border: 1px solid var(--warning-color);
-      }
-
-      /* Responsive design */
+      /* Responsive adjustments */
       @media (max-width: 768px) {
         body {
           padding: 10px;
         }
-
-        .portal-title {
-          font-size: 2rem;
+        .documentation-container {
+          padding: 20px;
         }
-
-        .portal-subtitle {
-          font-size: 1rem;
+        h1 {
+          font-size: 2em;
         }
-
-        .cards-grid {
-          grid-template-columns: 1fr;
-          gap: 1.5rem;
+        h2 {
+          font-size: 1.5em;
         }
-
-        .doc-card {
-          padding: 1.5rem;
-        }
-
         .theme-toggle {
           top: 10px;
           right: 10px;
           padding: 6px 12px;
           font-size: 12px;
         }
-      }
+        .docs-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          margin: 20px 0;
+        }
 
-      @media (max-width: 480px) {
-        .portal-header {
-          margin-bottom: 2rem;
-          padding: 1rem 0;
+        .doc-card {
+          padding: 20px;
         }
 
         .card-icon {
-          font-size: 2.5rem;
+          font-size: 2em;
         }
 
         .card-title {
-          font-size: 1.3rem;
+          font-size: 1.3em;
+        }
+      }
+
+      /* Print styles */
+      @media print {
+        body {
+          background: white !important;
+          color: black !important;
+        }
+        .documentation-container {
+          box-shadow: none !important;
+          border: none !important;
+          background: white !important;
+        }
+        .theme-toggle {
+          display: none !important;
+        }
+        * {
+          background: white !important;
+          color: black !important;
         }
       }
     </style>
   </head>
-
   <body data-theme="dark">
-    <!-- Theme toggle -->
+    <!-- Theme toggle button -->
     <button
       class="theme-toggle"
       onclick="toggleTheme()"
-      aria-label="Toggle dark mode"
+      aria-label="Toggle dark/light mode"
+      tabindex="0"
     >
       <span class="toggle-switch">
         <span class="toggle-thumb"></span>
       </span>
-      <span id="theme-text">Dark</span>
+      <span class="toggle-label">Dark</span>
     </button>
 
-    <!-- Portal header -->
-    <header class="portal-header">
-      <h1 class="portal-title">Documentation Portal</h1>
-      <p class="portal-subtitle">
-        Comprehensive documentation and guides for the ICJIA Institute to
-        Innovate (I2I) v2 2024 project
-      </p>
-    </header>
+    <div class="documentation-container">
+      <h1 id="icjia-i2i-v2-2024-project-documentation" tabindex="-1">
+        ICJIA I2I v2 2024 - Documentation Portal
+      </h1>
 
-    <!-- Documentation cards -->
-    <main class="cards-grid">
-      <!-- Project Documentation Card -->
-      <a href="project-documentation.html" class="doc-card">
-        <div class="card-icon">📚</div>
-        <h2 class="card-title">Project Documentation</h2>
-        <p class="card-description">
-          Complete setup, development, and deployment guide for the i2i project.
-          Includes installation instructions, development workflow, API
-          documentation, and troubleshooting guides.
-        </p>
-        <div class="card-meta">
-          <div class="card-status status-complete">
-            <span>✅</span>
-            <span>Complete</span>
-          </div>
-          <div class="card-updated">Last updated: November 8, 2025</div>
-        </div>
-      </a>
-
-      <!-- Migration Guide Card -->
-      <a href="nuxt4-migration-guide.html" class="doc-card">
-        <div class="card-icon">🚀</div>
-        <h2 class="card-title">Nuxt 4.2.1 Migration Guide</h2>
-        <p class="card-description">
-          Detailed migration documentation covering the upgrade from Nuxt 4.1.3
-          to 4.2.1, including directory structure changes, creator script
-          updates, and Netlify deployment fixes.
-        </p>
-        <div class="card-meta">
-          <div class="card-status status-complete">
-            <span>✅</span>
-            <span>Complete</span>
-          </div>
-          <div class="card-updated">Last updated: November 8, 2025</div>
-        </div>
-      </a>
-
-      <!-- Accessibility Guide Card -->
-      <a href="accessibility-guide.html" class="doc-card">
-        <div class="card-icon">♿</div>
-        <h2 class="card-title">Accessibility Guide</h2>
-        <p class="card-description">
-          Complete accessibility audit results using axe-core 4.8.2. Includes
-          detailed violation analysis, recommendations, and WCAG compliance
-          assessment for all documentation pages.
-        </p>
-        <div class="card-meta">
-          <div class="card-status status-complete">
-            <span>✅</span>
-            <span>Complete</span>
-          </div>
-          <div class="card-updated">Last updated: November 8, 2025</div>
-        </div>
-      </a>
-
-      <!-- Performance Audit Card -->
-      <a
-        href="#"
-        class="doc-card"
-        onclick="alert('Run yarn audit:performance or yarn audit:all to generate performance reports in /reports/ directory'); return false;"
+      <p
+        style="
+          font-size: 1.1em;
+          color: var(--text-secondary);
+          margin-bottom: 2em;
+        "
       >
-        <div class="card-icon">⚡</div>
-        <h2 class="card-title">Performance Analysis</h2>
-        <p class="card-description">
-          Automated static file performance analysis for all documentation
-          pages. Includes performance scores, file size analysis, accessibility
-          checks, and optimization recommendations.
-        </p>
-        <div class="card-meta">
-          <div class="card-status status-pending">
-            <span>🔄</span>
-            <span>Run Audit</span>
+        Welcome to the comprehensive documentation portal for the ICJIA
+        Institute to Innovate (I2I) v2 2024 project. Select a documentation
+        section below to get started.
+      </p>
+
+      <div class="docs-grid">
+        <!-- Project Documentation Card -->
+        <a href="project-documentation.html" class="doc-card">
+          <div class="card-icon">📚</div>
+          <h2 class="card-title">Project Documentation</h2>
+          <p class="card-description">
+            Comprehensive technical documentation including setup instructions,
+            architecture overview, development workflow, and troubleshooting
+            guides for developers working on the I2I v2 2024 project.
+          </p>
+          <div class="card-meta">
+            <div class="card-status status-complete">
+              <span>✅</span>
+              <span>Complete</span>
+            </div>
+            <div class="card-updated">Last updated: November 8, 2024</div>
           </div>
-          <div class="card-updated">Run: yarn audit:performance</div>
-        </div>
-      </a>
-    </main>
+        </a>
 
-    <!-- JavaScript for theme toggle -->
+        <!-- Migration Guide Card -->
+        <a href="nuxt4-migration-guide.html" class="doc-card">
+          <div class="card-icon">🚀</div>
+          <h2 class="card-title">Nuxt 4.2.1 Migration Guide</h2>
+          <p class="card-description">
+            Step-by-step migration guide from Nuxt 4.1.3 to 4.2.1, including
+            directory structure changes, configuration updates, and deployment
+            fixes for the I2I project.
+          </p>
+          <div class="card-meta">
+            <div class="card-status status-complete">
+              <span>✅</span>
+              <span>Complete</span>
+            </div>
+            <div class="card-updated">Last updated: November 8, 2024</div>
+          </div>
+        </a>
+
+        <!-- Accessibility Guide Card -->
+        <a href="accessibility-guide.html" class="doc-card">
+          <div class="card-icon">♿</div>
+          <h2 class="card-title">Accessibility Guide</h2>
+          <p class="card-description">
+            WCAG 2.1 AA compliance guide with audit results, accessibility
+            testing procedures, and implementation guidelines for maintaining
+            inclusive design standards.
+          </p>
+          <div class="card-meta">
+            <div class="card-status status-complete">
+              <span>✅</span>
+              <span>Complete</span>
+            </div>
+            <div class="card-updated">Last updated: November 8, 2024</div>
+          </div>
+        </a>
+
+        <!-- Accessibility Audit Card -->
+        <a
+          href="#"
+          class="doc-card"
+          onclick="alert('Run yarn audit:accessibility to generate accessibility reports in /reports/ directory'); return false;"
+        >
+          <div class="card-icon">🔍</div>
+          <h2 class="card-title">Accessibility Audit</h2>
+          <p class="card-description">
+            Automated accessibility audit using axe-core 4.8.2 for all
+            documentation pages. Generates detailed reports with WCAG 2.1 AA
+            compliance checking and violation summaries.
+          </p>
+          <div class="card-meta">
+            <div class="card-status status-pending">
+              <span>🔄</span>
+              <span>Run Audit</span>
+            </div>
+            <div class="card-updated">Run: yarn audit:accessibility</div>
+          </div>
+        </a>
+
+        <!-- Performance Analysis Card -->
+        <a
+          href="#"
+          class="doc-card"
+          onclick="alert('Run yarn audit:performance or yarn audit:all to generate performance reports in /reports/ directory'); return false;"
+        >
+          <div class="card-icon">⚡</div>
+          <h2 class="card-title">Performance Analysis</h2>
+          <p class="card-description">
+            Automated static file performance analysis for all documentation
+            pages. Includes performance scores, file size analysis,
+            accessibility checks, and optimization recommendations.
+          </p>
+          <div class="card-meta">
+            <div class="card-status status-pending">
+              <span>🔄</span>
+              <span>Run Audit</span>
+            </div>
+            <div class="card-updated">Run: yarn audit:performance</div>
+          </div>
+        </a>
+
+        <!-- Combined Audit Card -->
+        <a
+          href="#"
+          class="doc-card"
+          onclick="alert('Run yarn audit:all to generate combined accessibility and performance reports with professional dashboard in /reports/ directory'); return false;"
+        >
+          <div class="card-icon">📊</div>
+          <h2 class="card-title">Combined Audit Dashboard</h2>
+          <p class="card-description">
+            Comprehensive audit combining accessibility and performance analysis
+            with professional dashboard reports. Generates combined HTML reports
+            with color-coded results and recommendations.
+          </p>
+          <div class="card-meta">
+            <div class="card-status status-pending">
+              <span>🔄</span>
+              <span>Run Audit</span>
+            </div>
+            <div class="card-updated">Run: yarn audit:all</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
     <script>
+      // Theme management
       function toggleTheme() {
-        const html = document.documentElement;
-        const themeText = document.getElementById("theme-text");
-        const currentTheme = html.getAttribute("data-theme");
+        const body = document.body;
+        const toggleLabel = document.querySelector(".toggle-label");
 
-        if (currentTheme === "dark") {
-          html.removeAttribute("data-theme");
+        if (body.getAttribute("data-theme") === "dark") {
+          body.setAttribute("data-theme", "light");
+          toggleLabel.textContent = "Light";
           localStorage.setItem("theme", "light");
-          themeText.textContent = "Dark";
         } else {
-          html.setAttribute("data-theme", "dark");
+          body.setAttribute("data-theme", "dark");
+          toggleLabel.textContent = "Dark";
           localStorage.setItem("theme", "dark");
-          themeText.textContent = "Light";
         }
       }
 
-      // Initialize theme from localStorage (default to dark mode)
+      // Initialize theme from localStorage or default to dark
       document.addEventListener("DOMContentLoaded", function () {
-        const savedTheme = localStorage.getItem("theme");
-        const themeText = document.getElementById("theme-text");
+        const savedTheme = localStorage.getItem("theme") || "dark";
+        const body = document.body;
+        const toggleLabel = document.querySelector(".toggle-label");
 
-        // Default to dark mode if no preference is saved
-        if (savedTheme === "light") {
-          document.documentElement.removeAttribute("data-theme");
-          themeText.textContent = "Dark";
-        } else {
-          // Default to dark mode
-          document.documentElement.setAttribute("data-theme", "dark");
-          themeText.textContent = "Light";
-          if (!savedTheme) {
-            localStorage.setItem("theme", "dark");
-          }
-        }
+        body.setAttribute("data-theme", savedTheme);
+        toggleLabel.textContent = savedTheme === "dark" ? "Dark" : "Light";
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          });
+        });
       });
     </script>
   </body>
