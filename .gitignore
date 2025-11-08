@@ -32,3 +32,7 @@ dist
 
 
 /content/*
+
+# Audit reports (generated files)
+/reports/*.json
+/reports/*.html

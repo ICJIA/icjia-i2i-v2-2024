@@ -64,15 +64,18 @@ This command will:
 
 ### Available Scripts
 
-| Command               | Description                            |
-| --------------------- | -------------------------------------- |
-| `yarn dev`            | Start development server (port 8000)   |
-| `yarn build`          | Build for production                   |
-| `yarn generate`       | Generate static site                   |
-| `yarn generate:serve` | Generate and serve locally (port 3000) |
-| `yarn preview`        | Preview production build               |
-| `yarn scripts`        | Run all creator scripts                |
-| `yarn clear:cache`    | Clear Nuxt cache                       |
+| Command                    | Description                                   |
+| -------------------------- | --------------------------------------------- |
+| `yarn dev`                 | Start development server (port 8000)          |
+| `yarn build`               | Build for production                          |
+| `yarn generate`            | Generate static site                          |
+| `yarn generate:serve`      | Generate and serve locally (port 3000)        |
+| `yarn preview`             | Preview production build                      |
+| `yarn scripts`             | Run all creator scripts                       |
+| `yarn clear:cache`         | Clear Nuxt cache                              |
+| `yarn audit:accessibility` | Run accessibility audit on documentation      |
+| `yarn audit:performance`   | Run static file performance analysis          |
+| `yarn audit:all`           | Run both accessibility and performance audits |
 
 ### Creator Scripts
 
@@ -92,6 +95,36 @@ yarn create:searchIndex    # Generate search index
 yarn create:sitemap        # Generate XML sitemap
 yarn create:routes         # Generate route definitions
 ```
+
+### Audit Scripts
+
+The project includes automated accessibility and performance audit scripts:
+
+```bash
+# Run accessibility audit on documentation pages
+yarn audit:accessibility
+
+# Run static file performance analysis on documentation pages
+yarn audit:performance
+
+# Run both accessibility and performance audits
+yarn audit:all
+```
+
+**Audit Features:**
+
+- **Accessibility**: Uses axe-core 4.8.2 to audit all documentation pages
+- **Performance**: Static file analysis for performance, accessibility, best practices, and SEO scores
+- **Automated Updates**: Accessibility results automatically update the documentation portal
+- **Report Generation**: Creates detailed JSON and HTML reports in `/reports/` directory
+- **WCAG Compliance**: Checks against WCAG 2.1 AA standards
+
+**Generated Reports:**
+
+- `/reports/accessibility-audit-[timestamp].json` - Detailed accessibility results
+- `/reports/performance-audit-[timestamp].json` - Performance analysis summary
+- `/reports/performance-[page]-[timestamp].html` - Individual page performance reports
+- `/reports/combined-audit-[timestamp].html` - Combined audit dashboard
 
 ## Production
 

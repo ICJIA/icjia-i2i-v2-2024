@@ -273,6 +273,12 @@
         border: 1px solid var(--success-color);
       }
 
+      .status-pending {
+        background: rgba(255, 193, 7, 0.1);
+        color: #ff9800;
+        border: 1px solid #ff9800;
+      }
+
       .status-coming-soon {
         background: rgba(255, 152, 0, 0.1);
         color: var(--warning-color);
@@ -365,7 +371,7 @@
             <span>✅</span>
             <span>Complete</span>
           </div>
-          <div class="card-updated">Last updated: November 8, 2024</div>
+          <div class="card-updated">Last updated: November 8, 2025</div>
         </div>
       </a>
 
@@ -383,7 +389,7 @@
             <span>✅</span>
             <span>Complete</span>
           </div>
-          <div class="card-updated">Last updated: November 8, 2024</div>
+          <div class="card-updated">Last updated: November 8, 2025</div>
         </div>
       </a>
 
@@ -401,7 +407,29 @@
             <span>✅</span>
             <span>Complete</span>
           </div>
-          <div class="card-updated">Last updated: November 8, 2024</div>
+          <div class="card-updated">Last updated: November 8, 2025</div>
+        </div>
+      </a>
+
+      <!-- Performance Audit Card -->
+      <a
+        href="#"
+        class="doc-card"
+        onclick="alert('Run yarn audit:performance or yarn audit:all to generate performance reports in /reports/ directory'); return false;"
+      >
+        <div class="card-icon">⚡</div>
+        <h2 class="card-title">Performance Analysis</h2>
+        <p class="card-description">
+          Automated static file performance analysis for all documentation
+          pages. Includes performance scores, file size analysis, accessibility
+          checks, and optimization recommendations.
+        </p>
+        <div class="card-meta">
+          <div class="card-status status-pending">
+            <span>🔄</span>
+            <span>Run Audit</span>
+          </div>
+          <div class="card-updated">Run: yarn audit:performance</div>
         </div>
       </a>
     </main>
