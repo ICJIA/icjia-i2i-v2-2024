@@ -264,9 +264,13 @@
     </style>
   </head>
 
-  <body>
+  <body data-theme="dark">
     <!-- Theme toggle -->
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+    <button
+      class="theme-toggle"
+      onclick="toggleTheme()"
+      aria-label="Toggle dark mode"
+    >
       <span class="toggle-switch">
         <span class="toggle-thumb"></span>
       </span>
@@ -281,35 +285,56 @@
         <span class="breadcrumb-current">Accessibility Guide</span>
       </nav>
 
-      <h1 id="accessibility-guide" tabindex="-1">
-        Accessibility Guide
-      </h1>
+      <h1 id="accessibility-guide" tabindex="-1">Accessibility Guide</h1>
 
       <div class="coming-soon">
         <span class="coming-soon-icon">🚧</span>
         <h2>Coming Soon</h2>
         <p>
-          This comprehensive accessibility guide is currently under development. 
-          It will include WCAG compliance guidelines, accessibility best practices, 
-          testing procedures, and implementation strategies for the i2i project.
+          This comprehensive accessibility guide is currently under development.
+          It will include WCAG compliance guidelines, accessibility best
+          practices, testing procedures, and implementation strategies for the
+          i2i project.
         </p>
       </div>
 
       <h2>Planned Content</h2>
       <p>This guide will cover:</p>
       <ul>
-        <li><strong>WCAG 2.1 AA Compliance</strong> - Meeting accessibility standards</li>
-        <li><strong>Testing Procedures</strong> - Automated and manual testing approaches</li>
-        <li><strong>Common Issues</strong> - Frequent accessibility problems and solutions</li>
-        <li><strong>Implementation Strategies</strong> - Best practices for accessible development</li>
-        <li><strong>Screen Reader Support</strong> - Ensuring compatibility with assistive technologies</li>
-        <li><strong>Keyboard Navigation</strong> - Full keyboard accessibility implementation</li>
-        <li><strong>Color and Contrast</strong> - Meeting visual accessibility requirements</li>
+        <li>
+          <strong>WCAG 2.1 AA Compliance</strong> - Meeting accessibility
+          standards
+        </li>
+        <li>
+          <strong>Testing Procedures</strong> - Automated and manual testing
+          approaches
+        </li>
+        <li>
+          <strong>Common Issues</strong> - Frequent accessibility problems and
+          solutions
+        </li>
+        <li>
+          <strong>Implementation Strategies</strong> - Best practices for
+          accessible development
+        </li>
+        <li>
+          <strong>Screen Reader Support</strong> - Ensuring compatibility with
+          assistive technologies
+        </li>
+        <li>
+          <strong>Keyboard Navigation</strong> - Full keyboard accessibility
+          implementation
+        </li>
+        <li>
+          <strong>Color and Contrast</strong> - Meeting visual accessibility
+          requirements
+        </li>
       </ul>
 
       <p>
-        <strong>Note:</strong> If you have specific accessibility questions or need immediate 
-        guidance, please refer to the <a href="project-documentation.html">Project Documentation</a> 
+        <strong>Note:</strong> If you have specific accessibility questions or
+        need immediate guidance, please refer to the
+        <a href="project-documentation.html">Project Documentation</a>
         or contact the development team.
       </p>
     </div>
@@ -318,30 +343,36 @@
     <script>
       function toggleTheme() {
         const html = document.documentElement;
-        const themeText = document.getElementById('theme-text');
-        const currentTheme = html.getAttribute('data-theme');
-        
-        if (currentTheme === 'dark') {
-          html.removeAttribute('data-theme');
-          localStorage.setItem('theme', 'light');
-          themeText.textContent = 'Dark';
+        const themeText = document.getElementById("theme-text");
+        const currentTheme = html.getAttribute("data-theme");
+
+        if (currentTheme === "dark") {
+          html.removeAttribute("data-theme");
+          localStorage.setItem("theme", "light");
+          themeText.textContent = "Dark";
         } else {
-          html.setAttribute('data-theme', 'dark');
-          localStorage.setItem('theme', 'dark');
-          themeText.textContent = 'Light';
+          html.setAttribute("data-theme", "dark");
+          localStorage.setItem("theme", "dark");
+          themeText.textContent = "Light";
         }
       }
 
-      // Initialize theme from localStorage
-      document.addEventListener('DOMContentLoaded', function() {
-        const savedTheme = localStorage.getItem('theme');
-        const themeText = document.getElementById('theme-text');
-        
-        if (savedTheme === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          themeText.textContent = 'Light';
+      // Initialize theme from localStorage (default to dark mode)
+      document.addEventListener("DOMContentLoaded", function () {
+        const savedTheme = localStorage.getItem("theme");
+        const themeText = document.getElementById("theme-text");
+
+        // Default to dark mode if no preference is saved
+        if (savedTheme === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          themeText.textContent = "Dark";
         } else {
-          themeText.textContent = 'Dark';
+          // Default to dark mode
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeText.textContent = "Light";
+          if (!savedTheme) {
+            localStorage.setItem("theme", "dark");
+          }
         }
       });
     </script>

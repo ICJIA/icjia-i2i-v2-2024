@@ -1,4 +1,16 @@
 <!doctype html>
+<!--
+  DOCUMENTATION PORTAL - MAINTENANCE REMINDER
+
+  When updating any documentation section, remember to update the "Last updated"
+  dates in the corresponding cards below:
+
+  - Project Documentation Card: Line ~355 (card-updated)
+  - Nuxt 4.2.1 Migration Guide Card: Line ~373 (card-updated)
+  - Accessibility Guide Card: Line ~391 (card-updated)
+
+  Format: "Last updated: Month DD, YYYY" or "Placeholder created: Month DD, YYYY"
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -189,13 +201,17 @@
       }
 
       .doc-card::before {
-        content: '';
+        content: "";
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
         height: 4px;
-        background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        background: linear-gradient(
+          90deg,
+          var(--accent-primary),
+          var(--accent-secondary)
+        );
         transform: scaleX(0);
         transform-origin: left;
         transition: transform 0.3s ease;
@@ -227,6 +243,13 @@
         margin: 0 0 1.5rem 0;
       }
 
+      .card-meta {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
       .card-status {
         display: inline-flex;
         align-items: center;
@@ -235,7 +258,13 @@
         font-weight: 600;
         padding: 0.5rem 1rem;
         border-radius: 20px;
-        margin-top: auto;
+        align-self: flex-start;
+      }
+
+      .card-updated {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        font-style: italic;
       }
 
       .status-complete {
@@ -255,24 +284,24 @@
         body {
           padding: 10px;
         }
-        
+
         .portal-title {
           font-size: 2rem;
         }
-        
+
         .portal-subtitle {
           font-size: 1rem;
         }
-        
+
         .cards-grid {
           grid-template-columns: 1fr;
           gap: 1.5rem;
         }
-        
+
         .doc-card {
           padding: 1.5rem;
         }
-        
+
         .theme-toggle {
           top: 10px;
           right: 10px;
@@ -286,11 +315,11 @@
           margin-bottom: 2rem;
           padding: 1rem 0;
         }
-        
+
         .card-icon {
           font-size: 2.5rem;
         }
-        
+
         .card-title {
           font-size: 1.3rem;
         }
@@ -298,9 +327,13 @@
     </style>
   </head>
 
-  <body>
+  <body data-theme="dark">
     <!-- Theme toggle -->
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+    <button
+      class="theme-toggle"
+      onclick="toggleTheme()"
+      aria-label="Toggle dark mode"
+    >
       <span class="toggle-switch">
         <span class="toggle-thumb"></span>
       </span>
@@ -311,7 +344,8 @@
     <header class="portal-header">
       <h1 class="portal-title">Documentation Portal</h1>
       <p class="portal-subtitle">
-        Comprehensive documentation and guides for the ICJIA Institute to Innovate (I2I) v2 2024 project
+        Comprehensive documentation and guides for the ICJIA Institute to
+        Innovate (I2I) v2 2024 project
       </p>
     </header>
 
@@ -322,12 +356,16 @@
         <div class="card-icon">📚</div>
         <h2 class="card-title">Project Documentation</h2>
         <p class="card-description">
-          Complete setup, development, and deployment guide for the i2i project. Includes installation instructions, 
-          development workflow, API documentation, and troubleshooting guides.
+          Complete setup, development, and deployment guide for the i2i project.
+          Includes installation instructions, development workflow, API
+          documentation, and troubleshooting guides.
         </p>
-        <div class="card-status status-complete">
-          <span>✅</span>
-          <span>Complete</span>
+        <div class="card-meta">
+          <div class="card-status status-complete">
+            <span>✅</span>
+            <span>Complete</span>
+          </div>
+          <div class="card-updated">Last updated: November 8, 2024</div>
         </div>
       </a>
 
@@ -336,12 +374,16 @@
         <div class="card-icon">🚀</div>
         <h2 class="card-title">Nuxt 4.2.1 Migration Guide</h2>
         <p class="card-description">
-          Detailed migration documentation covering the upgrade from Nuxt 4.1.3 to 4.2.1, including directory 
-          structure changes, creator script updates, and Netlify deployment fixes.
+          Detailed migration documentation covering the upgrade from Nuxt 4.1.3
+          to 4.2.1, including directory structure changes, creator script
+          updates, and Netlify deployment fixes.
         </p>
-        <div class="card-status status-complete">
-          <span>✅</span>
-          <span>Complete</span>
+        <div class="card-meta">
+          <div class="card-status status-complete">
+            <span>✅</span>
+            <span>Complete</span>
+          </div>
+          <div class="card-updated">Last updated: November 8, 2024</div>
         </div>
       </a>
 
@@ -350,12 +392,16 @@
         <div class="card-icon">♿</div>
         <h2 class="card-title">Accessibility Guide</h2>
         <p class="card-description">
-          WCAG compliance guidelines and accessibility best practices for the i2i project. Includes testing 
-          procedures, common issues, and implementation strategies.
+          WCAG compliance guidelines and accessibility best practices for the
+          i2i project. Includes testing procedures, common issues, and
+          implementation strategies.
         </p>
-        <div class="card-status status-coming-soon">
-          <span>🚧</span>
-          <span>Coming Soon</span>
+        <div class="card-meta">
+          <div class="card-status status-coming-soon">
+            <span>🚧</span>
+            <span>Coming Soon</span>
+          </div>
+          <div class="card-updated">Placeholder created: November 8, 2024</div>
         </div>
       </a>
     </main>
@@ -364,30 +410,36 @@
     <script>
       function toggleTheme() {
         const html = document.documentElement;
-        const themeText = document.getElementById('theme-text');
-        const currentTheme = html.getAttribute('data-theme');
-        
-        if (currentTheme === 'dark') {
-          html.removeAttribute('data-theme');
-          localStorage.setItem('theme', 'light');
-          themeText.textContent = 'Dark';
+        const themeText = document.getElementById("theme-text");
+        const currentTheme = html.getAttribute("data-theme");
+
+        if (currentTheme === "dark") {
+          html.removeAttribute("data-theme");
+          localStorage.setItem("theme", "light");
+          themeText.textContent = "Dark";
         } else {
-          html.setAttribute('data-theme', 'dark');
-          localStorage.setItem('theme', 'dark');
-          themeText.textContent = 'Light';
+          html.setAttribute("data-theme", "dark");
+          localStorage.setItem("theme", "dark");
+          themeText.textContent = "Light";
         }
       }
 
-      // Initialize theme from localStorage
-      document.addEventListener('DOMContentLoaded', function() {
-        const savedTheme = localStorage.getItem('theme');
-        const themeText = document.getElementById('theme-text');
-        
-        if (savedTheme === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          themeText.textContent = 'Light';
+      // Initialize theme from localStorage (default to dark mode)
+      document.addEventListener("DOMContentLoaded", function () {
+        const savedTheme = localStorage.getItem("theme");
+        const themeText = document.getElementById("theme-text");
+
+        // Default to dark mode if no preference is saved
+        if (savedTheme === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          themeText.textContent = "Dark";
         } else {
-          themeText.textContent = 'Dark';
+          // Default to dark mode
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeText.textContent = "Light";
+          if (!savedTheme) {
+            localStorage.setItem("theme", "dark");
+          }
         }
       });
     </script>
