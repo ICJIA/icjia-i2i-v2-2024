@@ -10,7 +10,7 @@ fsExtra.emptyDirSync(contentDir);
 // console.log("Content directory cleared");
 
 const publicDir = path.join(__dirname, "../public");
-const assetsDir = path.join(__dirname, "../assets/json");
+const assetsDir = path.join(__dirname, "../app/assets/json");
 const srcDir = path.join(__dirname, "../src");
 
 const PUBLIC_FILES_TO_REMOVE = [

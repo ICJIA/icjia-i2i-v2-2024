@@ -100,8 +100,8 @@ const searchIndex = [...content];
 
 saveJson(searchIndex, "./public/siteMeta.json");
 console.log(`Created: /public/siteMeta.json`);
-saveJson(searchIndex, "./assets/json/searchIndex.json");
-console.log(`Created: /assets/json/searchIndex.json`);
+saveJson(searchIndex, "./app/assets/json/searchIndex.json");
+console.log(`Created: /app/assets/json/searchIndex.json`);
 
 // --------------------------------------------------  App Routes
 
@@ -130,12 +130,16 @@ jsonfile.writeFileSync(`public/appRoutes.json`, appRoutes, function (err) {
 
 console.log("Created: /public/appRoutes.json");
 
-jsonfile.writeFileSync(`assets/json/appRoutes.json`, appRoutes, function (err) {
-  if (err) {
-    console.error(err);
+jsonfile.writeFileSync(
+  `app/assets/json/appRoutes.json`,
+  appRoutes,
+  function (err) {
+    if (err) {
+      console.error(err);
+    }
   }
-});
-console.log("Created: /assets/json/appRoutes.json");
+);
+console.log("Created: /app/assets/json/appRoutes.json");
 
 // --------------------------------------------------  Sitemap
 

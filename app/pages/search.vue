@@ -79,7 +79,7 @@
 
 <script setup>
 import Fuse from "fuse.js";
-import searchIndex from "~/src/searchIndex.json";
+import searchIndex from "../src/searchIndex.json";
 
 const desc = ref("Search i2i");
 const title = ref("Search i2i");

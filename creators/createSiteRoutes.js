@@ -33,8 +33,12 @@ jsonfile.writeFileSync(`public/appRoutes.json`, appRoutes, function (err) {
   }
 });
 
-jsonfile.writeFileSync(`assets/json/appRoutes.json`, appRoutes, function (err) {
-  if (err) {
-    console.error(err);
+jsonfile.writeFileSync(
+  `app/assets/json/appRoutes.json`,
+  appRoutes,
+  function (err) {
+    if (err) {
+      console.error(err);
+    }
   }
-});
+);
