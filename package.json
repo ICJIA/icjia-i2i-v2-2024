@@ -31,7 +31,10 @@
     "create:documentation": "node ./creators/createDocumentationHTML.js",
     "clear:cache": "rm -rf .nuxt .output",
     "scripts": "yarn create:contentDirectory && yarn create:manualPages && yarn create:documentation && yarn create:pages && yarn create:spotlights && yarn create:announcements && yarn create:biographies && yarn create:graduations &&  yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
-    "scripts:dev": "yarn create:contentDirectory && yarn create:routes"
+    "scripts:dev": "yarn create:contentDirectory && yarn create:routes",
+    "audit:accessibility": "node ./creators/auditAccessibility.js",
+    "audit:performance": "node ./creators/auditPerformance.js",
+    "audit:all": "node ./creators/auditAll.js"
   },
   "resolutions": {
     "string-width": "4.2.3"
