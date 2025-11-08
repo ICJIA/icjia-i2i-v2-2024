@@ -5,6 +5,8 @@
 [build.environment]
   NODE_VERSION = "20.19.5"
   YARN_VERSION = "1.22.22"
+  # Force Nuxt 4 behavior - cache buster
+  NUXT_COMPATIBILITY_VERSION = "4"
 
 [[headers]]
   for = "/*"

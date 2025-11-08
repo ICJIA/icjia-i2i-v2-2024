@@ -10,6 +10,9 @@ export default defineNuxtConfig({
     compatibilityVersion: 4,
   },
 
+  // Explicitly set srcDir for Nuxt 4
+  srcDir: "app/",
+
   app: {
     // baseURL: "/i2i/",
     head: {
