@@ -67,6 +67,8 @@ function generateCombinedHTMLReport(combinedData) {
         .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .header { background: linear-gradient(135deg, #1976d2, #42a5f5); color: white; padding: 30px; border-radius: 8px 8px 0 0; text-align: center; }
         .content { padding: 30px; }
+        .back-link { display: inline-block; margin-bottom: 30px; padding: 12px 24px; background: #1976d2; color: white; text-decoration: none; border-radius: 6px; font-weight: 500; transition: background 0.3s; }
+        .back-link:hover { background: #1565c0; text-decoration: none; }
         .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 30px 0; }
         .summary-card { padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         .accessibility-card { background: linear-gradient(135deg, #e8f5e8, #f1f8e9); border-left: 5px solid #4caf50; }
@@ -90,8 +92,9 @@ function generateCombinedHTMLReport(combinedData) {
             <h2>Documentation Portal Quality Assessment</h2>
             <p>Generated: ${new Date(combinedData.timestamp).toLocaleString()}</p>
         </div>
-        
+
         <div class="content">
+            <a href="index.html" class="back-link">← Back to Documentation Portal</a>
             <div class="summary-cards">
                 <div class="summary-card accessibility-card">
                     <h3>♿ Accessibility Status</h3>
@@ -226,15 +229,26 @@ function generateCombinedHTMLReport(combinedData) {
 </html>`;
 }
 
-async function updateDocumentationWithPerformance(performanceData) {
-  // This function would update the documentation portal with performance results
-  // For now, we'll just log that this would be implemented
-  console.log(
-    "📝 Performance integration with documentation portal would be implemented here"
+async function updatePortalIndex(combinedData) {
+  const portalIndexPath = path.resolve(
+    __dirname,
+    "../public/documentation/index.html"
   );
-  console.log(
-    `Average Performance Score: ${performanceData.averageScores.performance}`
-  );
+
+  try {
+    let content = fs.readFileSync(portalIndexPath, "utf8");
+
+    // Update the combined audit card's last updated date specifically
+    content = content.replace(
+      /(<!-- Combined Audit Card -->[\s\S]*?<div class="card-updated">Last updated: ).*?(<\/div>)/,
+      `$1${combinedData.auditDate}$2`
+    );
+
+    fs.writeFileSync(portalIndexPath, content);
+    console.log("✅ Updated documentation portal with new combined audit date");
+  } catch (error) {
+    console.error("❌ Error updating documentation portal:", error.message);
+  }
 }
 
 async function runCombinedAudit() {
@@ -277,8 +291,17 @@ async function runCombinedAudit() {
       htmlReport
     );
 
-    // Update documentation with performance results (placeholder)
-    await updateDocumentationWithPerformance(performanceData);
+    // Generate combined report for documentation portal
+    fs.writeFileSync(
+      path.resolve(
+        __dirname,
+        "../public/documentation/combined-audit-report.html"
+      ),
+      htmlReport
+    );
+
+    // Update documentation portal with new audit date
+    await updatePortalIndex(combinedData);
 
     console.log("\n✅ Combined audit completed!");
     console.log(

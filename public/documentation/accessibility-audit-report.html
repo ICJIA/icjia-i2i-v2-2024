@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Accessibility audit report for ICJIA I2I v2 2024 documentation portal">
+    <title>Accessibility Audit Report - ICJIA I2I v2 2024</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f8f9fa; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #4caf50, #66bb6a); color: white; padding: 40px; text-align: center; }
+        .header h1 { margin: 0; font-size: 2.5em; font-weight: 300; }
+        .header p { margin: 10px 0 0 0; opacity: 0.9; font-size: 1.1em; }
+        .content { padding: 40px; }
+        .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin: 30px 0; }
+        .summary-card { padding: 30px; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .violations-card { background: linear-gradient(135deg, #e8f5e8, #f1f8e9); border-left: 5px solid #4caf50; }
+        .passes-card { background: linear-gradient(135deg, #e8f5e8, #f1f8e9); border-left: 5px solid #4caf50; }
+        .pages-card { background: linear-gradient(135deg, #e3f2fd, #f0f7ff); border-left: 5px solid #2196f3; }
+        .big-number { font-size: 3em; font-weight: bold; margin: 10px 0; }
+        .violations-number { color: #4caf50; }
+        .passes-number { color: #4caf50; }
+        .pages-number { color: #2196f3; }
+        .section { margin: 50px 0; }
+        .section h2 { color: #1976d2; border-bottom: 3px solid #e0e0e0; padding-bottom: 15px; font-size: 1.8em; }
+        .results-table { width: 100%; border-collapse: collapse; margin: 25px 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .results-table th { background: #f5f5f5; padding: 20px; text-align: left; font-weight: 600; color: #333; }
+        .results-table td { padding: 20px; border-bottom: 1px solid #e0e0e0; }
+        .results-table tr:hover { background: #f9f9f9; }
+        .status-badge { padding: 8px 16px; border-radius: 25px; font-size: 0.9em; font-weight: 600; color: white; }
+        .violation-badge { padding: 6px 12px; border-radius: 20px; font-weight: bold; color: white; }
+        .back-link { display: inline-block; margin-bottom: 30px; padding: 12px 24px; background: #1976d2; color: white; text-decoration: none; border-radius: 6px; font-weight: 500; transition: background 0.3s; }
+        .back-link:hover { background: #1565c0; text-decoration: none; }
+        .tool-info { background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #2196f3; margin: 30px 0; }
+        .wcag-info { background: #e8f5e8; padding: 20px; border-radius: 8px; border-left: 4px solid #4caf50; margin: 30px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>♿ Accessibility Audit Report</h1>
+            <p>WCAG 2.1 AA Compliance Assessment</p>
+            <p>Generated: 11/8/2025, 4:01:47 PM</p>
+        </div>
+
+        <div class="content">
+            <a href="index.html" class="back-link">← Back to Documentation Portal</a>
+
+            <div class="summary-cards">
+                <div class="summary-card violations-card">
+                    <h3>🚨 Total Violations</h3>
+                    <div class="big-number violations-number">0</div>
+                    <p>Excellent! No violations found.</p>
+                </div>
+
+                <div class="summary-card passes-card">
+                    <h3>✅ Total Passes</h3>
+                    <div class="big-number passes-number">0</div>
+                    <p>Successful accessibility checks</p>
+                </div>
+
+                <div class="summary-card pages-card">
+                    <h3>📄 Pages Audited</h3>
+                    <div class="big-number pages-number">28</div>
+                    <p>Documentation pages tested</p>
+                </div>
+            </div>
+
+            <div class="tool-info">
+                <h3>🔧 Audit Tool Information</h3>
+                <p><strong>Tool:</strong> axe-core 4.8.2</p>
+                <p><strong>Standard:</strong> WCAG 2.1 AA Compliance</p>
+                <p><strong>Date:</strong> November 8, 2025</p>
+            </div>
+
+            
+            <div class="wcag-info">
+                <h3>🎉 Congratulations!</h3>
+                <p>All documentation pages pass WCAG 2.1 AA accessibility standards. Your documentation portal is fully accessible to users with disabilities.</p>
+            </div>
+            
+
+            <div class="section">
+                <h2>📋 Detailed Results by Page</h2>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Page Name</th>
+                            <th>Violations</th>
+                            <th>Passes</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                            <tr>
+                                <td><strong>Home Page</strong><br><small style="color: #666;">/</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Privacy</strong><br><small style="color: #666;">/privacy</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Training And Technical Assistance</strong><br><small style="color: #666;">/training-and-technical-assistance</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Grant Opportunities</strong><br><small style="color: #666;">/grant-opportunities</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Clair Daney</strong><br><small style="color: #666;">/biographies/clair-daney</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Cornelius Davis</strong><br><small style="color: #666;">/biographies/cornelius-davis</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Katherine L Staten</strong><br><small style="color: #666;">/biographies/katherine-l-staten</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Courtney Wade</strong><br><small style="color: #666;">/biographies/courtney-wade</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Andrea Gatewood</strong><br><small style="color: #666;">/biographies/andrea-gatewood</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Brandon Hilton</strong><br><small style="color: #666;">/biographies/brandon-hilton</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Chandrea Chaiyarat</strong><br><small style="color: #666;">/biographies/chandrea-chaiyarat</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Shyam Limachia</strong><br><small style="color: #666;">/biographies/shyam-limachia</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Aaliyah Gaston</strong><br><small style="color: #666;">/biographies/aaliyah-gaston</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Jim Blissitt Iii</strong><br><small style="color: #666;">/biographies/jim-blissitt-iii</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Demetri Alexakos</strong><br><small style="color: #666;">/biographies/demetri-alexakos</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies - Dr Tasha Williams</strong><br><small style="color: #666;">/biographies/dr-tasha-williams</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Graduations - 2023 I2i Graduation</strong><br><small style="color: #666;">/graduations/2023-i2i-graduation</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Announcements - I2i Team Growth</strong><br><small style="color: #666;">/announcements/i2i-team-growth</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Graduations</strong><br><small style="color: #666;">/graduations</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Program Overview</strong><br><small style="color: #666;">/program-overview</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Search</strong><br><small style="color: #666;">/search</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Translate</strong><br><small style="color: #666;">/translate</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Contact</strong><br><small style="color: #666;">/contact</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Biographies</strong><br><small style="color: #666;">/biographies</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Announcements</strong><br><small style="color: #666;">/announcements</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Resources</strong><br><small style="color: #666;">/resources</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Cohorts</strong><br><small style="color: #666;">/cohorts</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                            <tr>
+                                <td><strong>Documentation Portal</strong><br><small style="color: #666;">/documentation</small></td>
+                                <td><span class="violation-badge" style="background-color: #4caf50">0</span></td>
+                                <td>0</td>
+                                <td><span class="status-badge" style="background-color: #4caf50">✅ Excellent</span></td>
+                            </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
