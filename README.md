@@ -146,6 +146,17 @@ For common issues and solutions, see:
 - **[Documentation Portal](https://i2i.illinois.gov/documentation/)** - Complete troubleshooting guide
 - **[Migration Guide](https://i2i.illinois.gov/documentation/nuxt4-migration-guide.html)** - Nuxt 4 upgrade issues and solutions
 
+### Documentation Maintenance
+
+When updating documentation, remember to update the "Last updated" dates in the documentation portal cards:
+
+```bash
+# Edit the documentation portal to update dates
+# File: public/documentation/index.html
+# Look for "card-updated" elements and update with current date
+# Format: "Last updated: Month DD, YYYY"
+```
+
 ### Quick Fixes
 
 ```bash
