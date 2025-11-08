@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Complete technical migration guide for upgrading ICJIA I2I v2 2024 from Nuxt 4.1.3 to Nuxt 4.2.1, including directory structure migration and Netlify deployment fixes"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Nuxt 4.2.1 Migration Guide - ICJIA I2I v2 2024</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,400;0,700;0,900;1,100&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100&family=Raleway:ital,wght@0,100;0,400;0,900;1,100&family=Caveat+Brush:wght@400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Syntax highlighting -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    />
+
+    <style>
+      /* CSS Variables for theme management */
+      :root {
+        --bg-primary: #f8f9fa;
+        --bg-secondary: #ffffff;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --border-color: #e0e0e0;
+        --accent-primary: #1976d2;
+        --accent-secondary: #1565c0;
+        --code-bg: #2d3748;
+        --code-text: #e2e8f0;
+        --shadow: rgba(0, 0, 0, 0.1);
+        --toggle-bg: #ccc;
+        --toggle-thumb: #fff;
+        --success-color: #4caf50;
+        --warning-color: #ff9800;
+        --error-color: #f44336;
+      }
+
+      [data-theme="dark"] {
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --text-primary: #e0e0e0;
+        --text-secondary: #b0b0b0;
+        --border-color: #404040;
+        --accent-primary: #64b5f6;
+        --accent-secondary: #42a5f5;
+        --code-bg: #1e1e1e;
+        --code-text: #f0f0f0;
+        --shadow: rgba(0, 0, 0, 0.3);
+        --toggle-bg: #555;
+        --toggle-thumb: #fff;
+      }
+
+      /* Base styles */
+      * {
+        box-sizing: border-box;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      body {
+        font-family:
+          "Roboto",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text-primary);
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: var(--bg-primary);
+      }
+
+      .documentation-container {
+        background: var(--bg-secondary);
+        border-radius: 8px;
+        box-shadow: 0 2px 10px var(--shadow);
+        padding: 40px;
+        margin: 20px 0;
+        position: relative;
+      }
+
+      /* Theme toggle button */
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        border-radius: 25px;
+        padding: 8px 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px var(--shadow);
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px var(--shadow);
+      }
+
+      .toggle-switch {
+        position: relative;
+        width: 40px;
+        height: 20px;
+        background: var(--toggle-bg);
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+      }
+
+      .toggle-thumb {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        background: var(--toggle-thumb);
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+      }
+
+      [data-theme="dark"] .toggle-thumb {
+        transform: translateX(20px);
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Lato", sans-serif;
+        font-weight: 700;
+        margin-top: 2em;
+        margin-bottom: 1em;
+        line-height: 1.2;
+        color: var(--text-primary);
+      }
+
+      h1 {
+        color: var(--accent-primary);
+        border-bottom: 3px solid var(--accent-primary);
+        padding-bottom: 10px;
+        font-size: 2.5em;
+        margin-top: 0;
+      }
+
+      h2 {
+        color: var(--accent-secondary);
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 8px;
+        font-size: 2em;
+      }
+
+      h3 {
+        color: var(--accent-secondary);
+        font-size: 1.5em;
+      }
+
+      h4 {
+        color: var(--text-primary);
+        font-size: 1.25em;
+      }
+
+      /* Links */
+      a {
+        color: var(--accent-primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        text-decoration: underline;
+        color: var(--accent-secondary);
+      }
+
+      /* Code blocks */
+      code {
+        background-color: var(--border-color);
+        color: var(--text-primary);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family:
+          "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
+          monospace;
+        font-size: 0.9em;
+      }
+
+      pre {
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        padding: 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 20px 0;
+        border: 1px solid var(--border-color);
+      }
+
+      pre code {
+        background: none;
+        padding: 0;
+        color: inherit;
+      }
+
+      /* Lists */
+      ul,
+      ol {
+        padding-left: 30px;
+      }
+
+      li {
+        margin-bottom: 8px;
+        color: var(--text-primary);
+      }
+
+      /* Blockquotes */
+      blockquote {
+        border-left: 4px solid var(--accent-primary);
+        margin: 20px 0;
+        padding: 10px 20px;
+        background-color: var(--border-color);
+        font-style: italic;
+        color: var(--text-secondary);
+      }
+
+      /* Status indicators */
+      .status-success {
+        color: var(--success-color);
+        font-weight: bold;
+      }
+
+      .status-warning {
+        color: var(--warning-color);
+        font-weight: bold;
+      }
+
+      .status-error {
+        color: var(--error-color);
+        font-weight: bold;
+      }
+
+      /* Navigation breadcrumb */
+      .breadcrumb {
+        margin-bottom: 2em;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .breadcrumb a {
+        color: var(--text-secondary);
+        text-decoration: none;
+      }
+
+      .breadcrumb a:hover {
+        color: var(--accent-primary);
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+        .documentation-container {
+          padding: 20px;
+        }
+        h1 {
+          font-size: 2em;
+        }
+        h2 {
+          font-size: 1.5em;
+        }
+        .theme-toggle {
+          top: 10px;
+          right: 10px;
+          padding: 6px 12px;
+          font-size: 12px;
+        }
+      }
+
+      /* Print styles */
+      @media print {
+        body {
+          background: white !important;
+          color: black !important;
+        }
+        .documentation-container {
+          box-shadow: none !important;
+          border: none !important;
+          background: white !important;
+        }
+        .theme-toggle {
+          display: none !important;
+        }
+        * {
+          background: white !important;
+          color: black !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-theme="dark">
+    <!-- Theme toggle button -->
+    <button
+      class="theme-toggle"
+      onclick="toggleTheme()"
+      aria-label="Toggle dark/light mode"
+      tabindex="0"
+    >
+      <span class="toggle-switch">
+        <span class="toggle-thumb"></span>
+      </span>
+      <span class="toggle-label">Dark</span>
+    </button>
+
+    <div class="documentation-container">
+      <!-- Breadcrumb navigation -->
+      <div class="breadcrumb">
+        <a href="index.html">← Back to Documentation</a>
+      </div>
+
+      <h1 id="nuxt-4.2.1-migration-guide" tabindex="-1">
+        Nuxt 4.2.1 Migration Guide
+      </h1>
+
+      <blockquote>
+        <p>
+          <strong>Migration Status</strong>:
+          <span class="status-success">✅ COMPLETED SUCCESSFULLY</span> -
+          Netlify deployment working with Nuxt 4.2.1
+        </p>
+      </blockquote>
+
+      <h2 id="table-of-contents" tabindex="-1">Table of Contents</h2>
+      <ol>
+        <li><a href="#executive-summary">Executive Summary</a></li>
+        <li><a href="#migration-timeline">Migration Timeline</a></li>
+        <li>
+          <a href="#problems-encountered-and-solutions"
+            >Problems Encountered and Solutions</a
+          >
+        </li>
+        <li>
+          <a href="#streamlined-migration-path">Streamlined Migration Path</a>
+        </li>
+        <li>
+          <a href="#technical-configuration-details"
+            >Technical Configuration Details</a
+          >
+        </li>
+        <li><a href="#git-references">Git References</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#best-practices">Best Practices</a></li>
+      </ol>
+
+      <hr />
+
+      <h2 id="executive-summary" tabindex="-1">Executive Summary</h2>
+      <p>
+        This document details the complete migration of the ICJIA i2i project
+        from <strong>Nuxt 4.1.3 to Nuxt 4.2.1</strong>, including the critical
+        transition from Nuxt 3 directory structure to Nuxt 4 directory
+        structure. The migration involved resolving multiple complex issues
+        including dependency conflicts, directory structure changes, creator
+        script path updates, and Netlify deployment configuration.
+      </p>
+
+      <h3 id="key-metrics" tabindex="-1">Key Metrics</h3>
+      <ul>
+        <li>
+          <strong>Migration Duration</strong>: Multiple iterations over several
+          days
+        </li>
+        <li><strong>Final Build Time</strong>: ~35 seconds on Netlify</li>
+        <li><strong>Routes Prerendered</strong>: 90 routes successfully</li>
+        <li>
+          <strong>Creator Scripts Updated</strong>: 8 scripts with path
+          corrections
+        </li>
+        <li>
+          <strong>Git Commits</strong>: 6 major commits with safety checkpoints
+        </li>
+      </ul>
+
+      <h3 id="technology-stack-after-migration" tabindex="-1">
+        Technology Stack After Migration
+      </h3>
+      <ul>
+        <li><strong>Nuxt</strong>: 4.2.1 (from 4.1.3)</li>
+        <li><strong>Rollup</strong>: 4.53.1 (from 4.52.4)</li>
+        <li><strong>patch-package</strong>: 8.0.1 (newly added)</li>
+        <li><strong>Node.js</strong>: 20.19.5 LTS</li>
+        <li>
+          <strong>Directory Structure</strong>: Nuxt 4 standard (<code
+            >/app</code
+          >
+          directory)
+        </li>
+      </ul>
+
+      <h2 id="migration-timeline" tabindex="-1">Migration Timeline</h2>
+      <ol>
+        <li>
+          <strong>Initial Upgrade Attempt</strong> →
+          <span class="status-error">Failed</span> due to patch-package
+          dependency issues
+        </li>
+        <li>
+          <strong>Rollback and Analysis</strong> → Identified root cause: Rollup
+          postinstall script
+        </li>
+        <li>
+          <strong>Directory Structure Migration</strong> → Critical prerequisite
+          for Nuxt 4
+        </li>
+        <li>
+          <strong>Successful Upgrade</strong> →
+          <span class="status-success"
+            >Nuxt 4.2.1 with proper configuration</span
+          >
+        </li>
+        <li>
+          <strong>Creator Scripts Fix</strong> → Path updates for new directory
+          structure
+        </li>
+        <li>
+          <strong>Netlify Configuration</strong> →
+          <span class="status-success"
+            >Final deployment directory alignment</span
+          >
+        </li>
+      </ol>
+
+      <h2 id="problems-encountered-and-solutions" tabindex="-1">
+        Problems Encountered and Solutions
+      </h2>
+
+      <h3 id="problem-1-patch-package-dependency-conflict" tabindex="-1">
+        Problem 1: patch-package Dependency Conflict
+      </h3>
+
+      <h4>Error Message:</h4>
+      <pre><code>patch-package: not found
+Build script returned non-zero exit code: 2</code></pre>
+
+      <h4>Root Cause:</h4>
+      <p>
+        Rollup 4.53.0 (dependency of Nuxt 4.2.1) introduced a new
+        <code>postinstall: "patch-package"</code> script that required
+        patch-package to be available during dependency installation, but it
+        wasn't installed.
+      </p>
+
+      <h4>Failed Solutions Attempted:</h4>
+      <ul>
+        <li>
+          Adding patch-package to devDependencies (wrong installation order)
+        </li>
+        <li>Moving to dependencies (Netlify cache issues)</li>
+        <li>Cache-busting environment variables</li>
+      </ul>
+
+      <h4>Working Solution:</h4>
+      <pre><code class="language-bash"># Rollback to working state
+git checkout 383f082  # netlify-deployment-fixed tag</code></pre>
+
+      <p>
+        <strong>Why It Worked:</strong> Rollback restored Rollup 4.52.4 which
+        didn't have the problematic postinstall script.
+      </p>
+
+      <h3 id="problem-2-directory-structure-mismatch" tabindex="-1">
+        Problem 2: Directory Structure Mismatch
+      </h3>
+
+      <h4>Error Symptoms:</h4>
+      <ul>
+        <li>Build completed without errors</li>
+        <li>
+          Website displayed default Nuxt welcome page instead of i2i content
+        </li>
+        <li>
+          Module resolution errors:
+          <code>Cannot find module '~/assets/css/variables.scss'</code>
+        </li>
+      </ul>
+
+      <h4>Root Cause:</h4>
+      <p>
+        Project was using Nuxt 3 directory structure (files in root) but Nuxt 4
+        expects <code>/app</code> directory structure by default.
+      </p>
+
+      <h4>Solution Applied:</h4>
+      <pre><code class="language-bash"># Create safety checkpoint
+git tag pre-nuxt4-directory-structure
+
+# Create /app directory and migrate files
+mkdir app
+mv components pages assets composables middleware plugins app.vue error.vue app.config.js app/
+
+# Update creator scripts paths
+# (See detailed path updates in Problem 4)
+
+# Test and commit
+git tag post-nuxt4-directory-structure</code></pre>
+
+      <h4>Configuration Update:</h4>
+      <pre><code class="language-javascript">// nuxt.config.js
+export default defineNuxtConfig({
+  future: {
+    compatibilityVersion: 4,
+  },
+  srcDir: "app/",  // Explicit Nuxt 4 directory
+  // ... rest of config
+})</code></pre>
+
+      <h3 id="problem-3-successful-nuxt-4-2-1-upgrade" tabindex="-1">
+        Problem 3: Successful Nuxt 4.2.1 Upgrade
+      </h3>
+
+      <p>
+        <strong
+          >After directory structure migration, the upgrade succeeded:</strong
+        >
+      </p>
+
+      <pre><code class="language-bash">yarn add nuxt@^4.2.1 patch-package@^8.0.1</code></pre>
+
+      <h4>Key Changes:</h4>
+      <ul>
+        <li><strong>package.json</strong>: Updated Nuxt 4.1.3 → 4.2.1</li>
+        <li>
+          <strong>patch-package</strong>: Added 8.0.1 to resolve Rollup
+          postinstall issues
+        </li>
+        <li><strong>.nvmrc</strong>: Updated to Node.js 20.19.5</li>
+        <li>
+          <strong>netlify.toml</strong>: Updated Node version and publish
+          directory
+        </li>
+      </ul>
+
+      <h3 id="problem-4-creator-scripts-path-resolution" tabindex="-1">
+        Problem 4: Creator Scripts Path Resolution
+      </h3>
+
+      <h4>Error Message:</h4>
+      <pre><code>ENOENT: no such file or directory, open './public/routesPages.json'</code></pre>
+
+      <h4>Root Cause:</h4>
+      <p>
+        Creator scripts were still writing to <code>./public/</code> paths but
+        needed to write to <code>app/assets/json/</code> after directory
+        migration.
+      </p>
+
+      <h4>Scripts Updated (Output Paths):</h4>
+      <pre><code class="language-javascript">// Before (all scripts)
+jsonfile.writeFileSync(`./public/pages.json`, data)
+
+// After (all scripts)
+jsonfile.writeFileSync(`app/assets/json/pages.json`, data)</code></pre>
+
+      <h4>Files Modified:</h4>
+      <ul>
+        <li><code>creators/createMarkdownPages.js</code></li>
+        <li><code>creators/createMarkdownSpotlights.js</code></li>
+        <li><code>creators/createMarkdownAnnouncements.js</code></li>
+        <li><code>creators/createMarkdownBiographies.js</code></li>
+        <li><code>creators/createMarkdownGraduations.js</code></li>
+        <li><code>creators/createManualPages.js</code></li>
+      </ul>
+
+      <h4>Scripts Updated (Input Paths):</h4>
+      <pre><code class="language-javascript">// Before
+const pages = require("../public/pages.json");
+
+// After
+const pages = require("../app/assets/json/pages.json");</code></pre>
+
+      <h4>Files Modified:</h4>
+      <ul>
+        <li><code>creators/createSearchIndex.mjs</code></li>
+        <li><code>creators/createSiteRoutes.js</code></li>
+      </ul>
+
+      <h3 id="problem-5-missing-environment-variables" tabindex="-1">
+        Problem 5: Missing Environment Variables
+      </h3>
+
+      <h4>Error Symptoms:</h4>
+      <ul>
+        <li>Netlify build failing with exit code 2</li>
+        <li>Creator scripts unable to fetch API data</li>
+        <li>Build never completing to generate output directory</li>
+      </ul>
+
+      <h4>Root Cause:</h4>
+      <p>
+        Creator scripts required <code>NUXT_PUBLIC_API_BASE_URL</code> and
+        <code>NUXT_PUBLIC_BASE_URL</code> environment variables but they weren't
+        configured in netlify.toml.
+      </p>
+
+      <h4>Solution Applied:</h4>
+      <pre><code class="language-toml"># netlify.toml
+[build.environment]
+  NODE_VERSION = "20.19.5"
+  YARN_VERSION = "1.22.22"
+  NUXT_COMPATIBILITY_VERSION = "4"
+  # Required API environment variables for creator scripts
+  NUXT_PUBLIC_API_BASE_URL = "https://i2i.icjia-api.cloud"
+  NUXT_PUBLIC_BASE_URL = "https://i2i.icjia.dev"</code></pre>
+
+      <h3 id="problem-6-netlify-output-directory-mismatch" tabindex="-1">
+        Problem 6: Netlify Output Directory Mismatch
+      </h3>
+
+      <h4>Error Message:</h4>
+      <pre><code>Deploy directory '.output/public' does not exist
+Build script returned non-zero exit code: 2</code></pre>
+
+      <h4>Root Cause Analysis:</h4>
+      <p>
+        Despite Nuxt 4 configuration, Netlify's build environment was generating
+        output to <code>dist</code> (Nuxt 3 behavior) instead of
+        <code>.output/public</code> (Nuxt 4 behavior).
+      </p>
+
+      <h4>Evidence from Netlify Logs:</h4>
+      <pre><code>[success] [nitro] Generated public dist
+[success] [nitro] You can preview this build using `npx serve dist`
+[success] [nuxi] You can now deploy `dist` to any static hosting!</code></pre>
+
+      <h4>Solution Applied:</h4>
+      <pre><code class="language-toml"># netlify.toml - Updated publish directory to match actual build output
+[build]
+  command = "yarn generate"
+  publish = "dist"  # Changed from ".output/public"</code></pre>
+
+      <p>
+        <strong>Why This Worked:</strong> The build was actually successful (90
+        routes prerendered in 35.05s), but netlify.toml was looking for output
+        in the wrong directory. Matching the publish directory to the actual
+        build output resolved the deployment.
+      </p>
+
+      <h2 id="streamlined-migration-path" tabindex="-1">
+        Streamlined Migration Path
+      </h2>
+      <p>
+        Based on our experience, here's the most efficient migration approach:
+      </p>
+
+      <h3 id="phase-1-preparation-and-safety" tabindex="-1">
+        Phase 1: Preparation and Safety
+      </h3>
+      <pre><code class="language-bash"># 1. Create safety checkpoint
+git tag pre-nuxt4-migration
+
+# 2. Ensure clean working directory
+git status
+git stash  # if needed
+
+# 3. Update Node.js version
+echo "20.19.5" > .nvmrc
+nvm use</code></pre>
+
+      <h3 id="phase-2-directory-structure-migration" tabindex="-1">
+        Phase 2: Directory Structure Migration (CRITICAL FIRST STEP)
+      </h3>
+      <pre><code class="language-bash"># 4. Create Nuxt 4 directory structure
+mkdir app
+mv components pages assets composables middleware plugins app.vue error.vue app.config.js app/
+
+# 5. Update nuxt.config.js import paths
+# Change: import appRoutes from "./public/appRoutes.json"
+# To: import appRoutes from "./app/assets/json/appRoutes.json"
+
+# 6. Add explicit srcDir to nuxt.config.js
+# Add: srcDir: "app/"
+
+# 7. Test directory structure migration
+yarn dev  # Verify site loads correctly
+yarn generate  # Verify build works
+
+# 8. Create checkpoint
+git add -A
+git commit -m "Migrate to Nuxt 4 directory structure"
+git tag nuxt4-directory-structure-complete</code></pre>
+
+      <h3 id="phase-3-creator-scripts-path-updates" tabindex="-1">
+        Phase 3: Creator Scripts Path Updates
+      </h3>
+      <pre><code class="language-bash"># 9. Update all creator scripts BEFORE upgrading Nuxt
+# Change output paths: ./public/ → app/assets/json/
+# Change input paths: ../public/ → ../app/assets/json/
+
+# 10. Test creator scripts
+yarn create:all  # Verify all scripts work
+
+# 11. Commit creator script fixes
+git add -A
+git commit -m "Update creator scripts for Nuxt 4 directory structure"</code></pre>
+
+      <h3 id="phase-4-nuxt-version-upgrade" tabindex="-1">
+        Phase 4: Nuxt Version Upgrade
+      </h3>
+      <pre><code class="language-bash"># 12. Upgrade Nuxt and add patch-package
+yarn add nuxt@^4.2.1 patch-package@^8.0.1
+
+# 13. Update netlify.toml environment variables
+# Add: NUXT_PUBLIC_API_BASE_URL and NUXT_PUBLIC_BASE_URL
+
+# 14. Test complete build
+yarn generate  # Should complete successfully
+
+# 15. Commit upgrade
+git add -A
+git commit -m "Upgrade to Nuxt 4.2.1 with patch-package"
+git tag nuxt-4.2.1-upgrade-complete</code></pre>
+
+      <h3 id="phase-5-netlify-deployment" tabindex="-1">
+        Phase 5: Netlify Deployment
+      </h3>
+      <pre><code class="language-bash"># 16. Push to trigger Netlify build
+git push origin main
+
+# 17. Monitor Netlify build logs
+# If build generates to 'dist' instead of '.output/public':
+# Update netlify.toml: publish = "dist"
+
+# 18. Final deployment verification
+# Verify site loads correctly on Netlify</code></pre>
+
+      <h2 id="technical-configuration-details" tabindex="-1">
+        Technical Configuration Details
+      </h2>
+
+      <h3 id="final-nuxt-config-js-configuration" tabindex="-1">
+        Final nuxt.config.js Configuration
+      </h3>
+      <pre><code class="language-javascript">export default defineNuxtConfig({
+  future: {
+    compatibilityVersion: 4,
+  },
+
+  // Explicitly set srcDir for Nuxt 4
+  srcDir: "app/",
+
+  // Import from new location
+  // import appRoutes from "./app/assets/json/appRoutes.json"
+
+  // ... rest of configuration unchanged
+});</code></pre>
+
+      <h3 id="final-netlify-toml-configuration" tabindex="-1">
+        Final netlify.toml Configuration
+      </h3>
+      <pre><code class="language-toml">[build]
+  command = "yarn generate"
+  publish = "dist"  # Matches actual build output
+
+[build.environment]
+  NODE_VERSION = "20.19.5"
+  YARN_VERSION = "1.22.22"
+  NUXT_COMPATIBILITY_VERSION = "4"
+  NUXT_PUBLIC_API_BASE_URL = "https://i2i.icjia-api.cloud"
+  NUXT_PUBLIC_BASE_URL = "https://i2i.icjia.dev"</code></pre>
+
+      <h3 id="final-package-json-dependencies" tabindex="-1">
+        Final package.json Dependencies
+      </h3>
+      <pre><code class="language-json">{
+  "dependencies": {
+    "nuxt": "^4.2.1",
+    "patch-package": "^8.0.1"
+  }
+}</code></pre>
+
+      <h2 id="git-references" tabindex="-1">Git References</h2>
+
+      <h3 id="important-commits" tabindex="-1">Important Commits</h3>
+      <ul>
+        <li>
+          <strong>f4552ca</strong> - "Fix creator scripts: Update paths and add
+          missing environment variables"
+        </li>
+        <li>
+          <strong>339fc5e</strong> - "Fix Netlify publish directory: Change from
+          .output/public to dist"
+        </li>
+        <li>
+          <strong>7502d9b</strong> - "Fix Netlify build: Add explicit srcDir and
+          cache-busting"
+        </li>
+        <li>
+          <strong>d410338</strong> - "Upgrade to Nuxt 4.2.1 with patch-package
+          8.0.1"
+        </li>
+      </ul>
+
+      <h3 id="important-tags" tabindex="-1">Important Tags</h3>
+      <ul>
+        <li>
+          <strong>nuxt-4.2.1-creator-scripts-fixed</strong> - Complete fix with
+          all creator scripts working
+        </li>
+        <li>
+          <strong>nuxt-4.2.1-upgrade-complete</strong> - Successful Nuxt 4.2.1
+          upgrade
+        </li>
+        <li>
+          <strong>nuxt4-directory-structure-netlify-working</strong> - Last
+          known working state (Nuxt 4.1.3)
+        </li>
+        <li>
+          <strong>netlify-deployment-fixed</strong> - Original working state
+          before upgrade
+        </li>
+      </ul>
+
+      <h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+
+      <h3 id="common-issues" tabindex="-1">Common Issues</h3>
+
+      <h4>Issue: "Build generates to wrong directory"</h4>
+      <p>
+        <strong>Symptoms:</strong> Netlify logs show
+        <code>Generated public dist</code> but netlify.toml expects
+        <code>.output/public</code>
+      </p>
+      <p>
+        <strong>Solution:</strong> Update netlify.toml publish directory to
+        match actual build output
+      </p>
+
+      <h4>Issue: "Creator scripts fail with ENOENT errors"</h4>
+      <p>
+        <strong>Symptoms:</strong>
+        <code>no such file or directory, open './public/...'</code>
+      </p>
+      <p>
+        <strong>Solution:</strong> Update all creator script paths from
+        <code>./public/</code> to <code>app/assets/json/</code>
+      </p>
+
+      <h4>Issue: "Environment variables not available during build"</h4>
+      <p>
+        <strong>Symptoms:</strong> API calls fail, creator scripts can't fetch
+        data
+      </p>
+      <p>
+        <strong>Solution:</strong> Add required environment variables to
+        netlify.toml
+      </p>
+
+      <h2 id="best-practices" tabindex="-1">Best Practices</h2>
+
+      <h3 id="migration-best-practices" tabindex="-1">
+        Migration Best Practices
+      </h3>
+      <ul>
+        <li>
+          <strong>Always create git tags</strong> before major changes for easy
+          rollback
+        </li>
+        <li>
+          <strong>Migrate directory structure first</strong> before upgrading
+          Nuxt version
+        </li>
+        <li>
+          <strong>Update creator scripts</strong> immediately after directory
+          migration
+        </li>
+        <li><strong>Test locally</strong> before pushing to Netlify</li>
+        <li>
+          <strong>Monitor Netlify build logs</strong> carefully for specific
+          error messages
+        </li>
+      </ul>
+
+      <h3 id="future-upgrades" tabindex="-1">Future Upgrades</h3>
+      <ul>
+        <li>Always check for breaking changes in Nuxt release notes</li>
+        <li>Test directory structure compatibility first</li>
+        <li>Verify creator scripts work with new paths</li>
+        <li>Check for new environment variable requirements</li>
+      </ul>
+
+      <hr />
+
+      <p>
+        <strong>Migration Status:</strong>
+        <span class="status-success">✅ COMPLETED SUCCESSFULLY</span>
+      </p>
+      <p>
+        <strong>Final Result:</strong> Netlify deployment working with Nuxt
+        4.2.1, 90 routes prerendered, ~35 second build time
+      </p>
+    </div>
+
+    <!-- JavaScript for theme toggle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script>
+      function toggleTheme() {
+        const body = document.body;
+        const toggleLabel = document.querySelector(".toggle-label");
+
+        if (body.getAttribute("data-theme") === "dark") {
+          body.setAttribute("data-theme", "light");
+          toggleLabel.textContent = "Light";
+          localStorage.setItem("theme", "light");
+        } else {
+          body.setAttribute("data-theme", "dark");
+          toggleLabel.textContent = "Dark";
+          localStorage.setItem("theme", "dark");
+        }
+      }
+
+      // Load saved theme
+      document.addEventListener("DOMContentLoaded", function () {
+        const savedTheme = localStorage.getItem("theme") || "dark";
+        const toggleLabel = document.querySelector(".toggle-label");
+
+        document.body.setAttribute("data-theme", savedTheme);
+        toggleLabel.textContent = savedTheme === "dark" ? "Dark" : "Light";
+      });
+    </script>
+  </body>
+</html>

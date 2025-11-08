@@ -1,353 +1,432 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Comprehensive project documentation for the ICJIA Institute to Innovate (I2I) v2 2024 website">
-    <meta name="robots" content="noindex, nofollow">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Comprehensive project documentation for the ICJIA Institute to Innovate (I2I) v2 2024 website"
+    />
+    <meta name="robots" content="noindex, nofollow" />
     <title>ICJIA I2I v2 2024 - Project Documentation</title>
-    
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,400;0,700;0,900;1,100&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100&family=Raleway:ital,wght@0,100;0,400;0,900;1,100&family=Caveat+Brush:wght@400&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,400;0,700;0,900;1,100&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100&family=Raleway:ital,wght@0,100;0,400;0,900;1,100&family=Caveat+Brush:wght@400&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Syntax highlighting -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    />
+
     <style>
-        /* CSS Variables for theme management */
-        :root {
-            --bg-primary: #f8f9fa;
-            --bg-secondary: #ffffff;
-            --text-primary: #333333;
-            --text-secondary: #666666;
-            --border-color: #e0e0e0;
-            --accent-primary: #1976d2;
-            --accent-secondary: #1565c0;
-            --code-bg: #2d3748;
-            --code-text: #e2e8f0;
-            --shadow: rgba(0,0,0,0.1);
-            --toggle-bg: #ccc;
-            --toggle-thumb: #fff;
-        }
+      /* CSS Variables for theme management */
+      :root {
+        --bg-primary: #f8f9fa;
+        --bg-secondary: #ffffff;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --border-color: #e0e0e0;
+        --accent-primary: #1976d2;
+        --accent-secondary: #1565c0;
+        --code-bg: #2d3748;
+        --code-text: #e2e8f0;
+        --shadow: rgba(0, 0, 0, 0.1);
+        --toggle-bg: #ccc;
+        --toggle-thumb: #fff;
+      }
 
-        [data-theme="dark"] {
-            --bg-primary: #1a1a1a;
-            --bg-secondary: #2d2d2d;
-            --text-primary: #e0e0e0;
-            --text-secondary: #b0b0b0;
-            --border-color: #404040;
-            --accent-primary: #64b5f6;
-            --accent-secondary: #42a5f5;
-            --code-bg: #1e1e1e;
-            --code-text: #f0f0f0;
-            --shadow: rgba(0,0,0,0.3);
-            --toggle-bg: #555;
-            --toggle-thumb: #fff;
-        }
+      [data-theme="dark"] {
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --text-primary: #e0e0e0;
+        --text-secondary: #b0b0b0;
+        --border-color: #404040;
+        --accent-primary: #64b5f6;
+        --accent-secondary: #42a5f5;
+        --code-bg: #1e1e1e;
+        --code-text: #f0f0f0;
+        --shadow: rgba(0, 0, 0, 0.3);
+        --toggle-bg: #555;
+        --toggle-thumb: #fff;
+      }
 
-        /* Base styles */
-        * {
-            box-sizing: border-box;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-        }
+      /* Base styles */
+      * {
+        box-sizing: border-box;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          border-color 0.3s ease;
+      }
 
+      body {
+        font-family:
+          "Roboto",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text-primary);
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: var(--bg-primary);
+      }
+
+      .documentation-container {
+        background: var(--bg-secondary);
+        border-radius: 8px;
+        box-shadow: 0 2px 10px var(--shadow);
+        padding: 40px;
+        margin: 20px 0;
+        position: relative;
+      }
+
+      /* Theme toggle button */
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        border-radius: 25px;
+        padding: 8px 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px var(--shadow);
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px var(--shadow);
+      }
+
+      .theme-toggle:focus {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 2px;
+      }
+
+      .toggle-switch {
+        position: relative;
+        width: 40px;
+        height: 20px;
+        background: var(--toggle-bg);
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+      }
+
+      .toggle-thumb {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        background: var(--toggle-thumb);
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+      }
+
+      [data-theme="dark"] .toggle-thumb {
+        transform: translateX(20px);
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Lato", sans-serif;
+        font-weight: 700;
+        margin-top: 2em;
+        margin-bottom: 1em;
+        line-height: 1.2;
+        color: var(--text-primary);
+      }
+
+      h1 {
+        color: var(--accent-primary);
+        border-bottom: 3px solid var(--accent-primary);
+        padding-bottom: 10px;
+        font-size: 2.5em;
+        margin-top: 0;
+      }
+
+      h2 {
+        color: var(--accent-secondary);
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 8px;
+        font-size: 2em;
+      }
+
+      h3 {
+        color: var(--accent-secondary);
+        font-size: 1.5em;
+      }
+
+      h4 {
+        color: var(--text-primary);
+        font-size: 1.25em;
+      }
+
+      /* Links */
+      a {
+        color: var(--accent-primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        text-decoration: underline;
+        color: var(--accent-secondary);
+      }
+
+      /* Code blocks */
+      code {
+        background-color: var(--border-color);
+        color: var(--text-primary);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family:
+          "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
+          monospace;
+        font-size: 0.9em;
+      }
+
+      pre {
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        padding: 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 20px 0;
+        border: 1px solid var(--border-color);
+      }
+
+      pre code {
+        background: none;
+        padding: 0;
+        color: inherit;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: var(--bg-secondary);
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border-color);
+        padding: 12px;
+        text-align: left;
+      }
+
+      th {
+        background-color: var(--border-color);
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      /* Lists */
+      ul,
+      ol {
+        padding-left: 30px;
+      }
+
+      li {
+        margin-bottom: 8px;
+        color: var(--text-primary);
+      }
+
+      /* Blockquotes */
+      blockquote {
+        border-left: 4px solid var(--accent-primary);
+        margin: 20px 0;
+        padding: 10px 20px;
+        background-color: var(--border-color);
+        font-style: italic;
+        color: var(--text-secondary);
+      }
+
+      /* Horizontal rules */
+      hr {
+        border: none;
+        height: 1px;
+        background-color: var(--border-color);
+        margin: 2em 0;
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
         body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            line-height: 1.6;
-            color: var(--text-primary);
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: var(--bg-primary);
+          padding: 10px;
         }
-
         .documentation-container {
-            background: var(--bg-secondary);
-            border-radius: 8px;
-            box-shadow: 0 2px 10px var(--shadow);
-            padding: 40px;
-            margin: 20px 0;
-            position: relative;
+          padding: 20px;
         }
-
-        /* Theme toggle button */
-        .theme-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: var(--bg-secondary);
-            border: 2px solid var(--border-color);
-            border-radius: 25px;
-            padding: 8px 16px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            color: var(--text-primary);
-            box-shadow: 0 2px 8px var(--shadow);
-            transition: all 0.3s ease;
-        }
-
-        .theme-toggle:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px var(--shadow);
-        }
-
-        .theme-toggle:focus {
-            outline: 2px solid var(--accent-primary);
-            outline-offset: 2px;
-        }
-
-        .toggle-switch {
-            position: relative;
-            width: 40px;
-            height: 20px;
-            background: var(--toggle-bg);
-            border-radius: 20px;
-            transition: background-color 0.3s ease;
-        }
-
-        .toggle-thumb {
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 16px;
-            height: 16px;
-            background: var(--toggle-thumb);
-            border-radius: 50%;
-            transition: transform 0.3s ease;
-        }
-
-        [data-theme="dark"] .toggle-thumb {
-            transform: translateX(20px);
-        }
-
-        /* Typography */
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Lato', sans-serif;
-            font-weight: 700;
-            margin-top: 2em;
-            margin-bottom: 1em;
-            line-height: 1.2;
-            color: var(--text-primary);
-        }
-
         h1 {
-            color: var(--accent-primary);
-            border-bottom: 3px solid var(--accent-primary);
-            padding-bottom: 10px;
-            font-size: 2.5em;
-            margin-top: 0;
+          font-size: 2em;
         }
-
         h2 {
-            color: var(--accent-secondary);
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 8px;
-            font-size: 2em;
+          font-size: 1.5em;
         }
+        .theme-toggle {
+          top: 10px;
+          right: 10px;
+          padding: 6px 12px;
+          font-size: 12px;
+        }
+      }
 
-        h3 {
-            color: var(--accent-secondary);
-            font-size: 1.5em;
+      /* Print styles */
+      @media print {
+        body {
+          background: white !important;
+          color: black !important;
         }
-
-        h4 {
-            color: var(--text-primary);
-            font-size: 1.25em;
+        .documentation-container {
+          box-shadow: none !important;
+          border: none !important;
+          background: white !important;
         }
-
-        /* Links */
-        a {
-            color: var(--accent-primary);
-            text-decoration: none;
-            transition: color 0.3s ease;
+        .theme-toggle {
+          display: none !important;
         }
-
-        a:hover {
-            text-decoration: underline;
-            color: var(--accent-secondary);
+        * {
+          background: white !important;
+          color: black !important;
         }
-
-        /* Code blocks */
-        code {
-            background-color: var(--border-color);
-            color: var(--text-primary);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-            font-size: 0.9em;
-        }
-
-        pre {
-            background-color: var(--code-bg);
-            color: var(--code-text);
-            padding: 20px;
-            border-radius: 8px;
-            overflow-x: auto;
-            margin: 20px 0;
-            border: 1px solid var(--border-color);
-        }
-
-        pre code {
-            background: none;
-            padding: 0;
-            color: inherit;
-        }
-
-        /* Tables */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background: var(--bg-secondary);
-        }
-
-        th, td {
-            border: 1px solid var(--border-color);
-            padding: 12px;
-            text-align: left;
-        }
-
-        th {
-            background-color: var(--border-color);
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        /* Lists */
-        ul, ol {
-            padding-left: 30px;
-        }
-
-        li {
-            margin-bottom: 8px;
-            color: var(--text-primary);
-        }
-
-        /* Blockquotes */
-        blockquote {
-            border-left: 4px solid var(--accent-primary);
-            margin: 20px 0;
-            padding: 10px 20px;
-            background-color: var(--border-color);
-            font-style: italic;
-            color: var(--text-secondary);
-        }
-
-        /* Horizontal rules */
-        hr {
-            border: none;
-            height: 1px;
-            background-color: var(--border-color);
-            margin: 2em 0;
-        }
-
-        /* Responsive design */
-        @media (max-width: 768px) {
-            body { padding: 10px; }
-            .documentation-container { padding: 20px; }
-            h1 { font-size: 2em; }
-            h2 { font-size: 1.5em; }
-            .theme-toggle {
-                top: 10px;
-                right: 10px;
-                padding: 6px 12px;
-                font-size: 12px;
-            }
-        }
-
-        /* Print styles */
-        @media print {
-            body {
-                background: white !important;
-                color: black !important;
-            }
-            .documentation-container {
-                box-shadow: none !important;
-                border: none !important;
-                background: white !important;
-            }
-            .theme-toggle {
-                display: none !important;
-            }
-            * {
-                background: white !important;
-                color: black !important;
-            }
-        }
+      }
     </style>
-</head>
-<body data-theme="dark">
+  </head>
+  <body data-theme="dark">
     <!-- Theme toggle button -->
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode" tabindex="0">
-        <span class="toggle-switch">
-            <span class="toggle-thumb"></span>
-        </span>
-        <span class="toggle-label">Dark</span>
+    <button
+      class="theme-toggle"
+      onclick="toggleTheme()"
+      aria-label="Toggle dark/light mode"
+      tabindex="0"
+    >
+      <span class="toggle-switch">
+        <span class="toggle-thumb"></span>
+      </span>
+      <span class="toggle-label">Dark</span>
     </button>
 
     <div class="documentation-container">
-        <h1 id="icjia-i2i-v2-2024-project-documentation" tabindex="-1">ICJIA I2I v2 2024 Project Documentation</h1>
-<blockquote>
-<p><strong>Quick Start for New Developers</strong>: If you’re new to this project, start with <a href="#setup-instructions">Setup Instructions</a> and then review the <a href="#development-workflow">Development Workflow</a> section.</p>
-</blockquote>
-<h2 id="table-of-contents" tabindex="-1">Table of Contents</h2>
-<ol>
-<li><a href="#project-overview">Project Overview</a></li>
-<li><a href="#quick-start-guide">Quick Start Guide</a></li>
-<li><a href="#setup-instructions">Setup Instructions</a></li>
-<li><a href="#technology-stack">Technology Stack</a></li>
-<li><a href="#architecture-overview">Architecture Overview</a></li>
-<li><a href="#directory-structure">Directory Structure</a></li>
-<li><a href="#development-workflow">Development Workflow</a></li>
-<li><a href="#key-components">Key Components</a></li>
-<li><a href="#api-documentation">API Documentation</a></li>
-<li><a href="#database-schema">Database Schema</a></li>
-<li><a href="#build-and-deployment">Build and Deployment</a></li>
-<li><a href="#configuration">Configuration</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
-<li><a href="#nodejs-development-guide-for-new-developers">Node.js Development Guide for New Developers</a></li>
-</ol>
-<hr>
-<h2 id="project-overview" tabindex="-1">Project Overview</h2>
-<p><strong>Repository:</strong> <a href="https://github.com/ICJIA/icjia-i2i-v2-2024.git">https://github.com/ICJIA/icjia-i2i-v2-2024.git</a></p>
-<p><strong>Website:</strong> <a href="https://i2i.illinois.gov">https://i2i.illinois.gov</a></p>
-<p>The <strong>Institute to Innovate (I2I)</strong> is a capacity-building hub launched by the Illinois Criminal Justice Information Authority (ICJIA) for statewide community-based organizations. The I2I staff helps organizations strengthen infrastructure, increase sustainability, and address capacity needs. This is the second version of the I2I website, built in 2024 as a modern Nuxt.js application.</p>
-<h3 id="purpose-and-goals" tabindex="-1">Purpose and Goals</h3>
-<ul>
-<li>Provide information about the I2I program and its approach</li>
-<li>Showcase cohort members and their achievements</li>
-<li>Offer resources, training, and technical assistance</li>
-<li>Facilitate communication through announcements and newsletters</li>
-<li>Support grant opportunities and program graduations</li>
-</ul>
-<h3 id="target-audience" tabindex="-1">Target Audience</h3>
-<ul>
-<li>Community-based organizations seeking capacity building</li>
-<li>ICJIA grantees with capacity constraints</li>
-<li>Stakeholders in Illinois criminal justice system</li>
-<li>Program participants and alumni</li>
-</ul>
-<hr>
-<h2 id="quick-start-guide" tabindex="-1">Quick Start Guide</h2>
-<blockquote>
-<p><strong>⚡ For experienced developers who want to get up and running quickly</strong></p>
-</blockquote>
-<h3 id="prerequisites-check" tabindex="-1">Prerequisites Check</h3>
-<ul>
-<li><strong>Operating System</strong>: macOS, Linux, or Windows with WSL2 (Windows native is NOT supported)</li>
-<li><strong>Node.js</strong>: v18.12.1 (use nvm for version management)</li>
-<li><strong>Package Manager</strong>: Yarn v1.22.22</li>
-<li><strong>Git</strong>: Latest version</li>
-</ul>
-<h3 id="5-minute-setup" tabindex="-1">5-Minute Setup</h3>
-<pre><code class="language-bash"># 1. Clone the repository
+      <h1 id="icjia-i2i-v2-2024-project-documentation" tabindex="-1">
+        ICJIA I2I v2 2024 Project Documentation
+      </h1>
+      <blockquote>
+        <p>
+          <strong>Quick Start for New Developers</strong>: If you’re new to this
+          project, start with
+          <a href="#setup-instructions">Setup Instructions</a> and then review
+          the <a href="#development-workflow">Development Workflow</a> section.
+        </p>
+      </blockquote>
+      <h2 id="table-of-contents" tabindex="-1">Table of Contents</h2>
+      <ol>
+        <li><a href="#project-overview">Project Overview</a></li>
+        <li><a href="#quick-start-guide">Quick Start Guide</a></li>
+        <li><a href="#setup-instructions">Setup Instructions</a></li>
+        <li><a href="#technology-stack">Technology Stack</a></li>
+        <li><a href="#architecture-overview">Architecture Overview</a></li>
+        <li><a href="#directory-structure">Directory Structure</a></li>
+        <li><a href="#development-workflow">Development Workflow</a></li>
+        <li><a href="#key-components">Key Components</a></li>
+        <li><a href="#api-documentation">API Documentation</a></li>
+        <li><a href="#database-schema">Database Schema</a></li>
+        <li><a href="#build-and-deployment">Build and Deployment</a></li>
+        <li><a href="#configuration">Configuration</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#migration-guides">Migration Guides</a></li>
+        <li>
+          <a href="#nodejs-development-guide-for-new-developers"
+            >Node.js Development Guide for New Developers</a
+          >
+        </li>
+      </ol>
+      <hr />
+      <h2 id="project-overview" tabindex="-1">Project Overview</h2>
+      <p>
+        <strong>Repository:</strong>
+        <a href="https://github.com/ICJIA/icjia-i2i-v2-2024.git"
+          >https://github.com/ICJIA/icjia-i2i-v2-2024.git</a
+        >
+      </p>
+      <p>
+        <strong>Website:</strong>
+        <a href="https://i2i.illinois.gov">https://i2i.illinois.gov</a>
+      </p>
+      <p>
+        The <strong>Institute to Innovate (I2I)</strong> is a capacity-building
+        hub launched by the Illinois Criminal Justice Information Authority
+        (ICJIA) for statewide community-based organizations. The I2I staff helps
+        organizations strengthen infrastructure, increase sustainability, and
+        address capacity needs. This is the second version of the I2I website,
+        built in 2024 as a modern Nuxt.js application.
+      </p>
+      <h3 id="purpose-and-goals" tabindex="-1">Purpose and Goals</h3>
+      <ul>
+        <li>Provide information about the I2I program and its approach</li>
+        <li>Showcase cohort members and their achievements</li>
+        <li>Offer resources, training, and technical assistance</li>
+        <li>Facilitate communication through announcements and newsletters</li>
+        <li>Support grant opportunities and program graduations</li>
+      </ul>
+      <h3 id="target-audience" tabindex="-1">Target Audience</h3>
+      <ul>
+        <li>Community-based organizations seeking capacity building</li>
+        <li>ICJIA grantees with capacity constraints</li>
+        <li>Stakeholders in Illinois criminal justice system</li>
+        <li>Program participants and alumni</li>
+      </ul>
+      <hr />
+      <h2 id="quick-start-guide" tabindex="-1">Quick Start Guide</h2>
+      <blockquote>
+        <p>
+          <strong
+            >⚡ For experienced developers who want to get up and running
+            quickly</strong
+          >
+        </p>
+      </blockquote>
+      <h3 id="prerequisites-check" tabindex="-1">Prerequisites Check</h3>
+      <ul>
+        <li>
+          <strong>Operating System</strong>: macOS, Linux, or Windows with WSL2
+          (Windows native is NOT supported)
+        </li>
+        <li>
+          <strong>Node.js</strong>: v18.12.1 (use nvm for version management)
+        </li>
+        <li><strong>Package Manager</strong>: Yarn v1.22.22</li>
+        <li><strong>Git</strong>: Latest version</li>
+      </ul>
+      <h3 id="5-minute-setup" tabindex="-1">5-Minute Setup</h3>
+      <pre><code class="language-bash"># 1. Clone the repository
 git clone https://github.com/ICJIA/icjia-i2i-v2-2024.git
 cd icjia-i2i-v2-2024
 
@@ -363,100 +442,204 @@ yarn install
 # 5. Start development server
 yarn dev
 </code></pre>
-<p>The development server will start at <code>http://localhost:8000</code> and automatically open in your browser.</p>
-<h3 id="what-happens-during-setup" tabindex="-1">What Happens During Setup</h3>
-<ul>
-<li><strong>Content Generation</strong>: Creator scripts fetch data from Strapi CMS and generate static content</li>
-<li><strong>Route Generation</strong>: Dynamic routes are created for all content types</li>
-<li><strong>Search Index</strong>: Full-text search index is built for client-side search</li>
-<li><strong>Asset Processing</strong>: Images, fonts, and styles are optimized</li>
-</ul>
-<h3 id="next-steps" tabindex="-1">Next Steps</h3>
-<ul>
-<li>Review the <a href="#development-workflow">Development Workflow</a> for daily development tasks</li>
-<li>Check <a href="#key-components">Key Components</a> to understand the codebase structure</li>
-<li>See <a href="#troubleshooting">Troubleshooting</a> if you encounter any issues</li>
-</ul>
-<hr>
-<h2 id="setup-instructions" tabindex="-1">Setup Instructions</h2>
-<h3 id="platform-requirements" tabindex="-1">Platform Requirements</h3>
-<p>⚠️ <strong>CRITICAL PLATFORM COMPATIBILITY WARNING</strong> ⚠️</p>
-<p>This project is <strong>NOT compatible with vanilla Windows</strong> (native Windows without WSL2). Development requires one of these supported platforms:</p>
-<h4 id="supported-platforms" tabindex="-1">Supported Platforms</h4>
-<ol>
-<li><strong>Windows with WSL2</strong> (Windows Subsystem for Linux 2) - <strong>MANDATORY</strong> for Windows users</li>
-<li><strong>macOS</strong> (Apple Silicon M1/M2/M3/M4 preferred over Intel for better performance)</li>
-<li><strong>Linux</strong> (Debian/Ubuntu distributions recommended, other distributions may work but are not supported)</li>
-</ol>
-<h4 id="why-unix-like-systems-are-required" tabindex="-1">Why Unix-like Systems are Required</h4>
-<p><strong>Technical Reasoning</strong>: Node.js development tools, file system operations, and build processes work more reliably on Unix-like systems because:</p>
-<ul>
-<li>Many npm packages have native dependencies that don’t compile properly on Windows</li>
-<li>File watchers and build tools perform poorly on Windows file systems</li>
-<li>Path resolution and symlink handling differ significantly from Unix systems</li>
-<li>Unix-like environments provide better compatibility with shell scripts and build processes</li>
-<li>The project’s creator scripts rely on Unix-style file operations and permissions</li>
-</ul>
-<h4 id="unsupported-platforms" tabindex="-1">Unsupported Platforms</h4>
-<ul>
-<li><strong>Native Windows (Command Prompt/PowerShell)</strong>: Not supported, will cause build failures</li>
-<li><strong>Windows Git Bash</strong>: Not supported, lacks proper Unix environment</li>
-<li><strong>Windows with Node.js directly installed</strong>: Not supported, compatibility issues guaranteed</li>
-</ul>
-<h3 id="prerequisites" tabindex="-1">Prerequisites</h3>
-<h4 id="required-software" tabindex="-1">Required Software</h4>
-<ol>
-<li>
-<p><strong>Node.js v18.12.1</strong> (exact version required)</p>
-<ul>
-<li><strong>Why this version?</strong> The project is locked to this specific version for stability</li>
-<li><strong>Installation</strong>: Use nvm (Node Version Manager) for easy version switching</li>
-<li><strong>Verification</strong>: Run <code>node --version</code> to confirm</li>
-</ul>
-</li>
-<li>
-<p><strong>nvm (Node Version Manager)</strong></p>
-<ul>
-<li><strong>Purpose</strong>: Manages multiple Node.js versions on your system</li>
-<li><strong>Required for</strong>: Switching to the exact Node.js version specified in <code>.nvmrc</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Yarn v1.22.22</strong> (package manager)</p>
-<ul>
-<li><strong>Why Yarn?</strong> Better dependency resolution and faster installs than npm</li>
-<li><strong>Version Lock</strong>: Project is configured for this specific version</li>
-<li><strong>Installation</strong>: <code>npm install -g yarn@1.22.22</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Git</strong> (version control)</p>
-<ul>
-<li><strong>Minimum Version</strong>: Git 2.20+</li>
-<li><strong>Required for</strong>: Cloning repository and version control</li>
-</ul>
-</li>
-</ol>
-<h4 id="optional-but-recommended" tabindex="-1">Optional but Recommended</h4>
-<ul>
-<li><strong>VS Code</strong> with recommended extensions:
-<ul>
-<li>Vue Language Features (Volar)</li>
-<li>TypeScript Vue Plugin (Volar)</li>
-<li>ESLint</li>
-<li>Prettier</li>
-<li>Auto Rename Tag</li>
-<li>Bracket Pair Colorizer</li>
-</ul>
-</li>
-</ul>
-<h3 id="platform-specific-setup" tabindex="-1">Platform-Specific Setup</h3>
-<h4 id="macos-setup" tabindex="-1">macOS Setup</h4>
-<p><strong>Step 1: Install Homebrew</strong> (if not already installed)</p>
-<pre><code class="language-bash">/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+      <p>
+        The development server will start at
+        <code>http://localhost:8000</code> and automatically open in your
+        browser.
+      </p>
+      <h3 id="what-happens-during-setup" tabindex="-1">
+        What Happens During Setup
+      </h3>
+      <ul>
+        <li>
+          <strong>Content Generation</strong>: Creator scripts fetch data from
+          Strapi CMS and generate static content
+        </li>
+        <li>
+          <strong>Route Generation</strong>: Dynamic routes are created for all
+          content types
+        </li>
+        <li>
+          <strong>Search Index</strong>: Full-text search index is built for
+          client-side search
+        </li>
+        <li>
+          <strong>Asset Processing</strong>: Images, fonts, and styles are
+          optimized
+        </li>
+      </ul>
+      <h3 id="next-steps" tabindex="-1">Next Steps</h3>
+      <ul>
+        <li>
+          Review the
+          <a href="#development-workflow">Development Workflow</a> for daily
+          development tasks
+        </li>
+        <li>
+          Check <a href="#key-components">Key Components</a> to understand the
+          codebase structure
+        </li>
+        <li>
+          See <a href="#troubleshooting">Troubleshooting</a> if you encounter
+          any issues
+        </li>
+      </ul>
+      <hr />
+      <h2 id="setup-instructions" tabindex="-1">Setup Instructions</h2>
+      <h3 id="platform-requirements" tabindex="-1">Platform Requirements</h3>
+      <p>⚠️ <strong>CRITICAL PLATFORM COMPATIBILITY WARNING</strong> ⚠️</p>
+      <p>
+        This project is
+        <strong>NOT compatible with vanilla Windows</strong> (native Windows
+        without WSL2). Development requires one of these supported platforms:
+      </p>
+      <h4 id="supported-platforms" tabindex="-1">Supported Platforms</h4>
+      <ol>
+        <li>
+          <strong>Windows with WSL2</strong> (Windows Subsystem for Linux 2) -
+          <strong>MANDATORY</strong> for Windows users
+        </li>
+        <li>
+          <strong>macOS</strong> (Apple Silicon M1/M2/M3/M4 preferred over Intel
+          for better performance)
+        </li>
+        <li>
+          <strong>Linux</strong> (Debian/Ubuntu distributions recommended, other
+          distributions may work but are not supported)
+        </li>
+      </ol>
+      <h4 id="why-unix-like-systems-are-required" tabindex="-1">
+        Why Unix-like Systems are Required
+      </h4>
+      <p>
+        <strong>Technical Reasoning</strong>: Node.js development tools, file
+        system operations, and build processes work more reliably on Unix-like
+        systems because:
+      </p>
+      <ul>
+        <li>
+          Many npm packages have native dependencies that don’t compile properly
+          on Windows
+        </li>
+        <li>
+          File watchers and build tools perform poorly on Windows file systems
+        </li>
+        <li>
+          Path resolution and symlink handling differ significantly from Unix
+          systems
+        </li>
+        <li>
+          Unix-like environments provide better compatibility with shell scripts
+          and build processes
+        </li>
+        <li>
+          The project’s creator scripts rely on Unix-style file operations and
+          permissions
+        </li>
+      </ul>
+      <h4 id="unsupported-platforms" tabindex="-1">Unsupported Platforms</h4>
+      <ul>
+        <li>
+          <strong>Native Windows (Command Prompt/PowerShell)</strong>: Not
+          supported, will cause build failures
+        </li>
+        <li>
+          <strong>Windows Git Bash</strong>: Not supported, lacks proper Unix
+          environment
+        </li>
+        <li>
+          <strong>Windows with Node.js directly installed</strong>: Not
+          supported, compatibility issues guaranteed
+        </li>
+      </ul>
+      <h3 id="prerequisites" tabindex="-1">Prerequisites</h3>
+      <h4 id="required-software" tabindex="-1">Required Software</h4>
+      <ol>
+        <li>
+          <p><strong>Node.js v18.12.1</strong> (exact version required)</p>
+          <ul>
+            <li>
+              <strong>Why this version?</strong> The project is locked to this
+              specific version for stability
+            </li>
+            <li>
+              <strong>Installation</strong>: Use nvm (Node Version Manager) for
+              easy version switching
+            </li>
+            <li>
+              <strong>Verification</strong>: Run <code>node --version</code> to
+              confirm
+            </li>
+          </ul>
+        </li>
+        <li>
+          <p><strong>nvm (Node Version Manager)</strong></p>
+          <ul>
+            <li>
+              <strong>Purpose</strong>: Manages multiple Node.js versions on
+              your system
+            </li>
+            <li>
+              <strong>Required for</strong>: Switching to the exact Node.js
+              version specified in <code>.nvmrc</code>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <p><strong>Yarn v1.22.22</strong> (package manager)</p>
+          <ul>
+            <li>
+              <strong>Why Yarn?</strong> Better dependency resolution and faster
+              installs than npm
+            </li>
+            <li>
+              <strong>Version Lock</strong>: Project is configured for this
+              specific version
+            </li>
+            <li>
+              <strong>Installation</strong>:
+              <code>npm install -g yarn@1.22.22</code>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <p><strong>Git</strong> (version control)</p>
+          <ul>
+            <li><strong>Minimum Version</strong>: Git 2.20+</li>
+            <li>
+              <strong>Required for</strong>: Cloning repository and version
+              control
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <h4 id="optional-but-recommended" tabindex="-1">
+        Optional but Recommended
+      </h4>
+      <ul>
+        <li>
+          <strong>VS Code</strong> with recommended extensions:
+          <ul>
+            <li>Vue Language Features (Volar)</li>
+            <li>TypeScript Vue Plugin (Volar)</li>
+            <li>ESLint</li>
+            <li>Prettier</li>
+            <li>Auto Rename Tag</li>
+            <li>Bracket Pair Colorizer</li>
+          </ul>
+        </li>
+      </ul>
+      <h3 id="platform-specific-setup" tabindex="-1">
+        Platform-Specific Setup
+      </h3>
+      <h4 id="macos-setup" tabindex="-1">macOS Setup</h4>
+      <p>
+        <strong>Step 1: Install Homebrew</strong> (if not already installed)
+      </p>
+      <pre><code class="language-bash">/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
 </code></pre>
-<p><strong>Step 2: Install nvm</strong></p>
-<pre><code class="language-bash"># Install nvm via Homebrew
+      <p><strong>Step 2: Install nvm</strong></p>
+      <pre><code class="language-bash"># Install nvm via Homebrew
 brew install nvm
 
 # Add nvm to your shell profile
@@ -467,8 +650,8 @@ echo '[ -s &quot;/opt/homebrew/share/nvm/bash_completion&quot; ] &amp;&amp; \. &
 # Reload shell configuration
 source ~/.zshrc
 </code></pre>
-<p><strong>Step 3: Install Node.js and Yarn</strong></p>
-<pre><code class="language-bash"># Install and use the correct Node.js version
+      <p><strong>Step 3: Install Node.js and Yarn</strong></p>
+      <pre><code class="language-bash"># Install and use the correct Node.js version
 nvm install 18.12.1
 nvm use 18.12.1
 nvm alias default 18.12.1
@@ -480,19 +663,21 @@ npm install -g yarn@1.22.22
 node --version  # Should output: v18.12.1
 yarn --version  # Should output: 1.22.22
 </code></pre>
-<h4 id="linux-(ubuntu%2Fdebian)-setup" tabindex="-1">Linux (Ubuntu/Debian) Setup</h4>
-<p><strong>Step 1: Update system packages</strong></p>
-<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
+      <h4 id="linux-(ubuntu%2Fdebian)-setup" tabindex="-1">
+        Linux (Ubuntu/Debian) Setup
+      </h4>
+      <p><strong>Step 1: Update system packages</strong></p>
+      <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
 </code></pre>
-<p><strong>Step 2: Install nvm</strong></p>
-<pre><code class="language-bash"># Download and install nvm
+      <p><strong>Step 2: Install nvm</strong></p>
+      <pre><code class="language-bash"># Download and install nvm
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
 
 # Reload shell configuration
 source ~/.bashrc
 </code></pre>
-<p><strong>Step 3: Install Node.js and Yarn</strong></p>
-<pre><code class="language-bash"># Install and use the correct Node.js version
+      <p><strong>Step 3: Install Node.js and Yarn</strong></p>
+      <pre><code class="language-bash"># Install and use the correct Node.js version
 nvm install 18.12.1
 nvm use 18.12.1
 nvm alias default 18.12.1
@@ -504,37 +689,39 @@ npm install -g yarn@1.22.22
 node --version  # Should output: v18.12.1
 yarn --version  # Should output: 1.22.22
 </code></pre>
-<h4 id="windows-with-wsl2-setup" tabindex="-1">Windows with WSL2 Setup</h4>
-<p><strong>Step 1: Install WSL2</strong></p>
-<ol>
-<li>
-<p>Enable WSL2 on Windows 10/11:</p>
-<pre><code class="language-powershell"># Run in PowerShell as Administrator
+      <h4 id="windows-with-wsl2-setup" tabindex="-1">
+        Windows with WSL2 Setup
+      </h4>
+      <p><strong>Step 1: Install WSL2</strong></p>
+      <ol>
+        <li>
+          <p>Enable WSL2 on Windows 10/11:</p>
+          <pre><code class="language-powershell"># Run in PowerShell as Administrator
 wsl --install
 </code></pre>
-</li>
-<li>
-<p>Install Ubuntu distribution:</p>
-<pre><code class="language-powershell"># Install Ubuntu 22.04 LTS (recommended)
+        </li>
+        <li>
+          <p>Install Ubuntu distribution:</p>
+          <pre><code class="language-powershell"># Install Ubuntu 22.04 LTS (recommended)
 wsl --install -d Ubuntu-22.04
 </code></pre>
-</li>
-<li>
-<p>Restart your computer when prompted</p>
-</li>
-<li>
-<p>Open Ubuntu from Start Menu and complete initial setup</p>
-</li>
-</ol>
-<p><strong>Step 2: Configure WSL2 Environment</strong></p>
-<pre><code class="language-bash"># Update Ubuntu packages
+        </li>
+        <li>
+          <p>Restart your computer when prompted</p>
+        </li>
+        <li>
+          <p>Open Ubuntu from Start Menu and complete initial setup</p>
+        </li>
+      </ol>
+      <p><strong>Step 2: Configure WSL2 Environment</strong></p>
+      <pre><code class="language-bash"># Update Ubuntu packages
 sudo apt update &amp;&amp; sudo apt upgrade -y
 
 # Install essential build tools
 sudo apt install -y curl wget git build-essential
 </code></pre>
-<p><strong>Step 3: Install nvm, Node.js, and Yarn</strong></p>
-<pre><code class="language-bash"># Install nvm
+      <p><strong>Step 3: Install nvm, Node.js, and Yarn</strong></p>
+      <pre><code class="language-bash"># Install nvm
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
 source ~/.bashrc
 
@@ -550,58 +737,79 @@ npm install -g yarn@1.22.22
 node --version  # Should output: v18.12.1
 yarn --version  # Should output: 1.22.22
 </code></pre>
-<p><strong>Step 4: Configure VS Code for WSL2</strong></p>
-<ol>
-<li>Install “Remote - WSL” extension in VS Code</li>
-<li>Open WSL2 terminal and navigate to your project</li>
-<li>Run <code>code .</code> to open VS Code in WSL2 mode</li>
-</ol>
-<h3 id="project-setup" tabindex="-1">Project Setup</h3>
-<h4 id="step-1%3A-clone-repository" tabindex="-1">Step 1: Clone Repository</h4>
-<pre><code class="language-bash"># Clone the repository
+      <p><strong>Step 4: Configure VS Code for WSL2</strong></p>
+      <ol>
+        <li>Install “Remote - WSL” extension in VS Code</li>
+        <li>Open WSL2 terminal and navigate to your project</li>
+        <li>Run <code>code .</code> to open VS Code in WSL2 mode</li>
+      </ol>
+      <h3 id="project-setup" tabindex="-1">Project Setup</h3>
+      <h4 id="step-1%3A-clone-repository" tabindex="-1">
+        Step 1: Clone Repository
+      </h4>
+      <pre><code class="language-bash"># Clone the repository
 git clone https://github.com/ICJIA/icjia-i2i-v2-2024.git
 
 # Navigate to project directory
 cd icjia-i2i-v2-2024
 </code></pre>
-<h4 id="step-2%3A-environment-configuration" tabindex="-1">Step 2: Environment Configuration</h4>
-<pre><code class="language-bash"># Copy environment variables template
+      <h4 id="step-2%3A-environment-configuration" tabindex="-1">
+        Step 2: Environment Configuration
+      </h4>
+      <pre><code class="language-bash"># Copy environment variables template
 cp .env.sample .env
 
 # Edit environment variables if needed (optional for development)
 # The default values in .env.sample work for local development
 </code></pre>
-<p><strong>Environment Variables Explained:</strong></p>
-<ul>
-<li><code>NUXT_PUBLIC_API_BASE_URL</code>: Strapi CMS API endpoint (default: <a href="https://i2i.icjia-api.cloud">https://i2i.icjia-api.cloud</a>)</li>
-<li><code>NUXT_PUBLIC_BASE_URL</code>: Site base URL (default: <a href="https://i2i.illinois.gov">https://i2i.illinois.gov</a>)</li>
-<li><code>PLAUSIBLE_DOMAIN</code>: Analytics domain</li>
-<li><code>PLAUSIBLE_API_HOST</code>: Analytics script URL</li>
-</ul>
-<h4 id="step-3%3A-node.js-version-management" tabindex="-1">Step 3: Node.js Version Management</h4>
-<pre><code class="language-bash"># Use the project's specified Node.js version
+      <p><strong>Environment Variables Explained:</strong></p>
+      <ul>
+        <li>
+          <code>NUXT_PUBLIC_API_BASE_URL</code>: Strapi CMS API endpoint
+          (default:
+          <a href="https://i2i.icjia-api.cloud">https://i2i.icjia-api.cloud</a>)
+        </li>
+        <li>
+          <code>NUXT_PUBLIC_BASE_URL</code>: Site base URL (default:
+          <a href="https://i2i.illinois.gov">https://i2i.illinois.gov</a>)
+        </li>
+        <li><code>PLAUSIBLE_DOMAIN</code>: Analytics domain</li>
+        <li><code>PLAUSIBLE_API_HOST</code>: Analytics script URL</li>
+      </ul>
+      <h4 id="step-3%3A-node.js-version-management" tabindex="-1">
+        Step 3: Node.js Version Management
+      </h4>
+      <pre><code class="language-bash"># Use the project's specified Node.js version
 nvm use
 
 # This reads the .nvmrc file and switches to v18.12.1
 # If you see an error, install the version first:
 # nvm install 18.12.1
 </code></pre>
-<h4 id="step-4%3A-install-dependencies" tabindex="-1">Step 4: Install Dependencies</h4>
-<pre><code class="language-bash"># Install all project dependencies
+      <h4 id="step-4%3A-install-dependencies" tabindex="-1">
+        Step 4: Install Dependencies
+      </h4>
+      <pre><code class="language-bash"># Install all project dependencies
 yarn install
 
 # This process may take 2-5 minutes depending on your internet connection
 # and system performance
 </code></pre>
-<p><strong>What happens during <code>yarn install</code>:</strong></p>
-<ul>
-<li>Downloads all npm packages specified in package.json</li>
-<li>Creates yarn.lock file (if not present) to lock dependency versions</li>
-<li>Runs postinstall scripts (including <code>nuxt prepare</code>)</li>
-<li>Sets up Nuxt.js development environment</li>
-</ul>
-<h4 id="step-5%3A-initial-build-and-development-server" tabindex="-1">Step 5: Initial Build and Development Server</h4>
-<pre><code class="language-bash"># Start development server
+      <p>
+        <strong>What happens during <code>yarn install</code>:</strong>
+      </p>
+      <ul>
+        <li>Downloads all npm packages specified in package.json</li>
+        <li>
+          Creates yarn.lock file (if not present) to lock dependency versions
+        </li>
+        <li>Runs postinstall scripts (including <code>nuxt prepare</code>)</li>
+        <li>Sets up Nuxt.js development environment</li>
+      </ul>
+      <h4 id="step-5%3A-initial-build-and-development-server" tabindex="-1">
+        Step 5: Initial Build and Development Server
+      </h4>
+      <pre><code class="language-bash"># Start development server
 yarn dev
 
 # This command:
@@ -610,8 +818,8 @@ yarn dev
 # 3. Starts Nuxt.js development server on port 8000
 # 4. Opens browser automatically
 </code></pre>
-<p><strong>Expected Output:</strong></p>
-<pre><code>✅ Created documentation directory
+      <p><strong>Expected Output:</strong></p>
+      <pre><code>✅ Created documentation directory
 ✅ Documentation HTML created successfully
 ✅ Read PROJECT_DOCUMENTATION.md successfully
 ✅ Converted markdown to HTML
@@ -621,16 +829,20 @@ yarn dev
   ➜ Local:    http://localhost:8000/
   ➜ Network:  use --host to expose
 </code></pre>
-<h3 id="verification-steps" tabindex="-1">Verification Steps</h3>
-<h4 id="1.-verify-development-server" tabindex="-1">1. Verify Development Server</h4>
-<ul>
-<li>Open <code>http://localhost:8000</code> in your browser</li>
-<li>You should see the I2I homepage</li>
-<li>Navigation should work properly</li>
-<li>Search functionality should be available</li>
-</ul>
-<h4 id="2.-verify-content-generation" tabindex="-1">2. Verify Content Generation</h4>
-<pre><code class="language-bash"># Check that content files were generated
+      <h3 id="verification-steps" tabindex="-1">Verification Steps</h3>
+      <h4 id="1.-verify-development-server" tabindex="-1">
+        1. Verify Development Server
+      </h4>
+      <ul>
+        <li>Open <code>http://localhost:8000</code> in your browser</li>
+        <li>You should see the I2I homepage</li>
+        <li>Navigation should work properly</li>
+        <li>Search functionality should be available</li>
+      </ul>
+      <h4 id="2.-verify-content-generation" tabindex="-1">
+        2. Verify Content Generation
+      </h4>
+      <pre><code class="language-bash"># Check that content files were generated
 ls -la content/
 ls -la public/*.json
 
@@ -643,24 +855,38 @@ ls -la public/*.json
 # - public/biographies.json
 # - etc.
 </code></pre>
-<h4 id="3.-verify-build-process" tabindex="-1">3. Verify Build Process</h4>
-<pre><code class="language-bash"># Test production build
+      <h4 id="3.-verify-build-process" tabindex="-1">
+        3. Verify Build Process
+      </h4>
+      <pre><code class="language-bash"># Test production build
 yarn generate
 
 # This should complete without errors and create .output/public/
 </code></pre>
-<h3 id="common-setup-issues-and-solutions" tabindex="-1">Common Setup Issues and Solutions</h3>
-<h4 id="issue%3A-%E2%80%9Cnvm%3A-command-not-found%E2%80%9D" tabindex="-1">Issue: “nvm: command not found”</h4>
-<p><strong>Solution:</strong></p>
-<pre><code class="language-bash"># Reload shell configuration
+      <h3 id="common-setup-issues-and-solutions" tabindex="-1">
+        Common Setup Issues and Solutions
+      </h3>
+      <h4
+        id="issue%3A-%E2%80%9Cnvm%3A-command-not-found%E2%80%9D"
+        tabindex="-1"
+      >
+        Issue: “nvm: command not found”
+      </h4>
+      <p><strong>Solution:</strong></p>
+      <pre><code class="language-bash"># Reload shell configuration
 source ~/.bashrc  # Linux
 source ~/.zshrc   # macOS with zsh
 
 # Or restart your terminal
 </code></pre>
-<h4 id="issue%3A-%E2%80%9Cnode.js-version-mismatch%E2%80%9D" tabindex="-1">Issue: “Node.js version mismatch”</h4>
-<p><strong>Solution:</strong></p>
-<pre><code class="language-bash"># Check current version
+      <h4
+        id="issue%3A-%E2%80%9Cnode.js-version-mismatch%E2%80%9D"
+        tabindex="-1"
+      >
+        Issue: “Node.js version mismatch”
+      </h4>
+      <p><strong>Solution:</strong></p>
+      <pre><code class="language-bash"># Check current version
 node --version
 
 # Switch to correct version
@@ -670,26 +896,38 @@ nvm use 18.12.1
 nvm install 18.12.1
 nvm alias default 18.12.1
 </code></pre>
-<h4 id="issue%3A-%E2%80%9Cyarn-command-not-found%E2%80%9D" tabindex="-1">Issue: “Yarn command not found”</h4>
-<p><strong>Solution:</strong></p>
-<pre><code class="language-bash"># Install Yarn globally
+      <h4 id="issue%3A-%E2%80%9Cyarn-command-not-found%E2%80%9D" tabindex="-1">
+        Issue: “Yarn command not found”
+      </h4>
+      <p><strong>Solution:</strong></p>
+      <pre><code class="language-bash"># Install Yarn globally
 npm install -g yarn@1.22.22
 
 # Verify installation
 yarn --version
 </code></pre>
-<h4 id="issue%3A-%E2%80%9Cpermission-denied%E2%80%9D-errors-on-linux%2Fmacos" tabindex="-1">Issue: “Permission denied” errors on Linux/macOS</h4>
-<p><strong>Solution:</strong></p>
-<pre><code class="language-bash"># Fix npm permissions
+      <h4
+        id="issue%3A-%E2%80%9Cpermission-denied%E2%80%9D-errors-on-linux%2Fmacos"
+        tabindex="-1"
+      >
+        Issue: “Permission denied” errors on Linux/macOS
+      </h4>
+      <p><strong>Solution:</strong></p>
+      <pre><code class="language-bash"># Fix npm permissions
 sudo chown -R $(whoami) ~/.npm
 sudo chown -R $(whoami) /usr/local/lib/node_modules
 
 # Or use nvm (recommended)
 nvm use 18.12.1
 </code></pre>
-<h4 id="issue%3A-%E2%80%9Cbuild-fails-with-native-dependency-errors%E2%80%9D" tabindex="-1">Issue: “Build fails with native dependency errors”</h4>
-<p><strong>Solution:</strong></p>
-<pre><code class="language-bash"># Install build tools (Linux)
+      <h4
+        id="issue%3A-%E2%80%9Cbuild-fails-with-native-dependency-errors%E2%80%9D"
+        tabindex="-1"
+      >
+        Issue: “Build fails with native dependency errors”
+      </h4>
+      <p><strong>Solution:</strong></p>
+      <pre><code class="language-bash"># Install build tools (Linux)
 sudo apt install build-essential python3
 
 # Install build tools (macOS)
@@ -700,17 +938,24 @@ yarn cache clean
 rm -rf node_modules yarn.lock
 yarn install
 </code></pre>
-<h4 id="issue%3A-%E2%80%9Cport-8000-already-in-use%E2%80%9D" tabindex="-1">Issue: “Port 8000 already in use”</h4>
-<p><strong>Solution:</strong></p>
-<pre><code class="language-bash"># Kill process using port 8000
+      <h4
+        id="issue%3A-%E2%80%9Cport-8000-already-in-use%E2%80%9D"
+        tabindex="-1"
+      >
+        Issue: “Port 8000 already in use”
+      </h4>
+      <p><strong>Solution:</strong></p>
+      <pre><code class="language-bash"># Kill process using port 8000
 yarn kill-port 8000
 
 # Or use different port
 yarn dev --port 3000
 </code></pre>
-<h3 id="development-environment-verification" tabindex="-1">Development Environment Verification</h3>
-<p>After successful setup, verify your environment:</p>
-<pre><code class="language-bash"># Check versions
+      <h3 id="development-environment-verification" tabindex="-1">
+        Development Environment Verification
+      </h3>
+      <p>After successful setup, verify your environment:</p>
+      <pre><code class="language-bash"># Check versions
 node --version    # Should be v18.12.1
 yarn --version    # Should be 1.22.22
 git --version     # Should be 2.20+
@@ -723,92 +968,231 @@ yarn scripts      # Should run without errors
 yarn dev          # Should start development server
 yarn generate     # Should build static site
 </code></pre>
-<hr>
-<h2 id="technology-stack" tabindex="-1">Technology Stack</h2>
-<h3 id="core-framework" tabindex="-1">Core Framework</h3>
-<ul>
-<li><strong>Nuxt.js 3.13.2</strong> - Vue.js meta-framework for static site generation (SSG)</li>
-<li><strong>Vue.js 3.5.12</strong> - Progressive JavaScript framework with Composition API</li>
-<li><strong>Node.js 18.12.1</strong> - JavaScript runtime (version locked via .nvmrc)</li>
-</ul>
-<h3 id="ui-framework-%26-styling" tabindex="-1">UI Framework &amp; Styling</h3>
-<ul>
-<li><strong>Vuetify 3.7.2</strong> - Material Design 3 component framework for Vue</li>
-<li><strong>Material Design Icons (MDI) 7.4.47</strong> - Comprehensive icon library (7,000+ icons)</li>
-<li><strong>SCSS/Sass 1.79.3</strong> - CSS preprocessor with advanced features</li>
-<li><strong>Google Fonts</strong> - Web fonts: Roboto (body), Lato (headings), Raleway (display), Caveat Brush (accent)</li>
-</ul>
-<h3 id="content-management-%26-data" tabindex="-1">Content Management &amp; Data</h3>
-<ul>
-<li><strong>Nuxt Content 2.13.2</strong> - File-based CMS with Markdown support and frontmatter</li>
-<li><strong>Strapi v4 (Headless CMS)</strong> - External API for dynamic content management</li>
-<li><strong>REST API</strong> - RESTful API integration with Strapi backend</li>
-<li><strong>Markdown-it 14.1.0</strong> - Markdown parser with plugins for attributes and anchors</li>
-<li><strong>JSON Data Files</strong> - Generated static data files for search and navigation</li>
-</ul>
-<h3 id="build-tools-%26-development" tabindex="-1">Build Tools &amp; Development</h3>
-<ul>
-<li><strong>Vite 5.4.8</strong> - Fast build tool and development server with HMR</li>
-<li><strong>Yarn 1.22.22</strong> - Package manager (version locked for consistency)</li>
-<li><strong>TypeScript 5.6.2</strong> - Type checking and enhanced IDE support</li>
-<li><strong>ESLint 9.12.0</strong> - Code linting with Vue and TypeScript rules</li>
-<li><strong>Prettier 3.3.3</strong> - Opinionated code formatting</li>
-<li><strong>Nuxt DevTools 1.5.1</strong> - Development debugging and inspection tools</li>
-<li><strong>VueUse 11.1.0</strong> - Collection of Vue composition utilities</li>
-</ul>
-<h3 id="search-%26-utilities" tabindex="-1">Search &amp; Utilities</h3>
-<ul>
-<li><strong>Fuse.js 7.0.0</strong> - Fuzzy search library for client-side search functionality</li>
-<li><strong>Axios 1.7.7</strong> - Promise-based HTTP client for API requests to Strapi</li>
-<li><strong>Moment.js 2.30.1</strong> - Date parsing, validation, manipulation, and formatting</li>
-<li><strong>DOMPurify 3.1.6</strong> - XSS sanitizer for HTML content from CMS</li>
-<li><strong>Slugify 1.6.6</strong> - URL-friendly string generation for routes and IDs</li>
-<li><strong>UUID 10.0.0</strong> - RFC4122 compliant unique identifier generation</li>
-<li><strong>YAML 2.5.1</strong> - YAML parsing for frontmatter in Markdown files</li>
-<li><strong>@nuxtjs/sitemap 6.1.1</strong> - Automatic XML sitemap generation</li>
-</ul>
-<h3 id="analytics-%26-monitoring" tabindex="-1">Analytics &amp; Monitoring</h3>
-<ul>
-<li><strong>Google Analytics 4 (gtag)</strong> - Web analytics and user behavior tracking</li>
-<li><strong>Plausible Analytics</strong> - Privacy-focused, GDPR-compliant analytics
-<ul>
-<li>Domain: <code>i2i.illinois.gov</code></li>
-<li>Script: <code>https://analytics.icjia-api.cloud/js/plausible.js</code></li>
-</ul>
-</li>
-</ul>
-<h3 id="deployment-%26-infrastructure" tabindex="-1">Deployment &amp; Infrastructure</h3>
-<ul>
-<li><strong>Netlify</strong> - Static site hosting with automatic deployments from Git</li>
-<li><strong>Netlify Build Plugins</strong> - Automated optimization and processing</li>
-<li><strong>Custom Domain</strong> - <code>i2i.illinois.gov</code> with SSL/TLS encryption</li>
-<li><strong>CDN</strong> - Global content delivery network for fast loading</li>
-</ul>
-<hr>
-<h2 id="architecture-overview" tabindex="-1">Architecture Overview</h2>
-<h3 id="high-level-architecture" tabindex="-1">High-Level Architecture</h3>
-<p>The I2I website follows a <strong>Static Site Generation (SSG)</strong> architecture with dynamic content fetching:</p>
-<ol>
-<li><strong>Hybrid Content Strategy</strong>: Combines file-based Markdown content with API-driven content from Strapi CMS</li>
-<li><strong>Build-Time Generation</strong>: Content is fetched and processed during build time to create static pages</li>
-<li><strong>Client-Side Search</strong>: Implements client-side search using pre-built search indices</li>
-<li><strong>Responsive Design</strong>: Mobile-first approach with Vuetify’s responsive grid system</li>
-</ol>
-<h3 id="content-flow-architecture" tabindex="-1">Content Flow Architecture</h3>
-<pre><code>Strapi CMS (API) → Creator Scripts → JSON Files → Nuxt Content → Static Pages
+      <hr />
+      <h2 id="technology-stack" tabindex="-1">Technology Stack</h2>
+      <h3 id="core-framework" tabindex="-1">Core Framework</h3>
+      <ul>
+        <li>
+          <strong>Nuxt.js 3.13.2</strong> - Vue.js meta-framework for static
+          site generation (SSG)
+        </li>
+        <li>
+          <strong>Vue.js 3.5.12</strong> - Progressive JavaScript framework with
+          Composition API
+        </li>
+        <li>
+          <strong>Node.js 18.12.1</strong> - JavaScript runtime (version locked
+          via .nvmrc)
+        </li>
+      </ul>
+      <h3 id="ui-framework-%26-styling" tabindex="-1">
+        UI Framework &amp; Styling
+      </h3>
+      <ul>
+        <li>
+          <strong>Vuetify 3.7.2</strong> - Material Design 3 component framework
+          for Vue
+        </li>
+        <li>
+          <strong>Material Design Icons (MDI) 7.4.47</strong> - Comprehensive
+          icon library (7,000+ icons)
+        </li>
+        <li>
+          <strong>SCSS/Sass 1.79.3</strong> - CSS preprocessor with advanced
+          features
+        </li>
+        <li>
+          <strong>Google Fonts</strong> - Web fonts: Roboto (body), Lato
+          (headings), Raleway (display), Caveat Brush (accent)
+        </li>
+      </ul>
+      <h3 id="content-management-%26-data" tabindex="-1">
+        Content Management &amp; Data
+      </h3>
+      <ul>
+        <li>
+          <strong>Nuxt Content 2.13.2</strong> - File-based CMS with Markdown
+          support and frontmatter
+        </li>
+        <li>
+          <strong>Strapi v4 (Headless CMS)</strong> - External API for dynamic
+          content management
+        </li>
+        <li>
+          <strong>REST API</strong> - RESTful API integration with Strapi
+          backend
+        </li>
+        <li>
+          <strong>Markdown-it 14.1.0</strong> - Markdown parser with plugins for
+          attributes and anchors
+        </li>
+        <li>
+          <strong>JSON Data Files</strong> - Generated static data files for
+          search and navigation
+        </li>
+      </ul>
+      <h3 id="build-tools-%26-development" tabindex="-1">
+        Build Tools &amp; Development
+      </h3>
+      <ul>
+        <li>
+          <strong>Vite 5.4.8</strong> - Fast build tool and development server
+          with HMR
+        </li>
+        <li>
+          <strong>Yarn 1.22.22</strong> - Package manager (version locked for
+          consistency)
+        </li>
+        <li>
+          <strong>TypeScript 5.6.2</strong> - Type checking and enhanced IDE
+          support
+        </li>
+        <li>
+          <strong>ESLint 9.12.0</strong> - Code linting with Vue and TypeScript
+          rules
+        </li>
+        <li><strong>Prettier 3.3.3</strong> - Opinionated code formatting</li>
+        <li>
+          <strong>Nuxt DevTools 1.5.1</strong> - Development debugging and
+          inspection tools
+        </li>
+        <li>
+          <strong>VueUse 11.1.0</strong> - Collection of Vue composition
+          utilities
+        </li>
+      </ul>
+      <h3 id="search-%26-utilities" tabindex="-1">Search &amp; Utilities</h3>
+      <ul>
+        <li>
+          <strong>Fuse.js 7.0.0</strong> - Fuzzy search library for client-side
+          search functionality
+        </li>
+        <li>
+          <strong>Axios 1.7.7</strong> - Promise-based HTTP client for API
+          requests to Strapi
+        </li>
+        <li>
+          <strong>Moment.js 2.30.1</strong> - Date parsing, validation,
+          manipulation, and formatting
+        </li>
+        <li>
+          <strong>DOMPurify 3.1.6</strong> - XSS sanitizer for HTML content from
+          CMS
+        </li>
+        <li>
+          <strong>Slugify 1.6.6</strong> - URL-friendly string generation for
+          routes and IDs
+        </li>
+        <li>
+          <strong>UUID 10.0.0</strong> - RFC4122 compliant unique identifier
+          generation
+        </li>
+        <li>
+          <strong>YAML 2.5.1</strong> - YAML parsing for frontmatter in Markdown
+          files
+        </li>
+        <li>
+          <strong>@nuxtjs/sitemap 6.1.1</strong> - Automatic XML sitemap
+          generation
+        </li>
+      </ul>
+      <h3 id="analytics-%26-monitoring" tabindex="-1">
+        Analytics &amp; Monitoring
+      </h3>
+      <ul>
+        <li>
+          <strong>Google Analytics 4 (gtag)</strong> - Web analytics and user
+          behavior tracking
+        </li>
+        <li>
+          <strong>Plausible Analytics</strong> - Privacy-focused, GDPR-compliant
+          analytics
+          <ul>
+            <li>Domain: <code>i2i.illinois.gov</code></li>
+            <li>
+              Script:
+              <code>https://analytics.icjia-api.cloud/js/plausible.js</code>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <h3 id="deployment-%26-infrastructure" tabindex="-1">
+        Deployment &amp; Infrastructure
+      </h3>
+      <ul>
+        <li>
+          <strong>Netlify</strong> - Static site hosting with automatic
+          deployments from Git
+        </li>
+        <li>
+          <strong>Netlify Build Plugins</strong> - Automated optimization and
+          processing
+        </li>
+        <li>
+          <strong>Custom Domain</strong> - <code>i2i.illinois.gov</code> with
+          SSL/TLS encryption
+        </li>
+        <li>
+          <strong>CDN</strong> - Global content delivery network for fast
+          loading
+        </li>
+      </ul>
+      <hr />
+      <h2 id="architecture-overview" tabindex="-1">Architecture Overview</h2>
+      <h3 id="high-level-architecture" tabindex="-1">
+        High-Level Architecture
+      </h3>
+      <p>
+        The I2I website follows a
+        <strong>Static Site Generation (SSG)</strong> architecture with dynamic
+        content fetching:
+      </p>
+      <ol>
+        <li>
+          <strong>Hybrid Content Strategy</strong>: Combines file-based Markdown
+          content with API-driven content from Strapi CMS
+        </li>
+        <li>
+          <strong>Build-Time Generation</strong>: Content is fetched and
+          processed during build time to create static pages
+        </li>
+        <li>
+          <strong>Client-Side Search</strong>: Implements client-side search
+          using pre-built search indices
+        </li>
+        <li>
+          <strong>Responsive Design</strong>: Mobile-first approach with
+          Vuetify’s responsive grid system
+        </li>
+      </ol>
+      <h3 id="content-flow-architecture" tabindex="-1">
+        Content Flow Architecture
+      </h3>
+      <pre><code>Strapi CMS (API) → Creator Scripts → JSON Files → Nuxt Content → Static Pages
 Local Markdown → Nuxt Content → Static Pages
 </code></pre>
-<h3 id="key-design-patterns" tabindex="-1">Key Design Patterns</h3>
-<ul>
-<li><strong>JAMstack Architecture</strong>: JavaScript, APIs, and Markup</li>
-<li><strong>Component-Based Architecture</strong>: Reusable Vue components</li>
-<li><strong>File-Based Routing</strong>: Automatic route generation from file structure</li>
-<li><strong>State Management</strong>: Composables for reactive state</li>
-<li><strong>Middleware Pattern</strong>: Route validation and protection</li>
-</ul>
-<hr>
-<h2 id="directory-structure" tabindex="-1">Directory Structure</h2>
-<pre><code>icjia-i2i-v2-2024/
+      <h3 id="key-design-patterns" tabindex="-1">Key Design Patterns</h3>
+      <ul>
+        <li>
+          <strong>JAMstack Architecture</strong>: JavaScript, APIs, and Markup
+        </li>
+        <li>
+          <strong>Component-Based Architecture</strong>: Reusable Vue components
+        </li>
+        <li>
+          <strong>File-Based Routing</strong>: Automatic route generation from
+          file structure
+        </li>
+        <li>
+          <strong>State Management</strong>: Composables for reactive state
+        </li>
+        <li>
+          <strong>Middleware Pattern</strong>: Route validation and protection
+        </li>
+      </ul>
+      <hr />
+      <h2 id="directory-structure" tabindex="-1">Directory Structure</h2>
+      <pre><code>icjia-i2i-v2-2024/
 ├── assets/                    # Static assets and styles
 │   ├── css/                   # Global stylesheets
 │   ├── img/                   # Images and graphics
@@ -828,119 +1212,169 @@ Local Markdown → Nuxt Content → Static Pages
 ├── public/                    # Static public assets
 └── src/                       # Generated search indices
 </code></pre>
-<h3 id="key-configuration-files" tabindex="-1">Key Configuration Files</h3>
-<ul>
-<li><code>nuxt.config.js</code> - Main Nuxt configuration</li>
-<li><code>app.config.js</code> - Application-specific configuration</li>
-<li><code>package.json</code> - Dependencies and scripts</li>
-<li><code>yarn.lock</code> - Dependency lock file</li>
-<li><code>netlify.toml</code> - Deployment configuration</li>
-<li><code>tsconfig.json</code> - TypeScript configuration</li>
-<li><code>jsconfig.json</code> - JavaScript project configuration</li>
-<li><code>.nvmrc</code> - Node.js version specification</li>
-<li><code>.env.sample</code> - Environment variables template</li>
-<li><code>global.js</code> - Global configuration and utilities</li>
-<li><code>LICENSE.md</code> - Project license information</li>
-</ul>
-<hr>
-<h2 id="key-components" tabindex="-1">Key Components</h2>
-<h3 id="layout-components" tabindex="-1">Layout Components</h3>
-<h4 id="thenav.vue" tabindex="-1">TheNav.vue</h4>
-<ul>
-<li><strong>Purpose</strong>: Main navigation bar with responsive menu</li>
-<li><strong>Features</strong>:
-<ul>
-<li>Dropdown menus for complex navigation</li>
-<li>Mobile hamburger menu</li>
-<li>Logo with home navigation</li>
-<li>Search and translate functionality</li>
-</ul>
-</li>
-<li><strong>State Management</strong>: Uses <code>useNavToggle()</code> composable</li>
-</ul>
-<h4 id="thesidebar.vue" tabindex="-1">TheSidebar.vue</h4>
-<ul>
-<li><strong>Purpose</strong>: Mobile navigation drawer</li>
-<li><strong>Features</strong>:
-<ul>
-<li>Accordion-style menu structure</li>
-<li>Responsive visibility</li>
-<li>External link handling</li>
-</ul>
-</li>
-<li><strong>Integration</strong>: Synced with main navigation state</li>
-</ul>
-<h4 id="thefooter.vue" tabindex="-1">TheFooter.vue</h4>
-<ul>
-<li><strong>Purpose</strong>: Site footer with links and branding</li>
-<li><strong>Features</strong>:
-<ul>
-<li>ICJIA branding and external links</li>
-<li>Social media integration (commented out)</li>
-<li>Scroll-to-top functionality</li>
-</ul>
-</li>
-</ul>
-<h4 id="thebreadcrumbbar.vue" tabindex="-1">TheBreadcrumbBar.vue</h4>
-<ul>
-<li><strong>Purpose</strong>: Navigation breadcrumbs (conditional display)</li>
-<li><strong>Usage</strong>: Shown on all pages except home page</li>
-</ul>
-<h3 id="content-components" tabindex="-1">Content Components</h3>
-<h4 id="contentdoc" tabindex="-1">ContentDoc</h4>
-<ul>
-<li><strong>Purpose</strong>: Renders Markdown content with Vue components</li>
-<li><strong>Features</strong>:
-<ul>
-<li>MDC (Markdown Components) support</li>
-<li>Custom error handling templates</li>
-<li>Dynamic content rendering</li>
-</ul>
-</li>
-</ul>
-<h4 id="thetableofcontents" tabindex="-1">TheTableOfContents</h4>
-<ul>
-<li><strong>Purpose</strong>: Generates table of contents for long-form content</li>
-<li><strong>Features</strong>:
-<ul>
-<li>Automatic heading detection</li>
-<li>Smooth scrolling navigation</li>
-<li>Responsive sidebar placement</li>
-</ul>
-</li>
-</ul>
-<h3 id="page-components" tabindex="-1">Page Components</h3>
-<h4 id="dynamic-route-pages" tabindex="-1">Dynamic Route Pages</h4>
-<ul>
-<li><code>[...slug].vue</code> - Catch-all route for content pages</li>
-<li><code>announcements/[...slug].vue</code> - Announcement detail pages</li>
-<li><code>biographies/[...slug].vue</code> - Biography detail pages</li>
-<li><code>graduations/[...slug].vue</code> - Graduation detail pages</li>
-<li><code>spotlights/[...slug].vue</code> - Spotlight detail pages</li>
-</ul>
-<h3 id="utility-components" tabindex="-1">Utility Components</h3>
-<ul>
-<li><strong>Search Functionality</strong>: Fuse.js integration for client-side search</li>
-<li><strong>Image Galleries</strong>: Vuetify carousel components for media display</li>
-<li><strong>Attachments</strong>: File download and display components</li>
-<li><strong>MediaGallery</strong>: Photo gallery component with lightbox functionality</li>
-<li><strong>MediaSlider</strong>: Image carousel for graduation and event photos</li>
-<li><strong>TheTranslationModal</strong>: Google Translate integration modal</li>
-<li><strong>TheCookieWarning</strong>: GDPR compliance cookie notification</li>
-</ul>
-<hr>
-<h2 id="api-documentation" tabindex="-1">API Documentation</h2>
-<h3 id="strapi-cms-integration" tabindex="-1">Strapi CMS Integration</h3>
-<p>The application integrates with a headless Strapi CMS for dynamic content management.</p>
-<h4 id="base-configuration" tabindex="-1">Base Configuration</h4>
-<ul>
-<li><strong>API Base URL</strong>: Configured via <code>NUXT_PUBLIC_API_BASE_URL</code> environment variable</li>
-<li><strong>Default</strong>: <code>https://i2i.icjia-api.cloud</code></li>
-<li><strong>Protocol</strong>: GraphQL over HTTP POST</li>
-</ul>
-<h4 id="content-types" tabindex="-1">Content Types</h4>
-<h5 id="pages" tabindex="-1">Pages</h5>
-<pre><code class="language-graphql">query {
+      <h3 id="key-configuration-files" tabindex="-1">
+        Key Configuration Files
+      </h3>
+      <ul>
+        <li><code>nuxt.config.js</code> - Main Nuxt configuration</li>
+        <li><code>app.config.js</code> - Application-specific configuration</li>
+        <li><code>package.json</code> - Dependencies and scripts</li>
+        <li><code>yarn.lock</code> - Dependency lock file</li>
+        <li><code>netlify.toml</code> - Deployment configuration</li>
+        <li><code>tsconfig.json</code> - TypeScript configuration</li>
+        <li><code>jsconfig.json</code> - JavaScript project configuration</li>
+        <li><code>.nvmrc</code> - Node.js version specification</li>
+        <li><code>.env.sample</code> - Environment variables template</li>
+        <li><code>global.js</code> - Global configuration and utilities</li>
+        <li><code>LICENSE.md</code> - Project license information</li>
+      </ul>
+      <hr />
+      <h2 id="key-components" tabindex="-1">Key Components</h2>
+      <h3 id="layout-components" tabindex="-1">Layout Components</h3>
+      <h4 id="thenav.vue" tabindex="-1">TheNav.vue</h4>
+      <ul>
+        <li>
+          <strong>Purpose</strong>: Main navigation bar with responsive menu
+        </li>
+        <li>
+          <strong>Features</strong>:
+          <ul>
+            <li>Dropdown menus for complex navigation</li>
+            <li>Mobile hamburger menu</li>
+            <li>Logo with home navigation</li>
+            <li>Search and translate functionality</li>
+          </ul>
+        </li>
+        <li>
+          <strong>State Management</strong>: Uses
+          <code>useNavToggle()</code> composable
+        </li>
+      </ul>
+      <h4 id="thesidebar.vue" tabindex="-1">TheSidebar.vue</h4>
+      <ul>
+        <li><strong>Purpose</strong>: Mobile navigation drawer</li>
+        <li>
+          <strong>Features</strong>:
+          <ul>
+            <li>Accordion-style menu structure</li>
+            <li>Responsive visibility</li>
+            <li>External link handling</li>
+          </ul>
+        </li>
+        <li><strong>Integration</strong>: Synced with main navigation state</li>
+      </ul>
+      <h4 id="thefooter.vue" tabindex="-1">TheFooter.vue</h4>
+      <ul>
+        <li><strong>Purpose</strong>: Site footer with links and branding</li>
+        <li>
+          <strong>Features</strong>:
+          <ul>
+            <li>ICJIA branding and external links</li>
+            <li>Social media integration (commented out)</li>
+            <li>Scroll-to-top functionality</li>
+          </ul>
+        </li>
+      </ul>
+      <h4 id="thebreadcrumbbar.vue" tabindex="-1">TheBreadcrumbBar.vue</h4>
+      <ul>
+        <li>
+          <strong>Purpose</strong>: Navigation breadcrumbs (conditional display)
+        </li>
+        <li><strong>Usage</strong>: Shown on all pages except home page</li>
+      </ul>
+      <h3 id="content-components" tabindex="-1">Content Components</h3>
+      <h4 id="contentdoc" tabindex="-1">ContentDoc</h4>
+      <ul>
+        <li>
+          <strong>Purpose</strong>: Renders Markdown content with Vue components
+        </li>
+        <li>
+          <strong>Features</strong>:
+          <ul>
+            <li>MDC (Markdown Components) support</li>
+            <li>Custom error handling templates</li>
+            <li>Dynamic content rendering</li>
+          </ul>
+        </li>
+      </ul>
+      <h4 id="thetableofcontents" tabindex="-1">TheTableOfContents</h4>
+      <ul>
+        <li>
+          <strong>Purpose</strong>: Generates table of contents for long-form
+          content
+        </li>
+        <li>
+          <strong>Features</strong>:
+          <ul>
+            <li>Automatic heading detection</li>
+            <li>Smooth scrolling navigation</li>
+            <li>Responsive sidebar placement</li>
+          </ul>
+        </li>
+      </ul>
+      <h3 id="page-components" tabindex="-1">Page Components</h3>
+      <h4 id="dynamic-route-pages" tabindex="-1">Dynamic Route Pages</h4>
+      <ul>
+        <li><code>[...slug].vue</code> - Catch-all route for content pages</li>
+        <li>
+          <code>announcements/[...slug].vue</code> - Announcement detail pages
+        </li>
+        <li><code>biographies/[...slug].vue</code> - Biography detail pages</li>
+        <li>
+          <code>graduations/[...slug].vue</code> - Graduation detail pages
+        </li>
+        <li><code>spotlights/[...slug].vue</code> - Spotlight detail pages</li>
+      </ul>
+      <h3 id="utility-components" tabindex="-1">Utility Components</h3>
+      <ul>
+        <li>
+          <strong>Search Functionality</strong>: Fuse.js integration for
+          client-side search
+        </li>
+        <li>
+          <strong>Image Galleries</strong>: Vuetify carousel components for
+          media display
+        </li>
+        <li>
+          <strong>Attachments</strong>: File download and display components
+        </li>
+        <li>
+          <strong>MediaGallery</strong>: Photo gallery component with lightbox
+          functionality
+        </li>
+        <li>
+          <strong>MediaSlider</strong>: Image carousel for graduation and event
+          photos
+        </li>
+        <li>
+          <strong>TheTranslationModal</strong>: Google Translate integration
+          modal
+        </li>
+        <li>
+          <strong>TheCookieWarning</strong>: GDPR compliance cookie notification
+        </li>
+      </ul>
+      <hr />
+      <h2 id="api-documentation" tabindex="-1">API Documentation</h2>
+      <h3 id="strapi-cms-integration" tabindex="-1">Strapi CMS Integration</h3>
+      <p>
+        The application integrates with a headless Strapi CMS for dynamic
+        content management.
+      </p>
+      <h4 id="base-configuration" tabindex="-1">Base Configuration</h4>
+      <ul>
+        <li>
+          <strong>API Base URL</strong>: Configured via
+          <code>NUXT_PUBLIC_API_BASE_URL</code> environment variable
+        </li>
+        <li>
+          <strong>Default</strong>: <code>https://i2i.icjia-api.cloud</code>
+        </li>
+        <li><strong>Protocol</strong>: GraphQL over HTTP POST</li>
+      </ul>
+      <h4 id="content-types" tabindex="-1">Content Types</h4>
+      <h5 id="pages" tabindex="-1">Pages</h5>
+      <pre><code class="language-graphql">query {
   pages {
     data {
       id
@@ -973,8 +1407,8 @@ Local Markdown → Nuxt Content → Static Pages
   }
 }
 </code></pre>
-<h5 id="announcements" tabindex="-1">Announcements</h5>
-<pre><code class="language-graphql">query {
+      <h5 id="announcements" tabindex="-1">Announcements</h5>
+      <pre><code class="language-graphql">query {
   announcements {
     data {
       id
@@ -1001,75 +1435,107 @@ Local Markdown → Nuxt Content → Static Pages
   }
 }
 </code></pre>
-<h5 id="biographies" tabindex="-1">Biographies</h5>
-<ul>
-<li>Team member profiles with photos and descriptions</li>
-<li>Similar structure to announcements with person-specific fields</li>
-</ul>
-<h5 id="graduations" tabindex="-1">Graduations</h5>
-<ul>
-<li>Graduation ceremony content with photo galleries</li>
-<li>Media-rich content with multiple image support</li>
-</ul>
-<h5 id="spotlights" tabindex="-1">Spotlights</h5>
-<ul>
-<li>Cohort member spotlights with logos and external links</li>
-<li>Organization profiles and achievements</li>
-</ul>
-<h4 id="data-processing-flow" tabindex="-1">Data Processing Flow</h4>
-<ol>
-<li><strong>Creator Scripts</strong>: Fetch data from Strapi GraphQL API</li>
-<li><strong>Content Generation</strong>: Transform API responses to Markdown files</li>
-<li><strong>Route Generation</strong>: Create route mappings for static generation</li>
-<li><strong>Search Index</strong>: Build searchable content indices</li>
-<li><strong>Sitemap Generation</strong>: Create XML sitemap for SEO</li>
-</ol>
-<hr>
-<h2 id="database-schema" tabindex="-1">Database Schema</h2>
-<p>The application uses Strapi CMS as its content management system. While we don’t have direct database access, the content structure follows these patterns:</p>
-<h3 id="content-models" tabindex="-1">Content Models</h3>
-<h4 id="pages-1" tabindex="-1">Pages</h4>
-<ul>
-<li><code>id</code> (Number) - Unique identifier</li>
-<li><code>title</code> (String) - Page title</li>
-<li><code>slug</code> (String) - URL-friendly identifier</li>
-<li><code>body</code> (Rich Text) - Main content</li>
-<li><code>summary</code> (Text) - Page description</li>
-<li><code>section</code> (String) - Content categorization</li>
-<li><code>hideFromSearch</code> (Boolean) - Search visibility</li>
-<li><code>hideFromSitemap</code> (Boolean) - Sitemap inclusion</li>
-<li><code>showTableOfContents</code> (Boolean) - TOC display</li>
-<li><code>searchMeta</code> (Text) - Additional search terms</li>
-<li><code>media</code> (Media Collection) - Associated images</li>
-<li>Timestamps: <code>createdAt</code>, <code>updatedAt</code>, <code>publishedAt</code></li>
-</ul>
-<h4 id="media" tabindex="-1">Media</h4>
-<ul>
-<li><code>id</code> (Number) - Unique identifier</li>
-<li><code>url</code> (String) - File URL</li>
-<li><code>caption</code> (String) - Image description</li>
-<li><code>formats</code> (JSON) - Image size variants</li>
-<li><code>width</code>, <code>height</code>, <code>size</code> - File metadata</li>
-</ul>
-<h3 id="relationships" tabindex="-1">Relationships</h3>
-<ul>
-<li><strong>One-to-Many</strong>: Pages → Media (multiple images per page)</li>
-<li><strong>One-to-Many</strong>: Announcements → Attachments</li>
-<li><strong>One-to-One</strong>: Spotlights → Logo</li>
-</ul>
-<h3 id="data-validation" tabindex="-1">Data Validation</h3>
-<ul>
-<li>Required fields: <code>title</code>, <code>slug</code>, <code>body</code></li>
-<li>Unique constraints: <code>slug</code> per content type</li>
-<li>File type restrictions: Images (jpg, png, webp), Documents (pdf, doc, docx)</li>
-</ul>
-<hr>
-<h2 id="development-workflow" tabindex="-1">Development Workflow</h2>
-<blockquote>
-<p><strong>New Developer Note</strong>: This section covers the day-to-day development workflow. Make sure you’ve completed the <a href="#setup-instructions">Setup Instructions</a> first.</p>
-</blockquote>
-<h3 id="daily-development-commands" tabindex="-1">Daily Development Commands</h3>
-<pre><code class="language-bash"># Start your development session
+      <h5 id="biographies" tabindex="-1">Biographies</h5>
+      <ul>
+        <li>Team member profiles with photos and descriptions</li>
+        <li>Similar structure to announcements with person-specific fields</li>
+      </ul>
+      <h5 id="graduations" tabindex="-1">Graduations</h5>
+      <ul>
+        <li>Graduation ceremony content with photo galleries</li>
+        <li>Media-rich content with multiple image support</li>
+      </ul>
+      <h5 id="spotlights" tabindex="-1">Spotlights</h5>
+      <ul>
+        <li>Cohort member spotlights with logos and external links</li>
+        <li>Organization profiles and achievements</li>
+      </ul>
+      <h4 id="data-processing-flow" tabindex="-1">Data Processing Flow</h4>
+      <ol>
+        <li>
+          <strong>Creator Scripts</strong>: Fetch data from Strapi GraphQL API
+        </li>
+        <li>
+          <strong>Content Generation</strong>: Transform API responses to
+          Markdown files
+        </li>
+        <li>
+          <strong>Route Generation</strong>: Create route mappings for static
+          generation
+        </li>
+        <li><strong>Search Index</strong>: Build searchable content indices</li>
+        <li><strong>Sitemap Generation</strong>: Create XML sitemap for SEO</li>
+      </ol>
+      <hr />
+      <h2 id="database-schema" tabindex="-1">Database Schema</h2>
+      <p>
+        The application uses Strapi CMS as its content management system. While
+        we don’t have direct database access, the content structure follows
+        these patterns:
+      </p>
+      <h3 id="content-models" tabindex="-1">Content Models</h3>
+      <h4 id="pages-1" tabindex="-1">Pages</h4>
+      <ul>
+        <li><code>id</code> (Number) - Unique identifier</li>
+        <li><code>title</code> (String) - Page title</li>
+        <li><code>slug</code> (String) - URL-friendly identifier</li>
+        <li><code>body</code> (Rich Text) - Main content</li>
+        <li><code>summary</code> (Text) - Page description</li>
+        <li><code>section</code> (String) - Content categorization</li>
+        <li><code>hideFromSearch</code> (Boolean) - Search visibility</li>
+        <li><code>hideFromSitemap</code> (Boolean) - Sitemap inclusion</li>
+        <li><code>showTableOfContents</code> (Boolean) - TOC display</li>
+        <li><code>searchMeta</code> (Text) - Additional search terms</li>
+        <li><code>media</code> (Media Collection) - Associated images</li>
+        <li>
+          Timestamps: <code>createdAt</code>, <code>updatedAt</code>,
+          <code>publishedAt</code>
+        </li>
+      </ul>
+      <h4 id="media" tabindex="-1">Media</h4>
+      <ul>
+        <li><code>id</code> (Number) - Unique identifier</li>
+        <li><code>url</code> (String) - File URL</li>
+        <li><code>caption</code> (String) - Image description</li>
+        <li><code>formats</code> (JSON) - Image size variants</li>
+        <li>
+          <code>width</code>, <code>height</code>, <code>size</code> - File
+          metadata
+        </li>
+      </ul>
+      <h3 id="relationships" tabindex="-1">Relationships</h3>
+      <ul>
+        <li>
+          <strong>One-to-Many</strong>: Pages → Media (multiple images per page)
+        </li>
+        <li><strong>One-to-Many</strong>: Announcements → Attachments</li>
+        <li><strong>One-to-One</strong>: Spotlights → Logo</li>
+      </ul>
+      <h3 id="data-validation" tabindex="-1">Data Validation</h3>
+      <ul>
+        <li>
+          Required fields: <code>title</code>, <code>slug</code>,
+          <code>body</code>
+        </li>
+        <li>Unique constraints: <code>slug</code> per content type</li>
+        <li>
+          File type restrictions: Images (jpg, png, webp), Documents (pdf, doc,
+          docx)
+        </li>
+      </ul>
+      <hr />
+      <h2 id="development-workflow" tabindex="-1">Development Workflow</h2>
+      <blockquote>
+        <p>
+          <strong>New Developer Note</strong>: This section covers the
+          day-to-day development workflow. Make sure you’ve completed the
+          <a href="#setup-instructions">Setup Instructions</a> first.
+        </p>
+      </blockquote>
+      <h3 id="daily-development-commands" tabindex="-1">
+        Daily Development Commands
+      </h3>
+      <pre><code class="language-bash"># Start your development session
 cd icjia-i2i-v2-2024
 nvm use                    # Ensure correct Node.js version
 yarn dev                   # Start development server (http://localhost:8000)
@@ -1081,15 +1547,26 @@ yarn scripts               # Fetch latest content from Strapi CMS
 yarn generate              # Generate static site for production
 yarn preview               # Preview the generated site locally
 </code></pre>
-<h3 id="git-workflow-%26-branching-strategy" tabindex="-1">Git Workflow &amp; Branching Strategy</h3>
-<h4 id="branch-structure" tabindex="-1">Branch Structure</h4>
-<ul>
-<li><strong><code>main</code></strong> - Production branch (auto-deploys to <a href="http://i2i.illinois.gov">i2i.illinois.gov</a>)</li>
-<li><strong><code>feature/feature-name</code></strong> - Feature development branches</li>
-<li><strong><code>hotfix/issue-description</code></strong> - Critical bug fixes</li>
-</ul>
-<h4 id="standard-workflow" tabindex="-1">Standard Workflow</h4>
-<pre><code class="language-bash"># 1. Start new feature
+      <h3 id="git-workflow-%26-branching-strategy" tabindex="-1">
+        Git Workflow &amp; Branching Strategy
+      </h3>
+      <h4 id="branch-structure" tabindex="-1">Branch Structure</h4>
+      <ul>
+        <li>
+          <strong><code>main</code></strong> - Production branch (auto-deploys
+          to <a href="http://i2i.illinois.gov">i2i.illinois.gov</a>)
+        </li>
+        <li>
+          <strong><code>feature/feature-name</code></strong> - Feature
+          development branches
+        </li>
+        <li>
+          <strong><code>hotfix/issue-description</code></strong> - Critical bug
+          fixes
+        </li>
+      </ul>
+      <h4 id="standard-workflow" tabindex="-1">Standard Workflow</h4>
+      <pre><code class="language-bash"># 1. Start new feature
 git checkout main
 git pull origin main
 git checkout -b feature/new-feature-name
@@ -1107,8 +1584,10 @@ git checkout main
 git pull origin main
 git branch -d feature/new-feature-name
 </code></pre>
-<h4 id="commit-message-conventions" tabindex="-1">Commit Message Conventions</h4>
-<pre><code class="language-bash">feat: add new feature
+      <h4 id="commit-message-conventions" tabindex="-1">
+        Commit Message Conventions
+      </h4>
+      <pre><code class="language-bash">feat: add new feature
 fix: resolve bug in component
 docs: update documentation
 style: format code with prettier
@@ -1116,52 +1595,69 @@ refactor: restructure component logic
 test: add unit tests
 chore: update dependencies
 </code></pre>
-<h3 id="content-development-process" tabindex="-1">Content Development Process</h3>
-<h4 id="working-with-strapi-cms-content" tabindex="-1">Working with Strapi CMS Content</h4>
-<ol>
-<li>
-<p><strong>Content Creation/Updates</strong>:</p>
-<ul>
-<li>Access Strapi admin panel (contact admin for credentials)</li>
-<li>Create or modify content (pages, announcements, biographies, etc.)</li>
-<li>Publish changes in Strapi</li>
-</ul>
-</li>
-<li>
-<p><strong>Sync Content Locally</strong>:</p>
-<pre><code class="language-bash">yarn scripts              # Fetches all content from Strapi API
+      <h3 id="content-development-process" tabindex="-1">
+        Content Development Process
+      </h3>
+      <h4 id="working-with-strapi-cms-content" tabindex="-1">
+        Working with Strapi CMS Content
+      </h4>
+      <ol>
+        <li>
+          <p><strong>Content Creation/Updates</strong>:</p>
+          <ul>
+            <li>Access Strapi admin panel (contact admin for credentials)</li>
+            <li>
+              Create or modify content (pages, announcements, biographies, etc.)
+            </li>
+            <li>Publish changes in Strapi</li>
+          </ul>
+        </li>
+        <li>
+          <p><strong>Sync Content Locally</strong>:</p>
+          <pre><code class="language-bash">yarn scripts              # Fetches all content from Strapi API
 yarn dev                  # Restart dev server to see changes
 </code></pre>
-</li>
-<li>
-<p><strong>Content Types Available</strong>:</p>
-<ul>
-<li><strong>Pages</strong>: Static pages (about, contact, etc.)</li>
-<li><strong>Announcements</strong>: News and updates</li>
-<li><strong>Biographies</strong>: Team member profiles</li>
-<li><strong>Spotlights</strong>: Organization features</li>
-<li><strong>Graduations</strong>: Cohort completion stories</li>
-</ul>
-</li>
-</ol>
-<h4 id="working-with-local-markdown-content" tabindex="-1">Working with Local Markdown Content</h4>
-<ol>
-<li><strong>Create new Markdown file</strong> in appropriate <code>content/</code> subdirectory</li>
-<li><strong>Add frontmatter</strong> with required metadata:<pre><code class="language-yaml">---
+        </li>
+        <li>
+          <p><strong>Content Types Available</strong>:</p>
+          <ul>
+            <li><strong>Pages</strong>: Static pages (about, contact, etc.)</li>
+            <li><strong>Announcements</strong>: News and updates</li>
+            <li><strong>Biographies</strong>: Team member profiles</li>
+            <li><strong>Spotlights</strong>: Organization features</li>
+            <li><strong>Graduations</strong>: Cohort completion stories</li>
+          </ul>
+        </li>
+      </ol>
+      <h4 id="working-with-local-markdown-content" tabindex="-1">
+        Working with Local Markdown Content
+      </h4>
+      <ol>
+        <li>
+          <strong>Create new Markdown file</strong> in appropriate
+          <code>content/</code> subdirectory
+        </li>
+        <li>
+          <strong>Add frontmatter</strong> with required metadata:
+          <pre><code class="language-yaml">---
 title: &quot;Page Title&quot;
 description: &quot;Page description for SEO&quot;
 slug: &quot;url-friendly-slug&quot;
 date: &quot;2024-01-15&quot;
 ---
 </code></pre>
-</li>
-<li><strong>Run content generation</strong>:<pre><code class="language-bash">yarn scripts              # Regenerates routes and search index
+        </li>
+        <li>
+          <strong>Run content generation</strong>:
+          <pre><code class="language-bash">yarn scripts              # Regenerates routes and search index
 </code></pre>
-</li>
-</ol>
-<h3 id="code-standards-%26-best-practices" tabindex="-1">Code Standards &amp; Best Practices</h3>
-<h4 id="file-organization" tabindex="-1">File Organization</h4>
-<pre><code>components/
+        </li>
+      </ol>
+      <h3 id="code-standards-%26-best-practices" tabindex="-1">
+        Code Standards &amp; Best Practices
+      </h3>
+      <h4 id="file-organization" tabindex="-1">File Organization</h4>
+      <pre><code>components/
 ├── Base/                 # Reusable base components
 ├── Layout/              # Layout-specific components
 ├── Content/             # Content display components
@@ -1176,8 +1672,10 @@ assets/
 ├── scss/                # Global styles
 └── images/              # Static images
 </code></pre>
-<h4 id="vue.js-component-standards" tabindex="-1">Vue.js Component Standards</h4>
-<pre><code class="language-vue">&lt;template&gt;
+      <h4 id="vue.js-component-standards" tabindex="-1">
+        Vue.js Component Standards
+      </h4>
+      <pre><code class="language-vue">&lt;template&gt;
   &lt;!-- Use semantic HTML --&gt;
   &lt;article class=&quot;component-name&quot;&gt;
     &lt;h1&gt;{{ title }}&lt;/h1&gt;
@@ -1220,26 +1718,52 @@ const handleClick = () =&gt; {
 }
 &lt;/style&gt;
 </code></pre>
-<h4 id="naming-conventions" tabindex="-1">Naming Conventions</h4>
-<ul>
-<li><strong>Files</strong>: <code>kebab-case.vue</code> (e.g., <code>user-profile.vue</code>)</li>
-<li><strong>Components</strong>: <code>PascalCase</code> (e.g., <code>UserProfile</code>)</li>
-<li><strong>Variables</strong>: <code>camelCase</code> (e.g., <code>userName</code>)</li>
-<li><strong>Constants</strong>: <code>UPPER_SNAKE_CASE</code> (e.g., <code>API_BASE_URL</code>)</li>
-</ul>
-<h3 id="testing-%26-quality-assurance" tabindex="-1">Testing &amp; Quality Assurance</h3>
-<h4 id="manual-testing-checklist" tabindex="-1">Manual Testing Checklist</h4>
-<ul>
-<li>[ ] <strong>Responsive Design</strong>: Test on mobile, tablet, desktop</li>
-<li>[ ] <strong>Cross-Browser</strong>: Chrome, Firefox, Safari, Edge</li>
-<li>[ ] <strong>Navigation</strong>: All links work correctly</li>
-<li>[ ] <strong>Search</strong>: Search functionality returns relevant results</li>
-<li>[ ] <strong>Content</strong>: All content displays properly</li>
-<li>[ ] <strong>Performance</strong>: Page load times are acceptable</li>
-<li>[ ] <strong>Accessibility</strong>: Keyboard navigation works</li>
-</ul>
-<h4 id="build-testing" tabindex="-1">Build Testing</h4>
-<pre><code class="language-bash"># Test static site generation
+      <h4 id="naming-conventions" tabindex="-1">Naming Conventions</h4>
+      <ul>
+        <li>
+          <strong>Files</strong>: <code>kebab-case.vue</code> (e.g.,
+          <code>user-profile.vue</code>)
+        </li>
+        <li>
+          <strong>Components</strong>: <code>PascalCase</code> (e.g.,
+          <code>UserProfile</code>)
+        </li>
+        <li>
+          <strong>Variables</strong>: <code>camelCase</code> (e.g.,
+          <code>userName</code>)
+        </li>
+        <li>
+          <strong>Constants</strong>: <code>UPPER_SNAKE_CASE</code> (e.g.,
+          <code>API_BASE_URL</code>)
+        </li>
+      </ul>
+      <h3 id="testing-%26-quality-assurance" tabindex="-1">
+        Testing &amp; Quality Assurance
+      </h3>
+      <h4 id="manual-testing-checklist" tabindex="-1">
+        Manual Testing Checklist
+      </h4>
+      <ul>
+        <li>
+          [ ] <strong>Responsive Design</strong>: Test on mobile, tablet,
+          desktop
+        </li>
+        <li>
+          [ ] <strong>Cross-Browser</strong>: Chrome, Firefox, Safari, Edge
+        </li>
+        <li>[ ] <strong>Navigation</strong>: All links work correctly</li>
+        <li>
+          [ ] <strong>Search</strong>: Search functionality returns relevant
+          results
+        </li>
+        <li>[ ] <strong>Content</strong>: All content displays properly</li>
+        <li>
+          [ ] <strong>Performance</strong>: Page load times are acceptable
+        </li>
+        <li>[ ] <strong>Accessibility</strong>: Keyboard navigation works</li>
+      </ul>
+      <h4 id="build-testing" tabindex="-1">Build Testing</h4>
+      <pre><code class="language-bash"># Test static site generation
 yarn generate
 
 # Check for build errors
@@ -1253,25 +1777,27 @@ curl http://localhost:3000/
 curl http://localhost:3000/about
 curl http://localhost:3000/search
 </code></pre>
-<h3 id="common-development-tasks" tabindex="-1">Common Development Tasks</h3>
-<h4 id="adding-a-new-page" tabindex="-1">Adding a New Page</h4>
-<p><strong>Option 1: Via Strapi CMS</strong></p>
-<ol>
-<li>Create new page in Strapi admin</li>
-<li>Add content and metadata</li>
-<li>Publish the page</li>
-<li>Run <code>yarn scripts</code> to sync locally</li>
-</ol>
-<p><strong>Option 2: Via Local Markdown</strong></p>
-<ol>
-<li>
-<p>Create file in <code>content/</code> directory:</p>
-<pre><code class="language-bash">touch content/new-page.md
+      <h3 id="common-development-tasks" tabindex="-1">
+        Common Development Tasks
+      </h3>
+      <h4 id="adding-a-new-page" tabindex="-1">Adding a New Page</h4>
+      <p><strong>Option 1: Via Strapi CMS</strong></p>
+      <ol>
+        <li>Create new page in Strapi admin</li>
+        <li>Add content and metadata</li>
+        <li>Publish the page</li>
+        <li>Run <code>yarn scripts</code> to sync locally</li>
+      </ol>
+      <p><strong>Option 2: Via Local Markdown</strong></p>
+      <ol>
+        <li>
+          <p>Create file in <code>content/</code> directory:</p>
+          <pre><code class="language-bash">touch content/new-page.md
 </code></pre>
-</li>
-<li>
-<p>Add frontmatter and content:</p>
-<pre><code class="language-markdown">---
+        </li>
+        <li>
+          <p>Add frontmatter and content:</p>
+          <pre><code class="language-markdown">---
 title: &quot;New Page&quot;
 description: &quot;Description for SEO&quot;
 slug: &quot;new-page&quot;
@@ -1281,24 +1807,24 @@ slug: &quot;new-page&quot;
 
 Your content here...
 </code></pre>
-</li>
-<li>
-<p>Regenerate content:</p>
-<pre><code class="language-bash">yarn scripts
+        </li>
+        <li>
+          <p>Regenerate content:</p>
+          <pre><code class="language-bash">yarn scripts
 </code></pre>
-</li>
-</ol>
-<h4 id="modifying-navigation" tabindex="-1">Modifying Navigation</h4>
-<ol>
-<li>
-<p><strong>Edit navigation configuration</strong>:</p>
-<pre><code class="language-bash"># Edit the main navigation
+        </li>
+      </ol>
+      <h4 id="modifying-navigation" tabindex="-1">Modifying Navigation</h4>
+      <ol>
+        <li>
+          <p><strong>Edit navigation configuration</strong>:</p>
+          <pre><code class="language-bash"># Edit the main navigation
 code app.config.js
 </code></pre>
-</li>
-<li>
-<p><strong>Update navigation arrays</strong>:</p>
-<pre><code class="language-javascript">export default defineAppConfig({
+        </li>
+        <li>
+          <p><strong>Update navigation arrays</strong>:</p>
+          <pre><code class="language-javascript">export default defineAppConfig({
   navMenu: [
     { title: &quot;Home&quot;, to: &quot;/&quot; },
     { title: &quot;About&quot;, to: &quot;/about&quot; },
@@ -1307,26 +1833,28 @@ code app.config.js
   ],
 });
 </code></pre>
-</li>
-<li>
-<p><strong>Test responsive behavior</strong>:</p>
-<ul>
-<li>Desktop navigation bar</li>
-<li>Mobile hamburger menu</li>
-<li>Tablet navigation</li>
-</ul>
-</li>
-</ol>
-<h4 id="adding-new-vue-components" tabindex="-1">Adding New Vue Components</h4>
-<ol>
-<li>
-<p><strong>Create component file</strong>:</p>
-<pre><code class="language-bash">touch components/UI/NewComponent.vue
+        </li>
+        <li>
+          <p><strong>Test responsive behavior</strong>:</p>
+          <ul>
+            <li>Desktop navigation bar</li>
+            <li>Mobile hamburger menu</li>
+            <li>Tablet navigation</li>
+          </ul>
+        </li>
+      </ol>
+      <h4 id="adding-new-vue-components" tabindex="-1">
+        Adding New Vue Components
+      </h4>
+      <ol>
+        <li>
+          <p><strong>Create component file</strong>:</p>
+          <pre><code class="language-bash">touch components/UI/NewComponent.vue
 </code></pre>
-</li>
-<li>
-<p><strong>Implement component</strong>:</p>
-<pre><code class="language-vue">&lt;template&gt;
+        </li>
+        <li>
+          <p><strong>Implement component</strong>:</p>
+          <pre><code class="language-vue">&lt;template&gt;
   &lt;div class=&quot;new-component&quot;&gt;
     &lt;!-- Component template --&gt;
   &lt;/div&gt;
@@ -1342,27 +1870,32 @@ code app.config.js
 }
 &lt;/style&gt;
 </code></pre>
-</li>
-<li>
-<p><strong>Use in pages or other components</strong>:</p>
-<pre><code class="language-vue">&lt;template&gt;
+        </li>
+        <li>
+          <p><strong>Use in pages or other components</strong>:</p>
+          <pre><code class="language-vue">&lt;template&gt;
   &lt;NewComponent /&gt;
 &lt;/template&gt;
 </code></pre>
-</li>
-</ol>
-<h4 id="updating-styles-and-theming" tabindex="-1">Updating Styles and Theming</h4>
-<ol>
-<li>Global styles: Edit <code>assets/css/app.css</code></li>
-<li>Component styles: Use scoped styles in components</li>
-<li>Variables: Update <code>assets/css/variables.scss</code></li>
-</ol>
-<hr>
-<h2 id="build-and-deployment" tabindex="-1">Build and Deployment</h2>
-<h3 id="build-scripts-overview" tabindex="-1">Build Scripts Overview</h3>
-<p>The project uses a complex build process that combines content generation with static site generation:</p>
-<h4 id="core-build-commands" tabindex="-1">Core Build Commands</h4>
-<pre><code class="language-bash"># Development with content generation
+        </li>
+      </ol>
+      <h4 id="updating-styles-and-theming" tabindex="-1">
+        Updating Styles and Theming
+      </h4>
+      <ol>
+        <li>Global styles: Edit <code>assets/css/app.css</code></li>
+        <li>Component styles: Use scoped styles in components</li>
+        <li>Variables: Update <code>assets/css/variables.scss</code></li>
+      </ol>
+      <hr />
+      <h2 id="build-and-deployment" tabindex="-1">Build and Deployment</h2>
+      <h3 id="build-scripts-overview" tabindex="-1">Build Scripts Overview</h3>
+      <p>
+        The project uses a complex build process that combines content
+        generation with static site generation:
+      </p>
+      <h4 id="core-build-commands" tabindex="-1">Core Build Commands</h4>
+      <pre><code class="language-bash"># Development with content generation
 yarn dev
 
 # Production build
@@ -1391,23 +1924,57 @@ yarn lint               # Run linting (note: uses npm internally)
 yarn scripts:dev        # Quick content generation for development
 yarn preview            # Preview built application
 </code></pre>
-<h4 id="content-generation-scripts" tabindex="-1">Content Generation Scripts</h4>
-<p>Located in the <code>creators/</code> directory, these scripts fetch and process content:</p>
-<ol>
-<li><strong>createContentDirectory.js</strong> - Clears and prepares content directories</li>
-<li><strong>createMarkdownPages.js</strong> - Fetches pages from Strapi API</li>
-<li><strong>createMarkdownAnnouncements.js</strong> - Processes announcements</li>
-<li><strong>createMarkdownBiographies.js</strong> - Generates team member pages</li>
-<li><strong>createMarkdownGraduations.js</strong> - Creates graduation content</li>
-<li><strong>createMarkdownSpotlights.js</strong> - Builds spotlight pages</li>
-<li><strong>createManualPages.js</strong> - Generates manual/static pages</li>
-<li><strong>createDocumentationHTML.js</strong> - Converts PROJECT_DOCUMENTATION.md to HTML</li>
-<li><strong>createSearchIndex.mjs</strong> - Generates search indices</li>
-<li><strong>createSitemap.mjs</strong> - Creates XML sitemap</li>
-<li><strong>createSiteRoutes.js</strong> - Compiles all routes for static generation</li>
-</ol>
-<h4 id="individual-script-commands" tabindex="-1">Individual Script Commands</h4>
-<pre><code class="language-bash"># Run individual content generation scripts
+      <h4 id="content-generation-scripts" tabindex="-1">
+        Content Generation Scripts
+      </h4>
+      <p>
+        Located in the <code>creators/</code> directory, these scripts fetch and
+        process content:
+      </p>
+      <ol>
+        <li>
+          <strong>createContentDirectory.js</strong> - Clears and prepares
+          content directories
+        </li>
+        <li>
+          <strong>createMarkdownPages.js</strong> - Fetches pages from Strapi
+          API
+        </li>
+        <li>
+          <strong>createMarkdownAnnouncements.js</strong> - Processes
+          announcements
+        </li>
+        <li>
+          <strong>createMarkdownBiographies.js</strong> - Generates team member
+          pages
+        </li>
+        <li>
+          <strong>createMarkdownGraduations.js</strong> - Creates graduation
+          content
+        </li>
+        <li>
+          <strong>createMarkdownSpotlights.js</strong> - Builds spotlight pages
+        </li>
+        <li>
+          <strong>createManualPages.js</strong> - Generates manual/static pages
+        </li>
+        <li>
+          <strong>createDocumentationHTML.js</strong> - Converts
+          PROJECT_DOCUMENTATION.md to HTML
+        </li>
+        <li>
+          <strong>createSearchIndex.mjs</strong> - Generates search indices
+        </li>
+        <li><strong>createSitemap.mjs</strong> - Creates XML sitemap</li>
+        <li>
+          <strong>createSiteRoutes.js</strong> - Compiles all routes for static
+          generation
+        </li>
+      </ol>
+      <h4 id="individual-script-commands" tabindex="-1">
+        Individual Script Commands
+      </h4>
+      <pre><code class="language-bash"># Run individual content generation scripts
 yarn create:contentDirectory    # Clear and prepare directories
 yarn create:pages              # Generate pages from Strapi
 yarn create:announcements      # Generate announcements
@@ -1420,93 +1987,152 @@ yarn create:searchIndex        # Build search index
 yarn create:sitemap           # Generate XML sitemap
 yarn create:routes            # Compile route mappings
 </code></pre>
-<h4 id="build-process-flow" tabindex="-1">Build Process Flow</h4>
-<pre><code>1. Clear cache and content → 2. Run creator scripts → 3. Generate static files → 4. Deploy
+      <h4 id="build-process-flow" tabindex="-1">Build Process Flow</h4>
+      <pre><code>1. Clear cache and content → 2. Run creator scripts → 3. Generate static files → 4. Deploy
 </code></pre>
-<h4 id="documentation-generation" tabindex="-1">Documentation Generation</h4>
-<p>The build process includes automatic generation of HTML documentation:</p>
-<ul>
-<li><strong>Source</strong>: <code>PROJECT_DOCUMENTATION.md</code> in project root</li>
-<li><strong>Output</strong>: <code>public/documentation/index.html</code></li>
-<li><strong>Features</strong>:
-<ul>
-<li>Responsive design with project styling</li>
-<li>Syntax highlighting for code blocks</li>
-<li>Table of contents with working links</li>
-<li>Print-friendly styles</li>
-<li>Mobile-optimized layout</li>
-</ul>
-</li>
-<li><strong>Access Control</strong>: Excluded from search engines via <code>robots.txt</code></li>
-</ul>
-<h3 id="deployment-configuration" tabindex="-1">Deployment Configuration</h3>
-<h4 id="netlify-configuration-(netlify.toml)" tabindex="-1">Netlify Configuration (<code>netlify.toml</code>)</h4>
-<pre><code class="language-toml">[[headers]]
+      <h4 id="documentation-generation" tabindex="-1">
+        Documentation Generation
+      </h4>
+      <p>
+        The build process includes automatic generation of HTML documentation:
+      </p>
+      <ul>
+        <li>
+          <strong>Source</strong>: <code>PROJECT_DOCUMENTATION.md</code> in
+          project root
+        </li>
+        <li>
+          <strong>Output</strong>: <code>public/documentation/index.html</code>
+        </li>
+        <li>
+          <strong>Features</strong>:
+          <ul>
+            <li>Responsive design with project styling</li>
+            <li>Syntax highlighting for code blocks</li>
+            <li>Table of contents with working links</li>
+            <li>Print-friendly styles</li>
+            <li>Mobile-optimized layout</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Access Control</strong>: Excluded from search engines via
+          <code>robots.txt</code>
+        </li>
+      </ul>
+      <h3 id="deployment-configuration" tabindex="-1">
+        Deployment Configuration
+      </h3>
+      <h4 id="netlify-configuration-(netlify.toml)" tabindex="-1">
+        Netlify Configuration (<code>netlify.toml</code>)
+      </h4>
+      <pre><code class="language-toml">[[headers]]
   for = &quot;/*&quot;
   [headers.values]
     Access-Control-Allow-Origin = &quot;*&quot;
     X-Greeting = &quot;Hello from Chicago!&quot;
 </code></pre>
-<h4 id="environment-variables-for-production" tabindex="-1">Environment Variables for Production</h4>
-<ul>
-<li><code>NUXT_PUBLIC_API_BASE_URL</code> - Strapi API endpoint</li>
-<li><code>NUXT_PUBLIC_BASE_URL</code> - Site base URL</li>
-<li><code>NUXT_THUMBOR_KEY</code> - Image processing service key</li>
-</ul>
-<h4 id="deployment-process" tabindex="-1">Deployment Process</h4>
-<ol>
-<li><strong>Automatic Deployment</strong>: Triggered on push to main branch</li>
-<li><strong>Build Command</strong>: <code>yarn generate</code> (runs full content generation and build)</li>
-<li><strong>Publish Directory</strong>: <code>dist/</code> (generated static files)</li>
-<li><strong>Build Time</strong>: Approximately 3-5 minutes depending on content volume</li>
-</ol>
-<h4 id="build-optimization" tabindex="-1">Build Optimization</h4>
-<ul>
-<li><strong>Route Pre-generation</strong>: All routes defined in <code>appRoutes.json</code></li>
-<li><strong>Image Optimization</strong>: Vuetify and Nuxt Image for responsive images</li>
-<li><strong>Bundle Optimization</strong>: Vite tree-shaking and code splitting</li>
-<li><strong>CSS Optimization</strong>: PostCSS with cssnano for minification</li>
-</ul>
-<h3 id="production-considerations" tabindex="-1">Production Considerations</h3>
-<ul>
-<li><strong>Content Updates</strong>: Require rebuild and redeployment</li>
-<li><strong>Cache Invalidation</strong>: Handled automatically by Netlify</li>
-<li><strong>Error Handling</strong>: 404 pages redirect to custom error page</li>
-<li><strong>SEO</strong>: Automatic sitemap generation and meta tag management</li>
-</ul>
-<hr>
-<h2 id="configuration" tabindex="-1">Configuration</h2>
-<h3 id="environment-variables" tabindex="-1">Environment Variables</h3>
-<h4 id="required-variables" tabindex="-1">Required Variables</h4>
-<pre><code class="language-env">NUXT_PUBLIC_API_BASE_URL=https://i2i.icjia-api.cloud
+      <h4 id="environment-variables-for-production" tabindex="-1">
+        Environment Variables for Production
+      </h4>
+      <ul>
+        <li><code>NUXT_PUBLIC_API_BASE_URL</code> - Strapi API endpoint</li>
+        <li><code>NUXT_PUBLIC_BASE_URL</code> - Site base URL</li>
+        <li><code>NUXT_THUMBOR_KEY</code> - Image processing service key</li>
+      </ul>
+      <h4 id="deployment-process" tabindex="-1">Deployment Process</h4>
+      <ol>
+        <li>
+          <strong>Automatic Deployment</strong>: Triggered on push to main
+          branch
+        </li>
+        <li>
+          <strong>Build Command</strong>: <code>yarn generate</code> (runs full
+          content generation and build)
+        </li>
+        <li>
+          <strong>Publish Directory</strong>: <code>dist/</code> (generated
+          static files)
+        </li>
+        <li>
+          <strong>Build Time</strong>: Approximately 3-5 minutes depending on
+          content volume
+        </li>
+      </ol>
+      <h4 id="build-optimization" tabindex="-1">Build Optimization</h4>
+      <ul>
+        <li>
+          <strong>Route Pre-generation</strong>: All routes defined in
+          <code>appRoutes.json</code>
+        </li>
+        <li>
+          <strong>Image Optimization</strong>: Vuetify and Nuxt Image for
+          responsive images
+        </li>
+        <li>
+          <strong>Bundle Optimization</strong>: Vite tree-shaking and code
+          splitting
+        </li>
+        <li>
+          <strong>CSS Optimization</strong>: PostCSS with cssnano for
+          minification
+        </li>
+      </ul>
+      <h3 id="production-considerations" tabindex="-1">
+        Production Considerations
+      </h3>
+      <ul>
+        <li>
+          <strong>Content Updates</strong>: Require rebuild and redeployment
+        </li>
+        <li>
+          <strong>Cache Invalidation</strong>: Handled automatically by Netlify
+        </li>
+        <li>
+          <strong>Error Handling</strong>: 404 pages redirect to custom error
+          page
+        </li>
+        <li>
+          <strong>SEO</strong>: Automatic sitemap generation and meta tag
+          management
+        </li>
+      </ul>
+      <hr />
+      <h2 id="configuration" tabindex="-1">Configuration</h2>
+      <h3 id="environment-variables" tabindex="-1">Environment Variables</h3>
+      <h4 id="required-variables" tabindex="-1">Required Variables</h4>
+      <pre><code class="language-env">NUXT_PUBLIC_API_BASE_URL=https://i2i.icjia-api.cloud
 NUXT_PUBLIC_BASE_URL=https://i2i.illinois.gov
 </code></pre>
-<h4 id="analytics-variables" tabindex="-1">Analytics Variables</h4>
-<pre><code class="language-env">PLAUSIBLE_DOMAIN=i2i.illinois.gov
+      <h4 id="analytics-variables" tabindex="-1">Analytics Variables</h4>
+      <pre><code class="language-env">PLAUSIBLE_DOMAIN=i2i.illinois.gov
 PLAUSIBLE_API_HOST=https://analytics.icjia-api.cloud/js/plausible.js
 </code></pre>
-<h4 id="optional-variables" tabindex="-1">Optional Variables</h4>
-<pre><code class="language-env">NUXT_THUMBOR_KEY=your_thumbor_key_here
+      <h4 id="optional-variables" tabindex="-1">Optional Variables</h4>
+      <pre><code class="language-env">NUXT_THUMBOR_KEY=your_thumbor_key_here
 NUXT_MANUAL_ROUTES=[&quot;search&quot;,&quot;translate&quot;,&quot;contact&quot;]
 </code></pre>
-<h3 id="application-configuration-(app.config.js)" tabindex="-1">Application Configuration (<code>app.config.js</code>)</h3>
-<h4 id="site-settings" tabindex="-1">Site Settings</h4>
-<ul>
-<li><code>title</code> - Site title</li>
-<li><code>description</code> - Site description</li>
-<li><code>api</code> - API base URL</li>
-<li><code>root</code> - Domain root</li>
-<li><code>isTranslationEnabled</code> - Translation feature toggle</li>
-<li><code>underConstruction</code> - Maintenance mode toggle</li>
-</ul>
-<h4 id="navigation-configuration" tabindex="-1">Navigation Configuration</h4>
-<ul>
-<li><code>navMenu</code> - Main navigation structure</li>
-<li><code>sidebarMenu</code> - Mobile navigation structure</li>
-<li><code>footerMenu</code> - Footer navigation links</li>
-</ul>
-<h4 id="menu-structure-example" tabindex="-1">Menu Structure Example</h4>
-<pre><code class="language-javascript">navMenu: [
+      <h3 id="application-configuration-(app.config.js)" tabindex="-1">
+        Application Configuration (<code>app.config.js</code>)
+      </h3>
+      <h4 id="site-settings" tabindex="-1">Site Settings</h4>
+      <ul>
+        <li><code>title</code> - Site title</li>
+        <li><code>description</code> - Site description</li>
+        <li><code>api</code> - API base URL</li>
+        <li><code>root</code> - Domain root</li>
+        <li><code>isTranslationEnabled</code> - Translation feature toggle</li>
+        <li><code>underConstruction</code> - Maintenance mode toggle</li>
+      </ul>
+      <h4 id="navigation-configuration" tabindex="-1">
+        Navigation Configuration
+      </h4>
+      <ul>
+        <li><code>navMenu</code> - Main navigation structure</li>
+        <li><code>sidebarMenu</code> - Mobile navigation structure</li>
+        <li><code>footerMenu</code> - Footer navigation links</li>
+      </ul>
+      <h4 id="menu-structure-example" tabindex="-1">Menu Structure Example</h4>
+      <pre><code class="language-javascript">navMenu: [
   {
     main: &quot;Resources&quot;,
     link: &quot;/resources&quot;,
@@ -1530,207 +2156,406 @@ NUXT_MANUAL_ROUTES=[&quot;search&quot;,&quot;translate&quot;,&quot;contact&quot;
   },
 ];
 </code></pre>
-<h3 id="nuxt-configuration-(nuxt.config.js)" tabindex="-1">Nuxt Configuration (<code>nuxt.config.js</code>)</h3>
-<h4 id="key-settings" tabindex="-1">Key Settings</h4>
-<ul>
-<li><strong>SSG Mode</strong>: Static site generation enabled</li>
-<li><strong>Content Module</strong>: File-based CMS configuration</li>
-<li><strong>Vuetify Integration</strong>: Material Design components</li>
-<li><strong>Google Fonts</strong>: Web font optimization</li>
-<li><strong>Analytics</strong>: Google Analytics and Plausible integration</li>
-</ul>
-<h4 id="module-configuration" tabindex="-1">Module Configuration</h4>
-<pre><code class="language-javascript">modules: [
+      <h3 id="nuxt-configuration-(nuxt.config.js)" tabindex="-1">
+        Nuxt Configuration (<code>nuxt.config.js</code>)
+      </h3>
+      <h4 id="key-settings" tabindex="-1">Key Settings</h4>
+      <ul>
+        <li><strong>SSG Mode</strong>: Static site generation enabled</li>
+        <li><strong>Content Module</strong>: File-based CMS configuration</li>
+        <li>
+          <strong>Vuetify Integration</strong>: Material Design components
+        </li>
+        <li><strong>Google Fonts</strong>: Web font optimization</li>
+        <li>
+          <strong>Analytics</strong>: Google Analytics and Plausible integration
+        </li>
+      </ul>
+      <h4 id="module-configuration" tabindex="-1">Module Configuration</h4>
+      <pre><code class="language-javascript">modules: [
   &quot;nuxt-gtag&quot;, // Google Analytics
   &quot;@nuxtjs/google-fonts&quot;, // Web fonts
   &quot;@vueuse/nuxt&quot;, // Vue utilities
   &quot;@nuxt/content&quot;, // Content management
 ];
 </code></pre>
-<h4 id="build-configuration" tabindex="-1">Build Configuration</h4>
-<ul>
-<li><strong>Transpilation</strong>: Vuetify components</li>
-<li><strong>Optimization</strong>: Vite with dependency pre-bundling</li>
-<li><strong>Image Processing</strong>: Responsive image generation</li>
-</ul>
-<h4 id="seo-configuration-(robots.txt)" tabindex="-1">SEO Configuration (<code>robots.txt</code>)</h4>
-<pre><code>User-agent: *
+      <h4 id="build-configuration" tabindex="-1">Build Configuration</h4>
+      <ul>
+        <li><strong>Transpilation</strong>: Vuetify components</li>
+        <li>
+          <strong>Optimization</strong>: Vite with dependency pre-bundling
+        </li>
+        <li><strong>Image Processing</strong>: Responsive image generation</li>
+      </ul>
+      <h4 id="seo-configuration-(robots.txt)" tabindex="-1">
+        SEO Configuration (<code>robots.txt</code>)
+      </h4>
+      <pre><code>User-agent: *
 Allow: /
 Disallow: /documentation/
 Sitemap: https://i2i.illinois.gov/sitemap.xml
 </code></pre>
-<ul>
-<li><strong>Purpose</strong>: Controls search engine crawling behavior</li>
-<li><strong>Documentation Access</strong>: Internal documentation excluded from indexing</li>
-<li><strong>Sitemap</strong>: Automatic reference to generated XML sitemap</li>
-</ul>
-<hr>
-<h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
-<h3 id="common-issues-and-solutions" tabindex="-1">Common Issues and Solutions</h3>
-<h4 id="build-failures" tabindex="-1">Build Failures</h4>
-<p><strong>Issue</strong>: Content generation scripts fail</p>
-<pre><code class="language-bash">Error: API endpoint not responding
+      <ul>
+        <li>
+          <strong>Purpose</strong>: Controls search engine crawling behavior
+        </li>
+        <li>
+          <strong>Documentation Access</strong>: Internal documentation excluded
+          from indexing
+        </li>
+        <li>
+          <strong>Sitemap</strong>: Automatic reference to generated XML sitemap
+        </li>
+      </ul>
+      <hr />
+      <h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+      <h3 id="common-issues-and-solutions" tabindex="-1">
+        Common Issues and Solutions
+      </h3>
+      <h4 id="build-failures" tabindex="-1">Build Failures</h4>
+      <p><strong>Issue</strong>: Content generation scripts fail</p>
+      <pre><code class="language-bash">Error: API endpoint not responding
 </code></pre>
-<p><strong>Solution</strong>:</p>
-<ol>
-<li>Verify <code>NUXT_PUBLIC_API_BASE_URL</code> is correct</li>
-<li>Check Strapi CMS availability</li>
-<li>Ensure network connectivity</li>
-</ol>
-<p><strong>Issue</strong>: Route generation errors</p>
-<pre><code class="language-bash">Error: Cannot read property 'attributes' of undefined
+      <p><strong>Solution</strong>:</p>
+      <ol>
+        <li>Verify <code>NUXT_PUBLIC_API_BASE_URL</code> is correct</li>
+        <li>Check Strapi CMS availability</li>
+        <li>Ensure network connectivity</li>
+      </ol>
+      <p><strong>Issue</strong>: Route generation errors</p>
+      <pre><code class="language-bash">Error: Cannot read property 'attributes' of undefined
 </code></pre>
-<p><strong>Solution</strong>:</p>
-<ol>
-<li>Run <code>yarn clear:cache</code> to clear generated content</li>
-<li>Verify all content types have required fields</li>
-<li>Check for malformed content in Strapi</li>
-</ol>
-<h4 id="platform-specific-issues" tabindex="-1">Platform-Specific Issues</h4>
-<p><strong>Windows Users Attempting Native Development (Common Mistakes):</strong></p>
-<p><strong>Issue</strong>: <code>ENOENT: no such file or directory, scandir</code></p>
-<pre><code class="language-bash">Error: ENOENT: no such file or directory, scandir 'C:\Users\...'
+      <p><strong>Solution</strong>:</p>
+      <ol>
+        <li>Run <code>yarn clear:cache</code> to clear generated content</li>
+        <li>Verify all content types have required fields</li>
+        <li>Check for malformed content in Strapi</li>
+      </ol>
+      <h4 id="platform-specific-issues" tabindex="-1">
+        Platform-Specific Issues
+      </h4>
+      <p>
+        <strong
+          >Windows Users Attempting Native Development (Common
+          Mistakes):</strong
+        >
+      </p>
+      <p>
+        <strong>Issue</strong>:
+        <code>ENOENT: no such file or directory, scandir</code>
+      </p>
+      <pre><code class="language-bash">Error: ENOENT: no such file or directory, scandir 'C:\Users\...'
 </code></pre>
-<p><strong>Solution</strong>: Use WSL2, not native Windows. This error occurs because Windows file system operations differ from Unix systems.</p>
-<p><strong>Issue</strong>: <code>gyp ERR! stack Error: Can't find Python executable</code></p>
-<pre><code class="language-bash">gyp ERR! stack Error: Can't find Python executable &quot;python&quot;
+      <p>
+        <strong>Solution</strong>: Use WSL2, not native Windows. This error
+        occurs because Windows file system operations differ from Unix systems.
+      </p>
+      <p>
+        <strong>Issue</strong>:
+        <code>gyp ERR! stack Error: Can't find Python executable</code>
+      </p>
+      <pre><code class="language-bash">gyp ERR! stack Error: Can't find Python executable &quot;python&quot;
 </code></pre>
-<p><strong>Solution</strong>: Use WSL2 with proper Linux environment. Native Windows lacks proper build tools for many npm packages.</p>
-<p><strong>Issue</strong>: File watchers not working or extremely slow</p>
-<pre><code class="language-bash"># Hot reload not working, changes not detected
+      <p>
+        <strong>Solution</strong>: Use WSL2 with proper Linux environment.
+        Native Windows lacks proper build tools for many npm packages.
+      </p>
+      <p><strong>Issue</strong>: File watchers not working or extremely slow</p>
+      <pre><code class="language-bash"># Hot reload not working, changes not detected
 </code></pre>
-<p><strong>Solution</strong>: Use WSL2 file system (<code>/home/username/</code>) not Windows file system (<code>/mnt/c/</code>). Windows file watchers have poor performance.</p>
-<p><strong>Issue</strong>: <code>EPERM: operation not permitted</code> on file operations</p>
-<pre><code class="language-bash">Error: EPERM: operation not permitted, unlink 'C:\...'
+      <p>
+        <strong>Solution</strong>: Use WSL2 file system
+        (<code>/home/username/</code>) not Windows file system
+        (<code>/mnt/c/</code>). Windows file watchers have poor performance.
+      </p>
+      <p>
+        <strong>Issue</strong>: <code>EPERM: operation not permitted</code> on
+        file operations
+      </p>
+      <pre><code class="language-bash">Error: EPERM: operation not permitted, unlink 'C:\...'
 </code></pre>
-<p><strong>Solution</strong>: Use WSL2 with proper Unix permissions. Windows file permissions conflict with Node.js operations.</p>
-<p><strong>Issue</strong>: Build scripts failing with path resolution errors</p>
-<pre><code class="language-bash">Error: Cannot resolve module './components/...'
+      <p>
+        <strong>Solution</strong>: Use WSL2 with proper Unix permissions.
+        Windows file permissions conflict with Node.js operations.
+      </p>
+      <p>
+        <strong>Issue</strong>: Build scripts failing with path resolution
+        errors
+      </p>
+      <pre><code class="language-bash">Error: Cannot resolve module './components/...'
 </code></pre>
-<p><strong>Solution</strong>: Use WSL2 for proper Unix path handling. Windows path separators cause module resolution issues.</p>
-<p><strong>WSL2-Specific Issues:</strong></p>
-<p><strong>Issue</strong>: Poor performance when project stored in <code>/mnt/c/</code>
-<strong>Solution</strong>: Store projects in WSL2 file system (<code>/home/username/</code>) for optimal performance.</p>
-<p><strong>Issue</strong>: VS Code not connecting to WSL2
-<strong>Solution</strong>:</p>
-<ol>
-<li>Install “Remote - WSL” extension</li>
-<li>Open project from WSL2 terminal: <code>code .</code></li>
-<li>Ensure WSL2 is running: <code>wsl --list --verbose</code></li>
-</ol>
-<p><strong>Issue</strong>: Memory issues with WSL2
-<strong>Solution</strong>: Configure WSL2 memory limits in <code>.wslconfig</code> file:</p>
-<pre><code class="language-ini">[wsl2]
+      <p>
+        <strong>Solution</strong>: Use WSL2 for proper Unix path handling.
+        Windows path separators cause module resolution issues.
+      </p>
+      <p><strong>WSL2-Specific Issues:</strong></p>
+      <p>
+        <strong>Issue</strong>: Poor performance when project stored in
+        <code>/mnt/c/</code> <strong>Solution</strong>: Store projects in WSL2
+        file system (<code>/home/username/</code>) for optimal performance.
+      </p>
+      <p>
+        <strong>Issue</strong>: VS Code not connecting to WSL2
+        <strong>Solution</strong>:
+      </p>
+      <ol>
+        <li>Install “Remote - WSL” extension</li>
+        <li>Open project from WSL2 terminal: <code>code .</code></li>
+        <li>Ensure WSL2 is running: <code>wsl --list --verbose</code></li>
+      </ol>
+      <p>
+        <strong>Issue</strong>: Memory issues with WSL2
+        <strong>Solution</strong>: Configure WSL2 memory limits in
+        <code>.wslconfig</code> file:
+      </p>
+      <pre><code class="language-ini">[wsl2]
 memory=8GB
 processors=4
 </code></pre>
-<p><strong>Issue</strong>: Network connectivity issues in WSL2
-<strong>Solution</strong>: Use WSL2 IP address for local development server access. Check with <code>ip addr show eth0</code>.</p>
-<h4 id="development-server-issues" tabindex="-1">Development Server Issues</h4>
-<p><strong>Issue</strong>: Port 8000 already in use</p>
-<pre><code class="language-bash">Error: listen EADDRINUSE: address already in use :::8000
+      <p>
+        <strong>Issue</strong>: Network connectivity issues in WSL2
+        <strong>Solution</strong>: Use WSL2 IP address for local development
+        server access. Check with <code>ip addr show eth0</code>.
+      </p>
+      <h4 id="development-server-issues" tabindex="-1">
+        Development Server Issues
+      </h4>
+      <p><strong>Issue</strong>: Port 8000 already in use</p>
+      <pre><code class="language-bash">Error: listen EADDRINUSE: address already in use :::8000
 </code></pre>
-<p><strong>Solution</strong>:</p>
-<ol>
-<li>Kill existing process: <code>yarn kill-port 8000</code></li>
-<li>Or use different port: <code>nuxt dev --port=8001</code></li>
-</ol>
-<p><strong>Issue</strong>: Hot reload not working
-<strong>Solution</strong>:</p>
-<ol>
-<li>Clear Nuxt cache: <code>rm -rf .nuxt .output</code></li>
-<li>Restart development server</li>
-<li>Check file permissions</li>
-</ol>
-<h4 id="content-display-issues" tabindex="-1">Content Display Issues</h4>
-<p><strong>Issue</strong>: Images not loading
-<strong>Solution</strong>:</p>
-<ol>
-<li>Verify image URLs in Strapi</li>
-<li>Check CORS settings on API server</li>
-<li>Ensure image formats are supported</li>
-</ol>
-<p><strong>Issue</strong>: Search not working
-<strong>Solution</strong>:</p>
-<ol>
-<li>Regenerate search index: <code>yarn create:searchIndex</code></li>
-<li>Verify search index file exists in <code>src/searchIndex.json</code></li>
-<li>Check Fuse.js configuration</li>
-</ol>
-<h4 id="deployment-issues" tabindex="-1">Deployment Issues</h4>
-<p><strong>Issue</strong>: Netlify build fails
-<strong>Solution</strong>:</p>
-<ol>
-<li>Check build logs for specific errors</li>
-<li>Verify environment variables are set</li>
-<li>Ensure all dependencies are in <code>package.json</code></li>
-</ol>
-<p><strong>Issue</strong>: 404 errors on deployed site
-<strong>Solution</strong>:</p>
-<ol>
-<li>Verify routes are generated correctly</li>
-<li>Check <code>appRoutes.json</code> includes all pages</li>
-<li>Ensure middleware validation is working</li>
-</ol>
-<h4 id="performance-issues" tabindex="-1">Performance Issues</h4>
-<p><strong>Issue</strong>: Slow build times
-<strong>Solution</strong>:</p>
-<ol>
-<li>Optimize creator scripts to fetch only necessary data</li>
-<li>Implement caching for API responses</li>
-<li>Consider incremental builds</li>
-</ol>
-<p><strong>Issue</strong>: Large bundle size
-<strong>Solution</strong>:</p>
-<ol>
-<li>Analyze bundle with <code>yarn build --analyze</code></li>
-<li>Remove unused dependencies</li>
-<li>Implement code splitting for large components</li>
-</ol>
-<h3 id="debug-mode" tabindex="-1">Debug Mode</h3>
-<p>Enable debug logging by setting:</p>
-<pre><code class="language-env">DEBUG=nuxt:*
+      <p><strong>Solution</strong>:</p>
+      <ol>
+        <li>Kill existing process: <code>yarn kill-port 8000</code></li>
+        <li>Or use different port: <code>nuxt dev --port=8001</code></li>
+      </ol>
+      <p>
+        <strong>Issue</strong>: Hot reload not working
+        <strong>Solution</strong>:
+      </p>
+      <ol>
+        <li>Clear Nuxt cache: <code>rm -rf .nuxt .output</code></li>
+        <li>Restart development server</li>
+        <li>Check file permissions</li>
+      </ol>
+      <h4 id="content-display-issues" tabindex="-1">Content Display Issues</h4>
+      <p>
+        <strong>Issue</strong>: Images not loading <strong>Solution</strong>:
+      </p>
+      <ol>
+        <li>Verify image URLs in Strapi</li>
+        <li>Check CORS settings on API server</li>
+        <li>Ensure image formats are supported</li>
+      </ol>
+      <p>
+        <strong>Issue</strong>: Search not working <strong>Solution</strong>:
+      </p>
+      <ol>
+        <li>Regenerate search index: <code>yarn create:searchIndex</code></li>
+        <li>
+          Verify search index file exists in <code>src/searchIndex.json</code>
+        </li>
+        <li>Check Fuse.js configuration</li>
+      </ol>
+      <h4 id="deployment-issues" tabindex="-1">Deployment Issues</h4>
+      <p>
+        <strong>Issue</strong>: Netlify build fails <strong>Solution</strong>:
+      </p>
+      <ol>
+        <li>Check build logs for specific errors</li>
+        <li>Verify environment variables are set</li>
+        <li>Ensure all dependencies are in <code>package.json</code></li>
+      </ol>
+      <p>
+        <strong>Issue</strong>: 404 errors on deployed site
+        <strong>Solution</strong>:
+      </p>
+      <ol>
+        <li>Verify routes are generated correctly</li>
+        <li>Check <code>appRoutes.json</code> includes all pages</li>
+        <li>Ensure middleware validation is working</li>
+      </ol>
+      <h4 id="performance-issues" tabindex="-1">Performance Issues</h4>
+      <p><strong>Issue</strong>: Slow build times <strong>Solution</strong>:</p>
+      <ol>
+        <li>Optimize creator scripts to fetch only necessary data</li>
+        <li>Implement caching for API responses</li>
+        <li>Consider incremental builds</li>
+      </ol>
+      <p>
+        <strong>Issue</strong>: Large bundle size <strong>Solution</strong>:
+      </p>
+      <ol>
+        <li>Analyze bundle with <code>yarn build --analyze</code></li>
+        <li>Remove unused dependencies</li>
+        <li>Implement code splitting for large components</li>
+      </ol>
+      <h3 id="debug-mode" tabindex="-1">Debug Mode</h3>
+      <p>Enable debug logging by setting:</p>
+      <pre><code class="language-env">DEBUG=nuxt:*
 </code></pre>
-<h3 id="getting-help" tabindex="-1">Getting Help</h3>
-<ol>
-<li><strong>Check Console</strong>: Browser developer tools for client-side errors</li>
-<li><strong>Build Logs</strong>: Netlify build logs for deployment issues</li>
-<li><strong>API Status</strong>: Verify Strapi CMS is accessible</li>
-<li><strong>Documentation</strong>: Refer to Nuxt.js and Vuetify documentation</li>
-<li><strong>Community</strong>: ICJIA development team or Vue.js community</li>
-</ol>
-<h3 id="maintenance-tasks" tabindex="-1">Maintenance Tasks</h3>
-<h4 id="regular-maintenance" tabindex="-1">Regular Maintenance</h4>
-<ul>
-<li><strong>Weekly</strong>: Update content in Strapi CMS</li>
-<li><strong>Monthly</strong>: Review and update dependencies</li>
-<li><strong>Quarterly</strong>: Performance audit and optimization</li>
-</ul>
-<h4 id="dependency-updates" tabindex="-1">Dependency Updates</h4>
-<pre><code class="language-bash"># Check for outdated packages
+      <h3 id="getting-help" tabindex="-1">Getting Help</h3>
+      <ol>
+        <li>
+          <strong>Check Console</strong>: Browser developer tools for
+          client-side errors
+        </li>
+        <li>
+          <strong>Build Logs</strong>: Netlify build logs for deployment issues
+        </li>
+        <li><strong>API Status</strong>: Verify Strapi CMS is accessible</li>
+        <li>
+          <strong>Documentation</strong>: Refer to Nuxt.js and Vuetify
+          documentation
+        </li>
+        <li>
+          <strong>Community</strong>: ICJIA development team or Vue.js community
+        </li>
+      </ol>
+      <h3 id="maintenance-tasks" tabindex="-1">Maintenance Tasks</h3>
+      <h4 id="regular-maintenance" tabindex="-1">Regular Maintenance</h4>
+      <ul>
+        <li><strong>Weekly</strong>: Update content in Strapi CMS</li>
+        <li><strong>Monthly</strong>: Review and update dependencies</li>
+        <li><strong>Quarterly</strong>: Performance audit and optimization</li>
+      </ul>
+      <h4 id="dependency-updates" tabindex="-1">Dependency Updates</h4>
+      <pre><code class="language-bash"># Check for outdated packages
 yarn outdated
 
 # Update dependencies (with caution)
 yarn upgrade-interactive
 </code></pre>
-<blockquote>
-<p><strong>Warning</strong>: Dependency updates should be performed incrementally with thorough testing, as noted in the original prompt requirements.</p>
-</blockquote>
-<hr>
-<h2 id="node.js-development-guide-for-new-developers" tabindex="-1">Node.js Development Guide for New Developers</h2>
-<p>This section provides comprehensive guidance for developers new to Node.js or needing platform-specific setup instructions for the I2I project.</p>
-<h3 id="node.js-fundamentals" tabindex="-1">Node.js Fundamentals</h3>
-<h4 id="what-is-node.js%3F" tabindex="-1">What is Node.js?</h4>
-<p>Node.js is a JavaScript runtime built on Chrome’s V8 JavaScript engine that allows you to run JavaScript on the server side. It’s the foundation for modern web development tools and frameworks like Nuxt.js.</p>
-<h4 id="package-management-ecosystem" tabindex="-1">Package Management Ecosystem</h4>
-<ul>
-<li><strong>yarn</strong>: Package manager (faster, more reliable than npm)</li>
-<li><strong>npm</strong>: Node Package Manager (comes with Node.js, but we use yarn)</li>
-<li><strong>package.json</strong>: Project configuration file listing dependencies and scripts</li>
-<li><strong>lock files</strong>: <code>yarn.lock</code> ensures consistent dependency versions</li>
-</ul>
-<h4 id="understanding-package.json" tabindex="-1">Understanding package.json</h4>
-<pre><code class="language-json">{
+      <blockquote>
+        <p>
+          <strong>Warning</strong>: Dependency updates should be performed
+          incrementally with thorough testing, as noted in the original prompt
+          requirements.
+        </p>
+      </blockquote>
+      <hr />
+      <h2 id="migration-guides" tabindex="-1">Migration Guides</h2>
+      <p>
+        This section contains comprehensive guides for major framework upgrades
+        and migrations performed on the I2I project.
+      </p>
+
+      <h3 id="available-migration-guides" tabindex="-1">
+        Available Migration Guides
+      </h3>
+      <ul>
+        <li>
+          <strong
+            ><a href="nuxt4-migration-guide.html"
+              >Nuxt 4.2.1 Migration Guide</a
+            ></strong
+          >
+          <ul>
+            <li>
+              <strong>Status</strong>:
+              <span style="color: #4caf50; font-weight: bold"
+                >✅ COMPLETED SUCCESSFULLY</span
+              >
+            </li>
+            <li><strong>Migration</strong>: Nuxt 4.1.3 → Nuxt 4.2.1</li>
+            <li>
+              <strong>Key Changes</strong>: Directory structure migration,
+              creator script path updates, Netlify deployment fixes
+            </li>
+            <li>
+              <strong>Duration</strong>: Multiple iterations over several days
+            </li>
+            <li>
+              <strong>Final Result</strong>: 90 routes prerendered, ~35 second
+              build time on Netlify
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 id="migration-guide-features" tabindex="-1">
+        Migration Guide Features
+      </h3>
+      <p>Each migration guide includes:</p>
+      <ul>
+        <li>
+          <strong>Executive Summary</strong>: Overview of changes and key
+          metrics
+        </li>
+        <li>
+          <strong>Problem-Solution Documentation</strong>: Detailed analysis of
+          issues encountered and their solutions
+        </li>
+        <li>
+          <strong>Streamlined Migration Path</strong>: Step-by-step process for
+          efficient migration
+        </li>
+        <li>
+          <strong>Technical Configuration Details</strong>: Final configuration
+          files and settings
+        </li>
+        <li>
+          <strong>Git References</strong>: Important commits and tags for
+          rollback points
+        </li>
+        <li>
+          <strong>Troubleshooting</strong>: Common issues and their solutions
+        </li>
+        <li>
+          <strong>Best Practices</strong>: Lessons learned and recommendations
+          for future upgrades
+        </li>
+      </ul>
+
+      <blockquote>
+        <p>
+          <strong>For Developers and AI Assistants</strong>: These migration
+          guides are designed to be comprehensive references that provide
+          complete context for understanding past changes and performing similar
+          migrations in the future.
+        </p>
+      </blockquote>
+
+      <hr />
+      <h2 id="node.js-development-guide-for-new-developers" tabindex="-1">
+        Node.js Development Guide for New Developers
+      </h2>
+      <p>
+        This section provides comprehensive guidance for developers new to
+        Node.js or needing platform-specific setup instructions for the I2I
+        project.
+      </p>
+      <h3 id="node.js-fundamentals" tabindex="-1">Node.js Fundamentals</h3>
+      <h4 id="what-is-node.js%3F" tabindex="-1">What is Node.js?</h4>
+      <p>
+        Node.js is a JavaScript runtime built on Chrome’s V8 JavaScript engine
+        that allows you to run JavaScript on the server side. It’s the
+        foundation for modern web development tools and frameworks like Nuxt.js.
+      </p>
+      <h4 id="package-management-ecosystem" tabindex="-1">
+        Package Management Ecosystem
+      </h4>
+      <ul>
+        <li>
+          <strong>yarn</strong>: Package manager (faster, more reliable than
+          npm)
+        </li>
+        <li>
+          <strong>npm</strong>: Node Package Manager (comes with Node.js, but we
+          use yarn)
+        </li>
+        <li>
+          <strong>package.json</strong>: Project configuration file listing
+          dependencies and scripts
+        </li>
+        <li>
+          <strong>lock files</strong>: <code>yarn.lock</code> ensures consistent
+          dependency versions
+        </li>
+      </ul>
+      <h4 id="understanding-package.json" tabindex="-1">
+        Understanding package.json
+      </h4>
+      <pre><code class="language-json">{
   &quot;scripts&quot;: {
     &quot;dev&quot;: &quot;yarn clear:cache &amp;&amp; yarn scripts &amp;&amp; nuxt dev --port=8000 -o&quot;,
     &quot;build&quot;: &quot;yarn clear:cache &amp;&amp; yarn scripts &amp;&amp; nuxt build&quot;
@@ -1744,20 +2569,25 @@ yarn upgrade-interactive
   }
 }
 </code></pre>
-<h4 id="environment-variables-1" tabindex="-1">Environment Variables</h4>
-<p>Environment variables store configuration that changes between environments:</p>
-<pre><code class="language-bash"># .env file
+      <h4 id="environment-variables-1" tabindex="-1">Environment Variables</h4>
+      <p>
+        Environment variables store configuration that changes between
+        environments:
+      </p>
+      <pre><code class="language-bash"># .env file
 NUXT_PUBLIC_API_BASE_URL=https://i2i.icjia-api.cloud
 NUXT_PUBLIC_BASE_URL=https://i2i.illinois.gov
 </code></pre>
-<p><strong>Best Practices:</strong></p>
-<ul>
-<li>Never commit <code>.env</code> files with secrets</li>
-<li>Use <code>.env.sample</code> as a template</li>
-<li>Prefix Nuxt variables with <code>NUXT_</code></li>
-</ul>
-<h4 id="common-project-structure" tabindex="-1">Common Project Structure</h4>
-<pre><code>project/
+      <p><strong>Best Practices:</strong></p>
+      <ul>
+        <li>Never commit <code>.env</code> files with secrets</li>
+        <li>Use <code>.env.sample</code> as a template</li>
+        <li>Prefix Nuxt variables with <code>NUXT_</code></li>
+      </ul>
+      <h4 id="common-project-structure" tabindex="-1">
+        Common Project Structure
+      </h4>
+      <pre><code>project/
 ├── package.json          # Project configuration
 ├── yarn.lock            # Dependency lock file
 ├── .env                 # Environment variables (not committed)
@@ -1766,42 +2596,49 @@ NUXT_PUBLIC_BASE_URL=https://i2i.illinois.gov
 ├── src/                 # Source code
 └── dist/                # Built files
 </code></pre>
-<h3 id="platform-specific-setup-instructions" tabindex="-1">Platform-Specific Setup Instructions</h3>
-<h4 id="windows-with-wsl2-(recommended)" tabindex="-1">Windows with WSL2 (Recommended)</h4>
-<p><strong>Step 1: Install WSL2</strong></p>
-<pre><code class="language-powershell"># Run in PowerShell as Administrator
+      <h3 id="platform-specific-setup-instructions" tabindex="-1">
+        Platform-Specific Setup Instructions
+      </h3>
+      <h4 id="windows-with-wsl2-(recommended)" tabindex="-1">
+        Windows with WSL2 (Recommended)
+      </h4>
+      <p><strong>Step 1: Install WSL2</strong></p>
+      <pre><code class="language-powershell"># Run in PowerShell as Administrator
 wsl --install
 # Restart computer when prompted
 </code></pre>
-<p><strong>Step 2: Install Ubuntu from Microsoft Store</strong></p>
-<ul>
-<li>Open Microsoft Store</li>
-<li>Search for “Ubuntu 22.04 LTS”</li>
-<li>Install and launch</li>
-</ul>
-<p><strong>Step 3: Update Ubuntu</strong></p>
-<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
+      <p><strong>Step 2: Install Ubuntu from Microsoft Store</strong></p>
+      <ul>
+        <li>Open Microsoft Store</li>
+        <li>Search for “Ubuntu 22.04 LTS”</li>
+        <li>Install and launch</li>
+      </ul>
+      <p><strong>Step 3: Update Ubuntu</strong></p>
+      <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
 </code></pre>
-<p><strong>Step 4: Install nvm (Node Version Manager)</strong></p>
-<pre><code class="language-bash">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+      <p><strong>Step 4: Install nvm (Node Version Manager)</strong></p>
+      <pre><code class="language-bash">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
 # Restart terminal or run:
 source ~/.bashrc
 </code></pre>
-<p><strong>Step 5: Install Node.js</strong></p>
-<pre><code class="language-bash">nvm install --lts
+      <p><strong>Step 5: Install Node.js</strong></p>
+      <pre><code class="language-bash">nvm install --lts
 nvm use --lts
 </code></pre>
-<p><strong>Step 6: Install Yarn</strong></p>
-<pre><code class="language-bash">yarn --version || npm install -g yarn
+      <p><strong>Step 6: Install Yarn</strong></p>
+      <pre><code class="language-bash">yarn --version || npm install -g yarn
 </code></pre>
-<p><strong>WSL2 Best Practices:</strong></p>
-<ul>
-<li>Store projects in WSL file system (<code>/home/username/</code>) for better performance</li>
-<li>Use WSL terminal for all development commands</li>
-<li>Install VS Code with WSL extension for seamless editing</li>
-</ul>
-<p><strong>Common WSL2 Issues:</strong></p>
-<pre><code class="language-bash"># If nvm command not found:
+      <p><strong>WSL2 Best Practices:</strong></p>
+      <ul>
+        <li>
+          Store projects in WSL file system (<code>/home/username/</code>) for
+          better performance
+        </li>
+        <li>Use WSL terminal for all development commands</li>
+        <li>Install VS Code with WSL extension for seamless editing</li>
+      </ul>
+      <p><strong>Common WSL2 Issues:</strong></p>
+      <pre><code class="language-bash"># If nvm command not found:
 echo 'export NVM_DIR=&quot;$HOME/.nvm&quot;' &gt;&gt; ~/.bashrc
 echo '[ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;' &gt;&gt; ~/.bashrc
 source ~/.bashrc
@@ -1809,26 +2646,26 @@ source ~/.bashrc
 # If permission errors:
 sudo chown -R $(whoami) ~/.yarn
 </code></pre>
-<h4 id="macos-setup-1" tabindex="-1">macOS Setup</h4>
-<p><strong>Step 1: Install Homebrew</strong></p>
-<pre><code class="language-bash">/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+      <h4 id="macos-setup-1" tabindex="-1">macOS Setup</h4>
+      <p><strong>Step 1: Install Homebrew</strong></p>
+      <pre><code class="language-bash">/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
 </code></pre>
-<p><strong>Step 2: Install nvm</strong></p>
-<pre><code class="language-bash">brew install nvm
+      <p><strong>Step 2: Install nvm</strong></p>
+      <pre><code class="language-bash">brew install nvm
 # Add to shell profile
 echo 'export NVM_DIR=&quot;$HOME/.nvm&quot;' &gt;&gt; ~/.zshrc
 echo '[ -s &quot;/opt/homebrew/share/nvm/nvm.sh&quot; ] &amp;&amp; \. &quot;/opt/homebrew/share/nvm/nvm.sh&quot;' &gt;&gt; ~/.zshrc
 source ~/.zshrc
 </code></pre>
-<p><strong>Step 3: Install Node.js</strong></p>
-<pre><code class="language-bash">nvm install --lts
+      <p><strong>Step 3: Install Node.js</strong></p>
+      <pre><code class="language-bash">nvm install --lts
 nvm use --lts
 </code></pre>
-<p><strong>Step 4: Install Yarn</strong></p>
-<pre><code class="language-bash">yarn --version || npm install -g yarn
+      <p><strong>Step 4: Install Yarn</strong></p>
+      <pre><code class="language-bash">yarn --version || npm install -g yarn
 </code></pre>
-<p><strong>macOS Common Issues:</strong></p>
-<pre><code class="language-bash"># If Xcode command line tools missing:
+      <p><strong>macOS Common Issues:</strong></p>
+      <pre><code class="language-bash"># If Xcode command line tools missing:
 xcode-select --install
 
 # If permission errors:
@@ -1837,32 +2674,36 @@ sudo chown -R $(whoami) ~/.yarn
 # If nvm not found after installation:
 source ~/.zshrc
 </code></pre>
-<h4 id="linux-(ubuntu%2Fdebian)" tabindex="-1">Linux (Ubuntu/Debian)</h4>
-<p><strong>Step 1: Update System</strong></p>
-<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
+      <h4 id="linux-(ubuntu%2Fdebian)" tabindex="-1">Linux (Ubuntu/Debian)</h4>
+      <p><strong>Step 1: Update System</strong></p>
+      <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
 </code></pre>
-<p><strong>Step 2: Install curl and build tools</strong></p>
-<pre><code class="language-bash">sudo apt install -y curl build-essential
+      <p><strong>Step 2: Install curl and build tools</strong></p>
+      <pre><code class="language-bash">sudo apt install -y curl build-essential
 </code></pre>
-<p><strong>Step 3: Install nvm</strong></p>
-<pre><code class="language-bash">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+      <p><strong>Step 3: Install nvm</strong></p>
+      <pre><code class="language-bash">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
 source ~/.bashrc
 </code></pre>
-<p><strong>Step 4: Install Node.js</strong></p>
-<pre><code class="language-bash">nvm install --lts
+      <p><strong>Step 4: Install Node.js</strong></p>
+      <pre><code class="language-bash">nvm install --lts
 nvm use --lts
 </code></pre>
-<p><strong>Step 5: Install Yarn</strong></p>
-<pre><code class="language-bash">yarn --version || npm install -g yarn
+      <p><strong>Step 5: Install Yarn</strong></p>
+      <pre><code class="language-bash">yarn --version || npm install -g yarn
 </code></pre>
-<p><strong>Alternative: Using Package Manager</strong></p>
-<pre><code class="language-bash"># Install Node.js via apt (not recommended for development)
+      <p><strong>Alternative: Using Package Manager</strong></p>
+      <pre><code class="language-bash"># Install Node.js via apt (not recommended for development)
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt-get install -y nodejs
 </code></pre>
-<h3 id="essential-command-line-skills" tabindex="-1">Essential Command Line Skills</h3>
-<h4 id="basic-terminal-navigation" tabindex="-1">Basic Terminal Navigation</h4>
-<pre><code class="language-bash"># Navigate directories
+      <h3 id="essential-command-line-skills" tabindex="-1">
+        Essential Command Line Skills
+      </h3>
+      <h4 id="basic-terminal-navigation" tabindex="-1">
+        Basic Terminal Navigation
+      </h4>
+      <pre><code class="language-bash"># Navigate directories
 cd /path/to/directory    # Change directory
 cd ..                    # Go up one level
 cd ~                     # Go to home directory
@@ -1879,8 +2720,10 @@ rm -rf folder-name       # Remove directory and contents
 cp file.txt backup.txt   # Copy file
 mv old-name new-name     # Move/rename file
 </code></pre>
-<h4 id="package-manager-commands" tabindex="-1">Package Manager Commands</h4>
-<pre><code class="language-bash"># Yarn commands (preferred for this project)
+      <h4 id="package-manager-commands" tabindex="-1">
+        Package Manager Commands
+      </h4>
+      <pre><code class="language-bash"># Yarn commands (preferred for this project)
 yarn install             # Install all dependencies
 yarn add package-name    # Add new dependency
 yarn add -D package-name # Add development dependency
@@ -1895,8 +2738,8 @@ yarn cache clean         # Clear yarn cache
 # npm update               # Use: yarn upgrade
 # npm cache clean --force  # Use: yarn cache clean
 </code></pre>
-<h4 id="process-management" tabindex="-1">Process Management</h4>
-<pre><code class="language-bash"># Check what's running on a port
+      <h4 id="process-management" tabindex="-1">Process Management</h4>
+      <pre><code class="language-bash"># Check what's running on a port
 lsof -i :8000           # Check port 8000
 netstat -tulpn | grep :8000  # Alternative method
 
@@ -1910,8 +2753,10 @@ yarn dev &amp;              # Run in background
 jobs                    # List background jobs
 fg %1                   # Bring job to foreground
 </code></pre>
-<h4 id="file-permissions-(linux%2Fmacos)" tabindex="-1">File Permissions (Linux/macOS)</h4>
-<pre><code class="language-bash"># Check permissions
+      <h4 id="file-permissions-(linux%2Fmacos)" tabindex="-1">
+        File Permissions (Linux/macOS)
+      </h4>
+      <pre><code class="language-bash"># Check permissions
 ls -la file.txt
 
 # Change permissions
@@ -1922,9 +2767,13 @@ chmod 644 file.txt      # Read/write for owner, read for others
 sudo chown username:group file.txt
 sudo chown -R $(whoami) ~/.yarn  # Fix yarn permissions
 </code></pre>
-<h3 id="development-workflow-best-practices" tabindex="-1">Development Workflow Best Practices</h3>
-<h4 id="using-nvm-for-node-version-management" tabindex="-1">Using nvm for Node Version Management</h4>
-<pre><code class="language-bash"># List available Node versions
+      <h3 id="development-workflow-best-practices" tabindex="-1">
+        Development Workflow Best Practices
+      </h3>
+      <h4 id="using-nvm-for-node-version-management" tabindex="-1">
+        Using nvm for Node Version Management
+      </h4>
+      <pre><code class="language-bash"># List available Node versions
 nvm list-remote
 
 # Install specific version
@@ -1942,8 +2791,10 @@ nvm alias default 18.17.0
 node --version
 yarn --version
 </code></pre>
-<h4 id="understanding-dependencies" tabindex="-1">Understanding Dependencies</h4>
-<pre><code class="language-bash"># Production dependencies (needed in production)
+      <h4 id="understanding-dependencies" tabindex="-1">
+        Understanding Dependencies
+      </h4>
+      <pre><code class="language-bash"># Production dependencies (needed in production)
 yarn add axios          # API client
 yarn add vuetify        # UI framework
 
@@ -1955,8 +2806,10 @@ yarn add -D prettier    # Code formatting
 yarn global add serve   # Static file server
 # Note: yarn is typically installed via npm initially
 </code></pre>
-<h4 id="cache-clearing-strategies" tabindex="-1">Cache Clearing Strategies</h4>
-<pre><code class="language-bash"># Clear all caches (nuclear option)
+      <h4 id="cache-clearing-strategies" tabindex="-1">
+        Cache Clearing Strategies
+      </h4>
+      <pre><code class="language-bash"># Clear all caches (nuclear option)
 yarn cache clean
 rm -rf node_modules
 rm yarn.lock
@@ -1969,8 +2822,8 @@ rm -rf .nuxt .output    # Nuxt cache directories
 # Browser cache
 # Use Ctrl+Shift+R (hard refresh) or open DevTools &gt; Network &gt; Disable cache
 </code></pre>
-<h4 id="debugging-techniques" tabindex="-1">Debugging Techniques</h4>
-<pre><code class="language-bash"># Enable debug logging
+      <h4 id="debugging-techniques" tabindex="-1">Debugging Techniques</h4>
+      <pre><code class="language-bash"># Enable debug logging
 DEBUG=nuxt:* yarn dev   # Nuxt debug logs
 NODE_ENV=development yarn dev  # Development mode
 
@@ -1982,9 +2835,13 @@ echo $NODE_ENV          # Check Node environment
 yarn install --verbose  # Detailed installation logs
 yarn dev --verbose      # Verbose development logs
 </code></pre>
-<h3 id="project-specific-quick-start" tabindex="-1">Project-Specific Quick Start</h3>
-<h4 id="complete-setup-for-i2i-project" tabindex="-1">Complete Setup for I2I Project</h4>
-<pre><code class="language-bash"># 1. Clone the repository
+      <h3 id="project-specific-quick-start" tabindex="-1">
+        Project-Specific Quick Start
+      </h3>
+      <h4 id="complete-setup-for-i2i-project" tabindex="-1">
+        Complete Setup for I2I Project
+      </h4>
+      <pre><code class="language-bash"># 1. Clone the repository
 git clone https://github.com/ICJIA/icjia-i2i-v2-2024.git
 cd icjia-i2i-v2-2024
 
@@ -2006,8 +2863,8 @@ yarn dev
 
 # 6. Open browser to http://localhost:8000
 </code></pre>
-<h4 id="verifying-setup" tabindex="-1">Verifying Setup</h4>
-<pre><code class="language-bash"># Check Node and package manager versions
+      <h4 id="verifying-setup" tabindex="-1">Verifying Setup</h4>
+      <pre><code class="language-bash"># Check Node and package manager versions
 node --version          # Should be v18.12.1 (as specified in .nvmrc)
 yarn --version          # Should be 1.22.x
 
@@ -2018,8 +2875,10 @@ curl http://localhost:8000  # Should return HTML
 ls content/             # Should contain generated markdown files
 ls public/*.json        # Should contain generated JSON files
 </code></pre>
-<h4 id="common-project-troubleshooting" tabindex="-1">Common Project Troubleshooting</h4>
-<pre><code class="language-bash"># Issue: Port 8000 already in use
+      <h4 id="common-project-troubleshooting" tabindex="-1">
+        Common Project Troubleshooting
+      </h4>
+      <pre><code class="language-bash"># Issue: Port 8000 already in use
 yarn kill-port 8000
 # Or use different port:
 yarn dev --port=8001
@@ -2041,8 +2900,10 @@ yarn clear:cache
 yarn scripts
 yarn generate --verbose  # See detailed error messages
 </code></pre>
-<h4 id="development-workflow-commands" tabindex="-1">Development Workflow Commands</h4>
-<pre><code class="language-bash"># Daily development workflow
+      <h4 id="development-workflow-commands" tabindex="-1">
+        Development Workflow Commands
+      </h4>
+      <pre><code class="language-bash"># Daily development workflow
 yarn dev                # Start development server
 
 # Content updates
@@ -2058,9 +2919,13 @@ git add .
 git commit -m &quot;Update content&quot;
 git push origin main    # Triggers automatic deployment
 </code></pre>
-<h3 id="useful-tools-and-extensions" tabindex="-1">Useful Tools and Extensions</h3>
-<h4 id="vs-code-extensions-for-vue%2Fnuxt-development" tabindex="-1">VS Code Extensions for Vue/Nuxt Development</h4>
-<pre><code class="language-json">{
+      <h3 id="useful-tools-and-extensions" tabindex="-1">
+        Useful Tools and Extensions
+      </h3>
+      <h4 id="vs-code-extensions-for-vue%2Fnuxt-development" tabindex="-1">
+        VS Code Extensions for Vue/Nuxt Development
+      </h4>
+      <pre><code class="language-json">{
   &quot;recommendations&quot;: [
     &quot;Vue.volar&quot;, // Vue 3 language support
     &quot;Vue.vscode-typescript-vue-plugin&quot;, // TypeScript support
@@ -2074,8 +2939,10 @@ git push origin main    # Triggers automatic deployment
   ]
 }
 </code></pre>
-<h4 id="vs-code-settings-for-this-project" tabindex="-1">VS Code Settings for This Project</h4>
-<pre><code class="language-json">{
+      <h4 id="vs-code-settings-for-this-project" tabindex="-1">
+        VS Code Settings for This Project
+      </h4>
+      <pre><code class="language-json">{
   &quot;editor.formatOnSave&quot;: true,
   &quot;editor.defaultFormatter&quot;: &quot;esbenp.prettier-vscode&quot;,
   &quot;editor.codeActionsOnSave&quot;: {
@@ -2089,8 +2956,10 @@ git push origin main    # Triggers automatic deployment
   }
 }
 </code></pre>
-<h4 id="browser-developer-tools-tips" tabindex="-1">Browser Developer Tools Tips</h4>
-<pre><code class="language-javascript">// Console debugging
+      <h4 id="browser-developer-tools-tips" tabindex="-1">
+        Browser Developer Tools Tips
+      </h4>
+      <pre><code class="language-javascript">// Console debugging
 console.log(&quot;Debug info:&quot;, data);
 console.table(arrayData); // Display arrays as tables
 console.group(&quot;API Calls&quot;); // Group related logs
@@ -2105,8 +2974,8 @@ console.group(&quot;API Calls&quot;); // Group related logs
 // - Inspect component data and props
 // - Track Vuex/Pinia state changes
 </code></pre>
-<h4 id="command-line-utilities" tabindex="-1">Command Line Utilities</h4>
-<pre><code class="language-bash"># Install useful global tools
+      <h4 id="command-line-utilities" tabindex="-1">Command Line Utilities</h4>
+      <pre><code class="language-bash"># Install useful global tools
 yarn global add serve          # Static file server
 yarn global add http-server    # Alternative static server
 yarn global add nodemon        # Auto-restart on file changes
@@ -2117,8 +2986,10 @@ serve dist/                    # Serve built files
 http-server public/            # Serve public directory
 yarn dlx serve dist/           # Use without global install
 </code></pre>
-<h4 id="git-workflow-for-this-project" tabindex="-1">Git Workflow for This Project</h4>
-<pre><code class="language-bash"># Daily workflow
+      <h4 id="git-workflow-for-this-project" tabindex="-1">
+        Git Workflow for This Project
+      </h4>
+      <pre><code class="language-bash"># Daily workflow
 git status                     # Check current changes
 git add .                      # Stage all changes
 git commit -m &quot;Descriptive message&quot;
@@ -2135,8 +3006,8 @@ git push origin feature/new-component
 # Staying up to date
 git pull origin main           # Get latest changes
 </code></pre>
-<h4 id="performance-monitoring" tabindex="-1">Performance Monitoring</h4>
-<pre><code class="language-bash"># Bundle analysis
+      <h4 id="performance-monitoring" tabindex="-1">Performance Monitoring</h4>
+      <pre><code class="language-bash"># Bundle analysis
 yarn build --analyze          # Analyze bundle size
 
 # Performance testing
@@ -2146,100 +3017,126 @@ lighthouse http://localhost:8000 --view  # Google Lighthouse
 node --inspect yarn dev        # Enable Node.js inspector
 # Open chrome://inspect in Chrome
 </code></pre>
-<h4 id="troubleshooting-resources" tabindex="-1">Troubleshooting Resources</h4>
-<ul>
-<li><strong>Node.js Issues</strong>: Check Node.js version compatibility</li>
-<li><strong>Package Issues</strong>: Clear cache and reinstall dependencies</li>
-<li><strong>Build Issues</strong>: Check environment variables and API connectivity</li>
-<li><strong>Performance Issues</strong>: Use browser DevTools and Lighthouse</li>
-<li><strong>Git Issues</strong>: Use <code>git status</code> and <code>git log</code> to understand state</li>
-</ul>
-<p><strong>Getting Help:</strong></p>
-<ol>
-<li>Check browser console for JavaScript errors</li>
-<li>Check terminal output for build errors</li>
-<li>Verify environment variables are set correctly</li>
-<li>Test API endpoints manually</li>
-<li>Compare with working setup on another machine</li>
-</ol>
-<hr>
-<p><em>This documentation was generated based on comprehensive analysis of the ICJIA I2I v2 2024 codebase. For additional information or updates, please refer to the project repository and development team.</em></p>
-
+      <h4 id="troubleshooting-resources" tabindex="-1">
+        Troubleshooting Resources
+      </h4>
+      <ul>
+        <li>
+          <strong>Node.js Issues</strong>: Check Node.js version compatibility
+        </li>
+        <li>
+          <strong>Package Issues</strong>: Clear cache and reinstall
+          dependencies
+        </li>
+        <li>
+          <strong>Build Issues</strong>: Check environment variables and API
+          connectivity
+        </li>
+        <li>
+          <strong>Performance Issues</strong>: Use browser DevTools and
+          Lighthouse
+        </li>
+        <li>
+          <strong>Git Issues</strong>: Use <code>git status</code> and
+          <code>git log</code> to understand state
+        </li>
+      </ul>
+      <p><strong>Getting Help:</strong></p>
+      <ol>
+        <li>Check browser console for JavaScript errors</li>
+        <li>Check terminal output for build errors</li>
+        <li>Verify environment variables are set correctly</li>
+        <li>Test API endpoints manually</li>
+        <li>Compare with working setup on another machine</li>
+      </ol>
+      <hr />
+      <p>
+        <em
+          >This documentation was generated based on comprehensive analysis of
+          the ICJIA I2I v2 2024 codebase. For additional information or updates,
+          please refer to the project repository and development team.</em
+        >
+      </p>
     </div>
-    
+
     <!-- Syntax highlighting -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
 
     <!-- Theme management and navigation functionality -->
     <script>
-        // Theme management
-        function initializeTheme() {
-            // Check for saved theme preference or default to dark mode
-            const savedTheme = localStorage.getItem('documentation-theme') || 'dark';
-            const body = document.body;
-            const toggleLabel = document.querySelector('.toggle-label');
+      // Theme management
+      function initializeTheme() {
+        // Check for saved theme preference or default to dark mode
+        const savedTheme =
+          localStorage.getItem("documentation-theme") || "dark";
+        const body = document.body;
+        const toggleLabel = document.querySelector(".toggle-label");
 
-            body.setAttribute('data-theme', savedTheme);
-            toggleLabel.textContent = savedTheme === 'dark' ? 'Dark' : 'Light';
+        body.setAttribute("data-theme", savedTheme);
+        toggleLabel.textContent = savedTheme === "dark" ? "Dark" : "Light";
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const toggleLabel = document.querySelector(".toggle-label");
+        const currentTheme = body.getAttribute("data-theme");
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        body.setAttribute("data-theme", newTheme);
+        toggleLabel.textContent = newTheme === "dark" ? "Dark" : "Light";
+
+        // Save theme preference
+        localStorage.setItem("documentation-theme", newTheme);
+      }
+
+      // Keyboard accessibility for theme toggle
+      document.addEventListener("keydown", function (e) {
+        if (
+          e.target.classList.contains("theme-toggle") &&
+          (e.key === "Enter" || e.key === " ")
+        ) {
+          e.preventDefault();
+          toggleTheme();
         }
+      });
 
-        function toggleTheme() {
-            const body = document.body;
-            const toggleLabel = document.querySelector('.toggle-label');
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize theme
+        initializeTheme();
 
-            body.setAttribute('data-theme', newTheme);
-            toggleLabel.textContent = newTheme === 'dark' ? 'Dark' : 'Light';
+        // Generate IDs for all headings
+        const headings = document.querySelectorAll("h1, h2, h3, h4, h5, h6");
+        headings.forEach(function (heading) {
+          if (!heading.id) {
+            // Generate ID from heading text
+            const text = heading.textContent || heading.innerText;
+            const id = text
+              .toLowerCase()
+              .replace(/[^a-z0-9\s-]/g, "") // Remove special characters
+              .replace(/\s+/g, "-") // Replace spaces with hyphens
+              .replace(/-+/g, "-") // Replace multiple hyphens with single
+              .replace(/^-|-$/g, ""); // Remove leading/trailing hyphens
+            heading.id = id;
+          }
+        });
 
-            // Save theme preference
-            localStorage.setItem('documentation-theme', newTheme);
-        }
-
-        // Keyboard accessibility for theme toggle
-        document.addEventListener('keydown', function(e) {
-            if (e.target.classList.contains('theme-toggle') && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault();
-                toggleTheme();
+        // Add smooth scrolling to anchor links
+        const anchorLinks = document.querySelectorAll('a[href^="#"]');
+        anchorLinks.forEach(function (link) {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href").substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              targetElement.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
             }
+          });
         });
-
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize theme
-            initializeTheme();
-
-            // Generate IDs for all headings
-            const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
-            headings.forEach(function(heading) {
-                if (!heading.id) {
-                    // Generate ID from heading text
-                    const text = heading.textContent || heading.innerText;
-                    const id = text.toLowerCase()
-                        .replace(/[^a-z0-9\s-]/g, '') // Remove special characters
-                        .replace(/\s+/g, '-') // Replace spaces with hyphens
-                        .replace(/-+/g, '-') // Replace multiple hyphens with single
-                        .replace(/^-|-$/g, ''); // Remove leading/trailing hyphens
-                    heading.id = id;
-                }
-            });
-
-            // Add smooth scrolling to anchor links
-            const anchorLinks = document.querySelectorAll('a[href^="#"]');
-            anchorLinks.forEach(function(link) {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href').substring(1);
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                        targetElement.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            });
-        });
+      });
     </script>
-</body>
+  </body>
 </html>
