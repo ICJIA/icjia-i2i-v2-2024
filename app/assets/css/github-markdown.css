@@ -254,7 +254,7 @@
 }
 
 .markdown-body a {
-    color: #0366d6;
+    color: #004085; /* Darker blue with 7:1+ contrast ratio for WCAG AAA compliance */
     text-decoration: none;
 }
 

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <the-context-footer></the-context-footer>
+    <!-- <the-context-footer></the-context-footer> -->
     <v-footer
       id="footer"
       dark
@@ -121,6 +121,14 @@
                     Translate
                   </nuxt-link>
                 </span>
+                &nbsp;|&nbsp;
+                <a
+                  href="/documentation/accessibility/index.html"
+                  style="color: #fff; background: none; cursor: pointer"
+                  class="hover-anchor"
+                >
+                  Accessibility
+                </a>
               </div>
             </v-col>
           </v-row>

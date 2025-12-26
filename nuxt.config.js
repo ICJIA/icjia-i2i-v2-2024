@@ -179,7 +179,7 @@ export default defineNuxtConfig({
   },
 
   devtools: {
-    enabled: true,
+    enabled: false,
   },
 
   compatibilityDate: "2025-10-15",

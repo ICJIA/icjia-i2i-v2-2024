@@ -14,6 +14,7 @@
         class="markdown-body"
         style="min-height: 80vh !important"
         tabindex="-1"
+        role="main"
       >
         <TheBreadcrumbBar v-if="!isHome" :key="routePath"></TheBreadcrumbBar>
 

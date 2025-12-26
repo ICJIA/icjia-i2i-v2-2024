@@ -47,7 +47,7 @@
                 <v-card-title class="hover mt-3" style="font-weight: 900">{{
                   query[n - 1].title.toUpperCase()
                 }}</v-card-title>
-                <div style="color: #666; font-weight: 700">
+                <div style="color: #333; font-weight: 700">
                   {{ query[n - 1].cohort.data.attributes.title }}
                 </div>
                 <div class="text-caption pt-5">

@@ -362,22 +362,22 @@
 
         <!-- Accessibility Audit Card -->
         <a
-          href="/documentation/accessibility-audit-report.html"
+          href="/documentation/accessibility/index.html"
           class="doc-card"
         >
           <div class="card-icon">🔍</div>
           <h2 class="card-title">Accessibility Audit</h2>
           <p class="card-description">
-            Automated accessibility audit using axe-core 4.8.2 for all
-            documentation pages. Generates detailed reports with WCAG 2.1 AA
-            compliance checking and violation summaries.
+            Full accessibility audit using axe-core via Playwright for all pages
+            from sitemap.xml. Tests desktop, tablet, and mobile viewports with
+            WCAG 2.1 AA/AAA compliance checking and detailed violation reports.
           </p>
           <div class="card-meta">
             <div class="card-status status-complete">
               <span>✅</span>
               <span>View Report</span>
             </div>
-            <div class="card-updated">Last updated: November 8, 2025</div>
+            <div class="card-updated">Run: yarn a11y:audit:full</div>
           </div>
         </a>
 

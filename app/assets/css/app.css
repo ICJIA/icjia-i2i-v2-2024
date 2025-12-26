@@ -246,6 +246,28 @@ a:focus {
   color: #333 !important; /* Darker gray with better contrast ratio for WCAG AA compliance */
 }
 
+/* Accessibility: Fix external link color contrast for WCAG AAA compliance */
+.markdown-body a[rel="nofollow"],
+a[rel="nofollow"] {
+  color: #004085 !important; /* Darker blue with 7:1+ contrast ratio for WCAG AAA compliance */
+}
+
+/* Accessibility: Fix low contrast gray text colors for WCAG AA compliance */
+div[style*="color: #666"],
+div[style*="color: #666666"] {
+  color: #333 !important; /* Darker gray with 4.5:1+ contrast ratio for WCAG AA compliance */
+}
+
+div[style*="color: #555"],
+div[style*="color: #555555"] {
+  color: #333 !important; /* Darker gray with 4.5:1+ contrast ratio for WCAG AA compliance */
+}
+
+div[style*="color: #aaa"],
+div[style*="color: #aaaaaa"] {
+  color: #666 !important; /* Darker gray with better contrast ratio */
+}
+
 /* Accessibility: Ensure footer social media buttons meet minimum target size (WCAG 2.5.8) */
 #footer .v-btn[href*="instagram.com"],
 #footer .v-btn[href*="facebook.com"],

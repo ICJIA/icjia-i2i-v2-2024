@@ -1,5 +1,5 @@
 <template>
-  <div class="skip-links">
+  <nav class="skip-links" aria-label="Skip navigation links">
     <a 
       href="#main-content" 
       class="skip-link"
@@ -21,7 +21,7 @@
     >
       Skip to footer
     </a>
-  </div>
+  </nav>
 </template>
 
 <script setup>
