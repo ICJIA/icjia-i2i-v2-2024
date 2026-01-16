@@ -1,8 +1,15 @@
-# Documentation Portal Implementation Prompt V2.2
+# Documentation Portal Implementation Prompt V2.3
 
-**Version**: 2.2
+**Version**: 2.3
 **Last Updated**: January 16, 2026
 **Purpose**: Battle-tested WCAG 2.1 Level AAA-compliant documentation portal guide. All portals (new and migrated) MUST meet AAA requirements including 7:1 contrast ratio, 16px minimum font size, and 44x44px touch targets. Accessibility over aesthetics.
+
+**V2.3 Changes**:
+
+- Added Vuetify 3 framework-specific guidance and exclude selectors
+- Added common Vuetify accessibility fixes (v-slide-group, v-overlay-container)
+- Updated AXE_EXCLUDE_SELECTORS with `.v-overlay-container` for Vuetify apps
+- Added guidance for making scrollable slide groups keyboard accessible
 
 > 💡 **Start with the [Questions](#-questions-to-ask-before-starting)** before generating any code.
 
@@ -41,6 +48,7 @@
 - **Skip links**: Must be first focusable element, visible on focus
 
 **CRITICAL**: Every interactive element (links, buttons, form controls) MUST have:
+
 ```css
 display: inline-block;
 padding: 12px 8px; /* or larger */
@@ -48,6 +56,7 @@ min-height: 44px;
 min-width: 44px;
 line-height: 1.2;
 ```
+
 - **No keyboard traps**: Users must be able to navigate away from all components
 
 ### Motion & Animation (WCAG 2.1 AAA - Success Criterion 2.3.3)
@@ -85,14 +94,15 @@ line-height: 1.2;
 
 ### Required Questions (Must Answer All)
 
-| #   | Question                                          | Why It Matters                                      | Example Answer                            |
-| --- | ------------------------------------------------- | --------------------------------------------------- | ----------------------------------------- |
-| 1   | **Do you have an existing documentation portal?** | Determines Pathway A (new) vs Pathway B (migration) | "Yes, we have `/public/docs/` with JSDoc" |
-| 2   | **What is your project name?**                    | Used in page titles and headings                    | "R3 Restore, Reinvest, Renew"             |
-| 3   | **What port does your dev server run on?**        | Required for audit script configuration             | "8000" or "3000"                          |
-| 4   | **What is your production URL?**                  | Required for audit script configuration             | "https://r3.illinois.gov"                 |
-| 5   | **Where is your sitemap.xml located?**            | Required for audit to find pages to test            | "public/sitemap.xml"                      |
-| 6   | **What framework are you using?**                 | Affects exclusion selectors for audit               | "Nuxt 3", "Vue 3", "React", "Plain HTML"  |
+| #   | Question                                          | Why It Matters                                      | Example Answer                                       |
+| --- | ------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------- |
+| 1   | **Do you have an existing documentation portal?** | Determines Pathway A (new) vs Pathway B (migration) | "Yes, we have `/public/docs/` with JSDoc"            |
+| 2   | **What is your project name?**                    | Used in page titles and headings                    | "R3 Restore, Reinvest, Renew"                        |
+| 3   | **What port does your dev server run on?**        | Required for audit script configuration             | "8000" or "3000"                                     |
+| 4   | **What is your production URL?**                  | Required for audit script configuration             | "https://r3.illinois.gov"                            |
+| 5   | **Where is your sitemap.xml located?**            | Required for audit to find pages to test            | "public/sitemap.xml"                                 |
+| 6   | **What framework are you using?**                 | Affects exclusion selectors for audit               | "Nuxt 3 + Vuetify 3", "Vue 3", "React", "Plain HTML" |
+| 6a  | **Are you using Vuetify?**                        | Vuetify requires additional exclude selectors       | "Yes, Vuetify 3" or "No"                             |
 
 ### Conditional Questions (Based on Answers Above)
 
@@ -157,6 +167,10 @@ Q1 = "Yes" (existing portal)
 
 Q6 = "Nuxt"
 └─► Use default AXE_EXCLUDE_SELECTORS for Nuxt DevTools
+
+Q6a = "Yes" (using Vuetify)
+└─► Add Vuetify selectors to AXE_EXCLUDE_SELECTORS:
+    - .v-overlay-container (fixes region violations from Vuetify overlays)
 
 Q6 = Other framework
 └─► Ask for DevTools selector or skip exclusions
@@ -535,9 +549,14 @@ const SITE_INFO = {
   description: "Accessibility audit report for your project.",
 };
 
+// Exclude selectors - elements to skip during accessibility testing
+// Add framework-specific selectors as needed:
+// - Nuxt DevTools: nuxt-devtools-frame, nuxt-devtools-panel
+// - Vuetify 3: .v-overlay-container (fixes region violations from overlays)
 const AXE_EXCLUDE_SELECTORS = [
   ["nuxt-devtools-frame"],
   ["nuxt-devtools-panel"],
+  [".v-overlay-container"], // Vuetify overlay container (add if using Vuetify)
 ];
 
 // ============================================================================
@@ -909,7 +928,7 @@ function generateHighContrastReport(data) {
    - axe-core version
    - Pages tested count
    - Viewports tested
-   - Themes tested  
+   - Themes tested
    - Repository access note
 
 2. **Summary Statistics** (stat cards showing violations, passes, pages passing, skip links)
@@ -939,7 +958,7 @@ function generateHighContrastReport(data) {
 
 7. **Accessibility Standards & Compliance** section covering:
    - IITAA Accessibility Standards for Illinois
-   - WCAG 2.1 Level AA Guidelines  
+   - WCAG 2.1 Level AA Guidelines
    - ADA Title II Requirements
    - Links to official documentation
 
@@ -963,7 +982,7 @@ The reference audit script at `documentation/audit-accessibility-reference-scrip
 **CRITICAL CSS REQUIREMENT**: All links in the generated report MUST meet WCAG 2.5.5 (AAA) 44x44px touch target size:
 
 ```css
-a { 
+a {
   display: inline-block;
   padding: 12px 8px;
   min-height: 44px;
@@ -973,6 +992,7 @@ a {
 ```
 
 This applies to:
+
 - All inline content links (resource links, standards links, etc.)
 - Footer links (back to portal)
 - Any other interactive elements
@@ -2141,6 +2161,86 @@ const AXE_EXCLUDE_SELECTORS = [
   ["nuxt-devtools-frame"],
   ["nuxt-devtools-panel"],
 ];
+```
+
+## Issue: Vuetify overlay container causing region violations
+
+**Symptoms**: Multiple `region` rule violations targeting `.v-overlay-container`
+
+**Cause**: Vuetify 3 creates a `.v-overlay-container` div at the document root level for modals, dialogs, and menus. This element exists outside the normal landmark structure.
+
+**Fix**: Add `.v-overlay-container` to `AXE_EXCLUDE_SELECTORS`:
+
+```javascript
+const AXE_EXCLUDE_SELECTORS = [
+  ["nuxt-devtools-frame"],
+  ["nuxt-devtools-panel"],
+  [".v-overlay-container"], // Vuetify overlay container
+];
+```
+
+## Issue: Vuetify v-slide-group not keyboard accessible (scrollable-region-focusable)
+
+**Symptoms**: `scrollable-region-focusable` violations on `.v-slide-group__container`
+
+**Cause**: Vuetify's `v-slide-group` component creates scrollable content that isn't keyboard accessible by default.
+
+**Fix**: Wrap clickable items inside the slide group with focusable buttons:
+
+```vue
+<v-slide-group-item v-for="(item, index) in items" :key="index">
+  <button
+    type="button"
+    class="slide-button"
+    @click="selectItem(index)"
+    @keydown.enter="selectItem(index)"
+    @keydown.space.prevent="selectItem(index)"
+    :aria-label="`View item ${index + 1} of ${items.length}`"
+    :aria-pressed="selectedIndex === index"
+  >
+    <v-img :src="item.src" :alt="item.alt" />
+  </button>
+</v-slide-group-item>
+
+<style scoped>
+.slide-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.slide-button:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+</style>
+```
+
+## Issue: Links not distinguishable from surrounding text (link-in-text-block)
+
+**Symptoms**: `link-in-text-block` violations for links embedded in paragraphs
+
+**Cause**: Links rely only on color to differentiate from surrounding text, which fails WCAG 1.4.1 (Use of Color)
+
+**Fix**: Add underline styling to links:
+
+```html
+<a
+  href="mailto:example@example.gov"
+  style="text-decoration: underline; color: #1976d2;"
+  >example@example.gov</a
+>
+```
+
+Or use CSS:
+
+```css
+/* Ensure all links in text blocks are underlined */
+p a,
+div a {
+  text-decoration: underline;
+}
 ```
 
 ## Issue: iframes failing accessibility checks

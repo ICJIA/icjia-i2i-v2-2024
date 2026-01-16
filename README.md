@@ -13,8 +13,8 @@ The Illinois Criminal Justice Information Authority (ICJIA) has launched a new c
 
 ## Documentation
 
-- **📖 [Complete Documentation Portal](https://i2i.illinois.gov/documentation/)** - Comprehensive setup, development, and deployment guide
-- **🚀 [Nuxt 4.2.1 Migration Guide](https://i2i.illinois.gov/documentation/nuxt4-migration-guide.html)** - Detailed migration documentation covering the upgrade from Nuxt 4.1.3 to 4.2.1, including directory structure changes, creator script updates, and Netlify deployment fixes
+- **📖 [Documentation Portal](https://i2i.illinois.gov/docs/)** - Project documentation and reports
+- **♿ [Accessibility Audit Report](https://i2i.illinois.gov/docs/accessibility/)** - WCAG 2.1 Level AA compliance report with axe-core testing across desktop, tablet, and mobile viewports
 
 ## Quick Start
 
@@ -158,7 +158,7 @@ The site automatically deploys when changes are pushed to the `main` branch.
 │   └── middleware/       # Route middleware
 ├── creators/             # Content generation scripts
 ├── public/              # Static files
-│   └── documentation/   # Documentation portal
+│   └── docs/            # Documentation portal & accessibility reports
 ├── nuxt.config.js       # Nuxt configuration
 ├── netlify.toml         # Netlify deployment config
 └── package.json         # Dependencies and scripts
@@ -176,8 +176,8 @@ Required environment variables (see `.env.sample`):
 
 For common issues and solutions, see:
 
-- **[Documentation Portal](https://i2i.illinois.gov/documentation/)** - Complete troubleshooting guide
-- **[Migration Guide](https://i2i.illinois.gov/documentation/nuxt4-migration-guide.html)** - Nuxt 4 upgrade issues and solutions
+- **[Documentation Portal](https://i2i.illinois.gov/docs/)** - Project documentation
+- **[Accessibility Report](https://i2i.illinois.gov/docs/accessibility/)** - Current accessibility status
 
 ### Documentation Maintenance
 
