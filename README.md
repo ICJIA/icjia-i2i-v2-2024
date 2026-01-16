@@ -64,18 +64,16 @@ This command will:
 
 ### Available Scripts
 
-| Command                    | Description                                   |
-| -------------------------- | --------------------------------------------- |
-| `yarn dev`                 | Start development server (port 8000)          |
-| `yarn build`               | Build for production                          |
-| `yarn generate`            | Generate static site                          |
-| `yarn generate:serve`      | Generate and serve locally (port 3000)        |
-| `yarn preview`             | Preview production build                      |
-| `yarn scripts`             | Run all creator scripts                       |
-| `yarn clear:cache`         | Clear Nuxt cache                              |
-| `yarn audit:accessibility` | Run accessibility audit on documentation      |
-| `yarn audit:performance`   | Run static file performance analysis          |
-| `yarn audit:all`           | Run both accessibility and performance audits |
+| Command               | Description                              |
+| --------------------- | ---------------------------------------- |
+| `yarn dev`            | Start development server (port 8000)     |
+| `yarn build`          | Build for production                     |
+| `yarn generate`       | Generate static site                     |
+| `yarn generate:serve` | Generate and serve locally (port 3000)   |
+| `yarn preview`        | Preview production build                 |
+| `yarn scripts`        | Run all creator scripts                  |
+| `yarn clear:cache`    | Clear Nuxt cache                         |
+| `yarn audit:a11y`     | Run full accessibility audit (all pages) |
 
 ### Creator Scripts
 
@@ -96,35 +94,28 @@ yarn create:sitemap        # Generate XML sitemap
 yarn create:routes         # Generate route definitions
 ```
 
-### Audit Scripts
+### Accessibility Audit
 
-The project includes automated accessibility and performance audit scripts:
+The project includes an automated WCAG 2.1 Level AA accessibility audit:
 
 ```bash
-# Run accessibility audit on documentation pages
-yarn audit:accessibility
-
-# Run static file performance analysis on documentation pages
-yarn audit:performance
-
-# Run both accessibility and performance audits
-yarn audit:all
+# Run full accessibility audit (requires dev server running)
+yarn audit:a11y
 ```
 
 **Audit Features:**
 
-- **Accessibility**: Uses axe-core 4.8.2 to audit all documentation pages
-- **Performance**: Static file analysis for performance, accessibility, best practices, and SEO scores
-- **Automated Updates**: Accessibility results automatically update the documentation portal
-- **Report Generation**: Creates detailed JSON and HTML reports in `/reports/` directory
-- **WCAG Compliance**: Checks against WCAG 2.1 AA standards
+- **Full Site Coverage**: Tests all pages from sitemap.xml
+- **Multi-Viewport Testing**: Desktop (1920x1080), Tablet (768x1024), Mobile (375x812)
+- **Theme Testing**: Tests both light and dark themes
+- **axe-core Integration**: Uses axe-core 4.11 for WCAG compliance testing
+- **Automated Report Generation**: Creates HTML report at `/public/docs/accessibility/index.html`
 
 **Generated Reports:**
 
-- `/reports/accessibility-audit-[timestamp].json` - Detailed accessibility results
-- `/reports/performance-audit-[timestamp].json` - Performance analysis summary
-- `/reports/performance-[page]-[timestamp].html` - Individual page performance reports
-- `/reports/combined-audit-[timestamp].html` - Combined audit dashboard
+- `/public/docs/accessibility/index.html` - Interactive HTML accessibility report
+- `/public/docs/accessibility/results.json` - Full audit data
+- `/public/docs/accessibility/violations.json` - Violations only (if any)
 
 ## Production
 
@@ -179,16 +170,19 @@ For common issues and solutions, see:
 - **[Documentation Portal](https://i2i.illinois.gov/docs/)** - Project documentation
 - **[Accessibility Report](https://i2i.illinois.gov/docs/accessibility/)** - Current accessibility status
 
-### Documentation Maintenance
+### Accessibility Report Updates
 
-When updating documentation, remember to update the "Last updated" dates in the documentation portal cards:
+To regenerate the accessibility report after making changes:
 
 ```bash
-# Edit the documentation portal to update dates
-# File: public/documentation/index.html
-# Look for "card-updated" elements and update with current date
-# Format: "Last updated: Month DD, YYYY"
+# Start the dev server (if not running)
+yarn dev
+
+# In another terminal, run the accessibility audit
+yarn audit:a11y
 ```
+
+The report is automatically saved to `public/docs/accessibility/` and will be deployed with the site.
 
 ### Quick Fixes
 

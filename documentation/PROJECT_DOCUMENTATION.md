@@ -53,7 +53,7 @@ The **Institute to Innovate (I2I)** is a capacity-building hub launched by the I
 ### Prerequisites Check
 
 - **Operating System**: macOS, Linux, or Windows with WSL2 (Windows native is NOT supported)
-- **Node.js**: v18.12.1 (use nvm for version management)
+- **Node.js**: v20.19.5 (use nvm for version management)
 - **Package Manager**: Yarn v1.22.22
 - **Git**: Latest version
 
@@ -128,7 +128,7 @@ This project is **NOT compatible with vanilla Windows** (native Windows without 
 
 #### Required Software
 
-1. **Node.js v18.12.1** (exact version required)
+1. **Node.js v20.19.5** (exact version required)
 
    - **Why this version?** The project is locked to this specific version for stability
    - **Installation**: Use nvm (Node Version Manager) for easy version switching
@@ -196,7 +196,7 @@ nvm alias default 18.12.1
 npm install -g yarn@1.22.22
 
 # Verify installations
-node --version  # Should output: v18.12.1
+node --version  # Should output: v20.19.5
 yarn --version  # Should output: 1.22.22
 ```
 
@@ -230,7 +230,7 @@ nvm alias default 18.12.1
 npm install -g yarn@1.22.22
 
 # Verify installations
-node --version  # Should output: v18.12.1
+node --version  # Should output: v20.19.5
 yarn --version  # Should output: 1.22.22
 ```
 
@@ -282,7 +282,7 @@ nvm alias default 18.12.1
 npm install -g yarn@1.22.22
 
 # Verify installations
-node --version  # Should output: v18.12.1
+node --version  # Should output: v20.19.5
 yarn --version  # Should output: 1.22.22
 ```
 
@@ -327,7 +327,7 @@ cp .env.sample .env
 # Use the project's specified Node.js version
 nvm use
 
-# This reads the .nvmrc file and switches to v18.12.1
+# This reads the .nvmrc file and switches to v20.19.5
 # If you see an error, install the version first:
 # nvm install 18.12.1
 ```
@@ -501,7 +501,7 @@ After successful setup, verify your environment:
 
 ```bash
 # Check versions
-node --version    # Should be v18.12.1
+node --version    # Should be v20.19.5
 yarn --version    # Should be 1.22.22
 git --version     # Should be 2.20+
 
@@ -2026,7 +2026,7 @@ yarn dev
 
 ```bash
 # Check Node and package manager versions
-node --version          # Should be v18.12.1 (as specified in .nvmrc)
+node --version          # Should be v20.19.5 (as specified in .nvmrc)
 yarn --version          # Should be 1.22.x
 
 # Check if development server is running
