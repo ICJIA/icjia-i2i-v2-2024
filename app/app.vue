@@ -103,6 +103,14 @@ const scrollToTop = () => {
 
 onMounted(() => {
   isMounted.value = true;
+
+  // Fix Vuetify overlay container accessibility issue
+  // The v-overlay-container is added by Vuetify and should be hidden from screen readers
+  const overlayContainer = document.querySelector(".v-overlay-container");
+  if (overlayContainer) {
+    overlayContainer.setAttribute("aria-hidden", "true");
+    overlayContainer.setAttribute("role", "presentation");
+  }
 });
 </script>
 <style></style>

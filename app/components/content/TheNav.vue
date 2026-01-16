@@ -1,6 +1,7 @@
 <template>
   <div>
     <v-app-bar
+      id="main-navigation"
       fixed
       app
       color="white"
@@ -9,6 +10,7 @@
       size="90"
       elevation="3"
       class="pl-5 pr-5"
+      tabindex="-1"
     >
       <div
         v-if="!nav"

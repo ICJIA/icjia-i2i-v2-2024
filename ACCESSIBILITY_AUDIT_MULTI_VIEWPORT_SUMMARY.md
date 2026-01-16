@@ -167,3 +167,4 @@ Two types of color contrast violations were found:
 
 *This audit was performed using axe-core 4.11 via Playwright, testing WCAG 2.1 Level A, AA, and best practices across desktop, tablet, and mobile viewports.*
 
+

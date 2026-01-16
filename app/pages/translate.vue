@@ -196,7 +196,9 @@
               >
                 If you need additional language assistance services for this
                 website, please email:
-                <a href="mailto:LAPRequests@illinois.gov"
+                <a
+                  href="mailto:LAPRequests@illinois.gov"
+                  style="text-decoration: underline; color: #1976d2"
                   >LAPRequests@illinois.gov</a
                 >
               </div>

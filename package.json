@@ -11,8 +11,6 @@
     "build:serve": "yarn clear:cache && yarn scripts && nuxt build && node .output/server/index.mjs ",
     "build:edge": "NITRO_PRESET=netlify-edge nuxt build",
     "dev": "yarn clear:cache && yarn scripts && nuxt dev --port=8000 -o",
-    "dev:with-audits": "yarn clear:cache && yarn scripts && concurrently \"nuxt dev --port=8000\" \"yarn dev:audit-watcher\"",
-    "dev:audit-watcher": "node ./creators/waitForServer.js && yarn audit:performance && echo '✅ Performance audit completed - reports available at /documentation'",
     "generate": "yarn clear:cache && yarn scripts && nuxt generate",
     "generate:serve": "yarn clear:cache && yarn scripts && nuxt generate && serve ./dist",
     "preview": "nuxt preview",
@@ -34,12 +32,7 @@
     "clear:cache": "rm -rf .nuxt .output",
     "scripts": "yarn create:contentDirectory && yarn create:manualPages && yarn create:pages && yarn create:spotlights && yarn create:announcements && yarn create:biographies && yarn create:graduations &&  yarn create:searchIndex && yarn create:sitemap && yarn create:routes",
     "scripts:dev": "yarn create:contentDirectory && yarn create:routes",
-    "scripts:with-audits": "yarn scripts && yarn generate:audits",
-    "audit:accessibility": "node ./creators/auditAccessibility.js",
-    "audit:performance": "node ./creators/auditPerformance.js",
-    "audit:all": "node ./creators/auditAll.js",
-    "a11y:audit:full": "node ./creators/full-accessibility-audit.mjs",
-    "generate:audits": "yarn audit:all"
+    "audit:a11y": "node ./audit-accessibility.js"
   },
   "resolutions": {
     "string-width": "4.2.3"
@@ -51,6 +44,7 @@
     "@nuxtjs/google-fonts": "^3.2.0",
     "@nuxtjs/plausible": "^1.0.2",
     "@vueuse/nuxt": "^11.1.0",
+    "axe-core": "^4.11.1",
     "concurrently": "^9.2.1",
     "consola": "^3.2.3",
     "font-awesome": "4.7.0",
@@ -59,6 +53,7 @@
     "nuxt-gtag": "^3.0.1",
     "patch-package": "^8.0.1",
     "playwright": "^1.56.0",
+    "puppeteer": "^24.35.0",
     "xml2js": "^0.6.2"
   },
   "dependencies": {

@@ -123,7 +123,7 @@
                 </span>
                 &nbsp;|&nbsp;
                 <a
-                  href="/documentation/accessibility/index.html"
+                  href="/docs/accessibility/index.html"
                   style="color: #fff; background: none; cursor: pointer"
                   class="hover-anchor"
                 >

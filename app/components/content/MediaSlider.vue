@@ -4,6 +4,9 @@
       class="mx-auto mt-0 d-flex align-center justify-center"
       elevation="3"
       style="background: #fafafa"
+      tabindex="0"
+      role="region"
+      aria-label="Photo gallery - use arrow keys to navigate"
     >
       <v-slide-group
         v-model="model"
@@ -16,28 +19,37 @@
           :key="n"
           v-slot="{ isSelected, selectedClass }"
         >
-          <v-img
-            cover
-            height="150"
-            width="150"
-            :max-width="150"
+          <button
+            type="button"
+            class="slide-button"
             @click="clickSlide(n - 1)"
-            :src="`https://i2i.icjia-api.cloud${props.data.media.data[index].attributes.formats.thumbnail.url}`"
-            :alt="`${props.data.title || 'Graduation'} photo ${index + 1} of ${props.data.media.data.length}`"
-            class="info-card mx-4"
+            @keydown.enter="clickSlide(n - 1)"
+            @keydown.space.prevent="clickSlide(n - 1)"
+            :aria-label="`View photo ${index + 1} of ${props.data.media.data.length}`"
+            :aria-pressed="model === index"
           >
-            <template #placeholder>
-              <v-row class="fill-height ma-0" align="center" justify="center">
-                <v-progress-circular
-                  indeterminate
-                  :size="70"
-                  :width="7"
-                  color="orange"
-                  aria-label="Progress bar: Loading"
-                ></v-progress-circular>
-              </v-row>
-            </template>
-          </v-img>
+            <v-img
+              cover
+              height="150"
+              width="150"
+              :max-width="150"
+              :src="`https://i2i.icjia-api.cloud${props.data.media.data[index].attributes.formats.thumbnail.url}`"
+              :alt="`${props.data.title || 'Graduation'} photo ${index + 1} of ${props.data.media.data.length}`"
+              class="info-card mx-4"
+            >
+              <template #placeholder>
+                <v-row class="fill-height ma-0" align="center" justify="center">
+                  <v-progress-circular
+                    indeterminate
+                    :size="70"
+                    :width="7"
+                    color="orange"
+                    aria-label="Progress bar: Loading"
+                  ></v-progress-circular>
+                </v-row>
+              </template>
+            </v-img>
+          </button>
         </v-slide-group-item>
       </v-slide-group>
     </v-sheet>
@@ -121,4 +133,22 @@ const toSlug = (str) => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.slide-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+
+  &:focus {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+  }
+}
+</style>
