@@ -51,8 +51,9 @@ const AXE_RULE_CONFIG = {
   // ❌ DISABLED: Known incompatibility with Nuxt/Vue component structure
   region: false,
 
-  // ❌ DISABLED: Skip link verification handled separately by verifySkipLink()
-  "skip-link": false,
+  // ✅ ENABLED: Skip link testing for WCAG 2.1 Level A (SC 2.4.1 - Bypass Blocks)
+  // Note: Custom verifySkipLink() provides additional validation
+  "skip-link": true,
 
   // WCAG 2.1 / experimental rules
   "css-orientation-lock": true,
@@ -505,6 +506,8 @@ function getRuleDescription(ruleName) {
     "label-content-name-mismatch":
       "Checks if label text matches accessible name",
     "presentation-role-conflict": "Checks for presentation role conflicts",
+    "skip-link":
+      "Ensures skip links exist and point to valid targets (WCAG 2.1 Level A, SC 2.4.1 - Bypass Blocks)",
     region:
       "Disabled due to known incompatibility with Nuxt/Vue component structure. Vue components dynamically create regions that don't match the expected HTML5 landmark structure.",
   };
