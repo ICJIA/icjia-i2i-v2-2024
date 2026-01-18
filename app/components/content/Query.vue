@@ -3,7 +3,15 @@
   <div v-if="data">
     {{ data }}
   </div>
-  <div v-else>Loading ...</div>
+  <div 
+    v-else 
+    role="status" 
+    aria-live="polite" 
+    aria-label="Loading content"
+  >
+    <span class="sr-only">Loading content</span>
+    Loading ...
+  </div>
 </template>
 
 <script setup>

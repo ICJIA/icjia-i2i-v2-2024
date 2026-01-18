@@ -1,5 +1,9 @@
 <template>
   <div>
+    <h1 class="sr-only">Home - Institute 2 Innovate (i2i)</h1>
+    <p class="sr-only">
+      Welcome to Institute 2 Innovate (i2i), a capacity-building hub by the Illinois Criminal Justice Information Authority for statewide community-based organizations.
+    </p>
     <HomeSplash :key="Math.random()"></HomeSplash>
     <div v-if="isMounted">
       <HomeDirectory> </HomeDirectory>
@@ -47,6 +51,18 @@ useHead({
 </script>
 
 <style>
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .white-heading {
   color: #fff !important;
 }

@@ -40,17 +40,17 @@
                 :width="130"
                 src="/headshot.png"
               /> -->
-              <v-card-title class="hover" style="font-weight: 900">{{
+              <v-card-title class="hover biography-card-title" style="font-weight: 900; color: #000000 !important;">{{
                 query[n - 1].title
               }}</v-card-title>
               <v-card-subtitle
                 v-if="query[n - 1].position"
-                class="pb-10"
+                class="pb-10 biography-card-subtitle"
                 style="
                   margin-top: -5px;
                   font-size: 16px;
                   font-weight: 700;
-                  color: #111 !important;
+                  color: #000000 !important;
                 "
                 >{{ query[n - 1].position }}
               </v-card-subtitle>
@@ -58,10 +58,10 @@
 
             <v-card-text
               v-if="query[n - 1].description"
-              class="text-center pt-8 pb-12 px-5 fill-height"
+              class="text-center pt-8 pb-12 px-5 fill-height biography-card-text"
               style="
                 font-size: 15px;
-                background: #ffc658;
+                background: #d4a047;
                 color: #000;
                 font-weight: 700;
               "
@@ -121,6 +121,22 @@ const routeTo = (url) => {
 <style lang="scss" scoped>
 .v-card-text {
   flex-grow: 1 !important;
+}
+
+/* Force black text on biography cards for AAA contrast compliance */
+.v-sheet[style*="background: #ededed"] .v-card-title,
+.v-sheet[style*="background:#ededed"] .v-card-title,
+.v-sheet[style*="background: #ededed"] .v-card-subtitle,
+.v-sheet[style*="background:#ededed"] .v-card-subtitle {
+  color: #000000 !important;
+}
+
+.v-card-subtitle {
+  color: #000000 !important;
+}
+
+.v-card-title {
+  color: #000000 !important;
 }
 </style>
 

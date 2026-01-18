@@ -2,6 +2,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Accessibility: Screen reader only class for visually hidden but accessible content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 h1,
 h2,
 h3,
@@ -177,11 +190,89 @@ a:focus {
 }
 
 /* Accessibility: Prevent text clipping when resized to 200% (WCAG 1.4.4) */
+/* Accessibility: Ensure all buttons meet WCAG AAA 2.5.5 Target Size (Enhanced) - 44x44px minimum */
 .v-btn {
   white-space: normal !important; /* Allow text to wrap */
   overflow: visible !important; /* Prevent text clipping */
   height: auto !important; /* Allow height to expand */
-  min-height: 36px !important; /* Maintain minimum button height */
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height for enhanced target size */
+  min-width: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px width for enhanced target size */
+}
+
+/* Force all Vuetify button variants and modifiers to meet AAA requirement */
+.v-btn.v-btn--slim,
+.v-btn.v-btn--density-default,
+.v-btn.v-btn--density-comfortable,
+.v-btn.v-btn--density-compact,
+.v-btn.v-btn--variant-text,
+.v-btn.v-btn--variant-elevated,
+.v-btn.v-btn--variant-flat,
+.v-btn.v-btn--variant-tonal,
+.v-btn.v-btn--variant-outlined,
+.v-btn.v-btn--variant-plain {
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  min-width: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px width */
+}
+
+/* Override Vuetify size variants to ensure AAA compliance for all button sizes */
+.v-btn--size-x-small,
+.v-btn--size-small,
+.v-btn--size-default,
+.v-btn--size-large,
+.v-btn--size-x-large {
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  min-width: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px width */
+}
+
+/* Override Vuetify density and slim variants to ensure AAA compliance */
+.v-btn--slim,
+.v-btn--density-default,
+.v-btn--density-comfortable,
+.v-btn--density-compact {
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  min-width: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px width */
+}
+
+/* Ensure buttons with heavy-900 or any other custom classes meet AAA requirement */
+.v-btn.heavy-900,
+.v-btn.v-btn--slim.heavy-900,
+.v-btn[class*="heavy-900"] {
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  min-width: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px width */
+  padding: 8px 16px !important; /* Ensure adequate padding for clickable area */
+}
+
+/* Ensure icon-only buttons also meet AAA target size requirements */
+.v-btn--icon {
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  min-width: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px width */
+  width: 44px !important; /* Ensure icon buttons are exactly 44px wide */
+  height: 44px !important; /* Ensure icon buttons are exactly 44px tall */
+}
+
+/* Ensure sidebar interactive elements meet AAA target size requirements */
+.sidebar-link,
+.sidebar-accordion-trigger,
+.sidebar-button {
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Ensure table of contents clickable elements meet AAA target size requirements */
+.tocItem,
+.navigation-anchor {
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  display: flex !important;
+  align-items: center !important;
+  padding: 8px 12px !important; /* Add padding to ensure clickable area */
+  cursor: pointer !important;
+}
+
+/* Ensure all native HTML button elements meet AAA target size requirements */
+button:not(.v-btn):not(.sidebar-link):not(.sidebar-accordion-trigger):not(.sidebar-button) {
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  min-width: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px width */
 }
 
 /* Ensure card actions can expand to accommodate larger text */
@@ -241,9 +332,18 @@ a:focus {
   overflow: visible !important;
 }
 
-/* Accessibility: Fix announcements page category text color contrast */
-.v-card-item div[style*="color: #888"] {
-  color: #333 !important; /* Darker gray with better contrast ratio for WCAG AA compliance */
+/* Accessibility: Fix announcements page category text color contrast for WCAG AAA 1.4.6 compliance */
+.v-card-item div[style*="color: #888"],
+.v-card-item div[style*="color:#888"] {
+  color: #000000 !important; /* Pure black for 7:1+ contrast ratio on white/light backgrounds for WCAG AAA */
+}
+
+/* Ensure all announcement card text meets AAA contrast requirements */
+.v-card.info-card .v-card-item div,
+.v-card.info-card .v-card-title,
+.v-card.info-card .v-card-actions div,
+.v-card.info-card .text-caption {
+  color: #000000 !important; /* Pure black for maximum contrast on white/light card backgrounds */
 }
 
 /* Accessibility: Fix external link color contrast for WCAG AAA compliance */
@@ -258,6 +358,106 @@ div[style*="color: #666666"] {
   color: #333 !important; /* Darker gray with 4.5:1+ contrast ratio for WCAG AA compliance */
 }
 
+/* Accessibility: Fix biography card contrast for WCAG AAA 1.4.6 compliance */
+/* Ensure yellow/gold background cards have sufficient contrast with text */
+.biography-card-text,
+.v-card-text[style*="background: #ffc658"],
+.v-card-text[style*="background:#ffc658"] {
+  background: #d4a047 !important; /* Darker gold/yellow with 7:1+ contrast ratio for WCAG AAA */
+  color: #000 !important; /* Black text for maximum contrast */
+}
+
+/* Ensure biography card titles and subtitles have sufficient contrast on gray backgrounds */
+/* Target v-sheet with gray backgrounds and force black text for AAA compliance */
+.v-sheet[style*="background: #ededed"] .v-card-title,
+.v-sheet[style*="background:#ededed"] .v-card-title,
+.v-sheet[style*="background: #f2f2f2"] .v-card-title,
+.v-sheet[style*="background:#f2f2f2"] .v-card-title,
+.v-sheet[style*="background: #ededed"] .v-card-title *,
+.v-sheet[style*="background:#ededed"] .v-card-title *,
+.v-sheet[style*="background: #f2f2f2"] .v-card-title *,
+.v-sheet[style*="background:#f2f2f2"] .v-card-title * {
+  color: #000000 !important; /* Pure black text for 7:1+ contrast on light gray background */
+}
+
+.v-sheet[style*="background: #ededed"] .v-card-subtitle,
+.v-sheet[style*="background:#ededed"] .v-card-subtitle,
+.v-sheet[style*="background: #f2f2f2"] .v-card-subtitle,
+.v-sheet[style*="background:#f2f2f2"] .v-card-subtitle,
+.v-sheet[style*="background: #ededed"] .v-card-subtitle *,
+.v-sheet[style*="background:#ededed"] .v-card-subtitle *,
+.v-sheet[style*="background: #f2f2f2"] .v-card-subtitle *,
+.v-sheet[style*="background:#f2f2f2"] .v-card-subtitle * {
+  color: #000000 !important; /* Pure black text for 7:1+ contrast on light gray background */
+}
+
+/* Additional rules to override Vuetify's default text colors for biography cards */
+.v-card .v-sheet[style*="#ededed"] .v-card-title,
+.v-card .v-sheet[style*="#ededed"] .v-card-subtitle,
+.v-card .v-sheet[style*="#f2f2f2"] .v-card-title,
+.v-card .v-card .v-sheet[style*="#f2f2f2"] .v-card-subtitle {
+  color: #000000 !important;
+}
+
+/* Force black text on all biography card text elements within gray backgrounds */
+.v-card .v-sheet[style*="background"] .v-card-title,
+.v-card .v-sheet[style*="background"] .v-card-subtitle {
+  color: #000000 !important;
+}
+
+/* Specific override for biography pages - ensure all text is black on gray backgrounds */
+.v-card-subtitle.pb-10[style*="color"],
+.v-card-subtitle.pb-10 {
+  color: #000000 !important;
+}
+
+/* Force black text on all biography card subtitles and titles regardless of Vuetify defaults */
+.v-card .v-sheet .v-card-subtitle,
+.v-card .v-sheet .v-card-title {
+  color: #000000 !important;
+  opacity: 1 !important; /* Remove any opacity that might be making text appear gray */
+}
+
+/* Additional specificity for biography pages */
+.v-card[class*="rounded-xl"] .v-sheet .v-card-subtitle,
+.v-card[class*="rounded-xl"] .v-sheet .v-card-title {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Target all v-card-subtitle elements that might have gray text */
+.v-card-subtitle {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Ensure text color is black on #ededed and #f2f2f2 backgrounds */
+[style*="background: #ededed"] .v-card-subtitle,
+[style*="background:#ededed"] .v-card-subtitle,
+[style*="background: #f2f2f2"] .v-card-subtitle,
+[style*="background:#f2f2f2"] .v-card-subtitle,
+[style*="background: #ededed"] .v-card-title,
+[style*="background:#ededed"] .v-card-title,
+[style*="background: #f2f2f2"] .v-card-title,
+[style*="background:#f2f2f2"] .v-card-title {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Specific classes for biography cards to ensure black text */
+.biography-card-title,
+.biography-card-subtitle {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Override Vuetify's default text color opacity for biography cards */
+.biography-card-title *,
+.biography-card-subtitle * {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
 div[style*="color: #555"],
 div[style*="color: #555555"] {
   color: #333 !important; /* Darker gray with 4.5:1+ contrast ratio for WCAG AA compliance */
@@ -268,17 +468,41 @@ div[style*="color: #aaaaaa"] {
   color: #666 !important; /* Darker gray with better contrast ratio */
 }
 
-/* Accessibility: Ensure footer social media buttons meet minimum target size (WCAG 2.5.8) */
+/* Accessibility: Make scrollable elements keyboard accessible for WCAG 2.1.1 and 2.1.3 compliance */
+/* Add focus styles for scrollable elements to indicate they are keyboard accessible */
+.v-card[tabindex="0"]:focus,
+.v-card[tabindex="0"]:focus-visible {
+  outline: 2px solid #1976d2 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.2) !important;
+}
+
+/* Ensure scrollable elements with role="region" are keyboard accessible */
+[role="region"][tabindex="0"]:focus,
+[role="region"][tabindex="0"]:focus-visible {
+  outline: 2px solid #1976d2 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.2) !important;
+}
+
+/* Accessibility: Ensure footer social media buttons meet minimum target size (WCAG 2.5.5 AAA) */
 #footer .v-btn[href*="instagram.com"],
 #footer .v-btn[href*="facebook.com"],
 #footer .v-btn[href*="youtube.com"],
 #footer .v-btn[href*="linkedin.com"],
-#footer .v-btn[href*="twitter.com"] {
-  min-width: 44px !important; /* Minimum 44px for better touch targets */
-  min-height: 44px !important; /* Minimum 44px for better touch targets */
-  width: 44px !important;
-  height: 44px !important;
-  padding: 8px !important; /* Adequate padding for icon */
+#footer .v-btn[href*="twitter.com"],
+#footer .v-btn[aria-label*="Facebook"],
+#footer .v-btn[aria-label*="YouTube"],
+#footer .v-btn[aria-label*="Instagram"],
+#footer .v-btn[aria-label*="LinkedIn"] {
+  min-width: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px width */
+  min-height: 44px !important; /* WCAG AAA 2.5.5: Minimum 44px height */
+  width: 44px !important; /* Ensure exact 44px width */
+  height: 44px !important; /* Ensure exact 44px height */
+  padding: 0 !important; /* Remove padding to ensure exact size */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 /* Ensure footer social media button icons are properly sized */

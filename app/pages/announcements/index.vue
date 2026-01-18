@@ -18,14 +18,14 @@
             @click="router.push(`/announcements/${query[n - 1].slug}`)"
           >
             <v-card-item>
-              <div style="font-size: 12px; color: #888; font-weight: 900">
+              <div style="font-size: 12px; color: #000; font-weight: 900">
                 {{ query[n - 1].category.toUpperCase() }}
               </div>
               <div>
-                <v-card-title class="hover" style="font-weight: 900">{{
+                <v-card-title class="hover" style="font-weight: 900; color: #000 !important;">{{
                   query[n - 1].title.toUpperCase()
                 }}</v-card-title>
-                <div class="text-caption">
+                <div class="text-caption" style="color: #000;">
                   <div v-html="query[n - 1].summary"></div>
                 </div>
               </div>
@@ -33,7 +33,7 @@
             <v-spacer></v-spacer>
             <v-card-actions>
               <v-spacer></v-spacer>
-              <div style="font-size: 14px; font-weight: 700">
+              <div style="font-size: 14px; font-weight: 700; color: #000;">
                 {{ formatDate(query[n - 1].postDate) }}
               </div>
             </v-card-actions>

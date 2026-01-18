@@ -12,47 +12,58 @@
       class="pl-5 pr-5"
       tabindex="-1"
     >
-      <div
+      <v-btn
         v-if="!nav"
+        variant="text"
         class="hover hamburger text-center hidden-md-and-up"
+        style="height: 50px; min-width: 60px"
+        aria-label="Open Menu"
         @click="toggleNav"
       >
-        <v-icon icon="mdi-menu" size="large"></v-icon>
-        <div style="font-size: 10px; font-weight: 900">MENU</div>
-      </div>
-      <div
+        <div class="d-flex flex-column align-center">
+          <v-icon icon="mdi-menu" size="large"></v-icon>
+          <div style="font-size: 10px; font-weight: 900">MENU</div>
+        </div>
+      </v-btn>
+      <v-btn
         v-else
+        variant="text"
         class="hover hamburger text-center hidden-md-and-up"
+        style="height: 50px; min-width: 60px"
+        aria-label="Close Menu"
         @click="toggleNav"
       >
-        <v-icon icon="mdi-window-close" size="large"></v-icon>
-        <div style="font-size: 10px; font-weight: 900">CLOSE</div>
-      </div>
+        <div class="d-flex flex-column align-center">
+          <v-icon icon="mdi-window-close" size="large"></v-icon>
+          <div style="font-size: 10px; font-weight: 900">CLOSE</div>
+        </div>
+      </v-btn>
       <v-spacer class="hidden-md-and-up"></v-spacer>
-      <img
-        alt="i2i Logo"
-        class="hover ml-4 mr-4"
-        src="/i2iSmallFB.png"
-        width="55"
-        height="55"
-        @click="routeToHome()"
-      />
-      <div class="hover hidden-sm-and-down">
-        <span
-          style="
-            font-weight: 900 !important;
-            font-size: 22px;
-            letter-spacing: 0.004em;
-          "
-          class="agency app-title"
-          @click="routeToHome()"
-          >INSTITUTE 2 INNOVATE
-          <!-- <span class="hidden-md-and-down">
-            | <span style="color: #ff6f28; font-size: 30px">i2i
-            </span>
-            </span> -->
-        </span>
-      </div>
+      <nuxt-link
+        to="/"
+        class="d-flex align-center text-decoration-none"
+        style="color: inherit; height: 55px; min-width: 44px"
+        aria-label="Institute 2 Innovate Home"
+      >
+        <img
+          alt="i2i Logo"
+          class="hover ml-4 mr-4"
+          src="/i2iSmallFB.png"
+          width="55"
+          height="55"
+        />
+        <div class="hover hidden-sm-and-down">
+          <span
+            style="
+              font-weight: 900 !important;
+              font-size: 22px;
+              letter-spacing: 0.004em;
+            "
+            class="agency app-title"
+            >INSTITUTE 2 INNOVATE
+          </span>
+        </div>
+      </nuxt-link>
 
       <v-spacer></v-spacer>
       <span v-if="isMounted">
@@ -200,7 +211,11 @@
           </v-tooltip>
           <v-menu>
             <template #activator="{ props }">
-              <v-btn v-bind="props" aria-label="More options menu">
+              <v-btn
+                v-bind="props"
+                aria-label="More options menu"
+                class="navItem"
+              >
                 <v-icon>mdi-dots-vertical</v-icon>
               </v-btn>
             </template>
@@ -297,5 +312,12 @@ const openTranslationModal = () => {
 .navItem {
   color: #333 !important;
   font-weight: 900;
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+
+.hamburger {
+  min-height: 44px !important;
+  min-width: 44px !important;
 }
 </style>

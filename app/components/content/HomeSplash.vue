@@ -75,16 +75,16 @@ onMounted(() => {
 
 <style>
 .splash-caption {
-  font-size: 12px;
-  margin-top: -15px;
-  margin-bottom: 25px;
+  font-size: 0.75rem; /* 12px equivalent */
+  margin-top: -0.9375rem; /* -15px equivalent */
+  margin-bottom: 1.5625rem; /* 25px equivalent */
   color: #333;
 }
 .banner {
   width: 100%;
   background: rgba(79, 80, 79, 0.5);
-  padding: 30px;
-  margin-top: 100px;
+  padding: 1.875rem; /* 30px equivalent */
+  margin-top: 6.25rem; /* 100px equivalent */
 }
 
 .bg {
@@ -94,7 +94,7 @@ onMounted(() => {
   background: none;
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 37.5rem) { /* 600px equivalent */
   .banner {
     height: 100%;
     background: rgba(79, 80, 79, 0.5);

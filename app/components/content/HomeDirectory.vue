@@ -7,7 +7,7 @@
       <v-container fluid>
         <v-row>
           <v-col cols="12" class="text-center"
-            ><h1 class="h2-home">Directory</h1></v-col
+            ><h2 class="h2-home">Directory</h2></v-col
           ></v-row
         ></v-container
       >
@@ -225,7 +225,7 @@ onMounted(async () => {
 .h2-home {
   border: none;
   font-weight: 900;
-  font-size: 42px;
+  font-size: 2.625rem; /* 42px equivalent */
 }
 
 .heavy-900 {

@@ -49,62 +49,56 @@
         <v-col cols="12" md="4" class="mt-3">
           <v-btn
             class="ma-2 info-card"
-            color="blue-darken-3"
-            style="text-transform: none"
+            style="text-transform: none; background: #0d47a1; color: #fff"
             href="https://www.facebook.com/ICJIA/"
             target="_blank"
+            aria-label="Visit ICJIA on Facebook (opens in new window)"
           >
             Facebook
-            <v-icon end icon="mdi-facebook"></v-icon>
+            <v-icon end icon="mdi-facebook" aria-hidden="true"></v-icon>
           </v-btn>
 
           <v-btn
             class="ma-2 info-card"
-            style="text-transform: none; background: #c13584; color: #fff"
+            style="text-transform: none; background: #7b1a4a; color: #fff"
             href="https://www.instagram.com/icjia_illinois/"
             target="_blank"
+            aria-label="Visit ICJIA on Instagram (opens in new window)"
           >
             Instagram
-            <v-icon end icon="mdi-instagram"></v-icon>
+            <v-icon end icon="mdi-instagram" aria-hidden="true"></v-icon>
           </v-btn>
 
           <v-btn
             class="ma-2 info-card"
-            style="text-transform: none; background: #0077b5; color: #fff"
+            style="text-transform: none; background: #004182; color: #fff"
             href="https://www.linkedin.com/company/icjia/"
             target="_blank"
+            aria-label="Visit ICJIA on LinkedIn (opens in new window)"
           >
             LinkedIn
-            <v-icon end icon="mdi-linkedin"></v-icon>
+            <v-icon end icon="mdi-linkedin" aria-hidden="true"></v-icon>
           </v-btn>
-
-          <!-- <v-btn
-            class="ma-2"
-            style="background: #1da1f2; color: white; text-transform: none"
-            href="https://twitter.com/ICJIA_Illinois"
-            target="_blank"
-          >
-            Twitter
-            <v-icon end icon="mdi-twitter"></v-icon>
-          </v-btn> -->
 
           <v-btn
             class="ma-2 info-card"
-            style="background: #ff0000; color: white; text-transform: none"
+            style="background: #a51c1c; color: #fff; text-transform: none"
             href="https://www.youtube.com/c/illinoiscriminaljusticeinformationauthority"
             target="_blank"
+            aria-label="Visit ICJIA on YouTube (opens in new window)"
           >
             YouTube
-            <v-icon end icon="mdi-youtube"></v-icon>
+            <v-icon end icon="mdi-youtube" aria-hidden="true"></v-icon>
           </v-btn>
           <v-btn
             class="ma-2 info-card mb-4"
-            style="background: #0d4474; color: white; text-transform: none"
+            style="background: #0d4474; color: #fff; text-transform: none"
             href="https://lp.constantcontactpages.com/su/XY9X6Rb"
             target="_blank"
+            aria-label="Subscribe to the I2I Newsletter (opens in new window)"
           >
             Subscribe to the I2I Newsletter
-            <v-icon end icon="mdi-email-newsletter"></v-icon>
+            <v-icon end icon="mdi-email-newsletter" aria-hidden="true"></v-icon>
           </v-btn>
         </v-col>
         <v-col cols="12" md="4" class="mt-5">
@@ -112,9 +106,9 @@
             to="/email"
             size="x-large"
             class="ma-2 info-card"
-            color="orange-darken-3"
-            style="text-transform: none"
-            >Send an email&nbsp;&nbsp;<v-icon right icon="mdi-email"></v-icon>
+            style="text-transform: none; background: #7f1d00; color: #fff"
+            aria-label="Send an email to ICJIA"
+            >Send an email&nbsp;&nbsp;<v-icon right icon="mdi-email" aria-hidden="true"></v-icon>
           </v-btn>
         </v-col> </v-row
     ></v-container>
@@ -149,7 +143,7 @@ useHead({
 .h2-home {
   border: none;
   font-weight: 900;
-  font-size: 42px;
+  font-size: 2.625rem; /* 42px equivalent */
 }
 
 .heavy-900 {
@@ -158,6 +152,6 @@ useHead({
 
 .contact-sub {
   font-weight: 900;
-  font-size: 28px;
+  font-size: 1.75rem; /* 28px equivalent */
 }
 </style>

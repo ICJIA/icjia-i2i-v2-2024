@@ -5,7 +5,14 @@
         ><v-row
           ><v-col>
             <h1>Search</h1>
-            <div class="text-right">Found: {{ result.length }}</div>
+            <div 
+              class="text-right" 
+              role="status" 
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              Found: {{ result.length }}
+            </div>
 
             <v-form class="pl-2 mt-4" style="margin-top: -15px">
               <v-text-field
@@ -26,6 +33,7 @@
               <v-btn
                 class="mr-3"
                 color="blue-darken-4"
+                aria-label="Clear search results"
                 @click.prevent="clearAll"
                 >Clear</v-btn
               >
@@ -41,11 +49,16 @@
                   class="px-5 py-5 mx-5 my-10 hover text-left info-card"
                   elevation="2"
                   color="grey-lighten-4"
+                  role="article"
+                  tabindex="0"
+                  :aria-label="`Search result: ${result.item.title}. Press Enter to navigate.`"
                   @click="navigateTo(result.item)"
+                  @keydown.enter="navigateTo(result.item)"
+                  @keydown.space.prevent="navigateTo(result.item)"
                 >
                   <div
                     class="text-right mb-8"
-                    style="font-weight: 900; font-size: 11px; color: #0657a8"
+                    style="font-weight: 900; font-size: 0.75rem; color: #00376b"
                   >
                     {{ result.item.url }}
                   </div>
@@ -159,4 +172,10 @@ onMounted(() => {
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.info-card:focus {
+  outline: 0.125rem solid #1976d2 !important;
+  outline-offset: 0.125rem !important;
+  box-shadow: 0 0 0 0.25rem rgba(25, 118, 210, 0.2) !important;
+}
+</style>

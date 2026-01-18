@@ -19,67 +19,106 @@
         aria-label="Main navigation"
         aria-modal="true"
       >
-        <nav id="sidebar-navigation" aria-label="Main navigation" tabindex="-1">
-          <ul class="sidebar-nav">
+        <nav 
+          id="sidebar-navigation" 
+          aria-label="Main navigation" 
+          role="navigation"
+          tabindex="0"
+        >
+          <div class="sidebar-nav" role="menu">
             <!-- Menu items -->
-            <li
+            <div
               v-for="(menu, index) in navMenu"
               :key="`sidebar-accordion-${index}`"
               class="sidebar-nav-item"
+              role="none"
             >
               <!-- Menu with children (accordion) -->
               <div v-if="menu && menu.children">
                 <button
                   class="sidebar-accordion-trigger"
                   :aria-expanded="openAccordions.includes(index)"
+                  :aria-controls="`sidebar-submenu-${index}`"
+                  :id="`sidebar-trigger-${index}`"
+                  role="menuitem"
+                  type="button"
                   @click="toggleAccordion(index)"
+                  @keydown.enter="toggleAccordion(index)"
+                  @keydown.space.prevent="toggleAccordion(index)"
+                  @keydown.arrow-down.prevent="handleKeyDown($event, index, false)"
+                  @keydown.arrow-up.prevent="handleKeyDown($event, index, false)"
+                  @keydown.home.prevent="handleKeyDown($event, index, false)"
+                  @keydown.end.prevent="handleKeyDown($event, index, false)"
+                  @keydown.escape="closeDrawer"
                 >
-                  {{ menu.main }}
+                  <span class="sidebar-link-text">{{ menu.main }}</span>
                   <span class="accordion-icon" aria-hidden="true">
                     {{ openAccordions.includes(index) ? "▼" : "▶" }}
                   </span>
                 </button>
 
                 <Transition name="expand">
-                  <ul
+                  <div
                     v-if="openAccordions.includes(index)"
+                    :id="`sidebar-submenu-${index}`"
                     class="sidebar-submenu"
+                    role="menu"
+                    :aria-labelledby="`sidebar-trigger-${index}`"
                   >
-                    <li
+                    <div
                       v-for="(child, i) in menu.children"
                       :key="`main-${i}`"
                       class="sidebar-submenu-item"
+                      role="none"
                     >
-                      <div v-if="child.section" class="sidebar-section-header">
+                      <div 
+                        v-if="child.section" 
+                        class="sidebar-section-header"
+                        role="heading"
+                        aria-level="3"
+                      >
                         {{ child.section }}
                       </div>
                       <hr
                         v-if="child.divider"
                         class="sidebar-divider"
                         role="separator"
+                        aria-orientation="horizontal"
                       />
                       <NuxtLink
                         v-if="child.title"
                         :to="child.link"
                         class="sidebar-link sidebar-sublink"
+                        role="menuitem"
                         @click="closeDrawer"
+                        @keydown.arrow-down.prevent="handleKeyDown($event, index, true)"
+                        @keydown.arrow-up.prevent="handleKeyDown($event, index, true)"
+                        @keydown.home.prevent="handleKeyDown($event, index, true)"
+                        @keydown.end.prevent="handleKeyDown($event, index, true)"
+                        @keydown.escape.prevent="handleKeyDown($event, index, true)"
                       >
-                        &nbsp;&nbsp;{{ child.title }}
+                        <span class="sidebar-link-text">{{ child.title }}</span>
                       </NuxtLink>
-                    </li>
-                  </ul>
+                    </div>
+                  </div>
                 </Transition>
               </div>
 
               <!-- Simple menu item -->
-              <div v-else>
+              <div v-else role="none">
                 <NuxtLink
                   v-if="!menu.external"
                   :to="menu.link"
                   class="sidebar-link"
+                  role="menuitem"
                   @click="closeDrawer"
+                  @keydown.arrow-down.prevent="handleKeyDown($event, -1, false)"
+                  @keydown.arrow-up.prevent="handleKeyDown($event, -1, false)"
+                  @keydown.home.prevent="handleKeyDown($event, -1, false)"
+                  @keydown.end.prevent="handleKeyDown($event, -1, false)"
+                  @keydown.escape="closeDrawer"
                 >
-                  {{ menu.main }}
+                  <span class="sidebar-link-text">{{ menu.main }}</span>
                 </NuxtLink>
                 <a
                   v-else
@@ -87,48 +126,90 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="sidebar-link"
+                  role="menuitem"
+                  :aria-label="`${menu.main} (opens in new window)`"
+                  @keydown.arrow-down.prevent="handleKeyDown($event, -1, false)"
+                  @keydown.arrow-up.prevent="handleKeyDown($event, -1, false)"
+                  @keydown.home.prevent="handleKeyDown($event, -1, false)"
+                  @keydown.end.prevent="handleKeyDown($event, -1, false)"
+                  @keydown.escape="closeDrawer"
                 >
-                  {{ menu.main }}&nbsp;
+                  <span class="sidebar-link-text">{{ menu.main }}</span>
                   <span
                     class="mdi mdi-open-in-new"
                     style="font-size: 12px"
+                    aria-hidden="true"
                   ></span>
                 </a>
               </div>
-            </li>
+            </div>
 
             <!-- Divider -->
-            <li role="separator">
-              <hr class="sidebar-divider sidebar-divider-main" />
-            </li>
+            <div role="separator" class="sidebar-divider-wrapper">
+              <hr class="sidebar-divider sidebar-divider-main" aria-orientation="horizontal" />
+            </div>
 
             <!-- Contact -->
-            <li class="sidebar-nav-item">
-              <NuxtLink to="/contact" class="sidebar-link" @click="closeDrawer">
-                <span class="mdi mdi-email" style="font-size: 12px"></span>
-                &nbsp;&nbsp;&nbsp;Contact
+            <div class="sidebar-nav-item" role="none">
+              <NuxtLink 
+                to="/contact" 
+                class="sidebar-link" 
+                role="menuitem"
+                aria-label="Contact us"
+                @click="closeDrawer"
+                @keydown.arrow-down.prevent="handleKeyDown($event, -1, false)"
+                @keydown.arrow-up.prevent="handleKeyDown($event, -1, false)"
+                @keydown.home.prevent="handleKeyDown($event, -1, false)"
+                @keydown.end.prevent="handleKeyDown($event, -1, false)"
+                @keydown.escape="closeDrawer"
+              >
+                <span class="mdi mdi-email" style="font-size: 12px" aria-hidden="true"></span>
+                <span class="sidebar-link-text">&nbsp;&nbsp;&nbsp;Contact</span>
               </NuxtLink>
-            </li>
+            </div>
 
             <!-- Search -->
-            <li class="sidebar-nav-item">
-              <NuxtLink to="/search" class="sidebar-link" @click="closeDrawer">
-                <span class="mdi mdi-magnify" style="font-size: 12px"></span>
-                &nbsp;&nbsp;&nbsp;Search
+            <div class="sidebar-nav-item" role="none">
+              <NuxtLink 
+                to="/search" 
+                class="sidebar-link" 
+                role="menuitem"
+                aria-label="Search the site"
+                @click="closeDrawer"
+                @keydown.arrow-down.prevent="handleKeyDown($event, -1, false)"
+                @keydown.arrow-up.prevent="handleKeyDown($event, -1, false)"
+                @keydown.home.prevent="handleKeyDown($event, -1, false)"
+                @keydown.end.prevent="handleKeyDown($event, -1, false)"
+                @keydown.escape="closeDrawer"
+              >
+                <span class="mdi mdi-magnify" style="font-size: 12px" aria-hidden="true"></span>
+                <span class="sidebar-link-text">&nbsp;&nbsp;&nbsp;Search</span>
               </NuxtLink>
-            </li>
+            </div>
 
             <!-- Translate -->
-            <li v-if="isTranslationEnabled" class="sidebar-nav-item">
+            <div 
+              v-if="isTranslationEnabled" 
+              class="sidebar-nav-item" 
+              role="none"
+            >
               <button
                 class="sidebar-link sidebar-button"
+                role="menuitem"
+                type="button"
+                aria-label="Open translation options"
                 @click="handleTranslateClick"
+                @keydown.arrow-down.prevent="handleKeyDown($event, -1, false)"
+                @keydown.arrow-up.prevent="handleKeyDown($event, -1, false)"
+                @keydown.home.prevent="handleKeyDown($event, -1, false)"
+                @keydown.end.prevent="handleKeyDown($event, -1, false)"
+                @keydown.escape="closeDrawer"
               >
-                <span class="mdi mdi-web" style="font-size: 12px"></span>
-                &nbsp;&nbsp;&nbsp;Translate
+                <span class="mdi mdi-web" style="font-size: 12px" aria-hidden="true"></span>
+                <span class="sidebar-link-text">&nbsp;&nbsp;&nbsp;Translate</span>
               </button>
-            </li>
-          </ul>
+            </div>
+          </div>
         </nav>
       </aside>
     </Transition>
@@ -151,6 +232,21 @@ watch(drawer, (val) => {
 
 watchEffect(() => {
   drawer.value = altState.value;
+  // Focus management for accessibility
+  if (drawer.value && isMounted.value) {
+    nextTick(() => {
+      const nav = document.getElementById('sidebar-navigation');
+      if (nav) {
+        // Focus the first menu item when sidebar opens
+        const firstMenuItem = nav.querySelector('.sidebar-link, .sidebar-accordion-trigger, .sidebar-button');
+        if (firstMenuItem) {
+          firstMenuItem.focus();
+        } else {
+          nav.focus();
+        }
+      }
+    });
+  }
 });
 
 onMounted(() => {
@@ -168,6 +264,81 @@ const toggleAccordion = (index) => {
     openAccordions.value.splice(idx, 1);
   } else {
     openAccordions.value.push(index);
+  }
+  // Focus management for accessibility - focus first item when opening
+  nextTick(() => {
+    const submenu = document.getElementById(`sidebar-submenu-${index}`);
+    if (submenu && openAccordions.value.includes(index)) {
+      const firstLink = submenu.querySelector('.sidebar-link');
+      if (firstLink) {
+        firstLink.focus();
+      }
+    }
+  });
+};
+
+// Keyboard navigation handler for menu items
+const handleKeyDown = (event, index, isSubmenu = false) => {
+  let menuItems;
+  
+  if (isSubmenu && index >= 0) {
+    // Get items within the specific submenu
+    const submenu = document.getElementById(`sidebar-submenu-${index}`);
+    menuItems = submenu ? Array.from(submenu.querySelectorAll('.sidebar-link')) : [];
+  } else {
+    // Get all top-level menu items (links and buttons)
+    const nav = document.getElementById('sidebar-navigation');
+    if (nav) {
+      const allItems = Array.from(nav.querySelectorAll('.sidebar-link, .sidebar-accordion-trigger, .sidebar-button'));
+      // Filter out submenu items
+      menuItems = allItems.filter(item => {
+        return !item.closest('.sidebar-submenu');
+      });
+    } else {
+      menuItems = [];
+    }
+  }
+  
+  const currentIndex = menuItems.indexOf(event.target);
+  
+  switch (event.key) {
+    case 'ArrowDown':
+      event.preventDefault();
+      if (currentIndex < menuItems.length - 1) {
+        menuItems[currentIndex + 1].focus();
+      }
+      break;
+    case 'ArrowUp':
+      event.preventDefault();
+      if (currentIndex > 0) {
+        menuItems[currentIndex - 1].focus();
+      }
+      break;
+    case 'Home':
+      event.preventDefault();
+      if (menuItems.length > 0) {
+        menuItems[0].focus();
+      }
+      break;
+    case 'End':
+      event.preventDefault();
+      if (menuItems.length > 0) {
+        menuItems[menuItems.length - 1].focus();
+      }
+      break;
+    case 'Escape':
+      if (isSubmenu && index >= 0) {
+        const trigger = document.getElementById(`sidebar-trigger-${index}`);
+        if (trigger) {
+          trigger.focus();
+          if (openAccordions.value.includes(index)) {
+            toggleAccordion(index);
+          }
+        }
+      } else {
+        closeDrawer();
+      }
+      break;
   }
 };
 
@@ -206,15 +377,17 @@ const handleTranslateClick = () => {
   z-index: 1000;
 }
 
-/* Navigation list */
+/* Navigation menu - using divs instead of ul/li for accessibility */
 .sidebar-nav {
-  list-style: none;
+  display: flex;
+  flex-direction: column;
   padding: 8px 0;
   margin: 0;
 }
 
 .sidebar-nav-item {
-  list-style: none;
+  display: block;
+  width: 100%;
 }
 
 /* Links and buttons */
@@ -265,21 +438,32 @@ const handleTranslateClick = () => {
   margin-left: 8px;
 }
 
-/* Submenu */
+/* Submenu - using divs instead of ul/li */
 .sidebar-submenu {
-  list-style: none;
+  display: flex;
+  flex-direction: column;
   padding: 0;
   margin: 0;
   background-color: rgba(0, 0, 0, 0.02);
 }
 
 .sidebar-submenu-item {
-  list-style: none;
+  display: block;
+  width: 100%;
+}
+
+.sidebar-link-text {
+  display: inline-block;
+}
+
+.sidebar-divider-wrapper {
+  display: block;
+  width: 100%;
 }
 
 .sidebar-sublink {
   font-weight: 700;
-  color: #555;
+  color: #000;
   font-size: 16px;
   padding-left: 32px;
 }
@@ -288,7 +472,7 @@ const handleTranslateClick = () => {
   padding: 8px 16px;
   margin-top: 0;
   font-weight: 900;
-  color: #555;
+  color: #000;
   font-size: 14px;
 }
 

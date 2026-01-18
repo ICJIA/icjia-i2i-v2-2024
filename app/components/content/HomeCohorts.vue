@@ -11,16 +11,21 @@
         <v-row>
           <v-col cols="12" class="text-center"
             ><h1 class="h2-home" id="cohorts">i2i Inaugural Cohort</h1>
-
+          </v-col></v-row
+        ></v-container
+      >
+      <v-container>
+        <v-row>
+          <v-col cols="12" class="text-center">
             <div style="font-size: 24px; color: #333" class="px-5">
               The participating organizations will receive training (i.e.,
               webinars, workshops, in-person workshops, in-person consultation,
               etc.) on various topics to strengthen their topics to strengthen
               their organization's infrastructure.
             </div>
-          </v-col></v-row
-        ></v-container
-      >
+          </v-col>
+        </v-row>
+      </v-container>
 
       <v-container>
         <v-row>
@@ -215,6 +220,9 @@
                 border: 16px solid #fff;
                 overflow: auto;
               "
+              tabindex="0"
+              role="region"
+              aria-label="RETINC organization information"
             >
               <v-img src="/logos/image-ret-in-k.png" height="150" alt="RETINC"
                 ><template #placeholder>
@@ -281,6 +289,9 @@
                 border: 16px solid #fff;
                 overflow: auto;
               "
+              tabindex="0"
+              role="region"
+              aria-label="Urban Male Network organization information"
             >
               <v-img
                 src="/logos/image-urban-male-network.png"
@@ -318,6 +329,9 @@
                 border: 16px solid #fff;
                 overflow: auto;
               "
+              tabindex="0"
+              role="region"
+              aria-label="Vision of Restoration organization information"
             >
               <v-img
                 src="/logos/image-vision-of-restoration.png"

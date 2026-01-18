@@ -27,17 +27,17 @@
                 :src="query?.headshotURL"
                 :height="120"
               />
-              <v-card-title style="font-weight: 900">{{
+              <v-card-title class="biography-card-title" style="font-weight: 900; color: #000000 !important;">{{
                 query.title
               }}</v-card-title>
               <v-card-subtitle
                 v-if="query.position"
-                class="pb-10"
+                class="pb-10 biography-card-subtitle"
                 style="
                   margin-top: -5px;
                   font-size: 16px;
                   font-weight: 700;
-                  color: #111 !important;
+                  color: #000000 !important;
                 "
                 >{{ query.position }}
               </v-card-subtitle>
@@ -45,8 +45,8 @@
 
             <v-card-text
               v-if="query.description"
-              class="text-center pt-8 pb-12 px-5 fill-height"
-              style="font-size: 15px; background: #ffc658; color: #000"
+              class="text-center pt-8 pb-12 px-5 fill-height biography-card-text"
+              style="font-size: 15px; background: #d4a047; color: #000; font-weight: 700"
               v-html="query.description"
             ></v-card-text>
           </v-card> </v-col></v-row
@@ -113,5 +113,21 @@ useHead({
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Force black text on biography cards for AAA contrast compliance */
+.v-sheet[style*="background: #f2f2f2"] .v-card-title,
+.v-sheet[style*="background:#f2f2f2"] .v-card-title,
+.v-sheet[style*="background: #f2f2f2"] .v-card-subtitle,
+.v-sheet[style*="background:#f2f2f2"] .v-card-subtitle {
+  color: #000000 !important;
+}
+
+.v-card-subtitle {
+  color: #000000 !important;
+}
+
+.v-card-title {
+  color: #000000 !important;
 }
 </style>

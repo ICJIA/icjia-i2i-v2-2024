@@ -1,5 +1,6 @@
 <template>
   <div>
+    <h1 class="sr-only">Program Approach</h1>
     <HomeProgramApproach />
   </div>
 </template>
@@ -28,4 +29,16 @@ useHead({
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>
