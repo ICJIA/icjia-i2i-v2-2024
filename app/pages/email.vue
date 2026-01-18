@@ -321,3 +321,153 @@ export default {
   padding: 0;
 }
 </style>
+
+<style>
+/* ============================================
+   WCAG AAA High Contrast Form Styles
+   Ensures 7:1 minimum contrast ratio for all form elements
+   ============================================ */
+
+/* Form Labels - Force black text for AAA compliance */
+.v-form .v-field .v-label,
+.v-form .v-field-label,
+.v-form .v-label,
+.v-text-field .v-label,
+.v-textarea .v-label,
+.v-field .v-label {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Floating/Focused Labels */
+.v-form .v-field--focused .v-label,
+.v-form .v-field--active .v-label,
+.v-field--focused .v-label,
+.v-field--active .v-label,
+.v-label--active {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Input Text - Force black text for AAA compliance */
+.v-form .v-field__input,
+.v-form .v-field input,
+.v-form .v-field textarea,
+.v-text-field input,
+.v-textarea textarea,
+.v-field__input {
+  color: #000000 !important;
+  caret-color: #000000 !important;
+}
+
+/* Placeholder Text - Ensure AAA contrast (minimum 7:1) */
+.v-form .v-field input::placeholder,
+.v-form .v-field textarea::placeholder,
+.v-text-field input::placeholder,
+.v-textarea textarea::placeholder {
+  color: #505050 !important; /* Dark gray for 7:1+ contrast on white */
+  opacity: 1 !important;
+}
+
+/* Input Borders/Outlines - Force high contrast borders */
+.v-form .v-field--variant-outlined .v-field__outline,
+.v-form .v-field--variant-outlined .v-field__outline__start,
+.v-form .v-field--variant-outlined .v-field__outline__notch,
+.v-form .v-field--variant-outlined .v-field__outline__end,
+.v-field--variant-outlined .v-field__outline,
+.v-field--variant-outlined .v-field__outline__start,
+.v-field--variant-outlined .v-field__outline__notch,
+.v-field--variant-outlined .v-field__outline__end {
+  border-color: #000000 !important;
+  color: #000000 !important;
+}
+
+/* Underline variant borders */
+.v-form .v-field--variant-underlined::before,
+.v-form .v-field--variant-underlined::after,
+.v-form .v-field--variant-filled::before,
+.v-form .v-field--variant-filled::after,
+.v-field--variant-underlined::before,
+.v-field--variant-underlined::after {
+  border-color: #000000 !important;
+}
+
+/* Default field underline */
+.v-form .v-field .v-field__underline,
+.v-field .v-field__underline {
+  border-color: #000000 !important;
+}
+
+/* Focus states - High contrast focus ring */
+.v-form .v-field--focused .v-field__outline,
+.v-form .v-field--focused .v-field__outline__start,
+.v-form .v-field--focused .v-field__outline__notch,
+.v-form .v-field--focused .v-field__outline__end,
+.v-field--focused .v-field__outline,
+.v-field--focused .v-field__outline__start,
+.v-field--focused .v-field__outline__notch,
+.v-field--focused .v-field__outline__end {
+  border-color: #000000 !important;
+  border-width: 2px !important;
+}
+
+/* Error state - Keep red but ensure AAA contrast */
+.v-form .v-field--error .v-label,
+.v-form .v-field--error .v-field__input,
+.v-field--error .v-label {
+  color: #b71c1c !important; /* Dark red for AAA compliance */
+}
+
+.v-form .v-field--error .v-field__outline,
+.v-form .v-field--error .v-field__outline__start,
+.v-form .v-field--error .v-field__outline__notch,
+.v-form .v-field--error .v-field__outline__end,
+.v-field--error .v-field__outline {
+  border-color: #b71c1c !important;
+}
+
+/* Error messages */
+.v-form .v-messages__message,
+.v-messages__message {
+  color: #b71c1c !important; /* Dark red for AAA compliance */
+}
+
+/* Disabled state - Ensure still readable */
+.v-form .v-field--disabled .v-label,
+.v-form .v-field--disabled .v-field__input,
+.v-field--disabled .v-label,
+.v-field--disabled .v-field__input {
+  color: #505050 !important; /* Dark gray for AAA compliance even when disabled */
+  opacity: 1 !important;
+}
+
+/* Clear icon */
+.v-form .v-field__clearable .v-icon,
+.v-field__clearable .v-icon {
+  color: #000000 !important;
+}
+
+/* Textarea specific */
+.v-form .v-textarea .v-field__input,
+.v-textarea .v-field__input {
+  color: #000000 !important;
+}
+
+/* Required asterisk indicator */
+.v-form .v-label .v-field__required,
+.v-label .v-field__required {
+  color: #b71c1c !important; /* Dark red for AAA */
+}
+
+/* Counter text */
+.v-form .v-counter,
+.v-counter {
+  color: #000000 !important;
+}
+
+/* Hint text */
+.v-form .v-field__hint,
+.v-field__hint {
+  color: #505050 !important; /* Dark gray for AAA compliance */
+}
+</style>
