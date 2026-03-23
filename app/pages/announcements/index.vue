@@ -23,6 +23,7 @@
               </div>
               <div>
                 <v-card-title
+                  tag="h2"
                   class="hover"
                   style="font-weight: 900; color: #000 !important"
                   >{{ query[n - 1].title.toUpperCase() }}</v-card-title

@@ -41,6 +41,7 @@
                 src="/headshot.png"
               /> -->
               <v-card-title
+                tag="h2"
                 class="hover biography-card-title"
                 style="font-weight: 900; color: #000000 !important"
                 >{{ query[n - 1].title }}</v-card-title

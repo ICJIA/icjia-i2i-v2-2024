@@ -44,7 +44,7 @@
               </v-img>
 
               <div>
-                <v-card-title class="hover mt-3" style="font-weight: 900">{{
+                <v-card-title tag="h2" class="hover mt-3" style="font-weight: 900">{{
                   query[n - 1].title.toUpperCase()
                 }}</v-card-title>
                 <div style="color: #333; font-weight: 700">

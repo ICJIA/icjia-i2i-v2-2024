@@ -28,6 +28,7 @@
                 :height="120"
               />
               <v-card-title
+                tag="h1"
                 class="biography-card-title"
                 style="font-weight: 900; color: #000000 !important"
                 >{{ query.title }}</v-card-title
