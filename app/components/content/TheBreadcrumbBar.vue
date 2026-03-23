@@ -54,8 +54,6 @@ const truncateString = function (str, num = 25) {
 
 sections.shift();
 
-console.log("split path: ", sections);
-
 const makeTitle = (slug) => {
   // remove initial slash
   slug = slug.replace(/^\/+/g, "").replace("/", " > ");

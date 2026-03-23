@@ -109,35 +109,8 @@
   </div>
 </template>
 
-<script>
-export default {
-  setup() {
-    const { isTranslationEnabled } = useAppConfig();
-    const scrollTop = () => {
-      window.scrollTo(0, 0);
-    };
-
-    const translate = () => {
-      const toggleState = useTranslateToggle();
-      toggleState.value = true;
-    };
-    const routeToExternal = (URL) => {
-      window.open(URL, "_blank");
-    };
-
-    const routeToSite = () => {
-      // open new site in new tab
-      window.open("https://icjia.illinois.gov", "_blank");
-    };
-    return {
-      routeToSite,
-      routeToExternal,
-      scrollTop,
-      translate,
-      isTranslationEnabled,
-    };
-  },
-};
+<script setup>
+const { isTranslationEnabled } = useAppConfig();
 </script>
 
 <style lang="scss" scoped>

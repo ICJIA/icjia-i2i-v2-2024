@@ -53,8 +53,6 @@ const route = useRoute();
 const routePath = ref(route.path);
 watchEffect(() => {
   routePath.value = route.path;
-  console.log("route.path: ", routePath.value);
-
   if (route.path === "/") {
     isHome.value = true;
   } else {
@@ -87,7 +85,6 @@ useHead({
 });
 
 // const page = useCurrentPage({ slug: "slug-here" });
-// console.log(page);
 
 let isMounted = ref(false);
 const getScrollBehavior = () =>

@@ -70,10 +70,8 @@
 </template>
 
 <script setup>
-import moment from "moment";
+import { formatDateMonthYear } from "~/composables/useDateFormat";
 
-// import moment from "moment";
-// import _ from "lodash";
 const { path } = useRoute();
 const router = useRouter();
 
@@ -82,8 +80,7 @@ const { data: query } = await useAsyncData("graduations", () =>
 );
 
 const formatDate = (date) => {
-  // return new Date(date).toLocaleDateString();
-  return moment(date).format("MMMM YYYY");
+  return formatDateMonthYear(date);
 };
 
 const desc = ref("I2I graduations");

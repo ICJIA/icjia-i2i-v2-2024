@@ -89,7 +89,7 @@
             >
               Page last updated:
               <span style="font-weight: 900">{{
-                moment(data.updatedAt).fromNow()
+                timeAgo(data.updatedAt)
               }}</span>
             </div>
           </v-col>
@@ -117,7 +117,7 @@
 </template>
 
 <script setup>
-import moment from "moment";
+import { timeAgo, formatDateShort } from "~/composables/useDateFormat";
 import slugify from "slugify";
 import { useDisplay } from "vuetify";
 const { path } = useRoute();
@@ -141,8 +141,7 @@ const { data } = await useAsyncData(`announcement-${path}`, async () => {
 });
 
 const formatDate = (date) => {
-  // return new Date(date).toLocaleDateString();
-  return moment(date).format("MMM D, YYYY");
+  return formatDateShort(date);
 };
 
 const toSlug = (str) => {

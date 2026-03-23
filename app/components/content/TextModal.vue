@@ -38,37 +38,27 @@ let bodyText = ref("");
 let dialog = ref(false);
 let thumbnail = ref();
 let modal = ref(null);
-//console.log("TextModal.vue loaded.");
-
 const close = () => {
-  console.log("close");
   dialog.value = false;
 };
 
 const redirect = () => {
-  console.log("redirect");
   dialog.value = false;
   window.open(url.value, "_blank");
 };
 
 useListen("modal:text", (e) => {
-  console.log(e.url, e);
   url.value = e.url || null;
   bodyText.value = e.bodyText || "No text specified";
   dialog.value = true;
 });
 onUnmounted(() => {
-  console.log("Unmounted");
   dialog.value = false;
   bodyText.value = null;
   url = null;
 });
 onMounted(() => {
-  //console.log("TextModal Mounted");
   dialog.value = false;
-  //modal = document.getElementById("myModal");
-  //modal.style.display = "block";
-  //console.log("myModal: ", modal);
 });
 </script>
 

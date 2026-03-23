@@ -91,7 +91,6 @@
 </template>
 
 <script setup>
-import _ from "lodash";
 const navigation = ref(null);
 const props = defineProps({
   attachments: {
@@ -116,8 +115,9 @@ const props = defineProps({
   },
 });
 
-const sorted = _.orderBy(props.attachments, ["attributes.updatedAt"], ["asc"]);
-console.dir(sorted);
+const sorted = [...props.attachments].sort((a, b) =>
+  (a.attributes?.updatedAt || "").localeCompare(b.attributes?.updatedAt || "")
+);
 
 const niceBytes = (bytes, si = false, dp = 1) => {
   const thresh = si ? 1000 : 1024;

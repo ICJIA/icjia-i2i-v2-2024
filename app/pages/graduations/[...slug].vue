@@ -47,7 +47,7 @@
                 style="font-weight: 700; font-size: 12px"
               >
                 Page last updated:
-                {{ moment(data.updatedAt).fromNow() }}
+                {{ timeAgo(data.updatedAt) }}
               </div>
               <!-- <div v-else>{{ redirect() }}</div> -->
             </v-col>
@@ -78,7 +78,7 @@ definePageMeta({
   middleware: ["is-valid-content"],
 });
 import { useDisplay } from "vuetify";
-import moment from "moment";
+import { timeAgo } from "~/composables/useDateFormat";
 import slugify from "slugify";
 
 const { path } = useRoute();
@@ -124,12 +124,10 @@ const computedTitle = computed(() => {
 });
 
 onMounted(() => {
-  console.log("Breakpoints: ", mobile.value, mdAndUp.value);
   isMounted.value = true;
   if (data.value.showTableOfContents) {
     showTOC.value = true;
     cols.value = 9;
-    console.log("showTOC", showTOC.value);
     sections = Array.from(document.querySelectorAll("h2"));
     myToc = sections.map((section) => {
       return {

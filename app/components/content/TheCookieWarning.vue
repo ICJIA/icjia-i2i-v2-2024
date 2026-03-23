@@ -34,30 +34,15 @@
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      cookie: true,
-    };
-  },
-  computed: {
-    showCookiePolicy() {
-      // console.log("local storage: ", localStorage.getItem("showCookiePolicy"));
-      if (localStorage.getItem("showCookiePolicy")) {
-        return false;
-      } else {
-        return true;
-      }
-    },
-  },
-  created() {},
-  mounted() {},
-  methods: {
-    hideForGood() {
-      localStorage.setItem("showCookiePolicy", false);
-      this.cookie = false;
-    },
-  },
+<script setup>
+const cookie = ref(true);
+
+const showCookiePolicy = computed(() => {
+  return !localStorage.getItem("showCookiePolicy");
+});
+
+const hideForGood = () => {
+  localStorage.setItem("showCookiePolicy", false);
+  cookie.value = false;
 };
 </script>

@@ -136,214 +136,110 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import DOMPurify from "dompurify";
 import axios from "axios";
-const api = axios.create({
-  timeout: 15000,
-});
-/**
- * Sanitizes a string by removing any characters that are not alphanumeric, space, period,
- * comma, underscore, or hyphen. Also trims any leading or trailing whitespace.
- *
- * @param {string} str - The string to be sanitized.
- * @return {string} - The sanitized string.
- */
+
+const api = axios.create({ timeout: 15000 });
+
 function sanitizeString(str) {
   str = str.replace(/[^a-z0-9áéíóúñü \.,_-]/gim, "");
   return str.trim();
 }
 
-/**
- * Inserts data into the database.
- *
- * @param {Object} param - An object containing the data to be inserted.
- * @param {string} param.type - The type of the data.
- * @param {string} param.email - The email of the user.
- * @param {Object} param.form - The form data.
- * @return {Promise} A Promise that resolves with the result of the insert operation or rejects with an error.
- */
+const form = ref(null);
+const valid = ref(false);
+const successfullySubmitted = ref(false);
+const hasAttemptedSubmit = ref(false);
+const firstname = ref("");
+const lastname = ref("");
+const subject = ref("");
+const phone = ref("");
+const email = ref("");
+const message = ref("");
 
-// const dbInsert = async function ({ type, email, ...form }) {
-//   let axiosHeaders = {
-//     headers: {
-//       "Content-Type": "application/json",
-//     },
-//   };
-//   let axiosDBSubmitData = {
-//     type,
-//     email,
-//     form,
-//   };
-//   try {
-//     return await api.post(
-//       `https://infonet.icjia-api.cloud/api/forms`,
-//       axiosDBSubmitData,
-//       axiosHeaders
-//     );
-//   } catch (e) {
-//     console.log(e);
+const nameRules = [
+  (v) => !!v || "Name is required",
+  (v) => (v && v.length <= 100) || "Name must be less than 100 characters",
+];
+const subjectRules = [
+  (v) => !!v || "Subject is required",
+  (v) => (v && v.length <= 100) || "Subject must be less than 100 characters",
+];
+const phoneRules = [(v) => !!v || "Contact phone number is required"];
+const emailRules = [
+  (v) => !!v || "E-mail is required",
+  (v) =>
+    /^(([^<>()[\]\\.,;:\s@']+(\.[^<>()\\[\]\\.,;:\s@']+)*)|('.+'))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(
+      v
+    ) || "E-mail must be valid",
+];
 
-//     return `${e}`;
-//   }
-// };
+const stripHtml = (str) => DOMPurify.sanitize(str).replace(/(<([^>]+)>)/gi, "");
 
-export default {
-  name: "RegisterForm",
-  data: () => ({
-    valid: false,
-    successfullySubmitted: false,
-    hasAttemptedSubmit: false,
-    firstname: "",
-    lastname: "",
-    subject: "",
-    phone: "",
-    message: "",
-    myForm: {},
-    nameRules: [
-      (v) => !!v || "Name is required",
-      (v) => (v && v.length <= 100) || "Name must be less than 100 characters",
-    ],
-    subjectRules: [
-      (v) => !!v || "Subject is required",
-      (v) =>
-        (v && v.length <= 100) || "Subject must be less than 100 characters",
-    ],
+const submitForm = async () => {
+  hasAttemptedSubmit.value = true;
+  form.value.validate();
+  subject.value = sanitizeString(subject.value);
 
-    phoneRules: [(v) => !!v || "Contact phone number is required"],
-    email: "",
-    emailRules: [
-      (v) => !!v || "E-mail is required",
-      (v) =>
-        /^(([^<>()[\]\\.,;:\s@']+(\.[^<>()\\[\]\\.,;:\s@']+)*)|('.+'))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(
-          v
-        ) || "E-mail must be valid",
-    ],
-  }),
-  methods: {
-    /**
-     * Submit the form asynchronously.
-     *
-     * @return {Promise<void>} A promise that resolves when the form is submitted.
-     */
-    async submitForm() {
-      this.hasAttemptedSubmit = true;
-      this.$refs.form.validate();
-      this.subject = sanitizeString(this.subject);
-      let myForm;
-      if (this.valid) {
-        myForm = {
-          type: "i2i Contact Form",
-          subject: DOMPurify.sanitize(this.subject).replace(
-            /(<([^>]+)>)/gi,
-            ""
-          ),
-          firstname: DOMPurify.sanitize(this.firstname).replace(
-            /(<([^>]+)>)/gi,
-            ""
-          ),
-          lastname: DOMPurify.sanitize(this.lastname).replace(
-            /(<([^>]+)>)/gi,
-            ""
-          ),
-          email: DOMPurify.sanitize(this.email).replace(/(<([^>]+)>)/gi, ""),
-          phone: DOMPurify.sanitize(this.phone).replace(/(<([^>]+)>)/gi, ""),
-          message: DOMPurify.sanitize(this.message).replace(
-            /(<([^>]+)>)/gi,
-            ""
-          ),
-        };
+  if (valid.value) {
+    const myForm = {
+      type: "i2i Contact Form",
+      subject: stripHtml(subject.value),
+      firstname: stripHtml(firstname.value),
+      lastname: stripHtml(lastname.value),
+      email: stripHtml(email.value),
+      phone: stripHtml(phone.value),
+      message: stripHtml(message.value),
+    };
 
-        let axiosHeaders = {
-          mode: "cors",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        };
+    const axiosHeaders = {
+      mode: "cors",
+      headers: { "Content-Type": "application/json" },
+    };
 
-        let axiosDBSubmitData = {
-          type: myForm.type,
-          email: myForm.email,
-          subject: myForm.subject,
-          form: myForm,
-        };
+    const axiosDBSubmitData = {
+      type: myForm.type,
+      email: myForm.email,
+      subject: myForm.subject,
+      form: myForm,
+    };
 
-        // First, insert form data into i2i database
+    try {
+      await api.post(
+        `https://i2i.icjia-api.cloud/api/forms`,
+        { data: axiosDBSubmitData },
+        axiosHeaders
+      );
+    } catch (e) {
+      // DB insert failed silently
+    }
 
-        try {
-          await api.post(
-            `https://i2i.icjia-api.cloud/api/forms`,
-            { data: axiosDBSubmitData },
-            axiosHeaders
-          );
-          console.log("db insert success");
-        } catch (e) {
-          console.log(e);
-          console.log("db insert failure");
-        }
+    try {
+      await axios({
+        method: "POST",
+        data: myForm,
+        url: "https://mail.icjia.cloud/internet/i2i",
+      });
+    } catch (err) {
+      // Email send failed silently
+    }
 
-        // TODO: Wire up to mailer here
-
-        let emailData = {
-          form: myForm,
-        };
-
-        let options = {
-          method: "POST",
-          data: emailData.form,
-          url: "https://mail.icjia.cloud/internet/i2i",
-        };
-
-        console.log("form email: ", axiosDBSubmitData);
-        console.log("form options: ", options);
-
-        try {
-          console.log("Sending...");
-          let res = await axios(options);
-          //this.success(res);
-          console.log("Email sent: ", res);
-        } catch (err) {
-          console.log(err.message);
-          console.log("nodemailer failure");
-        }
-
-        this.successfullySubmitted = true;
-
-        console.log("submitForm ", this.valid);
-      }
-    },
-    /**
-     * Clears the form by resetting the form fields, setting the 'valid' property to false,
-     * and setting the 'successfullySubmitted' property to false.
-     *
-     * @return {void} No return value.
-     */
-
-    clearForm() {
-      this.$refs.form.reset();
-      this.valid = false;
-      this.successfullySubmitted = false;
-      this.hasAttemptedSubmit = false;
-
-      console.log("form cleared");
-    },
-  },
-
-  /**
-   * Lifecycle hook that initializes app state on mount.
-   *
-   * @return {void}
-   */
-  mounted() {
-    //this.$refs.form.reset();
-    this.valid = false;
-    this.successfullySubmitted = false;
-    //console.log("Route query: ", this.$route.query);
-    // if (this.$route.query && this.$route.query.subject) {
-    //   this.subject = sanitizeString(this.$route.query.subject);
-    // }
-  },
+    successfullySubmitted.value = true;
+  }
 };
+
+const clearForm = () => {
+  form.value.reset();
+  valid.value = false;
+  successfullySubmitted.value = false;
+  hasAttemptedSubmit.value = false;
+};
+
+onMounted(() => {
+  valid.value = false;
+  successfullySubmitted.value = false;
+});
 </script>
 <style scoped>
 .fluid {

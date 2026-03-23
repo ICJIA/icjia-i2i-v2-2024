@@ -18,8 +18,6 @@
 
 <script setup>
 const config = useRuntimeConfig();
-console.log(config);
-console.log("env apiBase: ", config.public.apiBase);
 </script>
 
 <style lang="scss" scoped></style>

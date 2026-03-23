@@ -45,10 +45,8 @@
 </template>
 
 <script setup>
-import moment from "moment";
+import { formatDateShort } from "~/composables/useDateFormat";
 
-// import moment from "moment";
-// import _ from "lodash";
 const { path } = useRoute();
 const router = useRouter();
 
@@ -57,8 +55,7 @@ const { data: query } = await useAsyncData("announcements", () =>
 );
 
 const formatDate = (date) => {
-  // return new Date(date).toLocaleDateString();
-  return moment(date).format("MMM D, YYYY");
+  return formatDateShort(date);
 };
 
 const desc = ref("Special Announcements");

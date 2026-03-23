@@ -77,7 +77,6 @@ const scrollToTop = () => {
 onMounted(() => {
   const scrollOffset = 100;
   const toc = [];
-  console.log("mounted toc");
   const sections = Array.from(document.querySelectorAll("h2"));
   sections.forEach((section) => {
     const obj = {};

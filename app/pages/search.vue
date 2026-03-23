@@ -154,7 +154,6 @@ watch(query, (val) => {
 
 const router = useRouter();
 const navigateTo = (item) => {
-  console.log("navigateTo: ", item?.path);
   router.push({ path: item.path });
 };
 

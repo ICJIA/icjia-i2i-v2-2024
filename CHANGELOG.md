@@ -4,6 +4,26 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-03-23
+
+### Changed
+
+- Remove all `console.log` statements from production code (22 files cleaned)
+- Migrate `email.vue`, `TheCookieWarning.vue`, `TheFooter.vue`, `ThePageLoader.vue` from Options API to `<script setup>` Composition API
+- Replace `moment.js` (330KB) with native `Intl.DateTimeFormat` and `Intl.RelativeTimeFormat` via `useDateFormat` composable
+- Replace `lodash` full import with native `Array.sort()` in `Attachments.vue`
+
+### Added
+
+- Vitest test suite with 119 tests across 6 test files (`yarn test`)
+- `useDateFormat` composable with `timeAgo`, `formatDateShort`, `formatDateMonthYear` utilities
+- `yarn test` and `yarn test:watch` scripts
+
+### Removed
+
+- `moment` dependency from `package.json`
+- `lodash` import from `Attachments.vue`
+
 ## [0.2.0] - 2026-03-23
 
 ### Fixed
