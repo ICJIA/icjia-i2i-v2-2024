@@ -4,12 +4,20 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-03-23
+
+### Fixed
+
+- Add `tag="h2"` / `tag="h3"` heading markup to all `v-card-title` elements across HomeResources, HomeDirectory, HomeCohorts, HomeProgramApproach, announcements, biographies, and graduations index pages (WCAG 1.3.1, axe `advanced/heading-markup`)
+- Fix heading hierarchy on `/cohorts` page (`h3` → `h2` to follow `h1` without skipping levels, axe `heading-order`)
+- Fix `const ref()` assignment bug in 4 slug pages - `sections.value` instead of direct `sections` reassignment (caused runtime crash on graduation/spotlight/announcement detail pages)
+- Add explicit `background-color: #fff` to `.markdown-body` to resolve `advanced/text-contrast` false positive from nav bar overlap (axe `advanced/text-contrast`)
+- Fix remaining generic "Progress bar: Loading" aria-labels in HomeProgramOverview and HomeProgramHistory
+
 ## [0.4.0] - 2026-03-23
 
 ### Fixed
 
-- Add proper heading markup (`tag="h2"`, `tag="h3"`) to all `v-card-title` elements that visually appear as headings (WCAG 1.3.1, axe `advanced/heading-markup`)
-- Fix remaining generic "Progress bar: Loading" aria-labels to descriptive text
 - Fix broken privacy policy link in cookie warning (`href="#"` → `to="/privacy"`)
 - Fix `localStorage` boolean bug in cookie warning (stored `"false"` string, always truthy)
 - Fix `form.validate()` not awaited in email form submission (race condition)
