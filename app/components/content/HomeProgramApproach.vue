@@ -31,7 +31,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%; background: #1950a0; color: #fff"
             >
-              <v-card-title class="heavy-900 large-heading"
+              <v-card-title tag="h3" class="heavy-900 large-heading"
                 >Planning</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -49,7 +49,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%; background: #1950a0; color: #fff"
             >
-              <v-card-title class="heavy-900 large-heading"
+              <v-card-title tag="h3" class="heavy-900 large-heading"
                 >Administration</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -66,7 +66,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%; background: #1950a0; color: #fff"
             >
-              <v-card-title class="heavy-900 large-heading"
+              <v-card-title tag="h3" class="heavy-900 large-heading"
                 >Resources</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -83,7 +83,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%; background: #1950a0; color: #fff"
             >
-              <v-card-title class="heavy-900 large-heading"
+              <v-card-title tag="h3" class="heavy-900 large-heading"
                 >Learning</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -100,7 +100,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%; background: #1950a0; color: #fff"
             >
-              <v-card-title class="heavy-900 large-heading"
+              <v-card-title tag="h3" class="heavy-900 large-heading"
                 >Optimization</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -117,7 +117,7 @@
               class="mx-auto rounded-xl elevation-10 d-flex flex-column pb-3 px-3 pt-4"
               style="width: 100%; background: #1950a0; color: #fff"
             >
-              <v-card-title class="heavy-900 large-heading"
+              <v-card-title tag="h3" class="heavy-900 large-heading"
                 >Relationships</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->

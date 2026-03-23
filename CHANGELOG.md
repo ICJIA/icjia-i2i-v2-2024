@@ -8,6 +8,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Add proper heading markup (`tag="h2"`, `tag="h3"`) to all `v-card-title` elements that visually appear as headings (WCAG 1.3.1, axe `advanced/heading-markup`)
+- Fix remaining generic "Progress bar: Loading" aria-labels to descriptive text
 - Fix broken privacy policy link in cookie warning (`href="#"` → `to="/privacy"`)
 - Fix `localStorage` boolean bug in cookie warning (stored `"false"` string, always truthy)
 - Fix `form.validate()` not awaited in email form submission (race condition)

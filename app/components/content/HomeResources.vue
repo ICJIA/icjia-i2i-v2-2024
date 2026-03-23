@@ -19,7 +19,7 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900 resource-title"
+                  <v-card-title tag="h2" class="heavy-900 resource-title"
                     >Meet the Team</v-card-title
                   >
                   <v-spacer></v-spacer>
@@ -56,7 +56,7 @@
                           :size="70"
                           :width="7"
                           color="purple"
-                          aria-label="Progress bar: Loading"
+                          aria-label="Loading image"
                         ></v-progress-circular>
                       </v-row> </template
                   ></v-img>
@@ -74,7 +74,7 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900 resource-title"
+                  <v-card-title tag="h2" class="heavy-900 resource-title"
                     >Grant Opportunities</v-card-title
                   >
                   <v-spacer></v-spacer>
@@ -106,7 +106,7 @@
                           :size="70"
                           :width="7"
                           color="purple"
-                          aria-label="Progress bar: Loading"
+                          aria-label="Loading image"
                         ></v-progress-circular>
                       </v-row> </template
                   ></v-img>
@@ -126,7 +126,7 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900 resource-title"
+                  <v-card-title tag="h2" class="heavy-900 resource-title"
                     >Training & Technical Assistance</v-card-title
                   >
                   <v-spacer></v-spacer>
@@ -158,7 +158,7 @@
                           :size="70"
                           :width="7"
                           color="purple"
-                          aria-label="Progress bar: Loading"
+                          aria-label="Loading image"
                         ></v-progress-circular>
                       </v-row> </template
                   ></v-img>
@@ -176,7 +176,7 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900 resource-title"
+                  <v-card-title tag="h2" class="heavy-900 resource-title"
                     >I2I Graduation</v-card-title
                   >
                   <v-spacer></v-spacer>
@@ -208,7 +208,7 @@
                           :size="70"
                           :width="7"
                           color="purple"
-                          aria-label="Progress bar: Loading"
+                          aria-label="Loading image"
                         ></v-progress-circular>
                       </v-row> </template
                   ></v-img>
@@ -226,7 +226,7 @@
             >
               <div class="d-flex flex-no-wrap justify-space-between">
                 <div>
-                  <v-card-title class="heavy-900 resource-title"
+                  <v-card-title tag="h2" class="heavy-900 resource-title"
                     >Special Announcements</v-card-title
                   >
                   <v-spacer></v-spacer>
@@ -258,7 +258,7 @@
                           :size="70"
                           :width="7"
                           color="purple"
-                          aria-label="Progress bar: Loading"
+                          aria-label="Loading image"
                         ></v-progress-circular>
                       </v-row> </template
                   ></v-img>

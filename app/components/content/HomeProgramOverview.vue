@@ -45,7 +45,7 @@
                     :size="70"
                     :width="7"
                     color="purple"
-                    aria-label="Progress bar: Loading"
+                    aria-label="Loading image"
                   ></v-progress-circular>
                 </v-row>
               </template> </v-img
@@ -122,7 +122,7 @@
                     :size="70"
                     :width="7"
                     color="purple"
-                    aria-label="Progress bar: Loading"
+                    aria-label="Loading image"
                   ></v-progress-circular>
                 </v-row>
               </template> </v-img

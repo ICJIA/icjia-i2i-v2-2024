@@ -43,7 +43,9 @@
                   </v-row>
                 </template>
               </v-img>
-              <v-card-title class="heavy-900">Overview & History</v-card-title>
+              <v-card-title tag="h2" class="heavy-900"
+                >Overview & History</v-card-title
+              >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
 
               <v-card-text>
@@ -137,7 +139,7 @@
                   </v-row>
                 </template>
               </v-img>
-              <v-card-title class="heavy-900">Resources</v-card-title>
+              <v-card-title tag="h2" class="heavy-900">Resources</v-card-title>
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
 
               <v-card-text>
@@ -182,7 +184,7 @@
                   </v-row>
                 </template>
               </v-img>
-              <v-card-title class="heavy-900">Contact Us</v-card-title>
+              <v-card-title tag="h2" class="heavy-900">Contact Us</v-card-title>
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
 
               <v-card-text>
