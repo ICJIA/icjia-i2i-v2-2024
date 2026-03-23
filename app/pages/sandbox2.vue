@@ -51,8 +51,8 @@
 
 <script setup>
 let path = "/graduations/2023-i2i-graduation";
-let photoIdx = ref(0);
-let isMounted = ref(false);
+const photoIdx = ref(0);
+const isMounted = ref(false);
 const clickSlide = (idx) => {
   photoIdx.value = idx;
 };

@@ -87,7 +87,7 @@ const desc = ref("I2I graduations");
 const title = ref("graduations");
 const route = useRoute();
 const routePath = ref(route.path);
-let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
+const fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
 useSeoMeta({
   title: title.value,
   ogTitle: title.value,

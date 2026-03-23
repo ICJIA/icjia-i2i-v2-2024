@@ -143,7 +143,7 @@ const props = defineProps({
   },
 });
 
-let isMounted = ref(false);
+const isMounted = ref(false);
 onMounted(() => {
   isMounted.value = true;
 });

@@ -126,7 +126,7 @@ const isMounted = ref(false);
 let { mobile, mdAndUp, smAndDown } = useDisplay();
 const showTOC = ref(false);
 const cols = ref(12);
-let sections = ref([]);
+const sections = ref([]);
 let myToc = [];
 let myTocObj = {};
 
@@ -174,7 +174,7 @@ const desc = ref(data.value.summary);
 const title = ref(data.value.title);
 const route = useRoute();
 const routePath = ref(route.path);
-let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
+const fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
 useSeoMeta({
   title: title.value,
   ogTitle: title.value,

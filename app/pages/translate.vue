@@ -104,7 +104,7 @@ const desc = ref(
 const title = ref("Translate");
 const route = useRoute();
 const routePath = ref(route.path);
-let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
+const fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
 
 useSeoMeta({
   title: title.value,

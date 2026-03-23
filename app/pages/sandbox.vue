@@ -213,8 +213,8 @@
 </template>
 
 <script setup>
-let selectedImageURL = ref("/gallerySquare.jpg");
-let selectedImageIdx = ref(0);
+const selectedImageURL = ref("/gallerySquare.jpg");
+const selectedImageIdx = ref(0);
 </script>
 
 <style lang="scss"></style>

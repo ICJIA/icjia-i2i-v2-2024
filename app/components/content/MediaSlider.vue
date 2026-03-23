@@ -110,7 +110,7 @@ const props = defineProps({
     type: Boolean,
   },
 });
-let model = ref(0);
+const model = ref(0);
 const clickSlide = (n) => {
   model.value = n;
 };

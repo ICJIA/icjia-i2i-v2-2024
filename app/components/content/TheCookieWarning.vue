@@ -20,7 +20,8 @@
           The Illinois Criminal Justice Information Authority uses cookies and
           related technology to personalize content and perform site analytics.
           For more information, see our&nbsp;
-          <a href="#" style="color: #fff">privacy policy</a>.
+          <nuxt-link to="/privacy" style="color: #fff">privacy policy</nuxt-link
+          >.
         </p>
         <v-card-actions>
           <v-btn
@@ -48,7 +49,7 @@ const showCookiePolicy = computed(() => {
 });
 
 const hideForGood = () => {
-  localStorage.setItem("showCookiePolicy", false);
+  localStorage.setItem("showCookiePolicy", "accepted");
   cookie.value = false;
 };
 </script>

@@ -12,7 +12,7 @@ const desc = ref("i2i Program Overview");
 const title = ref("Program Overview");
 const route = useRoute();
 const routePath = ref(route.path);
-let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
+const fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
 useSeoMeta({
   title: title.value,
   ogTitle: title.value,

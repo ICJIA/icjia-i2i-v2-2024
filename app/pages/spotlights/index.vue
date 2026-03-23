@@ -16,8 +16,6 @@
 </template>
 
 <script setup>
-// import moment from "moment";
-// import _ from "lodash";
 const { path } = useRoute();
 const router = useRouter();
 
@@ -29,7 +27,7 @@ const desc = ref("Cohort Spotlights");
 const title = ref("Cohort Spotlights");
 const route = useRoute();
 const routePath = ref(route.path);
-let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
+const fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
 useSeoMeta({
   title: title.value,
   ogTitle: title.value,

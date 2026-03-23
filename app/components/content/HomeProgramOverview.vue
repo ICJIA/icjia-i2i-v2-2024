@@ -146,7 +146,7 @@
 </template>
 
 <script setup>
-let isMounted = ref(false);
+const isMounted = ref(false);
 const getScrollBehavior = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches

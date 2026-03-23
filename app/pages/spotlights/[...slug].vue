@@ -162,7 +162,7 @@ const router = useRouter();
 const showTOC = ref(false);
 const cols = ref(12);
 
-let sections = ref([]);
+const sections = ref([]);
 let myToc = [];
 
 const { data } = await useAsyncData(`content-spotlights-${path}`, async () => {
@@ -176,8 +176,8 @@ const { data } = await useAsyncData(`content-spotlights-${path}`, async () => {
 let { mobile, mdAndUp, smAndDown } = useDisplay();
 
 let myTocObj = {};
-let isMounted = ref(false);
-let model = ref(0);
+const isMounted = ref(false);
+const model = ref(0);
 const clickSlide = (n) => {
   model.value = n;
 };
@@ -224,7 +224,7 @@ const desc = ref(data.value.summary);
 const title = ref(`Spotlight on ${data.value.title}`);
 const route = useRoute();
 const routePath = ref(route.path);
-let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
+const fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
 useSeoMeta({
   ogTitle: title.value,
   ogUrl: fullPath.value,

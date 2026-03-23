@@ -43,12 +43,12 @@
 </template>
 
 <script setup>
-let url = ref("");
-let caption = ref("");
-let bodyText = ref("");
-let dialog = ref(false);
-let thumbnail = ref();
-let modal = ref(null);
+import DOMPurify from "dompurify";
+
+const url = ref("");
+const bodyText = ref("");
+const dialog = ref(false);
+
 const close = () => {
   dialog.value = false;
 };
@@ -60,14 +60,16 @@ const redirect = () => {
 
 useListen("modal:text", (e) => {
   url.value = e.url || null;
-  bodyText.value = e.bodyText || "No text specified";
+  bodyText.value = DOMPurify.sanitize(e.bodyText || "No text specified");
   dialog.value = true;
 });
+
 onUnmounted(() => {
   dialog.value = false;
   bodyText.value = null;
-  url = null;
+  url.value = null;
 });
+
 onMounted(() => {
   dialog.value = false;
 });

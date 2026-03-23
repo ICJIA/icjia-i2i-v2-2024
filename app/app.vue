@@ -86,7 +86,7 @@ useHead({
 
 // const page = useCurrentPage({ slug: "slug-here" });
 
-let isMounted = ref(false);
+const isMounted = ref(false);
 const getScrollBehavior = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches

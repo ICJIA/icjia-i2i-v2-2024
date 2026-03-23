@@ -179,7 +179,7 @@ const stripHtml = (str) => DOMPurify.sanitize(str).replace(/(<([^>]+)>)/gi, "");
 
 const submitForm = async () => {
   hasAttemptedSubmit.value = true;
-  form.value.validate();
+  await form.value.validate();
   subject.value = sanitizeString(subject.value);
 
   if (valid.value) {

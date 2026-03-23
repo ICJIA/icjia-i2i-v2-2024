@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-let isMounted = ref(false);
+const isMounted = ref(false);
 onMounted(() => {
   isMounted.value = true;
 });
@@ -33,7 +33,7 @@ const desc = ref(
 );
 const route = useRoute();
 
-let fullPath = ref(`https://i2i.illinois.gov`);
+const fullPath = ref(`https://i2i.illinois.gov`);
 useSeoMeta({
   title: title.value,
   ogTitle: title.value,

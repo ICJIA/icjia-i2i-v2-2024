@@ -4,6 +4,29 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-03-23
+
+### Fixed
+
+- Fix broken privacy policy link in cookie warning (`href="#"` → `to="/privacy"`)
+- Fix `localStorage` boolean bug in cookie warning (stored `"false"` string, always truthy)
+- Fix `form.validate()` not awaited in email form submission (race condition)
+- Fix `url = null` ref assignment bug in `TextModal.vue` (should be `url.value = null`)
+- Add `DOMPurify.sanitize()` to `TextModal.vue` `v-html` content from event bus
+- Remove unused variables and dead imports from `TextModal.vue`
+- Standardize all `let ref()` → `const ref()` across 35 files
+- Remove deprecated `request` package from dependencies (unmaintained since 2020)
+- Remove stale commented-out `moment`/`lodash` imports from spotlights and biographies index
+- Remove TODO comment from Attachments.vue CSS
+- Set ESLint `no-console` rule to `warn` (was `off`)
+
+### Added
+
+- `aria-current="page"` to all navigation links (TheNav, TheSidebar, TheBreadcrumbBar)
+- Semantic `<nav aria-label="Breadcrumb">` wrapper for breadcrumb bar
+- 42 Playwright e2e tests: navigation, search, email form, axe-core audit on all 13 pages
+- Descriptive gallery/slider alt text using CMS caption data
+
 ## [0.3.0] - 2026-03-23
 
 ### Changed

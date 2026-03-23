@@ -206,7 +206,7 @@
 </template>
 
 <script setup>
-let isMounted = ref(false);
+const isMounted = ref(false);
 const router = useRouter();
 
 const routeTo = (path) => {
