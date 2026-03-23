@@ -59,7 +59,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" class="resource-title" style="color: #000"
+              <v-card-title tag="h2" class="resource-title" style="color: #000"
                 >CHM Bible Theatre Productions,Inc.</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -95,7 +95,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" style="color: #000" class="resource-title"
+              <v-card-title tag="h2" style="color: #000" class="resource-title"
                 >Equiticity</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -131,7 +131,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" style="color: #000" class="resource-title"
+              <v-card-title tag="h2" style="color: #000" class="resource-title"
                 >Metro East Organizing coalition(MEOC)</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -167,7 +167,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" style="color: #000" class="resource-title"
+              <v-card-title tag="h2" style="color: #000" class="resource-title"
                 >National Youth Art Movement</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -203,7 +203,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" class="resource-title"
+              <v-card-title tag="h2" class="resource-title"
                 >Public Narrative</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -240,7 +240,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" style="color: #000" class="resource-title"
+              <v-card-title tag="h2" style="color: #000" class="resource-title"
                 >Reassemble Education & Training Inc(RETINC)</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -273,7 +273,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" class="resource-title" style="color: #000"
+              <v-card-title tag="h2" class="resource-title" style="color: #000"
                 >True Believers</v-card-title
               >
             </v-card>
@@ -312,7 +312,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" style="color: #000" class="resource-title"
+              <v-card-title tag="h2" style="color: #000" class="resource-title"
                 >Urban Male Network</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
@@ -352,7 +352,7 @@
                     ></v-progress-circular>
                   </v-row> </template
               ></v-img>
-              <v-card-title tag="h3" style="color: #000" class="resource-title"
+              <v-card-title tag="h2" style="color: #000" class="resource-title"
                 >Vision of Restoration</v-card-title
               >
               <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
