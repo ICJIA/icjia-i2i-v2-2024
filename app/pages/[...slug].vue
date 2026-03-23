@@ -29,8 +29,8 @@ onMounted(() => {
   if (data.value.showTableOfContents) {
     showTOC.value = true;
     cols.value = 9;
-    sections = Array.from(document.querySelectorAll("h2"));
-    myToc = sections.map((section) => {
+    sections.value = Array.from(document.querySelectorAll("h2"));
+    myToc = sections.value.map((section) => {
       return {
         id: section.id,
         depth: 2,
