@@ -5,7 +5,11 @@
     <div>{{ props.links }}</div> -->
 
     <div v-if="props.showTableDisplay">
-      <v-table class="markdown-body dataTable" density="compact" aria-label="File attachments">
+      <v-table
+        class="markdown-body dataTable"
+        density="compact"
+        aria-label="File attachments"
+      >
         <thead>
           <tr>
             <th class="text-left">Filename</th>
@@ -116,7 +120,7 @@ const props = defineProps({
 });
 
 const sorted = [...props.attachments].sort((a, b) =>
-  (a.attributes?.updatedAt || "").localeCompare(b.attributes?.updatedAt || "")
+  (a.attributes?.updatedAt || "").localeCompare(b.attributes?.updatedAt || ""),
 );
 
 const niceBytes = (bytes, si = false, dp = 1) => {

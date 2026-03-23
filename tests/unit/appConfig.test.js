@@ -4,7 +4,7 @@ import { resolve } from "path";
 
 describe("App Configuration", () => {
   const pkg = JSON.parse(
-    readFileSync(resolve(__dirname, "../../package.json"), "utf-8")
+    readFileSync(resolve(__dirname, "../../package.json"), "utf-8"),
   );
 
   describe("package.json", () => {
@@ -37,7 +37,7 @@ describe("App Configuration", () => {
   describe("Route configuration", () => {
     const routesPath = resolve(
       __dirname,
-      "../../app/assets/json/appRoutes.json"
+      "../../app/assets/json/appRoutes.json",
     );
     let routes;
 

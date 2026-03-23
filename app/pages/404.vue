@@ -16,7 +16,7 @@
 const query = useRoute().query;
 const router = useRouter();
 const referrer = ref(
-  query.referrer ? decodeURIComponent(query.referrer) : null
+  query.referrer ? decodeURIComponent(query.referrer) : null,
 );
 const goHome = () => router.push("/");
 

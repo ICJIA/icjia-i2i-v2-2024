@@ -44,6 +44,7 @@
         class="d-flex align-center text-decoration-none"
         style="color: inherit; height: 55px; min-width: 44px"
         aria-label="Institute 2 Innovate Home"
+        :aria-current="isCurrentPage('/') ? 'page' : undefined"
       >
         <img
           alt="i2i Logo"
@@ -104,6 +105,11 @@
                     :href="child?.external ? child?.link : null"
                     :target="child?.external ? '_blank' : null"
                     role="menuitem"
+                    :aria-current="
+                      !child?.external && isCurrentPage(child?.link)
+                        ? 'page'
+                        : undefined
+                    "
                   >
                     <v-list-item-title
                       style="font-size: 14px !important; font-weight: 400"
@@ -125,6 +131,11 @@
               :href="menu?.external ? menu.link : null"
               :target="menu?.external ? '_blank' : null"
               :aria-label="menu.main"
+              :aria-current="
+                !menu?.external && isCurrentPage(menu?.link)
+                  ? 'page'
+                  : undefined
+              "
               :variant="menu?.variant || 'text'"
               :elevation="menu?.elevation || '0'"
               color="#5865f2"
@@ -148,6 +159,11 @@
               :href="menu?.external ? menu.link : null"
               :target="menu?.external ? '_blank' : null"
               :aria-label="menu.main"
+              :aria-current="
+                !menu?.external && isCurrentPage(menu?.link)
+                  ? 'page'
+                  : undefined
+              "
               :variant="menu?.variant || 'text'"
               :elevation="menu?.elevation || '0'"
               color="#5865f2"
@@ -221,13 +237,23 @@
             </template>
 
             <v-list role="menu">
-              <v-list-item exact to="/contact" role="menuitem">
+              <v-list-item
+                exact
+                to="/contact"
+                role="menuitem"
+                :aria-current="isCurrentPage('/contact') ? 'page' : undefined"
+              >
                 <v-list-item-title style="font-size: 16px; font-weight: 700"
                   ><v-icon size="x-small" icon="mdi-email" left></v-icon
                   >&nbsp;&nbsp;Contact</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item exact to="/search" role="menuitem">
+              <v-list-item
+                exact
+                to="/search"
+                role="menuitem"
+                :aria-current="isCurrentPage('/search') ? 'page' : undefined"
+              >
                 <v-list-item-title style="font-size: 16px; font-weight: 700"
                   ><v-icon size="x-small" icon="mdi-magnify" left></v-icon
                   >&nbsp;&nbsp;Search</v-list-item-title
@@ -239,6 +265,7 @@
                 style="cursor: pointer"
                 to="/translate"
                 role="menuitem"
+                :aria-current="isCurrentPage('/translate') ? 'page' : undefined"
               >
                 <v-list-item-title style="font-size: 16px; font-weight: 700"
                   ><v-icon size="x-small" icon="mdi-web" left></v-icon
@@ -266,6 +293,12 @@
 const { isTranslationEnabled } = useAppConfig();
 const isMounted = ref(false);
 const nav = useNavToggle();
+const route = useRoute();
+
+const isCurrentPage = (link) => {
+  if (!link) return false;
+  return route.path === link || route.path === link + "/";
+};
 const toggleNav = () => {
   nav.value = !nav.value;
 };
@@ -278,7 +311,10 @@ const isExternalUrl = (url) => {
 };
 
 const getScrollBehavior = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
 
 const routeToHome = () => {
   window.scrollTo({

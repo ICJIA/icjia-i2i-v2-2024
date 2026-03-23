@@ -22,10 +22,12 @@
                 {{ query[n - 1].category.toUpperCase() }}
               </div>
               <div>
-                <v-card-title class="hover" style="font-weight: 900; color: #000 !important;">{{
-                  query[n - 1].title.toUpperCase()
-                }}</v-card-title>
-                <div class="text-caption" style="color: #000;">
+                <v-card-title
+                  class="hover"
+                  style="font-weight: 900; color: #000 !important"
+                  >{{ query[n - 1].title.toUpperCase() }}</v-card-title
+                >
+                <div class="text-caption" style="color: #000">
                   <div v-html="query[n - 1].summary"></div>
                 </div>
               </div>
@@ -33,7 +35,7 @@
             <v-spacer></v-spacer>
             <v-card-actions>
               <v-spacer></v-spacer>
-              <div style="font-size: 14px; font-weight: 700; color: #000;">
+              <div style="font-size: 14px; font-weight: 700; color: #000">
                 {{ formatDate(query[n - 1].postDate) }}
               </div>
             </v-card-actions>
@@ -51,7 +53,7 @@ const { path } = useRoute();
 const router = useRouter();
 
 const { data: query } = await useAsyncData("announcements", () =>
-  queryContent("/announcements/").sort({ postDate: -1 }).find()
+  queryContent("/announcements/").sort({ postDate: -1 }).find(),
 );
 
 const formatDate = (date) => {

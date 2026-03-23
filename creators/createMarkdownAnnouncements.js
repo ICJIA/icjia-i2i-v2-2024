@@ -4,9 +4,7 @@ require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const axios = require("axios");
-const moment = require("moment");
 const jsonfile = require("jsonfile");
-const _ = require("lodash");
 const yaml = require("yaml");
 const contentDir = path.join(__dirname, "../content");
 const SITE_URL = process.env.NUXT_PUBLIC_BASE_URL;
@@ -96,8 +94,8 @@ axios
     const site = announcements.map((item) => {
       const obj = { ...item };
       obj.attributes.postDate = obj.attributes.dateOverride
-        ? moment(obj.attributes.dateOverride).format()
-        : moment(obj.attributes.publishedAt).format();
+        ? new Date(obj.attributes.dateOverride).toISOString()
+        : new Date(obj.attributes.publishedAt).toISOString();
 
       obj.attributes.markdown = item.attributes.body;
 

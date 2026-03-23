@@ -6,16 +6,27 @@
       </template>
 
       <template v-slot:default="{ isActive }">
-        <v-card title="Redirect to External Website" role="alertdialog" aria-describedby="redirect-description">
+        <v-card
+          title="Redirect to External Website"
+          role="alertdialog"
+          aria-describedby="redirect-description"
+        >
           <v-card-text class="text-left">
             <div id="redirect-description" v-html="bodyText"></div>
-            <p class="mt-2" style="font-size: 12px; font-style: italic;">This link will open in a new window.</p>
+            <p class="mt-2" style="font-size: 12px; font-style: italic">
+              This link will open in a new window.
+            </p>
           </v-card-text>
 
           <v-card-actions>
             <v-spacer></v-spacer>
 
-            <v-btn size="small" text="Cancel" @click="close()" aria-label="Cancel redirect"></v-btn>
+            <v-btn
+              size="small"
+              text="Cancel"
+              @click="close()"
+              aria-label="Cancel redirect"
+            ></v-btn>
             <v-btn
               color="#5865f2"
               size="small"

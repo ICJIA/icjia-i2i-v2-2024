@@ -76,7 +76,7 @@ const { path } = useRoute();
 const router = useRouter();
 
 const { data: query } = await useAsyncData("graduations", () =>
-  queryContent("/graduations/").sort({ postDate: -1 }).find()
+  queryContent("/graduations/").sort({ postDate: -1 }).find(),
 );
 
 const formatDate = (date) => {

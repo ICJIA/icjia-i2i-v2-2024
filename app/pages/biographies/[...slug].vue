@@ -27,9 +27,11 @@
                 :src="query?.headshotURL"
                 :height="120"
               />
-              <v-card-title class="biography-card-title" style="font-weight: 900; color: #000000 !important;">{{
-                query.title
-              }}</v-card-title>
+              <v-card-title
+                class="biography-card-title"
+                style="font-weight: 900; color: #000000 !important"
+                >{{ query.title }}</v-card-title
+              >
               <v-card-subtitle
                 v-if="query.position"
                 class="pb-10 biography-card-subtitle"
@@ -46,7 +48,12 @@
             <v-card-text
               v-if="query.description"
               class="text-center pt-8 pb-12 px-5 fill-height biography-card-text"
-              style="font-size: 15px; background: #d4a047; color: #000; font-weight: 700"
+              style="
+                font-size: 15px;
+                background: #d4a047;
+                color: #000;
+                font-weight: 700;
+              "
               v-html="query.description"
             ></v-card-text>
           </v-card> </v-col></v-row

@@ -34,7 +34,9 @@
     "scripts:dev": "yarn create:contentDirectory && yarn create:routes",
     "audit:a11y": "node ./audit-accessibility.js",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run && playwright test"
   },
   "resolutions": {
     "string-width": "4.2.3"
@@ -46,6 +48,7 @@
     "@nuxt/test-utils": "^4.0.0",
     "@nuxtjs/google-fonts": "^3.2.0",
     "@nuxtjs/plausible": "^1.0.2",
+    "@playwright/test": "^1.58.2",
     "@vue/test-utils": "^2.4.6",
     "@vueuse/nuxt": "^11.1.0",
     "axe-core": "^4.11.1",
@@ -57,7 +60,6 @@
     "nuxt": "^4.2.1",
     "nuxt-gtag": "^3.0.1",
     "patch-package": "^8.0.1",
-    "playwright": "^1.56.0",
     "puppeteer": "^24.35.0",
     "vitest": "^4.1.1",
     "xml2js": "^0.6.2"

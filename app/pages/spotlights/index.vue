@@ -22,7 +22,7 @@ const { path } = useRoute();
 const router = useRouter();
 
 const { data: query } = await useAsyncData("spotlights", () =>
-  queryContent("/spotlights/").sort({ title: 1 }).find()
+  queryContent("/spotlights/").sort({ title: 1 }).find(),
 );
 
 const desc = ref("Cohort Spotlights");

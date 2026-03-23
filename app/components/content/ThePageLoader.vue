@@ -1,6 +1,6 @@
 <template>
-  <div 
-    style="margin-top: 150px; margin-bottom: 150px" 
+  <div
+    style="margin-top: 150px; margin-bottom: 150px"
     class="text-center"
     role="status"
     aria-live="polite"

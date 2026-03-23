@@ -5,13 +5,14 @@
         ><v-row
           ><v-col>
             <h1>Search</h1>
-            <div 
-              class="text-right" 
-              role="status" 
+            <div
+              class="text-right"
+              role="status"
               aria-live="polite"
               aria-atomic="true"
             >
-              {{ result.length }} search {{ result.length === 1 ? 'result' : 'results' }} found
+              {{ result.length }} search
+              {{ result.length === 1 ? "result" : "results" }} found
             </div>
 
             <v-form class="pl-2 mt-4" style="margin-top: -15px">

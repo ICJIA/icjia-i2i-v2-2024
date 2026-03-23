@@ -36,3 +36,4 @@ dist
 # Audit reports (generated files)
 /reports/*.json
 /reports/*.html
+test-results

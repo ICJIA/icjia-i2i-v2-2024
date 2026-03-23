@@ -88,7 +88,10 @@ useHead({
 
 let isMounted = ref(false);
 const getScrollBehavior = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
 
 const scrollToTop = () => {
   if (!isMounted.value) {

@@ -66,7 +66,12 @@ describe("Content Directory", () => {
     expect(existsSync(contentDir)).toBe(true);
   });
 
-  const contentDirs = ["biographies", "announcements", "graduations", "spotlights"];
+  const contentDirs = [
+    "biographies",
+    "announcements",
+    "graduations",
+    "spotlights",
+  ];
 
   for (const dir of contentDirs) {
     it(`${dir}/ directory exists`, () => {

@@ -4,9 +4,7 @@ require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const axios = require("axios");
-const moment = require("moment");
 const jsonfile = require("jsonfile");
-const _ = require("lodash");
 const { v4: uuidv4 } = require("uuid");
 const yaml = require("yaml");
 const contentDir = path.join(__dirname, "../content");
@@ -107,8 +105,8 @@ axios
       const obj = { ...item };
       let rawText;
       obj.attributes.postDate = obj.attributes.dateOverride
-        ? moment(obj.attributes.dateOverride).format()
-        : moment(obj.attributes.publishedAt).format();
+        ? new Date(obj.attributes.dateOverride).toISOString()
+        : new Date(obj.attributes.publishedAt).toISOString();
       rawText = obj.attributes?.body
         ?.replace(/<[^>]*>?/gm, "")
         .replace(/[^a-z0-9]/gi, " ");

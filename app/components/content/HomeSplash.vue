@@ -94,7 +94,8 @@ onMounted(() => {
   background: none;
 }
 
-@media only screen and (max-width: 37.5rem) { /* 600px equivalent */
+@media only screen and (max-width: 37.5rem) {
+  /* 600px equivalent */
   .banner {
     height: 100%;
     background: rgba(79, 80, 79, 0.5);

@@ -1,5 +1,6 @@
 <template>
-  <div
+  <nav
+    aria-label="Breadcrumb"
     style="
       background: #0e4474;
       border-bottom: 1px solid #aaa;
@@ -13,7 +14,7 @@
     >
 
     <span v-for="(section, index) in sections" :key="section.url">
-      <span style="color: #fff" class="breadcrumb-link"
+      <span style="color: #fff" class="breadcrumb-link" aria-hidden="true"
         >&nbsp;&nbsp;>&nbsp;&nbsp;</span
       >
 
@@ -24,11 +25,11 @@
         v-if="index < sections.length - 1"
         >{{ makeTitle(section.name) }}
       </nuxt-link>
-      <span style="color: #fff" v-else>{{
+      <span style="color: #fff" v-else aria-current="page">{{
         truncateString(makeTitle(section.name))
       }}</span>
     </span>
-  </div>
+  </nav>
 </template>
 
 <script setup>

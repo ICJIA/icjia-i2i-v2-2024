@@ -1,8 +1,8 @@
 <template>
-  <div 
-    class="text-center" 
-    role="status" 
-    aria-live="polite" 
+  <div
+    class="text-center"
+    role="status"
+    aria-live="polite"
     aria-label="Loading content"
   >
     <span class="sr-only">Loading content</span>

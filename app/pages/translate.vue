@@ -5,14 +5,11 @@
         <v-col>
           <h1 id="page-title">Translation Options</h1>
           <p class="mt-3 mb-5" style="font-size: 1rem">
-            Select a language below to translate this website using Google Translate.
-            The translation will open in a new browser window.
+            Select a language below to translate this website using Google
+            Translate. The translation will open in a new browser window.
           </p>
 
-          <nav 
-            aria-label="Available translation languages"
-            role="navigation"
-          >
+          <nav aria-label="Available translation languages" role="navigation">
             <v-row>
               <v-col
                 v-for="language in languages"
@@ -36,13 +33,12 @@
             </v-row>
           </nav>
 
-          <v-divider 
-            class="my-6" 
-            aria-hidden="true"
-          ></v-divider>
+          <v-divider class="my-6" aria-hidden="true"></v-divider>
 
           <section aria-labelledby="disclaimer-heading">
-            <h2 id="disclaimer-heading" class="sr-only">Translation Disclaimer</h2>
+            <h2 id="disclaimer-heading" class="sr-only">
+              Translation Disclaimer
+            </h2>
             <div style="font-size: 1rem; font-weight: 400">
               <p>
                 The Illinois Criminal Justice Information Authority ('ICJIA')
@@ -58,16 +54,17 @@
               </p>
               <p class="mt-4">
                 ICJIA would like to ensure that it provides Limited English
-                Proficiency (LEP) individuals with meaningful and universal access
-                to ICJIA services, programs, and activities by all persons,
-                including those who self-identify as an LEP individual or have a
-                preference for information and materials in a language other than
-                English. To support its goals of being inclusive and accessible to
-                all, ICJIA provides free language assistance services to
-                individuals whose primary language is not English. Language
-                assistance services include providing qualified interpreters and
-                translating documents to ease access to important information
-                about ICJIA programs, benefits, and activities.
+                Proficiency (LEP) individuals with meaningful and universal
+                access to ICJIA services, programs, and activities by all
+                persons, including those who self-identify as an LEP individual
+                or have a preference for information and materials in a language
+                other than English. To support its goals of being inclusive and
+                accessible to all, ICJIA provides free language assistance
+                services to individuals whose primary language is not English.
+                Language assistance services include providing qualified
+                interpreters and translating documents to ease access to
+                important information about ICJIA programs, benefits, and
+                activities.
               </p>
               <div
                 class="text-center mt-5"
@@ -94,14 +91,16 @@
 <script setup>
 // Top 5 most popular languages in Illinois (2025 data)
 const languages = [
-  { code: 'es', name: 'Spanish' },
-  { code: 'pl', name: 'Polish' },
-  { code: 'zh-CN', name: 'Chinese (Simplified)' },
-  { code: 'fil', name: 'Tagalog' },
-  { code: 'ar', name: 'Arabic' },
+  { code: "es", name: "Spanish" },
+  { code: "pl", name: "Polish" },
+  { code: "zh-CN", name: "Chinese (Simplified)" },
+  { code: "fil", name: "Tagalog" },
+  { code: "ar", name: "Arabic" },
 ];
 
-const desc = ref("Translate the i2i site into Spanish, Polish, Chinese, Tagalog, or Arabic");
+const desc = ref(
+  "Translate the i2i site into Spanish, Polish, Chinese, Tagalog, or Arabic",
+);
 const title = ref("Translate");
 const route = useRoute();
 const routePath = ref(route.path);
@@ -130,7 +129,7 @@ const googleTranslate = (lang) => {
   const route = `${root}`;
   const url =
     `https://translate.google.com/translate?hl=en&sl=en&u=${route}&tl=` + lang;
-  window.open(url, '_blank', 'noopener,noreferrer');
+  window.open(url, "_blank", "noopener,noreferrer");
 };
 </script>
 

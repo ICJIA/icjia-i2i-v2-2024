@@ -7,7 +7,8 @@ export default defineConfig({
   plugins: [vue()],
   test: {
     environment: "happy-dom",
-    include: ["tests/**/*.test.{js,ts}"],
+    include: ["tests/unit/**/*.test.{js,ts}"],
+    exclude: ["tests/e2e/**"],
     globals: true,
   },
   resolve: {

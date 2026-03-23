@@ -1,24 +1,12 @@
 <template>
   <nav class="skip-links" aria-label="Skip navigation links">
-    <a 
-      href="#main-content" 
-      class="skip-link"
-      @click="skipToMain"
-    >
+    <a href="#main-content" class="skip-link" @click="skipToMain">
       Skip to main content
     </a>
-    <a 
-      href="#main-navigation" 
-      class="skip-link"
-      @click="skipToNavigation"
-    >
+    <a href="#main-navigation" class="skip-link" @click="skipToNavigation">
       Skip to navigation
     </a>
-    <a 
-      href="#footer" 
-      class="skip-link"
-      @click="skipToFooter"
-    >
+    <a href="#footer" class="skip-link" @click="skipToFooter">
       Skip to footer
     </a>
   </nav>
@@ -26,32 +14,40 @@
 
 <script setup>
 const getScrollBehavior = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
 
 const skipToMain = (event) => {
   event.preventDefault();
-  const mainContent = document.getElementById('main-content');
+  const mainContent = document.getElementById("main-content");
   if (mainContent) {
     mainContent.focus();
-    mainContent.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
+    mainContent.scrollIntoView({
+      behavior: getScrollBehavior(),
+      block: "start",
+    });
   }
 };
 
 const skipToNavigation = (event) => {
   event.preventDefault();
-  const navigation = document.getElementById('main-navigation');
+  const navigation = document.getElementById("main-navigation");
   if (navigation) {
     navigation.focus();
-    navigation.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
+    navigation.scrollIntoView({
+      behavior: getScrollBehavior(),
+      block: "start",
+    });
   }
 };
 
 const skipToFooter = (event) => {
   event.preventDefault();
-  const footer = document.getElementById('footer');
+  const footer = document.getElementById("footer");
   if (footer) {
     footer.focus();
-    footer.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
+    footer.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
   }
 };
 </script>

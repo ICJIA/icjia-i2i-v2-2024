@@ -15,7 +15,12 @@
             <strong>{{ errorObj.error.statusMessage.split(":")[0] }}</strong>
           </p>
 
-          <v-btn class="mt-8" @click="handleError" aria-label="Return to homepage">Go Home</v-btn>
+          <v-btn
+            class="mt-8"
+            @click="handleError"
+            aria-label="Return to homepage"
+            >Go Home</v-btn
+          >
         </v-col></v-row
       ></v-container
     >

@@ -19,9 +19,9 @@
         aria-label="Main navigation"
         aria-modal="true"
       >
-        <nav 
-          id="sidebar-navigation" 
-          aria-label="Main navigation" 
+        <nav
+          id="sidebar-navigation"
+          aria-label="Main navigation"
           role="navigation"
           tabindex="0"
         >
@@ -45,8 +45,12 @@
                   @click="toggleAccordion(index)"
                   @keydown.enter="toggleAccordion(index)"
                   @keydown.space.prevent="toggleAccordion(index)"
-                  @keydown.arrow-down.prevent="handleKeyDown($event, index, false)"
-                  @keydown.arrow-up.prevent="handleKeyDown($event, index, false)"
+                  @keydown.arrow-down.prevent="
+                    handleKeyDown($event, index, false)
+                  "
+                  @keydown.arrow-up.prevent="
+                    handleKeyDown($event, index, false)
+                  "
                   @keydown.home.prevent="handleKeyDown($event, index, false)"
                   @keydown.end.prevent="handleKeyDown($event, index, false)"
                   @keydown.escape="closeDrawer"
@@ -71,8 +75,8 @@
                       class="sidebar-submenu-item"
                       role="none"
                     >
-                      <div 
-                        v-if="child.section" 
+                      <div
+                        v-if="child.section"
                         class="sidebar-section-header"
                         role="heading"
                         aria-level="3"
@@ -90,12 +94,25 @@
                         :to="child.link"
                         class="sidebar-link sidebar-sublink"
                         role="menuitem"
+                        :aria-current="
+                          isCurrentPage(child.link) ? 'page' : undefined
+                        "
                         @click="closeDrawer"
-                        @keydown.arrow-down.prevent="handleKeyDown($event, index, true)"
-                        @keydown.arrow-up.prevent="handleKeyDown($event, index, true)"
-                        @keydown.home.prevent="handleKeyDown($event, index, true)"
-                        @keydown.end.prevent="handleKeyDown($event, index, true)"
-                        @keydown.escape.prevent="handleKeyDown($event, index, true)"
+                        @keydown.arrow-down.prevent="
+                          handleKeyDown($event, index, true)
+                        "
+                        @keydown.arrow-up.prevent="
+                          handleKeyDown($event, index, true)
+                        "
+                        @keydown.home.prevent="
+                          handleKeyDown($event, index, true)
+                        "
+                        @keydown.end.prevent="
+                          handleKeyDown($event, index, true)
+                        "
+                        @keydown.escape.prevent="
+                          handleKeyDown($event, index, true)
+                        "
                       >
                         <span class="sidebar-link-text">{{ child.title }}</span>
                       </NuxtLink>
@@ -111,6 +128,7 @@
                   :to="menu.link"
                   class="sidebar-link"
                   role="menuitem"
+                  :aria-current="isCurrentPage(menu.link) ? 'page' : undefined"
                   @click="closeDrawer"
                   @keydown.arrow-down.prevent="handleKeyDown($event, -1, false)"
                   @keydown.arrow-up.prevent="handleKeyDown($event, -1, false)"
@@ -146,16 +164,20 @@
 
             <!-- Divider -->
             <div role="separator" class="sidebar-divider-wrapper">
-              <hr class="sidebar-divider sidebar-divider-main" aria-orientation="horizontal" />
+              <hr
+                class="sidebar-divider sidebar-divider-main"
+                aria-orientation="horizontal"
+              />
             </div>
 
             <!-- Contact -->
             <div class="sidebar-nav-item" role="none">
-              <NuxtLink 
-                to="/contact" 
-                class="sidebar-link" 
+              <NuxtLink
+                to="/contact"
+                class="sidebar-link"
                 role="menuitem"
                 aria-label="Contact us"
+                :aria-current="isCurrentPage('/contact') ? 'page' : undefined"
                 @click="closeDrawer"
                 @keydown.arrow-down.prevent="handleKeyDown($event, -1, false)"
                 @keydown.arrow-up.prevent="handleKeyDown($event, -1, false)"
@@ -163,18 +185,23 @@
                 @keydown.end.prevent="handleKeyDown($event, -1, false)"
                 @keydown.escape="closeDrawer"
               >
-                <span class="mdi mdi-email" style="font-size: 12px" aria-hidden="true"></span>
+                <span
+                  class="mdi mdi-email"
+                  style="font-size: 12px"
+                  aria-hidden="true"
+                ></span>
                 <span class="sidebar-link-text">&nbsp;&nbsp;&nbsp;Contact</span>
               </NuxtLink>
             </div>
 
             <!-- Search -->
             <div class="sidebar-nav-item" role="none">
-              <NuxtLink 
-                to="/search" 
-                class="sidebar-link" 
+              <NuxtLink
+                to="/search"
+                class="sidebar-link"
                 role="menuitem"
                 aria-label="Search the site"
+                :aria-current="isCurrentPage('/search') ? 'page' : undefined"
                 @click="closeDrawer"
                 @keydown.arrow-down.prevent="handleKeyDown($event, -1, false)"
                 @keydown.arrow-up.prevent="handleKeyDown($event, -1, false)"
@@ -182,15 +209,19 @@
                 @keydown.end.prevent="handleKeyDown($event, -1, false)"
                 @keydown.escape="closeDrawer"
               >
-                <span class="mdi mdi-magnify" style="font-size: 12px" aria-hidden="true"></span>
+                <span
+                  class="mdi mdi-magnify"
+                  style="font-size: 12px"
+                  aria-hidden="true"
+                ></span>
                 <span class="sidebar-link-text">&nbsp;&nbsp;&nbsp;Search</span>
               </NuxtLink>
             </div>
 
             <!-- Translate -->
-            <div 
-              v-if="isTranslationEnabled" 
-              class="sidebar-nav-item" 
+            <div
+              v-if="isTranslationEnabled"
+              class="sidebar-nav-item"
               role="none"
             >
               <button
@@ -205,8 +236,14 @@
                 @keydown.end.prevent="handleKeyDown($event, -1, false)"
                 @keydown.escape="closeDrawer"
               >
-                <span class="mdi mdi-web" style="font-size: 12px" aria-hidden="true"></span>
-                <span class="sidebar-link-text">&nbsp;&nbsp;&nbsp;Translate</span>
+                <span
+                  class="mdi mdi-web"
+                  style="font-size: 12px"
+                  aria-hidden="true"
+                ></span>
+                <span class="sidebar-link-text"
+                  >&nbsp;&nbsp;&nbsp;Translate</span
+                >
               </button>
             </div>
           </div>
@@ -221,6 +258,12 @@ const { isTranslationEnabled } = useAppConfig();
 const appConfig = useAppConfig();
 const navMenu = JSON.parse(JSON.stringify(appConfig.sidebarMenu));
 const isMounted = ref(false);
+const route = useRoute();
+
+const isCurrentPage = (link) => {
+  if (!link) return false;
+  return route.path === link || route.path === link + "/";
+};
 const drawer = ref(false);
 const openAccordions = ref([]);
 const altState = useNavToggle();
@@ -235,10 +278,12 @@ watchEffect(() => {
   // Focus management for accessibility
   if (drawer.value && isMounted.value) {
     nextTick(() => {
-      const nav = document.getElementById('sidebar-navigation');
+      const nav = document.getElementById("sidebar-navigation");
       if (nav) {
         // Focus the first menu item when sidebar opens
-        const firstMenuItem = nav.querySelector('.sidebar-link, .sidebar-accordion-trigger, .sidebar-button');
+        const firstMenuItem = nav.querySelector(
+          ".sidebar-link, .sidebar-accordion-trigger, .sidebar-button",
+        );
         if (firstMenuItem) {
           firstMenuItem.focus();
         } else {
@@ -269,7 +314,7 @@ const toggleAccordion = (index) => {
   nextTick(() => {
     const submenu = document.getElementById(`sidebar-submenu-${index}`);
     if (submenu && openAccordions.value.includes(index)) {
-      const firstLink = submenu.querySelector('.sidebar-link');
+      const firstLink = submenu.querySelector(".sidebar-link");
       if (firstLink) {
         firstLink.focus();
       }
@@ -280,53 +325,59 @@ const toggleAccordion = (index) => {
 // Keyboard navigation handler for menu items
 const handleKeyDown = (event, index, isSubmenu = false) => {
   let menuItems;
-  
+
   if (isSubmenu && index >= 0) {
     // Get items within the specific submenu
     const submenu = document.getElementById(`sidebar-submenu-${index}`);
-    menuItems = submenu ? Array.from(submenu.querySelectorAll('.sidebar-link')) : [];
+    menuItems = submenu
+      ? Array.from(submenu.querySelectorAll(".sidebar-link"))
+      : [];
   } else {
     // Get all top-level menu items (links and buttons)
-    const nav = document.getElementById('sidebar-navigation');
+    const nav = document.getElementById("sidebar-navigation");
     if (nav) {
-      const allItems = Array.from(nav.querySelectorAll('.sidebar-link, .sidebar-accordion-trigger, .sidebar-button'));
+      const allItems = Array.from(
+        nav.querySelectorAll(
+          ".sidebar-link, .sidebar-accordion-trigger, .sidebar-button",
+        ),
+      );
       // Filter out submenu items
-      menuItems = allItems.filter(item => {
-        return !item.closest('.sidebar-submenu');
+      menuItems = allItems.filter((item) => {
+        return !item.closest(".sidebar-submenu");
       });
     } else {
       menuItems = [];
     }
   }
-  
+
   const currentIndex = menuItems.indexOf(event.target);
-  
+
   switch (event.key) {
-    case 'ArrowDown':
+    case "ArrowDown":
       event.preventDefault();
       if (currentIndex < menuItems.length - 1) {
         menuItems[currentIndex + 1].focus();
       }
       break;
-    case 'ArrowUp':
+    case "ArrowUp":
       event.preventDefault();
       if (currentIndex > 0) {
         menuItems[currentIndex - 1].focus();
       }
       break;
-    case 'Home':
+    case "Home":
       event.preventDefault();
       if (menuItems.length > 0) {
         menuItems[0].focus();
       }
       break;
-    case 'End':
+    case "End":
       event.preventDefault();
       if (menuItems.length > 0) {
         menuItems[menuItems.length - 1].focus();
       }
       break;
-    case 'Escape':
+    case "Escape":
       if (isSubmenu && index >= 0) {
         const trigger = document.getElementById(`sidebar-trigger-${index}`);
         if (trigger) {

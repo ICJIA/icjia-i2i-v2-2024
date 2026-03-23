@@ -2,10 +2,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "fs";
 import { resolve } from "path";
 
-const componentsDir = resolve(
-  __dirname,
-  "../../app/components/content"
-);
+const componentsDir = resolve(__dirname, "../../app/components/content");
 
 describe("Component Files", () => {
   const requiredComponents = [
@@ -34,7 +31,7 @@ describe("Component Files", () => {
 
   describe("All components use script setup", () => {
     const components = readdirSync(componentsDir).filter((f) =>
-      f.endsWith(".vue")
+      f.endsWith(".vue"),
     );
 
     for (const file of components) {
@@ -46,7 +43,7 @@ describe("Component Files", () => {
           const hasOptionsApi = content.match(/<script>\s*\n\s*export default/);
           expect(
             hasScriptSetup || !hasOptionsApi,
-            `${file} should use <script setup> instead of Options API`
+            `${file} should use <script setup> instead of Options API`,
           ).toBe(true);
         }
       });
@@ -57,11 +54,7 @@ describe("Component Files", () => {
 describe("Page Files", () => {
   const pagesDir = resolve(__dirname, "../../app/pages");
 
-  const requiredPages = [
-    "email.vue",
-    "search.vue",
-    "index.vue",
-  ];
+  const requiredPages = ["email.vue", "search.vue", "index.vue"];
 
   for (const page of requiredPages) {
     it(`${page} exists`, () => {

@@ -30,7 +30,7 @@ describe("Composables", () => {
     it("exports useEvent and useListen", () => {
       const content = readFileSync(
         resolve(composablesDir, "useEventBus.js"),
-        "utf-8"
+        "utf-8",
       );
       expect(content).toContain("useEvent");
       expect(content).toContain("useListen");
@@ -45,7 +45,7 @@ describe("Composables", () => {
     it("exports navigation and translation toggle states", () => {
       const content = readFileSync(
         resolve(composablesDir, "states.ts"),
-        "utf-8"
+        "utf-8",
       );
       expect(content).toContain("useNavToggle");
       expect(content).toContain("useTranslateToggle");

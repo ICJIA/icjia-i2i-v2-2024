@@ -108,7 +108,11 @@
             class="ma-2 info-card"
             style="text-transform: none; background: #7f1d00; color: #fff"
             aria-label="Send an email to ICJIA"
-            >Send an email&nbsp;&nbsp;<v-icon right icon="mdi-email" aria-hidden="true"></v-icon>
+            >Send an email&nbsp;&nbsp;<v-icon
+              right
+              icon="mdi-email"
+              aria-hidden="true"
+            ></v-icon>
           </v-btn>
         </v-col> </v-row
     ></v-container>

@@ -19,7 +19,11 @@
         {{ props.title }}
       </div>
       <nav aria-label="Table of contents">
-        <div v-for="(item, index) in props.data.links" :key="index" class="pl-3">
+        <div
+          v-for="(item, index) in props.data.links"
+          :key="index"
+          class="pl-3"
+        >
           <div
             :id="`toc-${item.id}`"
             class="mb-4 hover tocItem"
@@ -54,7 +58,10 @@ const props = defineProps({
 });
 
 const getScrollBehavior = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
 
 const scrollTo = (id) => {
   const el = document.querySelector(`#${id}`);
@@ -159,7 +166,9 @@ onUnmounted(() => {
 
 @media (prefers-reduced-motion: no-preference) {
   .visible {
-    transition: visibility 0s, opacity 0.5s linear;
+    transition:
+      visibility 0s,
+      opacity 0.5s linear;
   }
 }
 

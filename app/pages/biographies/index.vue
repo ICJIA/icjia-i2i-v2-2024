@@ -40,9 +40,11 @@
                 :width="130"
                 src="/headshot.png"
               /> -->
-              <v-card-title class="hover biography-card-title" style="font-weight: 900; color: #000000 !important;">{{
-                query[n - 1].title
-              }}</v-card-title>
+              <v-card-title
+                class="hover biography-card-title"
+                style="font-weight: 900; color: #000000 !important"
+                >{{ query[n - 1].title }}</v-card-title
+              >
               <v-card-subtitle
                 v-if="query[n - 1].position"
                 class="pb-10 biography-card-subtitle"
@@ -88,7 +90,7 @@ const { path } = useRoute();
 const router = useRouter();
 
 const { data: query } = await useAsyncData("biographies", () =>
-  queryContent("/biographies/").sort({ lastName: 1 }).find()
+  queryContent("/biographies/").sort({ lastName: 1 }).find(),
 );
 
 const desc = ref("Meet the Team");

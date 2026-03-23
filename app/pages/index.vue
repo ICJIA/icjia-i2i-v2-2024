@@ -2,7 +2,9 @@
   <div>
     <h1 class="sr-only">Home - Institute 2 Innovate (i2i)</h1>
     <p class="sr-only">
-      Welcome to Institute 2 Innovate (i2i), a capacity-building hub by the Illinois Criminal Justice Information Authority for statewide community-based organizations.
+      Welcome to Institute 2 Innovate (i2i), a capacity-building hub by the
+      Illinois Criminal Justice Information Authority for statewide
+      community-based organizations.
     </p>
     <HomeSplash :key="Math.random()"></HomeSplash>
     <div v-if="isMounted">
@@ -27,7 +29,7 @@ onMounted(() => {
 
 const title = ref("Home");
 const desc = ref(
-  "The Illinois Criminal Justice Information Authority (ICJIA) has launched a new capacity-building hub for statewide community- based organizations entitled Institute 2 Innovate (i2i)."
+  "The Illinois Criminal Justice Information Authority (ICJIA) has launched a new capacity-building hub for statewide community- based organizations entitled Institute 2 Innovate (i2i).",
 );
 const route = useRoute();
 

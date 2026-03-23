@@ -5,7 +5,6 @@ const fs = require("fs");
 const path = require("path");
 const axios = require("axios");
 const jsonfile = require("jsonfile");
-const _ = require("lodash");
 
 const yaml = require("yaml");
 
