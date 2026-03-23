@@ -27,13 +27,14 @@
                 <a
                   href="https://icjia.illinois.gov"
                   target="_blank"
-                  aria-label="Visit ICJIA website"
+                  rel="noopener noreferrer"
+                  aria-label="Visit ICJIA website (opens in a new window)"
                   class="d-inline-block"
                   style="min-height: 44px; min-width: 120px"
                 >
                   <img
                     src="/icjia-logo.png"
-                    alt="Footer logo"
+                    alt="Illinois Criminal Justice Information Authority logo"
                     width="120"
                     style="border: 0px solid #ddd; display: inline"
                     class="hover"
@@ -46,8 +47,10 @@
                   <a
                     href="https://icjia.illinois.gov"
                     target="_blank"
+                    rel="noopener noreferrer"
                     style="color: #fff"
                     class="footer-link-item"
+                    aria-label="Illinois Criminal Justice Information Authority (opens in a new window)"
                     >Illinois Criminal Justice Information Authority</a
                   >
                 </strong>
@@ -69,12 +72,14 @@
                   >Contact</nuxt-link
                 >
                 &nbsp;|&nbsp;
-                <nuxt-link
+                <a
                   href="https://lp.constantcontactpages.com/su/XY9X6Rb"
                   target="_blank"
+                  rel="noopener noreferrer"
                   style="color: #fff; background: none"
                   class="footer-link-item"
-                  >Newsletter</nuxt-link
+                  aria-label="Newsletter (opens in a new window)"
+                  >Newsletter</a
                 >&nbsp;
 
                 <span>
@@ -144,8 +149,6 @@ export default {
   min-width: 44px;
   padding: 4px 10px;
   text-decoration: none;
-  transition: background-color 0.2s;
-
   &:hover {
     background-color: rgba(255, 255, 255, 0.1);
     text-decoration: underline;

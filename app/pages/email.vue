@@ -14,8 +14,11 @@
                   label="Subject"
                   required
                   aria-required="true"
+                  aria-label="Subject"
                   :disabled="successfullySubmitted"
                   style="font-weight: 700 !important"
+                  persistent-placeholder
+                  placeholder="Enter subject"
                 ></v-text-field>
               </v-col>
               <v-col cols="12" md="6">
@@ -26,6 +29,9 @@
                   :disabled="successfullySubmitted"
                   required
                   aria-required="true"
+                  aria-label="First Name"
+                  persistent-placeholder
+                  placeholder="Enter first name"
                 ></v-text-field>
               </v-col>
               <v-col cols="12" md="6">
@@ -36,6 +42,9 @@
                   :disabled="successfullySubmitted"
                   required
                   aria-required="true"
+                  aria-label="Last Name"
+                  persistent-placeholder
+                  placeholder="Enter last name"
                 ></v-text-field>
               </v-col>
             </v-row>
@@ -48,6 +57,9 @@
                   label="Email"
                   required
                   aria-required="true"
+                  aria-label="Email"
+                  persistent-placeholder
+                  placeholder="Enter email address"
                 ></v-text-field>
               </v-col>
               <v-col cols="12" md="6">
@@ -58,6 +70,9 @@
                   :rules="phoneRules"
                   required
                   aria-required="true"
+                  aria-label="Phone Number"
+                  persistent-placeholder
+                  placeholder="Enter phone number"
                 ></v-text-field>
               </v-col>
 
@@ -71,10 +86,22 @@
                   auto-grow
                   required
                   aria-required="true"
+                  aria-label="Message"
+                  persistent-placeholder
+                  placeholder="Enter your message"
                 ></v-textarea>
               </v-col>
             </v-row>
 
+            <div
+              v-if="valid === false && hasAttemptedSubmit"
+              role="alert"
+              aria-live="assertive"
+              class="text-center mt-3"
+              style="color: #b71c1c; font-weight: 700"
+            >
+              Please correct the errors above before submitting.
+            </div>
             <div class="text-center mt-5" v-if="!successfullySubmitted">
               <v-btn @click="submitForm"> Submit </v-btn>&nbsp;&nbsp;&nbsp;
 
@@ -166,6 +193,7 @@ export default {
   data: () => ({
     valid: false,
     successfullySubmitted: false,
+    hasAttemptedSubmit: false,
     firstname: "",
     lastname: "",
     subject: "",
@@ -199,6 +227,7 @@ export default {
      * @return {Promise<void>} A promise that resolves when the form is submitted.
      */
     async submitForm() {
+      this.hasAttemptedSubmit = true;
       this.$refs.form.validate();
       this.subject = sanitizeString(this.subject);
       let myForm;
@@ -294,6 +323,7 @@ export default {
       this.$refs.form.reset();
       this.valid = false;
       this.successfullySubmitted = false;
+      this.hasAttemptedSubmit = false;
 
       console.log("form cleared");
     },

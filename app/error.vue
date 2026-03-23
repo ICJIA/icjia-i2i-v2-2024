@@ -8,14 +8,14 @@
     >
       <v-row align="center" justify="center"
         ><v-col class="mt-12">
-          <h1 style="font-size: 120px; color: #bbb">
+          <h1 style="font-size: 120px; color: #555">
             {{ errorObj.error.statusCode }}
           </h1>
           <p>
             <strong>{{ errorObj.error.statusMessage.split(":")[0] }}</strong>
           </p>
 
-          <v-btn class="mt-8" @click="handleError">Go Home</v-btn>
+          <v-btn class="mt-8" @click="handleError" aria-label="Return to homepage">Go Home</v-btn>
         </v-col></v-row
       ></v-container
     >

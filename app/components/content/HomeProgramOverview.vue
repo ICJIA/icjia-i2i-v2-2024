@@ -147,15 +147,16 @@
 
 <script setup>
 let isMounted = ref(false);
+const getScrollBehavior = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 const scrollTo = (id) => {
   if (!isMounted.value) {
     return;
   }
-  // console.log("scrolling to", id);
   const el = document.querySelector(`#${id}`);
-  // console.log("el: ", el);
   window.scrollTo({
-    behavior: "smooth",
+    behavior: getScrollBehavior(),
     top:
       el.getBoundingClientRect().top -
       document.body.getBoundingClientRect().top -

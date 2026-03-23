@@ -4,15 +4,21 @@
       class="justify-center align-center info-card text-center rounded-xl"
       :min-height="100"
       elevation="10"
-      style="background: #fe702b"
+      style="background: #b34500"
       @click="routeTo(`/spotlights/${data.slug}`)"
+      :aria-label="`View spotlight: ${data.title || data.summary}`"
+      role="article"
     >
       <div
         class="px-10 py-10"
         style="background: #fff"
         v-if="data.logoThumbnail"
       >
-        <v-img :src="data.logoThumbnail" :height="100">
+        <v-img
+          :src="data.logoThumbnail"
+          :alt="data.title || data.summary || 'Organization logo'"
+          :height="100"
+        >
           <template v-slot:placeholder>
             <div class="d-flex align-center justify-center fill-height">
               <v-progress-circular
@@ -23,7 +29,7 @@
         ></v-img>
       </div>
       <div
-        style="background: #fe702b; color: #fff; font-weight: 700"
+        style="background: #b34500; color: #fff; font-weight: 700"
         class="px-8 py-8"
       >
         {{ data.summary }}

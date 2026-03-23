@@ -1,5 +1,13 @@
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Accessibility: Screen reader only class for visually hidden but accessible content */
@@ -86,15 +94,23 @@ ul.cohort-list li {
 .info-box:hover .tool-card:hover {
   box-shadow: 0px 0px 25px #000000;
   z-index: 2;
-  -webkit-transition: all 100ms ease-in;
-  -webkit-transform: scale(1.04);
-  -ms-transition: all 100ms ease-in;
-  -ms-transform: scale(1.04);
-  -moz-transition: all 100ms ease-in;
-  -moz-transform: scale(1.04);
-  transition: all 100ms ease-in;
-  transform: scale(1.04);
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .info-card:hover,
+  .event-card:hover,
+  .news-card:hover,
+  .info-box:hover .tool-card:hover {
+    -webkit-transition: all 100ms ease-in;
+    -webkit-transform: scale(1.04);
+    -ms-transition: all 100ms ease-in;
+    -ms-transform: scale(1.04);
+    -moz-transition: all 100ms ease-in;
+    -moz-transform: scale(1.04);
+    transition: all 100ms ease-in;
+    transform: scale(1.04);
+  }
 }
 
 .pending {

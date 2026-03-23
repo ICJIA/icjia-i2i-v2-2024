@@ -90,6 +90,9 @@ useHead({
 // console.log(page);
 
 let isMounted = ref(false);
+const getScrollBehavior = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 const scrollToTop = () => {
   if (!isMounted.value) {
     return;
@@ -97,8 +100,16 @@ const scrollToTop = () => {
   window.scrollTo({
     top: 0,
     left: 0,
-    behavior: "smooth",
+    behavior: getScrollBehavior(),
   });
+};
+
+const fixOverlayContainer = () => {
+  const overlayContainer = document.querySelector(".v-overlay-container");
+  if (overlayContainer) {
+    overlayContainer.setAttribute("aria-hidden", "true");
+    overlayContainer.setAttribute("role", "presentation");
+  }
 };
 
 onMounted(() => {
@@ -106,11 +117,13 @@ onMounted(() => {
 
   // Fix Vuetify overlay container accessibility issue
   // The v-overlay-container is added by Vuetify and should be hidden from screen readers
-  const overlayContainer = document.querySelector(".v-overlay-container");
-  if (overlayContainer) {
-    overlayContainer.setAttribute("aria-hidden", "true");
-    overlayContainer.setAttribute("role", "presentation");
-  }
+  fixOverlayContainer();
+
+  // Observe for Vuetify dynamically adding the overlay container
+  const observer = new MutationObserver(() => {
+    fixOverlayContainer();
+  });
+  observer.observe(document.body, { childList: true, subtree: false });
 });
 </script>
 <style></style>

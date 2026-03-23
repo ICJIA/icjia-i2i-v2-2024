@@ -10,19 +10,29 @@
         ref="navigation"
         class="hover pb-4 navigation-anchor"
         style="border: 0px; font-size: 20px; font-weight: bold"
+        role="button"
+        tabindex="0"
         @click="scrollToTop"
+        @keydown.enter="scrollToTop"
+        @keydown.space.prevent="scrollToTop"
       >
         {{ props.title }}
       </div>
-      <div v-for="(item, index) in props.data.links" :key="index" class="pl-3">
-        <div
-          :id="`toc-${item.id}`"
-          class="mb-4 hover tocItem"
-          @click="scrollTo(item.id)"
-        >
-          {{ item.text }}
+      <nav aria-label="Table of contents">
+        <div v-for="(item, index) in props.data.links" :key="index" class="pl-3">
+          <div
+            :id="`toc-${item.id}`"
+            class="mb-4 hover tocItem"
+            role="button"
+            tabindex="0"
+            @click="scrollTo(item.id)"
+            @keydown.enter="scrollTo(item.id)"
+            @keydown.space.prevent="scrollTo(item.id)"
+          >
+            {{ item.text }}
+          </div>
         </div>
-      </div>
+      </nav>
       <br /><br />
       <!-- Debug:<br />
       {{ props.data }} -->
@@ -43,12 +53,13 @@ const props = defineProps({
   },
 });
 
+const getScrollBehavior = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 const scrollTo = (id) => {
-  // console.log("scrolling to", id);
   const el = document.querySelector(`#${id}`);
-  // console.log("el: ", el);
   window.scrollTo({
-    behavior: "smooth",
+    behavior: getScrollBehavior(),
     top:
       el.getBoundingClientRect().top -
       document.body.getBoundingClientRect().top -
@@ -58,7 +69,7 @@ const scrollTo = (id) => {
 
 const scrollToTop = () => {
   window.scrollTo({
-    behavior: "smooth",
+    behavior: getScrollBehavior(),
     top: 0,
   });
 };
@@ -145,7 +156,12 @@ onUnmounted(() => {
   margin-left: 2px;
   border-left: 5px solid #aaa;
   padding-left: 10px;
-  transition: visibility 0s, opacity 0.5s linear;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visible {
+    transition: visibility 0s, opacity 0.5s linear;
+  }
 }
 
 .anchor {

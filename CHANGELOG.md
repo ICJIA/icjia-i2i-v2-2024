@@ -1,0 +1,180 @@
+# Changelog
+
+All notable changes to the Institute 2 Innovate (i2i) project will be documented in this file.
+
+This project adheres to [Semantic Versioning](https://semver.org/).
+
+## [0.2.0] - 2026-03-23
+
+### Fixed
+
+- Resolve all axe-core accessibility violations across 15 pages (0 violations sitewide)
+- Add missing `alt` text to spotlight organization logo images (WCAG 2.0 A, SC 1.1.1)
+- Fix `label-title-only` violation on email contact form inputs (WCAG 2.0 AA, SC 3.3.2)
+- Improve color contrast on spotlight cards from 2.77:1 to 4.5:1+ (WCAG 2.0 AA, SC 1.4.3)
+- Improve Vuetify overlay container landmark handling with MutationObserver
+- Restore focus outlines on markdown anchor links (WCAG 2.4.7 Focus Visible)
+- Respect `prefers-reduced-motion` for all smooth scrolling and CSS transitions (WCAG 2.3.3)
+- Add new-window warnings to all external `target="_blank"` links (WCAG 3.2.5)
+- Make table of contents items keyboard accessible with `tabindex`, `role`, and keydown handlers (WCAG 2.1.1)
+- Add `aria-live` form error summary to email contact form (WCAG 3.3.1)
+- Improve splash banner alt text from generic "Splash image" to descriptive text (WCAG 1.1.1)
+- Fix error page heading contrast from #bbb to #555 on #eaeaea background (WCAG 1.4.3)
+- Correct all progress indicator `aria-label` values to match their context
+- Improve search results announcement to "X search results found" (screen reader clarity)
+- Add `role="alertdialog"`, `aria-labelledby`, and `aria-describedby` to cookie warning
+- Add `aria-label` to cookie dismiss button and file attachments table
+- Add `rel="noopener noreferrer"` to all external links
+- Fix footer logo alt text to be descriptive
+
+### Added
+
+- CHANGELOG.md based on full git history
+- Version number tracking in package.json
+
+### Changed
+
+- Updated README with changelog reference and version badge
+
+## [0.1.0] - 2026-01-18
+
+### Fixed
+
+- High contrast styles for `/email` form (WCAG AAA compliance)
+- Accessibility fixes across entire site (86a1b37)
+- Skip links implementation (22fc610)
+
+### Added
+
+- Brand new axe-core accessibility checker with multi-viewport testing (c278a42)
+- Automated accessibility audit script (`yarn audit:a11y`)
+
+### Changed
+
+- Documentation cleanup and README updates
+
+## [0.0.9] - 2025-12-26
+
+### Fixed
+
+- Add accessibility axe-core tests (3398769)
+
+## [0.0.8] - 2025-11-08
+
+### Added
+
+- Documentation portal with card-based layout
+- Comprehensive accessibility audit report
+- Nuxt 4.2.1 migration guide
+- Automated accessibility and performance audit scripts
+- Documentation maintenance reminder
+
+### Fixed
+
+- Documentation portal layout and routing
+- Netlify publish directory configuration
+- Creator scripts path updates
+- Nuxt update and Netlify deploy fixes
+
+### Changed
+
+- Upgraded to Nuxt 4.2.1 with patch-package 8.0.1
+- Migrated to Nuxt 4 directory structure
+- Updated .env.sample with organized sections
+- Redesigned documentation portal with dark mode
+
+## [0.0.7] - 2025-10-15
+
+### Added
+
+- Nuxt 4 compatibility mode
+- Node.js 20 compatibility
+
+### Fixed
+
+- Nuxt 4 / Node 20 migration (86f892c)
+- Sass deprecation warnings
+- Node.js version compatibility (undici issue)
+- Netlify publish directory for Nuxt 4
+- Many accessibility improvements (3670fc3)
+
+### Changed
+
+- Migrated to Nuxt 4 directory structure
+- Phase 0-3 migration completed
+
+## [0.0.6] - 2025-09-06
+
+### Fixed
+
+- First round of accessibility fixes (509c954)
+
+## [0.0.5] - 2025-07-11
+
+### Added
+
+- Documentation route (1e3f8c0)
+
+### Fixed
+
+- robots.txt configuration
+- Environment variable fixes
+
+## [0.0.4] - 2025-05-21
+
+### Added
+
+- Translation page and modal
+- Graduation content type and pages
+- Cookie warning component
+- Table of contents component
+
+### Fixed
+
+- Sidebar navigation improvements
+- Multiple content rendering fixes
+- Search functionality improvements
+
+## [0.0.3] - 2024-11-05
+
+### Added
+
+- Biographies content type and pages
+- Announcements content type and pages
+- Spotlights content type and pages
+- Search page with Fuse.js integration
+- Sitemap generation
+- Contact form with DOMPurify sanitization
+
+### Fixed
+
+- Card component layouts
+- Navigation improvements
+- Content query fixes
+
+## [0.0.2] - 2024-01-15
+
+### Added
+
+- Dynamic content pages from Strapi CMS
+- Breadcrumb navigation
+- Media gallery and slider components
+- Content creator scripts
+
+### Fixed
+
+- Route validation middleware
+- Responsive layout issues
+- Navigation dropdown menus
+
+## [0.0.1] - 2023-07-26
+
+### Added
+
+- Initial project setup with Nuxt 3
+- Home page with hero splash, directory, program overview sections
+- Vuetify 3 integration
+- Strapi CMS integration
+- Basic navigation and footer
+- OG meta tags
+- Netlify deployment configuration

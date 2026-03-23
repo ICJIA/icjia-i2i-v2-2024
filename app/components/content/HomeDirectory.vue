@@ -38,7 +38,7 @@
                       :size="70"
                       :width="7"
                       color="purple"
-                      aria-label="Contact Us: Loading"
+                      aria-label="Loading Overview & History image"
                     ></v-progress-circular>
                   </v-row>
                 </template>
@@ -84,7 +84,7 @@
                       :size="70"
                       :width="7"
                       color="purple"
-                      aria-label="Contact Us: Loading"
+                      aria-label="Loading Inaugural Cohort image"
                     ></v-progress-circular>
                   </v-row>
                 </template>
@@ -132,7 +132,7 @@
                       :size="70"
                       :width="7"
                       color="purple"
-                      aria-label="Contact Us: Loading"
+                      aria-label="Loading Resources image"
                     ></v-progress-circular>
                   </v-row>
                 </template>
@@ -177,7 +177,7 @@
                       :size="70"
                       :width="7"
                       color="purple"
-                      aria-label="Contact Us: Loading"
+                      aria-label="Loading Contact Us image"
                     ></v-progress-circular>
                   </v-row>
                 </template>

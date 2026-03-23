@@ -405,7 +405,6 @@ const handleTranslateClick = () => {
   border: none;
   background: none;
   cursor: pointer;
-  transition: background-color 0.2s;
   border-radius: 0;
 }
 
@@ -487,20 +486,33 @@ const handleTranslateClick = () => {
   margin: 12px 0;
 }
 
-/* Transitions */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s;
+/* Transitions - respect prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-link,
+  .sidebar-accordion-trigger {
+    transition: background-color 0.2s;
+  }
+
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 0.3s;
+  }
+
+  .slide-enter-active,
+  .slide-leave-active {
+    transition: transform 0.3s;
+  }
+
+  .expand-enter-active,
+  .expand-leave-active {
+    transition: all 0.3s;
+    overflow: hidden;
+  }
 }
 
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-}
-
-.slide-enter-active,
-.slide-leave-active {
-  transition: transform 0.3s;
 }
 
 .slide-enter-from,
@@ -510,7 +522,6 @@ const handleTranslateClick = () => {
 
 .expand-enter-active,
 .expand-leave-active {
-  transition: all 0.3s;
   overflow: hidden;
 }
 

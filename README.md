@@ -1,5 +1,7 @@
 # Institute to Innovate (i2i)
 
+[![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](CHANGELOG.md)
+
 The Illinois Criminal Justice Information Authority (ICJIA) has launched a new capacity-building hub for statewide community-based organizations entitled Institute 2 Innovate (i2i). The i2i staff will help organizations strengthen infrastructure, increase sustainability, and address capacity needs. Cohort members will include local organizations that have yet to receive funding from the state of Illinois and ICJIA grantees with capacity constraints.
 
 ## Technology Stack
@@ -13,8 +15,9 @@ The Illinois Criminal Justice Information Authority (ICJIA) has launched a new c
 
 ## Documentation
 
-- **📖 [Documentation Portal](https://i2i.illinois.gov/docs/)** - Project documentation and reports
-- **♿ [Accessibility Audit Report](https://i2i.illinois.gov/docs/accessibility/)** - WCAG 2.1 Level AA compliance report with axe-core testing across desktop, tablet, and mobile viewports
+- **[CHANGELOG](CHANGELOG.md)** - Version history and release notes
+- **[Documentation Portal](https://i2i.illinois.gov/docs/)** - Project documentation and reports
+- **[Accessibility Audit Report](https://i2i.illinois.gov/docs/accessibility/)** - WCAG 2.1 Level AA compliance report with axe-core testing across desktop, tablet, and mobile viewports
 
 ## Quick Start
 

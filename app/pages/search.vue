@@ -11,7 +11,7 @@
               aria-live="polite"
               aria-atomic="true"
             >
-              Found: {{ result.length }}
+              {{ result.length }} search {{ result.length === 1 ? 'result' : 'results' }} found
             </div>
 
             <v-form class="pl-2 mt-4" style="margin-top: -15px">

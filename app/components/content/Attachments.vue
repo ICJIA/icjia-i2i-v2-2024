@@ -5,7 +5,7 @@
     <div>{{ props.links }}</div> -->
 
     <div v-if="props.showTableDisplay">
-      <v-table class="markdown-body dataTable" density="compact">
+      <v-table class="markdown-body dataTable" density="compact" aria-label="File attachments">
         <thead>
           <tr>
             <th class="text-left">Filename</th>
@@ -24,9 +24,11 @@
                   'https://i2i.icjia-api.cloud' + attachment.attributes.url
                 "
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 {{ attachment.attributes.name.replace(/\.[^/.]+$/, "")
                 }}{{ attachment.attributes.ext }}
+                <span class="sr-only">(opens in a new window)</span>
               </a>
             </td>
             <td>
@@ -43,8 +45,9 @@
 
         <ul class="mt-2">
           <li v-for="(link, index) in props.links" :key="link.url">
-            <a :href="link.url" target="_blank">
+            <a :href="link.url" target="_blank" rel="noopener noreferrer">
               {{ link.title }}
+              <span class="sr-only">(opens in a new window)</span>
             </a>
             <div v-if="link.summary">{{ link.summary }}</div>
           </li>
@@ -62,8 +65,10 @@
             <a
               :href="'https://dvfr.icjia-api.cloud' + attachment.attributes.url"
               target="_blank"
+              rel="noopener noreferrer"
             >
               {{ attachment.attributes.name }}
+              <span class="sr-only">(opens in a new window)</span>
             </a>
           </li>
         </ul>
@@ -73,7 +78,10 @@
 
         <ul class="mt-2">
           <li v-for="(link, index) in props.links" :key="link.url">
-            <a :href="link.url" target="_blank"> {{ link.title }} </a>
+            <a :href="link.url" target="_blank" rel="noopener noreferrer">
+              {{ link.title }}
+              <span class="sr-only">(opens in a new window)</span>
+            </a>
             <div v-if="link.summary">{{ link.summary }}</div>
           </li>
         </ul>

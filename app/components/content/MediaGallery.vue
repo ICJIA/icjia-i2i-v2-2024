@@ -21,7 +21,7 @@
                 :size="70"
                 :width="10"
                 color="orange"
-                aria-label="Progress bar: Loading"
+                aria-label="Loading gallery image"
               ></v-progress-circular>
             </v-row>
           </template>

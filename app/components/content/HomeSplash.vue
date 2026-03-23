@@ -4,7 +4,7 @@
       src="/splash-revised_compressed.svg"
       lazy-src="/splash-revised_compressed-min.png"
       cover
-      alt="Splash image"
+      alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
       class="mt-0 hidden-sm-and-down"
       style="max-height: 950px"
       v-if="isMounted"
@@ -16,7 +16,7 @@
             :size="70"
             :width="7"
             color="purple"
-            aria-label="Progress bar: Loading"
+            aria-label="Loading banner image"
           ></v-progress-circular>
         </v-row>
       </template>
@@ -25,7 +25,7 @@
       src="/splash-revised_compressed.png"
       lazy-src="/splash-revised_compressed-min.png"
       cover
-      alt="Splash image"
+      alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
       class="mt-0 hidden-md-and-up"
       style="max-height: 950px"
       v-if="isMounted"
@@ -37,7 +37,7 @@
             :size="70"
             :width="7"
             color="purple"
-            aria-label="Progress bar: Loading"
+            aria-label="Loading banner image"
           ></v-progress-circular>
         </v-row>
       </template>
@@ -46,7 +46,7 @@
       src="/thumbnail_splash_min_super.png"
       lazy-src="/thumbnail_splash_min_super.png"
       cover
-      alt="Splash image"
+      alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
       class="mt-0 hidden-sm-and-down"
       style="max-height: 950px"
       v-else
@@ -58,7 +58,7 @@
             :size="70"
             :width="7"
             color="purple"
-            aria-label="Progress bar: Loading"
+            aria-label="Loading banner image"
           ></v-progress-circular>
         </v-row>
       </template>

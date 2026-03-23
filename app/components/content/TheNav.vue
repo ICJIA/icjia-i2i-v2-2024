@@ -277,12 +277,15 @@ const isExternalUrl = (url) => {
   return true;
 };
 
+const getScrollBehavior = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 const routeToHome = () => {
   console.log("Click logo");
   window.scrollTo({
     top: 0,
     left: 0,
-    behavior: "smooth",
+    behavior: getScrollBehavior(),
   });
 
   router.push({ path: "/" });

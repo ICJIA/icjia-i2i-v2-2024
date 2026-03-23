@@ -25,12 +25,15 @@
 </template>
 
 <script setup>
+const getScrollBehavior = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 const skipToMain = (event) => {
   event.preventDefault();
   const mainContent = document.getElementById('main-content');
   if (mainContent) {
     mainContent.focus();
-    mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    mainContent.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
   }
 };
 
@@ -39,7 +42,7 @@ const skipToNavigation = (event) => {
   const navigation = document.getElementById('main-navigation');
   if (navigation) {
     navigation.focus();
-    navigation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigation.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
   }
 };
 
@@ -48,7 +51,7 @@ const skipToFooter = (event) => {
   const footer = document.getElementById('footer');
   if (footer) {
     footer.focus();
-    footer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    footer.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
   }
 };
 </script>
@@ -74,8 +77,14 @@ const skipToFooter = (event) => {
   border-radius: 4px;
   border: 2px solid #fff;
   font-size: 14px;
-  transition: top 0.3s ease;
   z-index: 10001;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link {
+    transition: top 0.3s ease;
+  }
 }
 
 .skip-link:focus {
