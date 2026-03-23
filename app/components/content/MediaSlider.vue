@@ -25,7 +25,7 @@
             @click="clickSlide(n - 1)"
             @keydown.enter="clickSlide(n - 1)"
             @keydown.space.prevent="clickSlide(n - 1)"
-            :aria-label="`View photo ${index + 1} of ${props.data.media.data.length}`"
+            :aria-label="getButtonAlt(index)"
             :aria-pressed="model === index"
           >
             <v-img
@@ -34,7 +34,7 @@
               width="150"
               :max-width="150"
               :src="`https://i2i.icjia-api.cloud${props.data.media.data[index].attributes.formats.thumbnail.url}`"
-              :alt="`${props.data.title || 'Graduation'} photo ${index + 1} of ${props.data.media.data.length}`"
+              :alt="getThumbnailAlt(index)"
               class="info-card mx-4"
             >
               <template #placeholder>
@@ -70,7 +70,7 @@
             :max-width="data.media.data[model].attributes.width"
             :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
             :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
-            :alt="`${data.title || 'Graduation'} photo ${model + 1} - ${data.media.data[model].attributes.caption || 'Full size view'}`"
+            :alt="getFullSizeAlt()"
             class="mx-4"
             ><template #placeholder>
               <v-row class="fill-height ma-0" align="center" justify="center">
@@ -97,7 +97,6 @@
 </template>
 
 <script setup>
-import slugify from "slugify";
 const props = defineProps({
   data: {
     type: Object,
@@ -116,20 +115,38 @@ const clickSlide = (n) => {
   model.value = n;
 };
 
-const computedTitle = computed(() => {
-  if (props.title && props.title.length > 0) {
-    return props.title;
-  } else {
-    return "Gallery";
-  }
-  return "test";
+const galleryName = computed(() => {
+  return props.data.mediaTitle || props.data.title || "Gallery";
 });
 
-const toSlug = (str) => {
-  return slugify(str, {
-    lower: true,
-    strict: true,
-  });
+const getButtonAlt = (index) => {
+  const img = props.data.media.data[index]?.attributes;
+  const caption = img?.caption;
+  const total = props.data.media.data.length;
+  if (caption) {
+    return `View ${caption} (photo ${index + 1} of ${total})`;
+  }
+  return `View photo ${index + 1} of ${total} from ${galleryName.value}`;
+};
+
+const getThumbnailAlt = (index) => {
+  const img = props.data.media.data[index]?.attributes;
+  const caption = img?.caption;
+  const total = props.data.media.data.length;
+  if (caption) {
+    return `${caption} (${galleryName.value}, photo ${index + 1} of ${total})`;
+  }
+  return `${galleryName.value}: photo ${index + 1} of ${total}`;
+};
+
+const getFullSizeAlt = () => {
+  const img = props.data.media.data[model.value]?.attributes;
+  const caption = img?.caption;
+  const total = props.data.media.data.length;
+  if (caption) {
+    return `${caption} - ${galleryName.value}, full size view (photo ${model.value + 1} of ${total})`;
+  }
+  return `${galleryName.value}: full size photo ${model.value + 1} of ${total}`;
 };
 </script>
 

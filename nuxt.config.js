@@ -82,7 +82,7 @@ export default defineNuxtConfig({
   vite: {
     // See: https://github.com/nuxt/nuxt/issues/24196
     optimizeDeps: {
-      include: ["axios", "moment", "dompurify", "fuse.js", "lodash"],
+      include: ["axios", "dompurify", "fuse.js"],
     },
   },
 

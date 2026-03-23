@@ -12,6 +12,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Migrate `email.vue`, `TheCookieWarning.vue`, `TheFooter.vue`, `ThePageLoader.vue` from Options API to `<script setup>` Composition API
 - Replace `moment.js` (330KB) with native `Intl.DateTimeFormat` and `Intl.RelativeTimeFormat` via `useDateFormat` composable
 - Replace `lodash` full import with native `Array.sort()` in `Attachments.vue`
+- Improve gallery/slider image alt text to use CMS caption data when available, with descriptive fallbacks including gallery name and position
+- Gallery thumbnails are now keyboard-accessible (role, tabindex, keydown handlers)
+- Clean up stale `moment`/`lodash` references from Vite optimizeDeps config
+- Remove unused `slugify` import from `MediaSlider.vue`
 
 ### Added
 
@@ -23,6 +27,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 - `moment` dependency from `package.json`
 - `lodash` import from `Attachments.vue`
+- GitHub Actions CI workflow (Netlify handles build/deploy on push)
 
 ## [0.2.0] - 2026-03-23
 

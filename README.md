@@ -99,6 +99,34 @@ yarn create:sitemap        # Generate XML sitemap
 yarn create:routes         # Generate route definitions
 ```
 
+### Testing
+
+```bash
+# Run unit tests (119 tests)
+yarn test
+
+# Run tests in watch mode during development
+yarn test:watch
+```
+
+**Test Coverage:**
+
+- Date formatting utilities (useDateFormat composable)
+- Accessibility compliance (skip links, landmarks, ARIA, keyboard navigation, reduced motion)
+- Component integrity (all components exist, use Composition API)
+- Content data validation (JSON files, search index, content directories)
+- App configuration (version, scripts, dependencies)
+
+### Pre-Push Checklist
+
+Before pushing to trigger a Netlify deploy:
+
+```bash
+yarn test            # Run unit tests
+yarn dev             # Start dev server, then in another terminal:
+yarn audit:a11y      # Run accessibility audit
+```
+
 ### Accessibility Audit
 
 The project includes an automated WCAG 2.1 Level AA accessibility audit:
