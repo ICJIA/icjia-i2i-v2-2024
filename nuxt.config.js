@@ -39,7 +39,13 @@ export default defineNuxtConfig({
           content: "https://i2i.illinois.gov/i2iSmallFB.png",
         },
       ],
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+      link: [
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "preconnect", href: "https://i2i.icjia-api.cloud" },
+        { rel: "dns-prefetch", href: "https://i2i.icjia-api.cloud" },
+        { rel: "preconnect", href: "https://plausible.icjia.cloud" },
+        { rel: "dns-prefetch", href: "https://plausible.icjia.cloud" },
+      ],
       script: [
         // {
         //   src: "https://code.jquery.com/jquery-3.6.1.slim.min.js",
