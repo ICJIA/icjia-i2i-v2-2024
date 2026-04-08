@@ -99,7 +99,8 @@ const desc = ref("Search i2i");
 const title = ref("Search i2i");
 const route = useRoute();
 const routePath = ref(route.path);
-const fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
+const normalizedPath = routePath.value.endsWith("/") ? routePath.value : `${routePath.value}/`;
+const fullPath = ref(`https://i2i.illinois.gov${normalizedPath}`);
 useSeoMeta({
   title: title.value,
   ogTitle: title.value,

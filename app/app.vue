@@ -59,9 +59,12 @@ watchEffect(() => {
     isHome.value = false;
   }
 });
-const fullPath = computed(
-  () => `https://i2i.illinois.gov${routePath.value}`,
-);
+const fullPath = computed(() => {
+  const path = routePath.value.endsWith("/")
+    ? routePath.value
+    : `${routePath.value}/`;
+  return `https://i2i.illinois.gov${path}`;
+});
 useHead({
   meta: [
     {

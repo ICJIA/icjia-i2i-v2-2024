@@ -18,7 +18,7 @@ const desc = ref(
 );
 const route = useRoute();
 
-const fullPath = ref(`https://i2i.illinois.gov`);
+const fullPath = ref(`https://i2i.illinois.gov/`);
 useSeoMeta({
   title: title.value,
   ogTitle: title.value,
