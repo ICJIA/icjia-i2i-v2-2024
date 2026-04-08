@@ -72,9 +72,18 @@ useHead({
       content: fullPath,
     },
     {
+      property: "og:type",
+      content: "website",
+    },
+    {
       hid: "og-image",
       property: "og:image",
       content: "https://i2i.illinois.gov/og-template.png",
+    },
+    {
+      property: "og:image:alt",
+      content:
+        "Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations",
     },
     {
       hid: "og-image-width",
@@ -95,6 +104,11 @@ useHead({
       content: "https://i2i.illinois.gov/og-template.png",
     },
     {
+      name: "twitter:image:alt",
+      content:
+        "Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations",
+    },
+    {
       name: "author",
       content: "Illinois Criminal Justice Information Authority",
     },
@@ -110,6 +124,16 @@ useHead({
   link: [
     {
       rel: "canonical",
+      href: fullPath,
+    },
+    {
+      rel: "alternate",
+      hreflang: "en",
+      href: fullPath,
+    },
+    {
+      rel: "alternate",
+      hreflang: "x-default",
       href: fullPath,
     },
   ],
