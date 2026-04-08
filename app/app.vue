@@ -21,7 +21,7 @@
         <NuxtPage></NuxtPage>
       </v-main>
 
-      <TheFooter v-if="isMounted"></TheFooter>
+      <TheFooter></TheFooter>
 
       <v-btn
         v-if="isMounted"

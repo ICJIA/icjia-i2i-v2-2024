@@ -36,6 +36,7 @@
                     src="/icjia-logo.png"
                     alt="Illinois Criminal Justice Information Authority logo"
                     width="120"
+                    height="84"
                     style="border: 0px solid #ddd; display: inline"
                     class="hover"
                   />

@@ -6,8 +6,8 @@
       cover
       alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
       class="mt-0 hidden-sm-and-down"
-      style="max-height: 950px"
-      v-if="isMounted"
+      style="max-height: 950px; min-height: 400px"
+      aspect-ratio="16/9"
     >
       <template #placeholder>
         <v-row class="fill-height ma-0" align="center" justify="center">
@@ -27,8 +27,8 @@
       cover
       alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
       class="mt-0 hidden-md-and-up"
-      style="max-height: 950px"
-      v-if="isMounted"
+      style="max-height: 950px; min-height: 300px"
+      aspect-ratio="16/9"
     >
       <template #placeholder>
         <v-row class="fill-height ma-0" align="center" justify="center">
@@ -66,12 +66,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
-const isMounted = ref(false);
-onMounted(() => {
-  isMounted.value = true;
-});
-</script>
+<script setup lang="ts"></script>
 
 <style>
 .splash-caption {

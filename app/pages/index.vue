@@ -6,27 +6,12 @@
       Illinois Criminal Justice Information Authority for statewide
       community-based organizations.
     </p>
-    <HomeSplash :key="Math.random()"></HomeSplash>
-    <div v-if="isMounted">
-      <HomeDirectory> </HomeDirectory>
-      <!-- <HomeProgramOverview></HomeProgramOverview>
-      <HomeProgramApproach></HomeProgramApproach>
-      <HomeCohorts></HomeCohorts>
-      <HomeResources></HomeResources>
-      <HomeContact></HomeContact> -->
-    </div>
-    <div v-else>
-      <ThePageLoader></ThePageLoader>
-    </div>
+    <HomeSplash></HomeSplash>
+    <HomeDirectory></HomeDirectory>
   </div>
 </template>
 
 <script setup>
-const isMounted = ref(false);
-onMounted(() => {
-  isMounted.value = true;
-});
-
 const title = ref("Home");
 const desc = ref(
   "The Illinois Criminal Justice Information Authority (ICJIA) has launched a new capacity-building hub for statewide community- based organizations entitled Institute 2 Innovate (i2i).",

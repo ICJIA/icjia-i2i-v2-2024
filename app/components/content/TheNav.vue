@@ -43,7 +43,6 @@
         to="/"
         class="d-flex align-center text-decoration-none"
         style="color: inherit; height: 55px; min-width: 44px"
-        aria-label="Institute 2 Innovate Home"
         :aria-current="isCurrentPage('/') ? 'page' : undefined"
       >
         <img
@@ -67,7 +66,7 @@
       </nuxt-link>
 
       <v-spacer></v-spacer>
-      <span v-if="isMounted">
+      <ClientOnly>
         <span
           v-for="(menu, index) in navMenu"
           :key="`main-${index}`"
@@ -282,16 +281,14 @@
           <v-icon icon="mdi-magnify" size="large"></v-icon>
           <div style="font-size: 10px; font-weight: 900">SEARCH</div>
         </span> -->
-      </span>
+      </ClientOnly>
 
-      <span v-else class="text center ml-12"><TheLoader></TheLoader></span>
     </v-app-bar>
   </div>
 </template>
 
 <script setup>
 const { isTranslationEnabled } = useAppConfig();
-const isMounted = ref(false);
 const nav = useNavToggle();
 const route = useRoute();
 
@@ -325,10 +322,6 @@ const routeToHome = () => {
 
   router.push({ path: "/" });
 };
-
-onMounted(() => {
-  isMounted.value = true;
-});
 
 const router = useRouter();
 
