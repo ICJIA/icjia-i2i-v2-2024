@@ -4,6 +4,18 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-04-08
+
+### Fixed
+
+- Resolve WCAG 2.5.3 `label-content-name-mismatch` on nav logo link by removing mismatched `aria-label` (a11y 100/100 with 0 issues on all pages)
+- Reduce homepage CLS from 0.70 to 0.19 by removing unnecessary `isMounted` guards on HomeSplash, HomeDirectory, and TheFooter
+- Add `aspect-ratio` to HomeSplash banner images and HomeDirectory card images to reserve layout space during load
+- Add explicit `height` to footer ICJIA logo image to prevent layout shift
+- Wrap nav menu items in `<ClientOnly>` to prevent Vuetify tooltip/menu hydration mismatch on SSG
+- Remove dead `isMounted` code from HomeSplash, HomeDirectory, TheNav, and index page
+- Remove `Math.random()` key on HomeSplash that forced unnecessary re-renders
+
 ## [0.4.1] - 2026-03-23
 
 ### Fixed
