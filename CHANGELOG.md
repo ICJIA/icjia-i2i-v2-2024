@@ -24,6 +24,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Meta author tag for Illinois Criminal Justice Information Authority
 - `article:published_time` and `article:modified_time` meta tags for content freshness
 - `/llms.txt` file for LLM discoverability per llmstxt.org specification
+- `og:type` meta tag (`website`) for precise social sharing behavior
+- `og:image:alt` and `twitter:image:alt` meta tags for image accessibility
+- `hreflang` tags (`en` + `x-default`) for internationalization signaling
+
+### Fixed
+
+- Normalize trailing slash on canonical URL and `og:url` across all 18 page files to prevent duplicate content / split ranking signals
 
 ### Changed
 
