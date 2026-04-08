@@ -28,6 +28,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `og:image:alt` and `twitter:image:alt` meta tags for image accessibility
 - `hreflang` tags (`en` + `x-default`) for internationalization signaling
 - `preconnect` and `dns-prefetch` resource hints for `i2i.icjia-api.cloud` (CMS images) and `plausible.icjia.cloud` (analytics)
+- Unit tests for nav logo accessible name, `<ClientOnly>` wrapper, meta tag completeness, JSON-LD, `llms.txt`, and resource hints
+- E2E tests for nav menu rendering after hydration and more options menu functionality
 
 ### Fixed
 

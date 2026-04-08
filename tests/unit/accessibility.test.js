@@ -222,4 +222,102 @@ describe("Accessibility Standards", () => {
       expect(content).toContain('aria-describedby="cookie-description"');
     });
   });
+
+  describe("Nav logo accessible name", () => {
+    it("logo link does not have an explicit aria-label", () => {
+      const content = readFile(
+        resolve(appDir, "components/content/TheNav.vue"),
+      );
+      // The logo nuxt-link should rely on image alt + visible text,
+      // not an explicit aria-label that can mismatch (WCAG 2.5.3)
+      const logoLink = content.match(
+        /<nuxt-link[\s\S]*?to="\/"[\s\S]*?>/,
+      );
+      expect(logoLink).not.toBeNull();
+      expect(logoLink[0]).not.toContain("aria-label");
+    });
+
+    it("logo image has alt text", () => {
+      const content = readFile(
+        resolve(appDir, "components/content/TheNav.vue"),
+      );
+      expect(content).toContain('alt="i2i Logo"');
+    });
+
+    it("nav menu is wrapped in ClientOnly to prevent hydration mismatch", () => {
+      const content = readFile(
+        resolve(appDir, "components/content/TheNav.vue"),
+      );
+      expect(content).toContain("<ClientOnly>");
+    });
+  });
+
+  describe("Meta tags and SEO", () => {
+    it("app.vue has twitter:card meta tag", () => {
+      const content = readFile(resolve(appDir, "app.vue"));
+      expect(content).toContain('"twitter:card"');
+    });
+
+    it("app.vue has og:type meta tag", () => {
+      const content = readFile(resolve(appDir, "app.vue"));
+      expect(content).toContain('"og:type"');
+    });
+
+    it("app.vue has canonical URL link", () => {
+      const content = readFile(resolve(appDir, "app.vue"));
+      expect(content).toContain('"canonical"');
+    });
+
+    it("app.vue has hreflang tags", () => {
+      const content = readFile(resolve(appDir, "app.vue"));
+      expect(content).toContain("hreflang");
+      expect(content).toContain("x-default");
+    });
+
+    it("app.vue has JSON-LD structured data", () => {
+      const content = readFile(resolve(appDir, "app.vue"));
+      expect(content).toContain("application/ld+json");
+      expect(content).toContain("schema.org");
+    });
+
+    it("app.vue has author meta tag", () => {
+      const content = readFile(resolve(appDir, "app.vue"));
+      expect(content).toContain('"author"');
+      expect(content).toContain(
+        "Illinois Criminal Justice Information Authority",
+      );
+    });
+
+    it("app.vue has og:image:alt and twitter:image:alt", () => {
+      const content = readFile(resolve(appDir, "app.vue"));
+      expect(content).toContain('"og:image:alt"');
+      expect(content).toContain('"twitter:image:alt"');
+    });
+  });
+
+  describe("llms.txt", () => {
+    it("llms.txt exists in public directory", () => {
+      const publicDir = resolve(__dirname, "../../public");
+      expect(existsSync(resolve(publicDir, "llms.txt"))).toBe(true);
+    });
+
+    it("llms.txt contains site description", () => {
+      const publicDir = resolve(__dirname, "../../public");
+      const content = readFile(resolve(publicDir, "llms.txt"));
+      expect(content).toContain("Institute 2 Innovate");
+      expect(content).toContain("i2i.illinois.gov");
+    });
+  });
+
+  describe("Resource hints", () => {
+    it("nuxt.config has preconnect hints for third-party domains", () => {
+      const content = readFile(
+        resolve(__dirname, "../../nuxt.config.js"),
+      );
+      expect(content).toContain("preconnect");
+      expect(content).toContain("dns-prefetch");
+      expect(content).toContain("i2i.icjia-api.cloud");
+      expect(content).toContain("plausible.icjia.cloud");
+    });
+  });
 });

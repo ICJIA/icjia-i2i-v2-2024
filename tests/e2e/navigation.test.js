@@ -81,4 +81,29 @@ test.describe("Navigation", () => {
     const heading = page.locator("h1");
     await expect(heading).toBeVisible();
   });
+
+  test("nav menu items render after hydration (ClientOnly)", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    // Nav menu is wrapped in ClientOnly — items should appear after hydration
+    const navButtons = page.locator(
+      "#main-navigation .navItem",
+    );
+    const count = await navButtons.count();
+    expect(count).toBeGreaterThan(0);
+  });
+
+  test("nav more options menu is functional", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const moreBtn = page.locator(
+      '#main-navigation [aria-label="More options menu"]',
+    );
+    await expect(moreBtn).toBeVisible();
+    await moreBtn.click();
+    const menuList = page.locator('[role="menu"]');
+    await expect(menuList).toBeVisible();
+  });
 });
