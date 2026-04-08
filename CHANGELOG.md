@@ -27,6 +27,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `og:type` meta tag (`website`) for precise social sharing behavior
 - `og:image:alt` and `twitter:image:alt` meta tags for image accessibility
 - `hreflang` tags (`en` + `x-default`) for internationalization signaling
+- `preconnect` and `dns-prefetch` resource hints for `i2i.icjia-api.cloud` (CMS images) and `plausible.icjia.cloud` (analytics)
 
 ### Fixed
 
