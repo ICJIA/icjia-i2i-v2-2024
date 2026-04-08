@@ -59,10 +59,15 @@ watchEffect(() => {
     isHome.value = false;
   }
 });
-// let fullPath = ref(`https://i2i.illinois.gov${routePath.value}`);
+const fullPath = computed(
+  () => `https://i2i.illinois.gov${routePath.value}`,
+);
 useHead({
   meta: [
-    // { name: "og:url", content: fullPath.value },
+    {
+      property: "og:url",
+      content: fullPath,
+    },
     {
       hid: "og-image",
       property: "og:image",
@@ -77,6 +82,20 @@ useHead({
       hid: "og-image-height",
       property: "og:image:height",
       content: "630",
+    },
+    {
+      name: "twitter:card",
+      content: "summary_large_image",
+    },
+    {
+      name: "twitter:image",
+      content: "https://i2i.illinois.gov/og-template.png",
+    },
+  ],
+  link: [
+    {
+      rel: "canonical",
+      href: fullPath,
     },
   ],
   htmlAttrs: {

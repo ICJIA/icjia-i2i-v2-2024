@@ -14,7 +14,7 @@
 <script setup>
 const title = ref("Home");
 const desc = ref(
-  "The Illinois Criminal Justice Information Authority (ICJIA) has launched a new capacity-building hub for statewide community- based organizations entitled Institute 2 Innovate (i2i).",
+  "Institute 2 Innovate (i2i) is ICJIA's capacity-building hub for Illinois community-based organizations seeking training and support.",
 );
 const route = useRoute();
 
