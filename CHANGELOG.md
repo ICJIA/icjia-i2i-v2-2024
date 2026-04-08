@@ -16,6 +16,19 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Remove dead `isMounted` code from HomeSplash, HomeDirectory, TheNav, and index page
 - Remove `Math.random()` key on HomeSplash that forced unnecessary re-renders
 
+### Added
+
+- Twitter Card meta tags (`twitter:card`, `twitter:image`) for social sharing previews
+- Canonical URL (`<link rel="canonical">`) and `og:url` using computed route path
+- Schema.org `WebSite` JSON-LD structured data with `GovernmentOrganization` publisher
+- Meta author tag for Illinois Criminal Justice Information Authority
+- `article:published_time` and `article:modified_time` meta tags for content freshness
+- `/llms.txt` file for LLM discoverability per llmstxt.org specification
+
+### Changed
+
+- Shorten homepage meta description from 182 to 131 characters (under 160 limit)
+
 ## [0.4.1] - 2026-03-23
 
 ### Fixed
