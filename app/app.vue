@@ -91,6 +91,18 @@ useHead({
       name: "twitter:image",
       content: "https://i2i.illinois.gov/og-template.png",
     },
+    {
+      name: "author",
+      content: "Illinois Criminal Justice Information Authority",
+    },
+    {
+      property: "article:published_time",
+      content: "2024-01-01T00:00:00Z",
+    },
+    {
+      property: "article:modified_time",
+      content: new Date().toISOString(),
+    },
   ],
   link: [
     {
@@ -101,6 +113,25 @@ useHead({
   htmlAttrs: {
     lang: "en",
   },
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Institute 2 Innovate (i2i)",
+        url: "https://i2i.illinois.gov",
+        description:
+          "Institute 2 Innovate (i2i) is ICJIA's capacity-building hub for Illinois community-based organizations seeking training and support.",
+        publisher: {
+          "@type": "GovernmentOrganization",
+          name: "Illinois Criminal Justice Information Authority",
+          url: "https://icjia.illinois.gov",
+        },
+        inLanguage: "en",
+      }),
+    },
+  ],
 });
 
 // const page = useCurrentPage({ slug: "slug-here" });
