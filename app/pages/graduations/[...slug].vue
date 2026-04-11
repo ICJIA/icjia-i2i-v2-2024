@@ -2,10 +2,10 @@
   <div>
     <div class="pb-12">
       <div>
-        <v-container fluid
+        <v-container fluid style="min-height: 60vh"
           ><v-row
             ><v-col cols="12" :md="cols">
-              <div v-if="data" class="mt-6 px-5">
+              <div v-if="data" class="mt-6 px-5" style="min-height: 50vh">
                 <h1 :id="toSlug(data.title)">
                   {{ data.title.toUpperCase() }}
                 </h1>
@@ -18,12 +18,12 @@
                   <template #not-found>Document not found</template>
                 </ContentDoc>
 
-                <div v-if="data.media.data && data.media.data.length > 0">
+                <div v-if="data.media.data && data.media.data.length > 0" style="min-height: 500px">
                   <h2 v-if="data.mediaTitle" :id="toSlug(data.mediaTitle)">
                     {{ data.mediaTitle }}
                   </h2>
                   <h2 v-else id="photo-gallery">Photo Gallery</h2>
-                  <div v-if="!isMounted"><ThePageLoader /></div>
+                  <div v-if="!isMounted" style="min-height: 400px"><ThePageLoader /></div>
                   <div v-if="mdAndUp && isMounted">
                     <MediaSlider
                       :data="data"
@@ -84,9 +84,6 @@ import slugify from "slugify";
 const { path } = useRoute();
 const router = useRouter();
 
-const showTOC = ref(false);
-const cols = ref(12);
-
 const sections = ref([]);
 let myToc = [];
 
@@ -94,6 +91,10 @@ const { data } = await useAsyncData(`content-graduation-${path}`, async () => {
   const post = await queryContent().where({ _path: path }).findOne();
   return post;
 });
+
+// Set TOC columns immediately from SSR data to prevent CLS
+const showTOC = ref(data.value?.showTableOfContents || false);
+const cols = ref(data.value?.showTableOfContents ? 9 : 12);
 // const redirect = () => {
 //   router.push("/404");
 // };
@@ -126,8 +127,6 @@ const computedTitle = computed(() => {
 onMounted(() => {
   isMounted.value = true;
   if (data.value.showTableOfContents) {
-    showTOC.value = true;
-    cols.value = 9;
     sections.value = Array.from(document.querySelectorAll("h2"));
     myToc = sections.value.map((section) => {
       return {

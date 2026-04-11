@@ -4,6 +4,24 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.3] - 2026-04-11
+
+### Fixed
+
+- Resolve WCAG 2.5.3 `label-content-name-mismatch` on `/docs/index.html` by removing mismatched `aria-label` and hiding decorative arrow characters from a11y tree
+- Fix WCAG 2.5.8 `target-size` violation on docs portal footer link by increasing padding
+- Eliminate CLS on `/privacy` and other catch-all pages by setting TOC column width from SSR data instead of `onMounted`
+- Reduce CLS on announcements detail pages by adding `aspect-ratio` and `min-height` to splash images
+- Reduce CLS on graduation detail pages by reserving gallery container height during loading
+- Change back-to-top button from `v-if` to `v-show` with `contain: layout` to reduce layout shift contribution
+- Apply same TOC SSR column fix to announcements and graduations detail page templates
+
+### Added
+
+- Brute-force black/white contrast overrides for all Vuetify form elements (labels, inputs, placeholders, outlines, icons) to satisfy SiteImprove contrast checks
+- Meta description on `/docs/index.html` for SEO (Lighthouse SEO 91 → 100)
+- Reserved min-height on content containers across catch-all, announcements, and graduations detail pages
+
 ## [0.4.2] - 2026-04-08
 
 ### Fixed

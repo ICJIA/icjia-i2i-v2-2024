@@ -24,7 +24,7 @@
       <TheFooter></TheFooter>
 
       <v-btn
-        v-if="isMounted"
+        v-show="isMounted"
         icon="mdi-menu-up"
         size="large"
         color="primary"
@@ -36,6 +36,7 @@
           margin-bottom: 30px;
           margin-right: 30px;
           z-index: 9999;
+          contain: layout;
         "
         position="fixed"
         location="bottom right"

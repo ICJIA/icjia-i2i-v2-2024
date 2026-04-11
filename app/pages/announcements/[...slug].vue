@@ -12,13 +12,15 @@
         <v-img
           :src="`https://i2i.icjia-api.cloud${data?.splash?.data?.attributes?.formats.large.url}`"
           :max-height="1100"
+          min-height="300"
+          aspect-ratio="16/9"
           cover
         ></v-img>
         <div class="text-center mt-3" style="font-weight: 700">
           {{ data?.splash?.data?.attributes?.caption }}
         </div>
       </div>
-      <v-container fluid v-if="data">
+      <v-container fluid v-if="data" style="min-height: 60vh">
         <v-row
           ><v-col cols="12" :md="cols">
             <div
@@ -59,12 +61,12 @@
                 style="font-size: 14px; margin-left: -10px; margin-top: 0px"
               />
             </div>
-            <div v-if="data.media.data && data.media.data.length > 0">
+            <div v-if="data.media.data && data.media.data.length > 0" style="min-height: 500px">
               <h2 v-if="data.mediaTitle" :id="toSlug(data.mediaTitle)">
                 {{ data.mediaTitle }}
               </h2>
               <h2 v-else id="photo-gallery">Photo Gallery</h2>
-              <div v-if="!isMounted"><ThePageLoader /></div>
+              <div v-if="!isMounted" style="min-height: 400px"><ThePageLoader /></div>
 
               <div v-if="mdAndUp && isMounted" class="px-12 mt-10">
                 <MediaSlider
@@ -124,8 +126,6 @@ const { path } = useRoute();
 const router = useRouter();
 const isMounted = ref(false);
 let { mobile, mdAndUp, smAndDown } = useDisplay();
-const showTOC = ref(false);
-const cols = ref(12);
 const sections = ref([]);
 let myToc = [];
 let myTocObj = {};
@@ -139,6 +139,10 @@ const { data } = await useAsyncData(`announcement-${path}`, async () => {
   const item = await queryContent().where({ _path: path }).findOne();
   return item;
 });
+
+// Set TOC columns immediately from SSR data to prevent CLS
+const showTOC = ref(data.value?.showTableOfContents || false);
+const cols = ref(data.value?.showTableOfContents ? 9 : 12);
 
 const formatDate = (date) => {
   return formatDateShort(date);
@@ -154,8 +158,6 @@ const toSlug = (str) => {
 onMounted(() => {
   isMounted.value = true;
   if (data.value.showTableOfContents) {
-    showTOC.value = true;
-    cols.value = 9;
     sections.value = Array.from(document.querySelectorAll("h2"));
     myToc = sections.value.map((section) => {
       return {

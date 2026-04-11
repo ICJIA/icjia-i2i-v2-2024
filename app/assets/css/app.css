@@ -535,6 +535,82 @@ textarea[id$="-sizer"] {
   pointer-events: none !important;
 }
 
+/* Accessibility: Brute-force black/white contrast on all form elements — no grey */
+.v-field,
+.v-field--variant-filled,
+.v-field--variant-outlined,
+.v-field--variant-underlined,
+.v-field--variant-solo,
+.v-field--variant-solo-filled,
+.v-field--variant-plain {
+  color: #000000 !important;
+  background: #ffffff !important;
+}
+
+.v-field__input,
+.v-field input,
+.v-field textarea,
+.v-text-field input,
+.v-textarea textarea,
+.v-select .v-field__input {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+.v-field input::placeholder,
+.v-field textarea::placeholder,
+.v-text-field input::placeholder,
+.v-textarea textarea::placeholder {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
+
+.v-label,
+.v-field .v-label,
+.v-field-label,
+.v-field--variant-underlined .v-label,
+.v-field--variant-filled .v-label,
+.v-field--variant-outlined .v-label {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+.v-field__outline,
+.v-field__outline__start,
+.v-field__outline__end,
+.v-field__outline__notch::before,
+.v-field__outline__notch::after {
+  border-color: #000000 !important;
+}
+
+.v-field--variant-underlined::after,
+.v-field--variant-underlined .v-field__outline::after,
+.v-input--density-default .v-field--variant-underlined .v-field__outline::before,
+.v-field--variant-underlined .v-field__outline::before {
+  border-color: #000000 !important;
+}
+
+.v-field--focused .v-label,
+.v-field--focused .v-field__input,
+.v-field--focused input {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+.v-input__details,
+.v-messages__message,
+.v-counter {
+  color: #000000 !important;
+}
+
+.v-field .v-icon,
+.v-field__clearable .v-icon,
+.v-field__append-inner .v-icon,
+.v-field__prepend-inner .v-icon {
+  color: #000000 !important;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));

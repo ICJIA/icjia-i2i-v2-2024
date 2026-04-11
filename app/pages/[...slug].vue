@@ -6,9 +6,6 @@ definePageMeta({
 const { path } = useRoute();
 const router = useRouter();
 
-const showTOC = ref(false);
-const cols = ref(12);
-
 const sections = ref([]);
 let myToc = [];
 
@@ -21,14 +18,16 @@ const redirect = () => {
   router.push("/404");
 };
 
+// Set TOC columns immediately from SSR data to prevent CLS
+const showTOC = ref(data.value?.showTableOfContents || false);
+const cols = ref(data.value?.showTableOfContents ? 9 : 12);
+
 let myTocObj = {};
 const isMounted = ref(false);
 
 onMounted(() => {
   isMounted.value = true;
   if (data.value.showTableOfContents) {
-    showTOC.value = true;
-    cols.value = 9;
     sections.value = Array.from(document.querySelectorAll("h2"));
     myToc = sections.value.map((section) => {
       return {
@@ -67,12 +66,12 @@ useHead({
 </script>
 
 <template>
-  <div class="pb-12">
+  <div class="pb-12" style="min-height: 80vh">
     <div>
       <v-container fluid style=""
         ><v-row
           ><v-col cols="12" :md="cols">
-            <div v-if="data" class="mt-6 px-5">
+            <div v-if="data" class="mt-6 px-5" style="min-height: 60vh">
               <h1>{{ data.title.toUpperCase() }}</h1>
               <ContentDoc
                 :key="data?.title"
