@@ -4,6 +4,12 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.4] - 2026-04-15
+
+### Fixed
+
+- Resolve Siteimprove WCAG 2.5.3 "Visible label and accessible name do not match" on `/docs/index.html` by moving decorative `→`/`←` arrow glyphs from inline `aria-hidden` spans to CSS `::before`/`::after` pseudo-elements, so the visible text and accessible name are identical
+
 ## [0.4.3] - 2026-04-11
 
 ### Fixed

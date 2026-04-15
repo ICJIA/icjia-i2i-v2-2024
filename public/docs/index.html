@@ -113,6 +113,11 @@
         line-height: 1.2;
       }
 
+      .doc-card a::after {
+        content: " \2192";
+        speak: none;
+      }
+
       .doc-card a:hover {
         background: var(--focus-color);
         color: var(--text-primary);
@@ -148,6 +153,11 @@
         min-height: 44px;
         min-width: 44px;
         line-height: 1.2;
+      }
+
+      footer a::before {
+        content: "\2190 ";
+        speak: none;
       }
 
       footer a:hover {
@@ -231,10 +241,7 @@
             Sitemap-driven WCAG audit results across desktop, tablet, and mobile
             viewports using axe-core.
           </p>
-          <a
-            href="/docs/accessibility/index.html"
-            >View Accessibility Report <span aria-hidden="true">→</span></a
-          >
+          <a href="/docs/accessibility/index.html">View Accessibility Report</a>
         </div>
       </div>
 
@@ -249,7 +256,7 @@
       <footer>
         <p><strong>Last updated:</strong> <span id="lastUpdated">-</span></p>
         <div style="margin-top: 12px">
-          <a href="/"><span aria-hidden="true">←</span> Back to Application</a>
+          <a href="/">Back to Application</a>
         </div>
       </footer>
     </main>
