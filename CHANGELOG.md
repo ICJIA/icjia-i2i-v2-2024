@@ -4,7 +4,7 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.10] - 2026-05-07
+## [0.4.11] - 2026-05-07
 
 ### Fixed
 - Empty Table of Contents sidebar on content pages caused by `let myTocObj = {}` not being reactive. Converted to `const myTocObj = ref({...})` in 4 page templates: `pages/[...slug].vue`, `pages/announcements/[...slug].vue`, `pages/graduations/[...slug].vue`, `pages/spotlights/[...slug].vue`. Pre-existing bug carried over from the Vuetify version; Vuetify's hydration timing happened to mask it.
@@ -23,6 +23,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `app.config.ts` with Nuxt UI color tokens (primary blue, neutral slate). Color-mode forced to light in `nuxt.config.js` `colorMode` block to match the existing Vuetify-only behavior; prevents OS dark-mode auto-flip.
 - `app/assets/css/main.css` Tailwind v4 + `@nuxt/ui` CSS entry, wired into `nuxt.config.js` CSS array between Vuetify styles and project styles.
 - `app/components/content/ProseImg.vue` local override rendering plain `<img loading="lazy" decoding="async">`. Prevents Nuxt UI 4's image-zoom dialog from applying invalid ARIA attributes to markdown images (preventive; matches DVFR v2.7.1 fix).
+
+### Changed
+- Migrated `app/error.vue` and `app/pages/404.vue` from Vuetify (`<v-container>`, `<v-row>`, `<v-col>`, `<v-btn>`, `<v-icon>`) to native HTML + Tailwind v4. Tier 2 visual fidelity preserved — buttons use a `mimic-vuetify-btn` scoped style class (Material elevation, primary blue `#1976d2`, uppercase letter-spacing). First Phase 4 migration; validates the Nuxt UI 4 + Tailwind stack end-to-end before touching user-facing pages.
 
 ## [0.4.4] - 2026-04-15
 
