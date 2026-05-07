@@ -1,71 +1,51 @@
 <template>
-  <div>
-    <v-app id="app-top">
-      <TheSkipLinks></TheSkipLinks>
-      <TheNav></TheNav>
+  <v-app id="app-top">
+    <TheSkipLinks />
+    <TheNav />
+    <TheSidebar />
 
-      <TheSidebar></TheSidebar>
+    <NuxtLoadingIndicator color="blue" />
 
-      <NuxtLoadingIndicator color="blue" />
-      <!-- <ThePageLoader v-if="!isMounted && isHome"> </ThePageLoader> -->
+    <main
+      id="main-content"
+      class="markdown-body"
+      style="min-height: 80vh"
+      tabindex="-1"
+      role="main"
+    >
+      <TheBreadcrumbBar v-if="!isHome" :key="routePath" />
+      <NuxtPage />
+    </main>
 
-      <v-main
-        id="main-content"
-        class="markdown-body"
-        style="min-height: 80vh !important"
-        tabindex="-1"
-        role="main"
-      >
-        <TheBreadcrumbBar v-if="!isHome" :key="routePath"></TheBreadcrumbBar>
+    <TheFooter />
 
-        <NuxtPage></NuxtPage>
-      </v-main>
-
-      <TheFooter></TheFooter>
-
-      <v-btn
-        v-show="isMounted"
-        icon="mdi-menu-up"
-        size="large"
-        color="primary"
-        elevation="8"
-        aria-label="Scroll to top of page"
-        @click.stop.prevent="scrollToTop()"
-        style="
-          font-size: 30px;
-          margin-bottom: 30px;
-          margin-right: 30px;
-          z-index: 9999;
-          contain: layout;
-        "
-        position="fixed"
-        location="bottom right"
-        class="hidden-sm-and-down"
-      >
-      </v-btn>
-    </v-app>
-  </div>
+    <button
+      type="button"
+      aria-label="Scroll to top of page"
+      class="scroll-top-btn hidden md:flex"
+      @click.stop.prevent="scrollToTop"
+    >
+      <UIcon name="i-mdi-menu-up" class="w-7 h-7" />
+    </button>
+  </v-app>
 </template>
 
 <script setup>
-// const { isTranslationEnabled } = useAppConfig();
 const isHome = ref(true);
 const route = useRoute();
 const routePath = ref(route.path);
 watchEffect(() => {
   routePath.value = route.path;
-  if (route.path === "/") {
-    isHome.value = true;
-  } else {
-    isHome.value = false;
-  }
+  isHome.value = route.path === "/";
 });
+
 const fullPath = computed(() => {
   const path = routePath.value.endsWith("/")
     ? routePath.value
     : `${routePath.value}/`;
   return `https://i2i.illinois.gov${path}`;
 });
+
 useHead({
   meta: [
     {
@@ -162,9 +142,6 @@ useHead({
   ],
 });
 
-// const page = useCurrentPage({ slug: "slug-here" });
-
-const isMounted = ref(false);
 const getScrollBehavior = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -172,9 +149,6 @@ const getScrollBehavior = () =>
     : "smooth";
 
 const scrollToTop = () => {
-  if (!isMounted.value) {
-    return;
-  }
   window.scrollTo({
     top: 0,
     left: 0,
@@ -191,17 +165,35 @@ const fixOverlayContainer = () => {
 };
 
 onMounted(() => {
-  isMounted.value = true;
-
-  // Fix Vuetify overlay container accessibility issue
-  // The v-overlay-container is added by Vuetify and should be hidden from screen readers
   fixOverlayContainer();
-
-  // Observe for Vuetify dynamically adding the overlay container
   const observer = new MutationObserver(() => {
     fixOverlayContainer();
   });
   observer.observe(document.body, { childList: true, subtree: false });
 });
 </script>
-<style></style>
+
+<style scoped>
+.scroll-top-btn {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #1976d2;
+  color: white;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 10px 1px rgba(0,0,0,0.14),
+              0 3px 14px 2px rgba(0,0,0,0.12),
+              0 5px 5px -3px rgba(0,0,0,0.2);
+  z-index: 9999;
+  contain: layout;
+  cursor: pointer;
+  border: none;
+  transition: filter 0.2s, background 0.2s;
+}
+.scroll-top-btn:hover { filter: brightness(1.1); }
+.scroll-top-btn:focus-visible { outline: 2px solid white; outline-offset: 2px; box-shadow: 0 0 0 4px #1976d2; }
+</style>

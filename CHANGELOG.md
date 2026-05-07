@@ -4,7 +4,7 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.11] - 2026-05-07
+## [0.4.12] - 2026-05-07
 
 ### Fixed
 - Empty Table of Contents sidebar on content pages caused by `let myTocObj = {}` not being reactive. Converted to `const myTocObj = ref({...})` in 4 page templates: `pages/[...slug].vue`, `pages/announcements/[...slug].vue`, `pages/graduations/[...slug].vue`, `pages/spotlights/[...slug].vue`. Pre-existing bug carried over from the Vuetify version; Vuetify's hydration timing happened to mask it.
@@ -26,6 +26,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - Migrated `app/error.vue` and `app/pages/404.vue` from Vuetify (`<v-container>`, `<v-row>`, `<v-col>`, `<v-btn>`, `<v-icon>`) to native HTML + Tailwind v4. Tier 2 visual fidelity preserved — buttons use a `mimic-vuetify-btn` scoped style class (Material elevation, primary blue `#1976d2`, uppercase letter-spacing). First Phase 4 migration; validates the Nuxt UI 4 + Tailwind stack end-to-end before touching user-facing pages.
+- Migrated `app/app.vue` shell from Vuetify (`<v-app>`, `<v-main>`, `<v-btn>` floating scroll-to-top) to native `<div>` / `<main>` / `<button>` + Tailwind. Skip-link targets `id="app-top"` and `id="main-content"` preserved; main keeps `tabindex="-1"` + `role="main"` + `class="markdown-body"`. Scroll-to-top FAB uses a `.scroll-top-btn` scoped style mimicking Vuetify's Material FAB (circular, primary `#1976d2`, elevation shadow, fixed bottom-right). Dropped vestigial `isMounted` ref and `v-show` guard. The `fixOverlayContainer` MutationObserver is preserved through Phase 4 (still load-bearing while Vuetify menus/tooltips remain in nav); will be removed in Phase 5. Note: `<v-app>` outer wrapper is retained in this task — `TheNav` uses `<v-app-bar>` and `TheFooter` uses `<v-footer>`, both requiring Vuetify layout injection; these will be replaced in Task 4.4.
 
 ## [0.4.4] - 2026-04-15
 
