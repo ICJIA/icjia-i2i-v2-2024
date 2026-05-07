@@ -66,12 +66,12 @@ useHead({
 </script>
 
 <template>
-  <div class="pb-12" style="min-height: 80vh">
+  <div class="pb-12" style="min-height: 80vh;">
     <div>
-      <v-container fluid style=""
-        ><v-row
-          ><v-col cols="12" :md="cols">
-            <div v-if="data" class="mt-6 px-5" style="min-height: 60vh">
+      <div class="px-4">
+        <div class="grid grid-cols-12 gap-4">
+          <div :class="['col-span-12', cols === 9 ? 'md:col-span-9' : 'md:col-span-12']">
+            <div v-if="data" class="mt-6 px-5" style="min-height: 60vh;">
               <h1>{{ data.title.toUpperCase() }}</h1>
               <ContentDoc
                 :key="data?.title"
@@ -83,12 +83,11 @@ useHead({
               </ContentDoc>
             </div>
             <div v-else>{{ redirect() }}</div>
-          </v-col>
+          </div>
 
-          <v-col
+          <aside
             v-if="showTOC"
-            cols="12"
-            md="3"
+            class="col-span-12 md:col-span-3 hidden md:block"
             style="
               min-height: 110vh !important;
               background: #fafafa;
@@ -96,13 +95,11 @@ useHead({
               margin-bottom: -65px;
               border-left: 1px solid #ddd;
             "
-            class="hidden-sm-and-down elevation-0"
           >
-            <!-- TOC HERE -->
-
             <TheTableOfContents :data="myTocObj" class="toc" />
-          </v-col> </v-row
-      ></v-container>
+          </aside>
+        </div>
+      </div>
     </div>
   </div>
 </template>

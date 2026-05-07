@@ -7,9 +7,9 @@
       <ClientOnly>
         <div class="pb-12">
           <div>
-            <v-container fluid>
-              <v-row
-                ><v-col cols="12" :md="cols" class="">
+            <div class="px-4">
+              <div class="grid grid-cols-12 gap-4">
+                <div :class="['col-span-12', cols === 9 ? 'md:col-span-9' : 'md:col-span-12']">
                   <div v-if="data">
                     <div style="margin: 0; padding: 0" class="text-center">
                       <div
@@ -45,25 +45,25 @@
                           {{ data.tagline }}
                         </div>
                         <div class="pt-8 pb-12" v-if="data && data.logo">
-                          <v-avatar
-                            class="elevation-10 info-card"
-                            size="130px"
-                            style="
-                              margin-top: -25px;
-                              background: #333 !important;
-                            "
-                            @click="routeToExternal(data.cohortURL)"
-                          >
-                            <v-tooltip activator="parent" location="bottom"
-                              >Click to visit the
-                              {{ data.title }} website</v-tooltip
+                          <UTooltip :text="`Click to visit the ${data.title} website`">
+                            <div
+                              class="spotlight-avatar elevation-10 info-card"
+                              style="
+                                margin-top: -25px;
+                                background: #333 !important;
+                                cursor: pointer;
+                              "
+                              @click="routeToExternal(data.cohortURL)"
                             >
-                            <v-img
-                              alt="Avatar"
-                              :src="`https://i2i.icjia-api.cloud${data.logo.data.attributes.url}`"
-                              style="background: #ddd !important"
-                            ></v-img>
-                          </v-avatar>
+                              <img
+                                alt="Avatar"
+                                :src="`https://i2i.icjia-api.cloud${data.logo.data.attributes.url}`"
+                                style="height: 130px; width: 130px; object-fit: contain; background: #ddd !important;"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                          </UTooltip>
                         </div>
                       </div>
                     </div>
@@ -122,12 +122,11 @@
                       </div>
                     </div>
                   </div>
-                </v-col>
+                </div>
 
-                <v-col
+                <aside
                   v-if="showTOC"
-                  cols="12"
-                  md="3"
+                  class="col-span-12 md:col-span-3 hidden md:block"
                   style="
                     min-height: 110vh !important;
                     background: #fafafa;
@@ -135,11 +134,11 @@
                     margin-bottom: -65px;
                     border-left: 1px solid #eee;
                   "
-                  class="hidden-sm-and-down elevation-0"
                 >
                   <TheTableOfContents :data="myTocObj" class="toc" />
-                </v-col> </v-row
-            ></v-container>
+                </aside>
+              </div>
+            </div>
           </div>
         </div>
       </ClientOnly>
@@ -244,3 +243,16 @@ useHead({
   ],
 });
 </script>
+
+<style scoped>
+.spotlight-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+}
+</style>

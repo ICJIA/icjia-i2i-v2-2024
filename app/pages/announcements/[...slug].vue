@@ -9,20 +9,20 @@
       class="pb-12"
     >
       <div v-if="data?.splash?.data?.attributes?.formats.large.url">
-        <v-img
+        <img
           :src="`https://i2i.icjia-api.cloud${data?.splash?.data?.attributes?.formats.large.url}`"
-          :max-height="1100"
-          min-height="300"
-          aspect-ratio="16/9"
-          cover
-        ></v-img>
+          :alt="data?.splash?.data?.attributes?.caption || ''"
+          style="max-height: 1100px; min-height: 300px; width: 100%; object-fit: cover; aspect-ratio: 16/9;"
+          loading="lazy"
+          decoding="async"
+        />
         <div class="text-center mt-3" style="font-weight: 700">
           {{ data?.splash?.data?.attributes?.caption }}
         </div>
       </div>
-      <v-container fluid v-if="data" style="min-height: 60vh">
-        <v-row
-          ><v-col cols="12" :md="cols">
+      <div v-if="data" class="px-4" style="min-height: 60vh">
+        <div class="grid grid-cols-12 gap-4">
+          <div :class="['col-span-12', cols === 9 ? 'md:col-span-9' : 'md:col-span-12']">
             <div
               class="mt-5 mb-12 pl-1"
               style="
@@ -94,11 +94,10 @@
                 timeAgo(data.updatedAt)
               }}</span>
             </div>
-          </v-col>
-          <v-col
+          </div>
+          <aside
             v-if="showTOC"
-            cols="12"
-            md="3"
+            class="col-span-12 md:col-span-3 hidden md:block"
             style="
               min-height: 110vh !important;
               background: #fafafa;
@@ -106,14 +105,13 @@
               margin-bottom: -65px;
               border-left: 1px solid #ddd;
             "
-            class="hidden-sm-and-down elevation-0"
           >
             <!-- TOC HERE -->
 
             <TheTableOfContents :data="myTocObj" class="toc" />
-          </v-col>
-        </v-row>
-      </v-container>
+          </aside>
+        </div>
+      </div>
     </div>
   </div>
 </template>
