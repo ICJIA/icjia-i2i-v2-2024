@@ -1,34 +1,34 @@
 <template>
   <UApp>
-  <v-app id="app-top">
-    <TheSkipLinks />
-    <TheNav />
-    <TheSidebar />
+    <div id="app-top">
+      <TheSkipLinks />
+      <TheNav />
+      <TheSidebar />
 
-    <NuxtLoadingIndicator color="blue" />
+      <NuxtLoadingIndicator color="blue" />
 
-    <main
-      id="main-content"
-      class="markdown-body"
-      style="min-height: 80vh"
-      tabindex="-1"
-      role="main"
-    >
-      <TheBreadcrumbBar v-if="!isHome" :key="routePath" />
-      <NuxtPage />
-    </main>
+      <main
+        id="main-content"
+        class="markdown-body"
+        style="min-height: 80vh"
+        tabindex="-1"
+        role="main"
+      >
+        <TheBreadcrumbBar v-if="!isHome" :key="routePath" />
+        <NuxtPage />
+      </main>
 
-    <TheFooter />
+      <TheFooter />
 
-    <button
-      type="button"
-      aria-label="Scroll to top of page"
-      class="scroll-top-btn hidden md:flex"
-      @click.stop.prevent="scrollToTop"
-    >
-      <UIcon name="i-mdi-menu-up" class="w-7 h-7" />
-    </button>
-  </v-app>
+      <button
+        type="button"
+        aria-label="Scroll to top of page"
+        class="scroll-top-btn hidden md:flex"
+        @click.stop.prevent="scrollToTop"
+      >
+        <UIcon name="i-mdi-menu-up" class="w-7 h-7" />
+      </button>
+    </div>
   </UApp>
 </template>
 
