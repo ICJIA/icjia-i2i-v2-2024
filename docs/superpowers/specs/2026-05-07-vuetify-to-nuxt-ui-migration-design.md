@@ -46,14 +46,16 @@ Phases inherit DVFR's numbering (no Phase 2 — DVFR skipped it; Phase 1.5 is th
 
 ## Architecture (final state)
 
-**Stack:**
-- Nuxt 4 (unchanged)
-- Vue 3 (unchanged)
-- `@nuxt/ui@^4` — UI primitives (replaces Vuetify)
-- `tailwindcss@^4` — utility-first CSS (replaces Vuetify utility classes + scoped SCSS where Vuetify was the styling layer)
-- `@nuxt/icon` — Iconify-backed icon set (replaces 4 separate icon fonts)
-- `@nuxt/content` (unchanged)
+**Stack (pinned versions, latest at 2026-05-07):**
+- `nuxt@^4.4.4` — upgrade from current `^4.2.1`
+- Vue 3 (unchanged, follows Nuxt)
+- `@nuxt/ui@^4.7.1` — UI primitives (replaces Vuetify)
+- `tailwindcss@^4.2.4` — utility-first CSS (replaces Vuetify utility classes + scoped SCSS)
+- `@nuxt/icon@^2.2.2` — Iconify-backed icon set (replaces 4 separate icon fonts)
+- `@nuxt/content` (currently `^2.13.4`; bump only if peer-dep conflicts surface)
 - Native HTML / semantic elements wherever Nuxt UI doesn't add value
+
+**Other dependency adjustments (Phase 3, only as needed):** any package whose peer requirements conflict with Nuxt 4.4.4 or Nuxt UI 4.7.1 gets upgraded to the minimum compatible version. Adjustments are recorded per-commit in the CHANGELOG.
 
 **Removed:**
 - `vuetify`, `vite-plugin-vuetify`
