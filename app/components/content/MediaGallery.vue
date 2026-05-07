@@ -7,29 +7,19 @@
         v-for="(n, index) in props.data.media.data.length"
         :key="`images-${index}`"
       >
-        <v-img
-          cover
+        <img
           @click="clickSlide(n - 1)"
           :src="`https://i2i.icjia-api.cloud${props.data.media.data[index].attributes.formats.thumbnail.url}`"
           :alt="getImageAlt(index)"
           class="info-card mx-4"
+          style="width: 100%; object-fit: cover;"
+          loading="lazy"
+          decoding="async"
           role="button"
           tabindex="0"
           @keydown.enter="clickSlide(n - 1)"
           @keydown.space.prevent="clickSlide(n - 1)"
-        >
-          <template #placeholder>
-            <v-row class="fill-height ma-0" align="center" justify="center">
-              <v-progress-circular
-                indeterminate
-                :size="70"
-                :width="10"
-                color="orange"
-                aria-label="Loading gallery image"
-              ></v-progress-circular>
-            </v-row>
-          </template>
-        </v-img>
+        />
       </div>
     </div>
   </div>

@@ -5,9 +5,8 @@
     <div>{{ props.links }}</div> -->
 
     <div v-if="props.showTableDisplay">
-      <v-table
-        class="markdown-body dataTable"
-        density="compact"
+      <table
+        class="markdown-body dataTable attachments-table"
         aria-label="File attachments"
       >
         <thead>
@@ -43,7 +42,7 @@
             </td>
           </tr>
         </tbody>
-      </v-table>
+      </table>
       <div v-if="props.links.length">
         <strong>{{ props.linkHeading }}</strong>
 
@@ -153,25 +152,26 @@ const formatDate = (dateString) => {
 };
 </script>
 
-<style>
-.markdown-body.dataTable {
+<style scoped>
+.attachments-table {
   width: 100%;
-  font-size: 14px;
+  border-collapse: collapse;
 }
 
-.markdown-body .dataTable th {
-  font-weight: 900;
+.attachments-table th,
+.attachments-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 0.875rem;
+}
+
+.attachments-table thead th {
+  background: #f5f5f5;
+  font-weight: 600;
   text-align: left;
-  font-size: 0.8rem;
 }
 
-.markdown-body.dataTable td {
-  font-weight: 400;
-  text-align: left;
-  font-size: 0.65rem;
-}
-
-.v-table .v-table__wrapper > table > thead > tr > th {
-  color: #000;
+.attachments-table tbody tr:hover {
+  background: #fafafa;
 }
 </style>

@@ -1,9 +1,8 @@
 <template>
   <div>
-    <v-card
-      elevation="0"
+    <div
       class="toc px-5 py-5 markdown-body"
-      style="background: #fafafa"
+      style="background: #fafafa;"
     >
       <div
         id="navigation"
@@ -40,7 +39,7 @@
       <br /><br />
       <!-- Debug:<br />
       {{ props.data }} -->
-    </v-card>
+    </div>
   </div>
 </template>
 
