@@ -624,52 +624,15 @@ git add app/pages/ package.json CHANGELOG.md
 git commit -m "fix: TOC reactivity in 4 [...slug] page templates"
 ```
 
-### Task 1.7: Drop dead `isMounted` guards and console.log noise
+### Task 1.7: ~~Drop dead `isMounted` guards and console.log noise~~ — DEFERRED
 
-**Files:**
-- Modify: `app/app.vue`
-- Possibly modify: `app/components/content/HomeSplash.vue`, `HomeDirectory.vue`, `TheNav.vue`, `TheFooter.vue` (per recent CHANGELOG, several `isMounted` guards were already removed in v0.4.2 — verify)
-- Possibly modify: `app/composables/useCurrentPage.js` (if it has stray `console.log`)
+This task is deferred from Phase 1 to Phase 4 / Phase 5. Reasoning:
 
-- [ ] **Step 1: Find remaining `isMounted` ref declarations**
+- A targeted survey during Phase 1 found that most surviving `isMounted` references live in files that Phase 4 will rewrite anyway (`app.vue`, `HomeProgramOverview`, `HomeProgramHistory`, `ImageSingle`, all 4 `[...slug]` page templates, `MediaSlider`, `MediaGallery`). Each of those component migrations naturally drops the now-vestigial `isMounted` as part of the file rewrite.
+- Removing `isMounted` guards before Vuetify is gone risks regressions: some guards may currently mask Vuetify's hydration-timing quirks; we can't reliably distinguish "load-bearing" from "vestigial" until Vuetify is removed in Phase 5.
+- The `console.log` survey found that all remaining `console.log` calls in app code are already commented out (`TheTableOfContents.vue`, `useEventBus.js`, `announcements/[...slug].vue`). No live `console.log` to remove. Cleanup is essentially a no-op.
 
-Run: `grep -rn "isMounted\." app/ --include='*.vue' --include='*.js'`
-
-For each occurrence, decide:
-- If the guard is genuinely needed for SSR-mismatch avoidance (rare; usually only client-only widgets), keep it.
-- If it's a vestigial guard that just delays render (common), remove it.
-
-Most i2i `isMounted` guards are vestigial (per the recent CHANGELOG cleanup in v0.4.2).
-
-- [ ] **Step 2: Remove vestigial guards**
-
-In each file:
-- Remove the `const isMounted = ref(false);` declaration
-- Remove the `onMounted(() => { isMounted.value = true; ... })` body if `isMounted.value = true` is the only thing it does
-- Remove `v-if="isMounted"` or `v-show="isMounted"` from templates (the guarded element renders unconditionally now)
-
-- [ ] **Step 3: Find stray console.log in app code**
-
-Run: `grep -rn "console\.log\|console\.warn" app/ --include='*.vue' --include='*.js' | grep -v node_modules`
-
-Remove every developer console.log left in the codebase (warnings about real production conditions are fine; debug `console.log("foo")` is not).
-
-- [ ] **Step 4: Verify dev server**
-
-Reload pages where guards were removed. They should render the same. Open browser console — no debug logs.
-
-- [ ] **Step 5: Bump version, update CHANGELOG, commit**
-
-```markdown
-### Removed
-- Vestigial `isMounted` SSR guards from app.vue and any home/layout components that still had them after v0.4.2.
-- Stray developer `console.log` statements throughout the app.
-```
-
-```bash
-git add app/ package.json CHANGELOG.md
-git commit -m "chore: drop vestigial isMounted guards and console.log noise"
-```
+The `isMounted`-cleanup work is absorbed by Phase 4 component migrations (Tasks 4.3, 4.10–4.17, 4.19–4.22, 4.30, 4.31, 4.35), and any final stragglers get a sweep in Phase 5 Task 5.1's pre-removal grep.
 
 ### Task 1.8: Phase 1 checkpoint
 
