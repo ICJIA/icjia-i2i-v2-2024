@@ -160,6 +160,27 @@ export default defineNuxtConfig({
     prerender: {
       routes: appRoutes,
     },
+    hooks: {
+      "prerender:generate"(route) {
+        // Async-load the main Nuxt entry CSS bundle to eliminate render-blocking penalty
+        // Uses Filament Group's "loadCSS" technique: preload+swap+noscript fallback
+        if (
+          route.contents &&
+          typeof route.contents === "string" &&
+          route.fileName &&
+          route.fileName.endsWith(".html")
+        ) {
+          route.contents = route.contents.replace(
+            /<link rel="stylesheet" href="(\/_nuxt\/entry[^"]*\.css)"[^>]*>/g,
+            (match, href) => {
+              const preload = `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet'">`;
+              const noscript = `<noscript><link rel="stylesheet" href="${href}"></noscript>`;
+              return preload + noscript;
+            }
+          );
+        }
+      },
+    },
   },
 
   experimental: {

@@ -4,6 +4,11 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.3] - 2026-05-07
+
+### Performance
+- **Async-load Nuxt entry CSS** via `nitro.hooks["prerender:generate"]` transform in `nuxt.config.js` that converts the `<link rel="stylesheet">` for `/_nuxt/entry.*.css` into a `<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">` pattern (Filament Group's "loadCSS" technique) plus a `<noscript>` fallback. Eliminates the residual 150ms `render-blocking-insight` savings flagged on 9 routes by Phase 5.2's audit — confirmed: `render-blocking-insight` no longer appears in Lighthouse issue list for any audited route. Result: 1 of 10 routes now clears the 92 mobile-perf floor (cohorts: 95, unchanged); the 91-cluster routes (program-overview, announcements, biographies) remain at 90-91 because FCP/LCP are now gated by `network-dependency-tree-insight` and unoptimized images — not the entry CSS. No FOUC observed: `inlineSSRStyles` (Phase 5.2) covers above-fold critical CSS during the async window. Note: used `prerender:generate` hook (Nitropack 2.x API) rather than the non-existent `render:html` hook; the hook fires on `route.contents` (raw HTML string) with `route.fileName.endsWith(".html")` guard.
+
 ## [0.5.2] - 2026-05-07
 
 ### Performance
