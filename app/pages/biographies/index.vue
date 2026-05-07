@@ -1,52 +1,37 @@
 <template>
   <div style="background: #fff" class="pb-12">
-    <v-container fluid
-      ><v-row
-        ><v-col cols="12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-12 gap-4">
+        <div class="col-span-12">
           <h1 style="text-transform: uppercase">Meet the Team</h1>
-        </v-col></v-row
-      ></v-container
-    >
-    <v-container class="" fluid>
-      <v-row>
-        <v-col v-for="n in query.length" :key="n" cols="12" md="4" class="mb-8">
-          <!-- <div class="text-right rounded-0" style="margin-top: -130px">
-            <v-btn variant="text"><v-icon>mdi-link</v-icon></v-btn>
-          </div> -->
-          <v-card
-            elevation="10"
-            class="rounded-xl fill-height hover mx-2"
-            @click="routeTo(`/biographies/${query[n - 1].slug}`)"
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-12 gap-4">
+        <div v-for="n in query.length" :key="n" class="col-span-12 md:col-span-4 mb-8">
+          <NuxtLink
+            :to="`/biographies/${query[n - 1].slug}`"
+            class="list-card bio-card"
           >
-            <v-sheet
-              class="text-center pt-5"
-              style="
-                font-size: 20px;
-                background: #ededed;
-                min-height: 200px;
-                margin-top: -25px;
-              "
+            <div
+              class="bio-card-header text-center pt-5"
+              style="font-size: 20px; background: #ededed; min-height: 200px"
             >
               <img
+                loading="lazy"
+                decoding="async"
                 class="rounded-xl mt-12"
                 :alt="query[n - 1].title"
                 :src="`${query[n - 1].headshotURL}`"
-                :height="175"
+                height="175"
               />
-              <!-- <img
-                v-else
-                class="mt-12 rounded-lg"
-                alt="Photo"
-                :width="130"
-                src="/headshot.png"
-              /> -->
-              <v-card-title
-                tag="h2"
-                class="hover biography-card-title"
+              <h2
+                class="biography-card-title"
                 style="font-weight: 900; color: #000000 !important"
-                >{{ query[n - 1].title }}</v-card-title
-              >
-              <v-card-subtitle
+              >{{ query[n - 1].title }}</h2>
+              <div
                 v-if="query[n - 1].position"
                 class="pb-10 biography-card-subtitle"
                 style="
@@ -55,38 +40,30 @@
                   font-weight: 700;
                   color: #000000 !important;
                 "
-                >{{ query[n - 1].position }}
-              </v-card-subtitle>
-            </v-sheet>
+              >{{ query[n - 1].position }}</div>
+            </div>
 
-            <v-card-text
+            <div
               v-if="query[n - 1].description"
-              class="text-center pt-8 pb-12 px-5 fill-height biography-card-text"
+              class="text-center pt-8 pb-12 px-5 biography-card-text"
               style="
                 font-size: 15px;
                 background: #d4a047;
                 color: #000;
                 font-weight: 700;
+                flex-grow: 1;
               "
               v-html="query[n - 1].description"
-            ></v-card-text>
-          </v-card>
-        </v-col>
-      </v-row>
-    </v-container>
-    <!-- <div class="px-12">
-      <pre>
-      <h3>Query data:</h3>
-      {{ query[0].headshot.data.attributes.formats.large.url }}
-
-      </pre>
-    </div> -->
+            ></div>
+          </NuxtLink>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
 const { path } = useRoute();
-const router = useRouter();
 
 const { data: query } = await useAsyncData("biographies", () =>
   queryContent("/biographies/").sort({ lastName: 1 }).find(),
@@ -102,7 +79,6 @@ useSeoMeta({
   title: title.value,
   ogTitle: title.value,
   ogUrl: fullPath.value,
-
   ogDescription: desc.value,
 });
 useHead({
@@ -114,32 +90,54 @@ useHead({
     },
   ],
 });
-
-const routeTo = (url) => {
-  router.push({ path: url });
-};
 </script>
 
 <style lang="scss" scoped>
-.v-card-text {
-  flex-grow: 1 !important;
+.list-card {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  margin-right: auto;
+  height: 100%;
+  color: #000;
+  border-radius: 12px;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 0 6px 6px -3px rgba(0, 0, 0, 0.2),
+    0 10px 14px 1px rgba(0, 0, 0, 0.14),
+    0 4px 18px 3px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.2s, transform 0.2s;
 }
 
-/* Force black text on biography cards for AAA contrast compliance */
-.v-sheet[style*="background: #ededed"] .v-card-title,
-.v-sheet[style*="background:#ededed"] .v-card-title,
-.v-sheet[style*="background: #ededed"] .v-card-subtitle,
-.v-sheet[style*="background:#ededed"] .v-card-subtitle {
+.list-card:hover {
+  box-shadow: 0 8px 10px -5px rgba(0, 0, 0, 0.2),
+    0 16px 24px 2px rgba(0, 0, 0, 0.14),
+    0 6px 30px 5px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.list-card:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+.bio-card-header {
+  padding-top: 1.25rem;
+}
+
+.biography-card-title {
+  font-size: 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0 1rem;
   color: #000000 !important;
 }
 
-.v-card-subtitle {
+.biography-card-subtitle {
+  padding: 0 1rem;
   color: #000000 !important;
 }
 
-.v-card-title {
-  color: #000000 !important;
+.biography-card-text {
+  flex-grow: 1;
 }
 </style>
-
-<style lang="scss" scoped></style>
