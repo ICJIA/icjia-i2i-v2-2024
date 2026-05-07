@@ -168,14 +168,22 @@ describe("Accessibility Standards", () => {
       expect(content).toContain('role="alert"');
     });
 
-    it("email form fields have aria-label attributes", () => {
+    it("email form fields have explicit label associations", () => {
+      // Post-migration: form uses native <label for="id"> + <input id="id">
+      // pairs (preferred WCAG-2.5.3-safe association) instead of aria-label.
       const content = readFile(resolve(appDir, "pages/email.vue"));
-      expect(content).toContain('aria-label="Subject"');
-      expect(content).toContain('aria-label="First Name"');
-      expect(content).toContain('aria-label="Last Name"');
-      expect(content).toContain('aria-label="Email"');
-      expect(content).toContain('aria-label="Phone Number"');
-      expect(content).toContain('aria-label="Message"');
+      expect(content).toMatch(/<label[^>]*for="subject"/);
+      expect(content).toMatch(/<label[^>]*for="firstname"/);
+      expect(content).toMatch(/<label[^>]*for="lastname"/);
+      expect(content).toMatch(/<label[^>]*for="email"/);
+      expect(content).toMatch(/<label[^>]*for="phone"/);
+      expect(content).toMatch(/<label[^>]*for="message"/);
+      expect(content).toMatch(/id="subject"/);
+      expect(content).toMatch(/id="firstname"/);
+      expect(content).toMatch(/id="lastname"/);
+      expect(content).toMatch(/id="email"/);
+      expect(content).toMatch(/id="phone"/);
+      expect(content).toMatch(/id="message"/);
     });
   });
 
@@ -228,10 +236,11 @@ describe("Accessibility Standards", () => {
       const content = readFile(
         resolve(appDir, "components/content/TheNav.vue"),
       );
-      // The logo nuxt-link should rely on image alt + visible text,
-      // not an explicit aria-label that can mismatch (WCAG 2.5.3)
+      // The logo NuxtLink should rely on image alt + visible text,
+      // not an explicit aria-label that can mismatch (WCAG 2.5.3).
+      // Post-migration: tag is <NuxtLink> (PascalCase) — match either form.
       const logoLink = content.match(
-        /<nuxt-link[\s\S]*?to="\/"[\s\S]*?>/,
+        /<(?:nuxt-link|NuxtLink)[\s\S]*?to="\/"[\s\S]*?>/,
       );
       expect(logoLink).not.toBeNull();
       expect(logoLink[0]).not.toContain("aria-label");

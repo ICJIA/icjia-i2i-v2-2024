@@ -25,7 +25,6 @@ test.describe("Accessibility - axe-core", () => {
 
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
-        .exclude(".v-overlay-container")
         .analyze();
 
       const violations = results.violations.map((v) => ({
