@@ -1,4 +1,5 @@
 <template>
+  <UApp>
   <v-app id="app-top">
     <TheSkipLinks />
     <TheNav />
@@ -28,6 +29,7 @@
       <UIcon name="i-mdi-menu-up" class="w-7 h-7" />
     </button>
   </v-app>
+  </UApp>
 </template>
 
 <script setup>

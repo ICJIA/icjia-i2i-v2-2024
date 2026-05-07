@@ -1,289 +1,129 @@
 <template>
   <div>
-    <v-app-bar
+    <header
       id="main-navigation"
-      fixed
-      app
-      color="white"
-      density="default"
-      style="z-index: 50; width: 100%"
-      size="90"
-      elevation="3"
-      class="pl-5 pr-5"
+      class="fixed top-0 left-0 right-0 z-50 w-full bg-white px-5 flex items-center"
+      style="height: 90px; box-shadow: 0 3px 4px rgba(0,0,0,0.1);"
       tabindex="-1"
     >
-      <v-btn
+      <!-- Mobile hamburger (open) -->
+      <button
         v-if="!nav"
-        variant="text"
-        class="hover hamburger text-center hidden-md-and-up"
-        style="height: 50px; min-width: 60px"
+        type="button"
+        class="hover hamburger flex flex-col items-center justify-center text-center lg:hidden"
+        style="height: 50px; min-width: 60px;"
         aria-label="Open Menu"
         @click="toggleNav"
       >
-        <div class="d-flex flex-column align-center">
-          <v-icon icon="mdi-menu" size="large"></v-icon>
-          <div style="font-size: 10px; font-weight: 900">MENU</div>
-        </div>
-      </v-btn>
-      <v-btn
+        <UIcon name="i-mdi-menu" class="w-6 h-6" />
+        <div style="font-size: 10px; font-weight: 900;">MENU</div>
+      </button>
+      <!-- Mobile hamburger (close) -->
+      <button
         v-else
-        variant="text"
-        class="hover hamburger text-center hidden-md-and-up"
-        style="height: 50px; min-width: 60px"
+        type="button"
+        class="hover hamburger flex flex-col items-center justify-center text-center lg:hidden"
+        style="height: 50px; min-width: 60px;"
         aria-label="Close Menu"
         @click="toggleNav"
       >
-        <div class="d-flex flex-column align-center">
-          <v-icon icon="mdi-window-close" size="large"></v-icon>
-          <div style="font-size: 10px; font-weight: 900">CLOSE</div>
-        </div>
-      </v-btn>
-      <v-spacer class="hidden-md-and-up"></v-spacer>
-      <nuxt-link
+        <UIcon name="i-mdi-window-close" class="w-6 h-6" />
+        <div style="font-size: 10px; font-weight: 900;">CLOSE</div>
+      </button>
+
+      <!-- Spacer (mobile only — pushes logo right of hamburger) -->
+      <div class="flex-1 lg:hidden"></div>
+
+      <!-- Logo + title -->
+      <NuxtLink
         to="/"
-        class="d-flex align-center text-decoration-none"
-        style="color: inherit; height: 55px; min-width: 44px"
+        class="flex items-center no-underline"
+        style="color: inherit; height: 55px; min-width: 44px;"
         :aria-current="isCurrentPage('/') ? 'page' : undefined"
       >
         <img
           alt="i2i Logo"
-          class="hover ml-4 mr-4"
+          class="hover mx-4"
           src="/i2iSmallFB.png"
           width="55"
           height="55"
         />
-        <div class="hover hidden-sm-and-down">
+        <div class="hover hidden lg:block">
           <span
-            style="
-              font-weight: 900 !important;
-              font-size: 22px;
-              letter-spacing: 0.004em;
-            "
             class="agency app-title"
-            >INSTITUTE 2 INNOVATE
-          </span>
+            style="font-weight: 900 !important; font-size: 22px; letter-spacing: 0.004em;"
+          >INSTITUTE 2 INNOVATE</span>
         </div>
-      </nuxt-link>
+      </NuxtLink>
 
-      <v-spacer></v-spacer>
+      <!-- Spacer (desktop pushes nav items to right) -->
+      <div class="flex-1"></div>
+
       <ClientOnly>
+        <!-- Desktop nav items -->
         <span
           v-for="(menu, index) in navMenu"
           :key="`main-${index}`"
-          style="display: inline-block"
+          style="display: inline-block;"
         >
-          <span v-if="menu && menu?.children">
-            <v-menu>
-              <template #activator="{ props }">
-                <v-btn
-                  variant="text"
-                  size="default"
-                  class="hidden-sm-and-down navItem"
-                  v-bind="props"
-                >
-                  {{ menu.main }}
-                  <v-icon right small>mdi-menu-down</v-icon></v-btn
-                >
-              </template>
-              <v-list nav density="compact" elevation="2" role="menu">
-                <span
-                  v-for="(child, index) in menu.children"
-                  :key="`child-${index}`"
-                >
-                  <v-divider v-if="child.divider"></v-divider>
-                  <v-list-item-title
-                    v-if="child.section"
-                    style="margin-top: 10px; font-weight: 900; color: #555"
-                    class="pr-5"
-                    >{{ child.section }}</v-list-item-title
-                  >
-                  <v-list-item
-                    v-if="child?.link"
-                    class="appNav hover"
-                    :to="child?.external ? null : child?.link"
-                    :href="child?.external ? child?.link : null"
-                    :target="child?.external ? '_blank' : null"
-                    role="menuitem"
-                    :aria-current="
-                      !child?.external && isCurrentPage(child?.link)
-                        ? 'page'
-                        : undefined
-                    "
-                  >
-                    <v-list-item-title
-                      style="font-size: 14px !important; font-weight: 400"
-                      >{{ child.title }}
-                      <span v-if="child?.external">External</span>
-                      <v-icon v-if="child.icon" small right color="black">{{
-                        child.icon
-                      }}</v-icon></v-list-item-title
-                    >
-                  </v-list-item>
-                </span>
-              </v-list>
-            </v-menu>
-          </span>
-          <span v-else class="d-flex">
-            <v-btn
-              v-if="menu?.background"
-              :to="menu?.external ? null : menu?.link"
-              :href="menu?.external ? menu.link : null"
-              :target="menu?.external ? '_blank' : null"
-              :aria-label="menu.main"
-              :aria-current="
-                !menu?.external && isCurrentPage(menu?.link)
-                  ? 'page'
-                  : undefined
-              "
-              :variant="menu?.variant || 'text'"
-              :elevation="menu?.elevation || '0'"
-              color="#5865f2"
-              size="small"
-              class="hidden-sm-and-down navItem rounded-lg"
-              :style="`
-                font-weight: 900 !important;
-                font-size: 16px;
-                background: ${menu?.background};
-                color: #222 !important;
-              `"
-              >{{ menu.main }}&nbsp;
-              <v-icon v-if="menu.icon" right small>{{ menu.icon }}</v-icon>
-              <v-icon v-if="menu.external" right size="x-small" color="#222"
-                >mdi-open-in-new</v-icon
-              >
-            </v-btn>
-            <v-btn
-              v-else
-              :to="menu?.external ? null : menu?.link"
-              :href="menu?.external ? menu.link : null"
-              :target="menu?.external ? '_blank' : null"
-              :aria-label="menu.main"
-              :aria-current="
-                !menu?.external && isCurrentPage(menu?.link)
-                  ? 'page'
-                  : undefined
-              "
-              :variant="menu?.variant || 'text'"
-              :elevation="menu?.elevation || '0'"
-              color="#5865f2"
-              size="default"
-              class="hidden-sm-and-down navItem rounded-lg"
-              :style="`font-weight: 900 !important; font-size: 16px`"
-              >{{ menu.main }}&nbsp;
-              <v-icon v-if="menu.icon" right small color="black">{{
-                menu.icon
-              }}</v-icon>
-              <v-icon v-if="menu.external" right size="x-small" color="black"
-                >mdi-open-in-new</v-icon
-              >
-            </v-btn>
-          </span>
-        </span>
-        <!-- <v-btn
-          variant="text"
-          size="default"
-          class="hidden-md-and-down navItem"
-          style="font-weight: 900 !important; font-size: 16px"
-          href="/wireframe.pdf"
-          target="_blank"
-          >Debug
-          <v-tooltip activator="parent" location="bottom">
-            Debug: View i2i Wireframe
-          </v-tooltip>
-        </v-btn> -->
-        <!-- <v-btn
-          variant="text"
-          size="default"
-          class="hidden-md-and-down navItem"
-          style="font-weight: 900 !important; font-size: 16px"
-          @click="goToSearch"
-        >
-          <v-tooltip activator="parent" location="bottom"> Search </v-tooltip>
-          <v-icon icon="mdi-magnify" size="large"></v-icon>
-        </v-btn>
-
-        <v-btn
-          v-if="isTranslationEnabled"
-          size="default"
-          class="hidden-md-and-down navItem"
-          style="font-weight: 900 !important; font-size: 16px"
-          @click="goToTranslate"
-        >
-          <v-tooltip activator="parent" location="bottom"> Translate </v-tooltip
-          ><v-icon icon="mdi-web" size="large"></v-icon
-        ></v-btn> -->
-
-        <!-- <v-btn icon class="hidden-lg-and-up hidden-sm-and-down">
-          <v-icon>mdi-dots-vertical</v-icon>
-        </v-btn> -->
-        <span class="">
-          <v-tooltip
-            activator="parent"
-            location="bottom"
-            aria-label="More options"
+          <!-- Has children: dropdown -->
+          <UDropdownMenu
+            v-if="menu && menu?.children"
+            :items="buildMenuItems(menu.children)"
+            :ui="{ content: 'min-w-48' }"
           >
-            More
-          </v-tooltip>
-          <v-menu>
-            <template #activator="{ props }">
-              <v-btn
-                v-bind="props"
-                aria-label="More options menu"
-                class="navItem"
-              >
-                <v-icon>mdi-dots-vertical</v-icon>
-              </v-btn>
-            </template>
+            <button
+              type="button"
+              class="hidden lg:inline-flex items-center gap-1 navItem px-3 py-2"
+            >
+              {{ menu.main }}
+              <UIcon name="i-mdi-menu-down" class="w-4 h-4" />
+            </button>
+          </UDropdownMenu>
 
-            <v-list role="menu">
-              <v-list-item
-                exact
-                to="/contact"
-                role="menuitem"
-                :aria-current="isCurrentPage('/contact') ? 'page' : undefined"
-              >
-                <v-list-item-title style="font-size: 16px; font-weight: 700"
-                  ><v-icon size="x-small" icon="mdi-email" left></v-icon
-                  >&nbsp;&nbsp;Contact</v-list-item-title
-                >
-              </v-list-item>
-              <v-list-item
-                exact
-                to="/search"
-                role="menuitem"
-                :aria-current="isCurrentPage('/search') ? 'page' : undefined"
-              >
-                <v-list-item-title style="font-size: 16px; font-weight: 700"
-                  ><v-icon size="x-small" icon="mdi-magnify" left></v-icon
-                  >&nbsp;&nbsp;Search</v-list-item-title
-                >
-              </v-list-item>
-              <v-list-item
-                v-if="isTranslationEnabled"
-                exact
-                style="cursor: pointer"
-                to="/translate"
-                role="menuitem"
-                :aria-current="isCurrentPage('/translate') ? 'page' : undefined"
-              >
-                <v-list-item-title style="font-size: 16px; font-weight: 700"
-                  ><v-icon size="x-small" icon="mdi-web" left></v-icon
-                  >&nbsp;&nbsp;Translate</v-list-item-title
-                >
-              </v-list-item>
-            </v-list>
-          </v-menu>
+          <!-- Single link, external -->
+          <a
+            v-else-if="menu?.external"
+            :href="menu.link"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="menu.main"
+            class="hidden lg:inline-flex items-center gap-1 navItem rounded-lg px-3 py-2"
+            :style="menu?.background ? `background: ${menu.background}; color: #222 !important; font-weight: 900 !important; font-size: 16px;` : 'font-weight: 900 !important; font-size: 16px;'"
+          >
+            {{ menu.main }}
+            <UIcon v-if="menu.icon" :name="'i-' + (menu.icon?.startsWith?.('mdi-') ? menu.icon : 'mdi-' + menu.icon)" class="w-4 h-4" />
+            <UIcon name="i-mdi-open-in-new" class="w-3 h-3" />
+          </a>
+
+          <!-- Single link, internal -->
+          <NuxtLink
+            v-else
+            :to="menu.link"
+            :aria-label="menu.main"
+            :aria-current="isCurrentPage(menu?.link) ? 'page' : undefined"
+            class="hidden lg:inline-flex items-center gap-1 navItem rounded-lg px-3 py-2"
+            :style="menu?.background ? `background: ${menu.background}; color: #222 !important; font-weight: 900 !important; font-size: 16px;` : 'font-weight: 900 !important; font-size: 16px;'"
+          >
+            {{ menu.main }}
+            <UIcon v-if="menu.icon" :name="'i-' + (menu.icon?.startsWith?.('mdi-') ? menu.icon : 'mdi-' + menu.icon)" class="w-4 h-4" />
+          </NuxtLink>
         </span>
-        <!-- <span
-          class="hover hamburger text-center hidden-md-and-up"
-          @click="goToSearch"
-        >
-          <v-icon icon="mdi-magnify" size="large"></v-icon>
-          <div style="font-size: 10px; font-weight: 900">SEARCH</div>
-        </span> -->
-      </ClientOnly>
 
-    </v-app-bar>
+        <!-- "More options" kebab dropdown -->
+        <UTooltip text="More">
+          <UDropdownMenu :items="moreMenuItems" :ui="{ content: 'min-w-40' }">
+            <button
+              type="button"
+              aria-label="More options menu"
+              class="navItem inline-flex items-center justify-center w-11 h-11"
+            >
+              <UIcon name="i-mdi-dots-vertical" class="w-5 h-5" />
+            </button>
+          </UDropdownMenu>
+        </UTooltip>
+      </ClientOnly>
+    </header>
   </div>
 </template>
 
@@ -337,6 +177,54 @@ const openTranslationModal = () => {
   const toggleState = useTranslateToggle();
   toggleState.value = true;
 };
+
+const buildMenuItems = (children) => {
+  // Convert the original child shape (section, divider, link, title, external, icon)
+  // to the Nuxt UI 4 UDropdownMenu items 2D array shape.
+  // Each section becomes a label + items group. Dividers split groups.
+  const groups = [[]];
+  for (const child of children) {
+    if (child.divider) {
+      groups.push([]);
+      continue;
+    }
+    if (child.section) {
+      groups[groups.length - 1].push({
+        type: "label",
+        label: child.section,
+      });
+      continue;
+    }
+    if (child.link) {
+      const item = {
+        label: child.title,
+        to: child.link,
+      };
+      if (child.external) {
+        item.target = "_blank";
+        item.icon = "i-mdi-open-in-new";
+      } else if (child.icon) {
+        item.icon = child.icon.startsWith("mdi-")
+          ? `i-${child.icon}`
+          : `i-mdi-${child.icon}`;
+      }
+      groups[groups.length - 1].push(item);
+    }
+  }
+  // Filter out empty groups (e.g., if file ended with a divider)
+  return groups.filter((g) => g.length > 0);
+};
+
+const moreMenuItems = computed(() => {
+  const items = [
+    { label: "Contact", icon: "i-mdi-email", to: "/contact" },
+    { label: "Search", icon: "i-mdi-magnify", to: "/search" },
+  ];
+  if (isTranslationEnabled) {
+    items.push({ label: "Translate", icon: "i-mdi-web", to: "/translate" });
+  }
+  return items;
+});
 </script>
 
 <style lang="scss" scoped>

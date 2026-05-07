@@ -6,7 +6,7 @@
           {{ errorObj.error.statusCode }}
         </h1>
         <p class="text-lg mb-8">
-          <strong>{{ errorObj.error.statusMessage.split(":")[0] }}</strong>
+          <strong>{{ errorObj.error.statusMessage?.split(":")?.[0] ?? errorObj.error.message ?? 'Unknown error' }}</strong>
         </p>
         <button
           type="button"
