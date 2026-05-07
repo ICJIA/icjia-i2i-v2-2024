@@ -22,9 +22,10 @@
               <img
                 loading="lazy"
                 decoding="async"
-                class="rounded-xl mt-12"
+                class="rounded-xl mt-12 bio-card-headshot"
                 :alt="query[n - 1].title"
                 :src="`${query[n - 1].headshotURL}`"
+                width="175"
                 height="175"
               />
               <h2
@@ -123,6 +124,13 @@ useHead({
 
 .bio-card-header {
   padding-top: 1.25rem;
+}
+
+.bio-card-headshot {
+  width: 175px;
+  height: 175px;
+  object-fit: cover;
+  display: inline-block;
 }
 
 .biography-card-title {
