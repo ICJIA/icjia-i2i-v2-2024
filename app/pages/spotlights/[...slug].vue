@@ -175,7 +175,7 @@ const { data } = await useAsyncData(`content-spotlights-${path}`, async () => {
 
 let { mobile, mdAndUp, smAndDown } = useDisplay();
 
-let myTocObj = {};
+const myTocObj = ref({ title: "", searchDepth: 2, depth: 2, links: [] });
 const isMounted = ref(false);
 const model = ref(0);
 const clickSlide = (n) => {
@@ -216,7 +216,7 @@ onMounted(() => {
       };
     });
 
-    myTocObj = { title: "", searchDepth: 2, depth: 2, links: myToc };
+    myTocObj.value = { title: "", searchDepth: 2, depth: 2, links: myToc };
   }
 });
 

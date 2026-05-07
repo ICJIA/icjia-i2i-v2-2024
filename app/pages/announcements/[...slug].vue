@@ -128,7 +128,7 @@ const isMounted = ref(false);
 let { mobile, mdAndUp, smAndDown } = useDisplay();
 const sections = ref([]);
 let myToc = [];
-let myTocObj = {};
+const myTocObj = ref({ title: "", searchDepth: 2, depth: 2, links: [] });
 
 definePageMeta({
   middleware: ["is-valid-content"],
@@ -167,7 +167,7 @@ onMounted(() => {
       };
     });
 
-    myTocObj = { title: "", searchDepth: 2, depth: 2, links: myToc };
+    myTocObj.value = { title: "", searchDepth: 2, depth: 2, links: myToc };
   }
 });
 

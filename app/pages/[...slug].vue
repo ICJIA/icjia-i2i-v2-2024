@@ -22,7 +22,7 @@ const redirect = () => {
 const showTOC = ref(data.value?.showTableOfContents || false);
 const cols = ref(data.value?.showTableOfContents ? 9 : 12);
 
-let myTocObj = {};
+const myTocObj = ref({ title: "", searchDepth: 2, depth: 2, links: [] });
 const isMounted = ref(false);
 
 onMounted(() => {
@@ -37,7 +37,7 @@ onMounted(() => {
       };
     });
 
-    myTocObj = { title: "", searchDepth: 2, depth: 2, links: myToc };
+    myTocObj.value = { title: "", searchDepth: 2, depth: 2, links: myToc };
   }
 });
 

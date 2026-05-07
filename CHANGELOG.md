@@ -4,9 +4,10 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.7] - 2026-05-07
+## [0.4.8] - 2026-05-07
 
 ### Fixed
+- Empty Table of Contents sidebar on content pages caused by `let myTocObj = {}` not being reactive. Converted to `const myTocObj = ref({...})` in 4 page templates: `pages/[...slug].vue`, `pages/announcements/[...slug].vue`, `pages/graduations/[...slug].vue`, `pages/spotlights/[...slug].vue`. Pre-existing bug carried over from the Vuetify version; Vuetify's hydration timing happened to mask it.
 - Spotlight detail pages (`/spotlights/<slug>/`) were not pre-rendered by `nuxt generate`. Root cause: `creators/createSiteRoutes.js` had the `routesSpotlights.json` import commented out and the spread was missing it, so spotlight slugs never entered `appRoutes.json`. Uncommented the import and added the spread; all 8 spotlight detail pages now generate. Pre-existing bug surfaced by the Phase 0 production-build baseline audit (had been masked by the dev-server SPA fallback).
 
 ### Removed
