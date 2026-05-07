@@ -206,7 +206,102 @@ Summarize the baseline numbers to the user (worst route, best route, average mob
 
 ## Phase 1: Bloat removal
 
-**Goal:** Drop dependencies the site doesn't need, fix the four `myTocObj` reactivity bugs, delete sandbox pages, clean console noise. Phase 1 is value on day one — it should slightly improve mobile perf even before Nuxt UI lands.
+**Goal:** Drop dependencies the site doesn't need, fix the four `myTocObj` reactivity bugs, delete sandbox pages, clean console noise, fix the pre-existing spotlight pre-render bug surfaced by Phase 0. Phase 1 is value on day one — it should slightly improve mobile perf even before Nuxt UI lands.
+
+### Task 1.0: Fix spotlight slug pre-render
+
+Surfaced by Phase 0: `/spotlights/<slug>` returns HTTP 404 from the production build. Root cause confirmed: `creators/createSiteRoutes.js` has the spotlight import commented out, and the spread is missing it — so spotlight detail routes never enter `appRoutes.json` and `nuxt generate` never pre-renders them. The 8 spotlight markdown files in `content/spotlights/` are already generating `app/assets/json/routesSpotlights.json` correctly via `createMarkdownSpotlights.js`; the bug is just the missing merge.
+
+**Files:**
+- Modify: `creators/createSiteRoutes.js`
+- Regenerate (do not hand-edit): `app/assets/json/appRoutes.json`, `public/appRoutes.json`
+
+- [ ] **Step 1: Verify the bug exists as described**
+
+```bash
+grep -n "spotlight" creators/createSiteRoutes.js
+```
+
+Expected: line ~6 shows `// const spotlightRoutes = require("../app/assets/json/routesSpotlights.json");` (commented out). The spread at lines ~19–26 has `...pageRoutes, ...bioRoutes, ...gradRoutes, ...announcementRoutes, ...myManualRoutes` but no `...spotlightRoutes`.
+
+- [ ] **Step 2: Uncomment the import and add to the spread**
+
+Edit `creators/createSiteRoutes.js`:
+
+Change:
+```js
+// const spotlightRoutes = require("../app/assets/json/routesSpotlights.json");
+```
+To:
+```js
+const spotlightRoutes = require("../app/assets/json/routesSpotlights.json");
+```
+
+In the `appRoutes` `Set` spread, add `...spotlightRoutes,` so it becomes:
+```js
+const appRoutes = Array.from(
+  new Set([
+    ...pageRoutes,
+    ...bioRoutes,
+    ...gradRoutes,
+    ...spotlightRoutes,
+    ...announcementRoutes,
+    ...myManualRoutes,
+  ])
+);
+```
+
+- [ ] **Step 3: Regenerate routes**
+
+```bash
+yarn create:routes
+```
+
+This runs `createSiteRoutes.js`, which writes `public/appRoutes.json`. Then verify the spotlight slugs are in:
+
+```bash
+grep -c "/spotlights/" app/assets/json/appRoutes.json public/appRoutes.json
+```
+
+Expected: counts ≥ 8 in both files (8 spotlight detail URLs). If `app/assets/json/appRoutes.json` isn't updated, run `yarn scripts:dev` to regenerate the full set.
+
+- [ ] **Step 4: Build and verify the slug page generates**
+
+```bash
+yarn generate
+ls .output/public/spotlights/ | head -10
+```
+
+Expected: directories like `chm-bible-theatre-productions/`, `equiticity/`, etc. Each containing an `index.html`.
+
+- [ ] **Step 5: Quick a11y audit on a spotlight detail page**
+
+Start the static server: `npx serve .output/public -l 8001 --no-clipboard` (background).
+Run mobile `lightcap run_a11y` against `http://localhost:8001/spotlights/chm-bible-theatre-productions`. A11y must be 100. (Perf is not a per-commit gate.)
+Stop the static server.
+
+- [ ] **Step 6: Bump version and update CHANGELOG**
+
+`package.json`: `0.4.4` → `0.4.5`.
+
+`CHANGELOG.md` — insert above the existing `## [0.4.4]` block:
+
+```markdown
+## [0.4.5] - 2026-05-07
+
+### Fixed
+- Spotlight detail pages (`/spotlights/<slug>/`) were not pre-rendered by `nuxt generate`. Root cause: `creators/createSiteRoutes.js` had the `routesSpotlights.json` import commented out and the spread was missing it, so spotlight slugs never entered `appRoutes.json`. Uncommented the import and added the spread; all 8 spotlight detail pages now generate. Pre-existing bug surfaced by the Phase 0 production-build baseline audit (had been masked by the dev-server SPA fallback).
+
+```
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add creators/createSiteRoutes.js app/assets/json/appRoutes.json public/appRoutes.json package.json CHANGELOG.md
+git commit -m "fix: pre-render spotlight detail pages (v0.4.5)"
+```
+
+If `app/assets/json/appRoutes.json` was already in the working tree as one of the 7 pre-existing JSON churn files, only the `public/appRoutes.json` change is genuinely new. Stage whatever is genuinely the spotlight-fix delta; do NOT include unrelated build-script churn (e.g. `biographies.json`, `manual.json`, `routesBiographies.json`, `siteMeta.json`, `searchIndex.json`) in this commit.
 
 ### Task 1.1: Delete sandbox pages
 
