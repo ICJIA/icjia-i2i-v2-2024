@@ -2,7 +2,6 @@
 //
 // https://v3.nuxtjs.org/api/configuration/nuxt.config\
 
-import vuetify from "vite-plugin-vuetify";
 import appRoutes from "./app/assets/json/appRoutes.json";
 
 export default defineNuxtConfig({
@@ -74,17 +73,11 @@ export default defineNuxtConfig({
 
   //   plugins: [{ src: "~/plugins/aos", mode: "client" }],
   css: [
-    "vuetify/lib/styles/main.sass",
-    "@mdi/font/css/materialdesignicons.min.css",
     "~/assets/css/main.css",
     "~/assets/css/variables.scss",
     "~/assets/css/app.css",
     "~/assets/css/github-markdown.css",
   ],
-
-  build: {
-    transpile: ["vuetify"],
-  },
 
   vite: {
     // See: https://github.com/nuxt/nuxt/issues/24196
@@ -120,13 +113,6 @@ export default defineNuxtConfig({
     "@vueuse/nuxt",
     "@nuxt/content",
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    async (options, nuxt) => {
-      await nuxt.hooks.hook("vite:extendConfig", (config) => {
-        // console.log(config);
-        config?.plugins?.push(vuetify());
-      });
-    },
   ],
 
   gtag: {

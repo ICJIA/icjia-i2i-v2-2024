@@ -158,21 +158,6 @@ const scrollToTop = () => {
   });
 };
 
-const fixOverlayContainer = () => {
-  const overlayContainer = document.querySelector(".v-overlay-container");
-  if (overlayContainer) {
-    overlayContainer.setAttribute("aria-hidden", "true");
-    overlayContainer.setAttribute("role", "presentation");
-  }
-};
-
-onMounted(() => {
-  fixOverlayContainer();
-  const observer = new MutationObserver(() => {
-    fixOverlayContainer();
-  });
-  observer.observe(document.body, { childList: true, subtree: false });
-});
 </script>
 
 <style scoped>

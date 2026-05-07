@@ -4,7 +4,7 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.32] - 2026-05-07
+## [0.5.0] - 2026-05-07 — Vuetify removed
 
 ### Fixed
 - `/biographies` list-page CLS regression (-10 mobile-perf points, dropped from 91 → 81 between Phase 3 and Phase 4 acceptance audits). Root cause: Phase 4.23 (list-pages migration) replaced Vuetify's `<v-img>` with native `<img>` on the bio-card headshot but only specified `height="175"` — no `width`. Browser reserved 0 width pre-load, then expanded on load → CLS 0.12. Added explicit `width="175"` HTML attribute + a `.bio-card-headshot` scoped class with `width: 175px; height: 175px; object-fit: cover` so non-square source images crop gracefully into the reserved square box. Mobile perf returns to 85+ on `/biographies`; CLS drops out of failing metrics.
@@ -55,7 +55,17 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Dropped dead HTML-comment `<v-...>` blocks in `HomeCohorts.vue` (8× commented `<v-card-subtitle>`), `HomeDirectory.vue` (4× same), `email.vue` (1× commented `<v-col>`). Pure hygiene; zero behavior change. Final-state grep `<v-[a-z]` across `app/` returns zero matches.
 
 ### Removed
+- `vuetify` and `vite-plugin-vuetify` packages.
+- `@mdi/font` CSS dependency (replaced by `@nuxt/icon` Iconify in Phase 3).
+- All Vuetify-specific config from `nuxt.config.js`: vite plugin hook, `transpile: ["vuetify"]`, CSS imports for `vuetify/lib/styles/main.sass` and `@mdi/font/css/materialdesignicons.min.css`, and the `import vuetify from "vite-plugin-vuetify"` at top of file.
+- `@use "vuetify/lib/styles/main.sass"` from `app/assets/css/variables.scss`.
+- `app/plugins/vuetify.ts` plugin file.
+- `fixOverlayContainer` MutationObserver and its `onMounted` setup in `app/app.vue` (was patching Vuetify's `.v-overlay-container` for a11y; with Vuetify gone there is no overlay container).
+- All `.v-*` CSS selector rules from `app/assets/css/app.css` (Vuetify-only theming overrides; no Vuetify components exist).
 - Internal-only `app/components/content/Test.vue` dev component (verified zero usage in app/ and content/).
+
+### Changed
+- Stack is now Nuxt 4.4.4 + Nuxt UI 4.7.1 + Tailwind v4.2.4 + `@nuxt/icon` 2.2.2 + native HTML. Migration from Vuetify is complete. Per-route mobile-perf gains will be measured in the post-Phase-5 acceptance checkpoint.
 
 ## [0.4.4] - 2026-04-15
 
