@@ -162,6 +162,10 @@ export default defineNuxtConfig({
     },
   },
 
+  experimental: {
+    inlineSSRStyles: true,
+  },
+
   devtools: {
     enabled: false,
   },

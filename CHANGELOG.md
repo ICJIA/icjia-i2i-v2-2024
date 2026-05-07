@@ -4,6 +4,11 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.2] - 2026-05-07
+
+### Performance
+- **Critical-CSS inlining** via Nuxt's `experimental.inlineSSRStyles: true` in `nuxt.config.js`. Per-route CSS is now inlined into the SSR'd HTML for `nuxt generate`; non-critical CSS chunks load async. Partially eliminates the `render-blocking-insight` flagged by the Phase 5 acceptance audit (savings reduced from 450-600ms to ~150ms on most routes; entry CSS bundle still external). Result: 1 of 8 91-cluster routes (/cohorts, +8pts → 95) now clearly clears the 92 mobile-perf floor; 7 routes remain in the 86-91 band. The residual 150ms render-block is the global `/_nuxt/entry.css` bundle — `inlineSSRStyles` inlines per-component/route chunks but not the shared entry bundle. Further elimination requires Lever 2 (async entry CSS) or code-splitting the entry bundle.
+
 ## [0.5.1] - 2026-05-07
 
 ### Performance
