@@ -4,7 +4,7 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.14] - 2026-05-07
+## [0.4.15] - 2026-05-07
 
 ### Fixed
 - Empty Table of Contents sidebar on content pages caused by `let myTocObj = {}` not being reactive. Converted to `const myTocObj = ref({...})` in 4 page templates: `pages/[...slug].vue`, `pages/announcements/[...slug].vue`, `pages/graduations/[...slug].vue`, `pages/spotlights/[...slug].vue`. Pre-existing bug carried over from the Vuetify version; Vuetify's hydration timing happened to mask it.
@@ -32,6 +32,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Migrated `app/components/content/TheCookieWarning.vue` from Vuetify (`<v-bottom-sheet>`, `<v-card>`, `<v-card-actions>`, `<v-btn>`, `<v-spacer>`) to a native fixed-position `<div>` with `role="alertdialog"`. "GOT IT" button uses a `.cookie-got-it-btn` scoped style (Material elevation, grey, uppercase). `cookie` ref is now bound via `v-if` instead of Vuetify's `v-model` two-way binding.
 - Dropped `<v-app>` wrapper from `app/app.vue` — no Vuetify layout components remain (TheNav and TheFooter both migrated). `<UApp>` stays as the outer wrapper for Nuxt UI's tooltip/dialog providers; `id="app-top"` moved to the inner `<div>`. Confirmed `<v-app>`/`<v-main>`/`<v-app-bar>`/`<v-footer>` zero matches across `app/`.
 - Verified `app/components/content/TheSidebar.vue`, `TheBreadcrumbBar.vue`, `TheSkipLinks.vue` are already Vuetify-free (no migration needed; pre-existing native HTML implementations).
+- Migrated `app/components/content/HomeSplash.vue` from Vuetify (`<v-img>`, `<v-row>`, `<v-progress-circular>`) to a semantic `<picture>` + `<img loading="eager" fetchpriority="high" decoding="async">`. SVG desktop / PNG mobile selection now handled by `<source media="(min-width: 1024px)">` instead of duplicate Vuetify components with responsive show/hide. Dropped `lazy-src` low-res placeholder and `<v-progress-circular>` spinner placeholder — native browser image loading is sufficient and avoids spinner-layout-shift CLS contribution. Dropped 4 unused CSS classes (`.splash-caption`, `.banner`, `.bg`, `.bg img`). Homepage LCP element.
 
 ## [0.4.4] - 2026-04-15
 
