@@ -4,7 +4,7 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.18] - 2026-05-07
+## [0.4.19] - 2026-05-07
 
 ### Fixed
 - Empty Table of Contents sidebar on content pages caused by `let myTocObj = {}` not being reactive. Converted to `const myTocObj = ref({...})` in 4 page templates: `pages/[...slug].vue`, `pages/announcements/[...slug].vue`, `pages/graduations/[...slug].vue`, `pages/spotlights/[...slug].vue`. Pre-existing bug carried over from the Vuetify version; Vuetify's hydration timing happened to mask it.
@@ -36,6 +36,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Migrated `app/components/content/HomeProgramOverview.vue` and `app/components/content/HomeProgramHistory.vue` from Vuetify (`<v-container>`, `<v-row>`, `<v-col>`, `<v-img>`, `<v-progress-circular>`) to native HTML + Tailwind grid + native `<img loading="lazy" decoding="async">`. Both follow the same yellow-bg section pattern; bundled because the migration is mechanically identical. Image dimensions (height: 600px) and rounded shadow preserved (`rounded-xl shadow-xl`). Spinner placeholders dropped (native image loading is sufficient).
 - Migrated `app/components/content/HomeProgramApproach.vue` from Vuetify (`<v-container>`, `<v-row>`, `<v-col>`, `<v-card>`, `<v-card-title>`, `<v-card-text>`) to native HTML + Tailwind grid + custom `.program-approach-card` scoped class. 6 PARLOR section cards (Planning / Administration / Resources / Learning / Optimization / Relationships) preserved with same blue `#1950a0` background, white text, rounded corners, Material elevation shadow.
 - Migrated `app/components/content/HomeContact.vue` from Vuetify (`<v-container>`, `<v-row>`, `<v-col>`, `<v-img>`, `<v-progress-circular>`, `<v-btn>` × 5, `<v-icon>` × 5) to native HTML + Tailwind grid + native `<img>` + native `<a>` and `<NuxtLink>` styled via `.info-card` scoped class. 4 social-media platform buttons (Facebook/Instagram/LinkedIn/YouTube) keep their per-platform background colors via inline styles. Large orange "Send an email" CTA preserved via `.send-email-btn` extension class.
+- Migrated `app/components/content/HomeDirectory.vue` from Vuetify (`<v-container>`, `<v-row>`, `<v-col>`, `<v-card>`, `<v-img>`, `<v-progress-circular>`, `<v-card-title>`, `<v-card-text>`, `<v-card-actions>`, `<v-btn>`, `<v-spacer>`) to native HTML + Tailwind grid + 4 `<NuxtLink>`-wrapped directory cards. Each card is now a real link (keyboard-navigable, screen-reader-announced) instead of a `<v-card @click>` div pattern — a11y improvement. CTA button text inside each card is now a styled `<span>` (avoids nested-interactive HTML invalidity). Tier 2 fidelity preserved (white cards, rounded-xl, elevation shadow, hover lift, image+heading+body+black CTA layout).
 
 ## [0.4.4] - 2026-04-15
 
