@@ -23,7 +23,8 @@ The complete reference sits at `/Volumes/satechi/webdev/icjia-dvfr-nuxt4/CHANGEL
 ## Reference: working environment
 
 - **Branch:** `feat/nuxt-ui-migration` (created off `main`, do not merge to `main` until acceptance)
-- **Dev server:** already running on `http://localhost:8000` (started by the user)
+- **Dev server:** already running on `http://localhost:8000` (started by the user) — used for development and per-commit a11y/visual checks
+- **Production-build server:** for **all baseline and per-phase Lighthouse perf audits**, run `yarn generate` then serve `dist/` on a non-conflicting port (e.g. `npx serve dist -l 8001 --no-clipboard`). Lighthouse perf only correlates with real users when measured against the same build Netlify serves. Dev-build perf numbers are deflated by ~50–60 points and are not meaningful as a target. (A11y scores are stable across builds — per-commit `lightcap run_a11y` against the dev server is fine.)
 - **Package manager:** `yarn` (not npm) — `yarn add`, `yarn remove`
 - **Repo root:** `/Volumes/satechi/webdev/icjia-i2i-v2-2024`
 - **Existing tests:** vitest unit (`tests/unit/`) + playwright e2e (`tests/e2e/`) — must continue to pass; if a test references Vuetify-specific markup, update the test as part of the relevant component task
@@ -43,13 +44,15 @@ Every commit in this plan ends with:
 
 End of each phase:
 
-1. Mobile-emulated `lightcap run_audit` on the acceptance set:
+1. `yarn generate` — produces the static SSG output in `dist/`. Must complete clean.
+2. Serve the build: `npx serve dist -l 8001 --no-clipboard` (in the background or a separate terminal). This is what we audit — the production-equivalent build, matching what Netlify serves.
+3. Mobile-emulated `lightcap run_audit` against `http://localhost:8001` on the acceptance set:
    - `/`, `/program-overview`, `/program-approach`, `/cohorts`, `/resources`, `/announcements`, `/biographies`, `/spotlights`, `/contact`, `/search`
    - One of each `[slug]` template: `/announcements/<slug>`, `/biographies/<slug>`, `/graduations/<slug>`, `/spotlights/<slug>`, plus a markdown content page
-2. `yarn build && yarn generate` — must complete clean
-3. Run `yarn test` (vitest unit) and verify pass
-4. Hand control back to the user with a summary; user pushes branch and reviews Netlify preview
-5. Wait for user's "proceed" before starting the next phase
+4. Run `yarn test` (vitest unit) and verify pass
+5. Stop the static server (`npx serve` process)
+6. Hand control back to the user with a summary; user pushes branch and reviews Netlify preview
+7. Wait for user's "proceed" before starting the next phase
 
 ---
 
@@ -97,18 +100,24 @@ End of each phase:
 ### Task 0.1: Capture mobile baseline on the acceptance set
 
 **Files:**
-- Create: `docs/perf/baseline-2026-05-07.md`
+- Create or replace: `docs/perf/baseline-2026-05-07.md`
 
-- [ ] **Step 1: Verify dev server is responding**
+- [ ] **Step 1: Build the production output and start a static server**
 
-Run: `curl -sI http://localhost:8000/ | head -3`
-Expected: `HTTP/1.1 200 OK` on the first line.
+Run: `yarn generate`
+Expected: builds successfully, populates `dist/`.
 
-If not 200, ask the user to confirm `yarn dev` is running on port 8000 before proceeding.
+Then start a static server on port 8001 (the dev server is on 8000):
+```bash
+npx serve dist -l 8001 --no-clipboard
+```
+Run this in the background (or a separate terminal); leave it running through the audit.
+
+Verify it's serving: `curl -sI http://localhost:8001/ | head -3` should show `HTTP/1.1 200 OK`.
 
 - [ ] **Step 2: Run mobile lightcap audit on each baseline route**
 
-For each route in the acceptance set, run a mobile-emulated `lightcap run_audit` against `http://localhost:8000<route>` and record Performance, Accessibility, Best Practices, SEO scores. Routes:
+For each route in the acceptance set, run a mobile-emulated `lightcap run_audit` against `http://localhost:8001<route>` (NOT 8000) and record Performance, Accessibility, Best Practices, SEO scores. Routes:
 
 ```
 /
@@ -133,16 +142,20 @@ Plus one slug template each — pick the first item from each list page:
 
 Plus one markdown catch-all page (try `/privacy`; if 404, try `/about`; if neither exists, pick any link from the footer that isn't already in the set above).
 
-- [ ] **Step 3: Write the baseline report**
+- [ ] **Step 3: Investigate spotlight slug routing during the audit**
 
-Create `docs/perf/baseline-2026-05-07.md` with this structure:
+While running the audit, confirm the spotlight detail URL (`/spotlights/<first-slug>`) actually renders the spotlight content (not the 404 page) when served from the production build at `localhost:8001`. If it still 404s in the production build, note it — but do not stop the audit. Lighthouse scores in the report should reflect the actual page that lightcap loaded; if it 404'd, mark the row clearly (e.g., `/spotlights/<slug> (→ 404)`).
+
+- [ ] **Step 4: Write the baseline report**
+
+Create or overwrite `docs/perf/baseline-2026-05-07.md` with this structure:
 
 ```markdown
 # i2i — Phase 0 mobile-perf baseline
 
 **Captured:** 2026-05-07 (on `feat/nuxt-ui-migration`, branched from `main` at v0.4.4)
-**Tool:** `lightcap run_audit`, mobile emulation, dev build at `localhost:8000`
-**Purpose:** Comparison baseline for the Vuetify → Nuxt UI 4 migration.
+**Tool:** `lightcap run_audit`, mobile emulation, **production build** (`yarn generate` output served via `npx serve dist -l 8001`).
+**Purpose:** Comparison baseline for the Vuetify → Nuxt UI 4 migration. All later checkpoints + the final acceptance audit will use the same methodology.
 
 ## Scores
 
@@ -170,16 +183,22 @@ Create `docs/perf/baseline-2026-05-07.md` with this structure:
 - Worst LCP / CLS / TBT contributors per Lighthouse: <free text>
 ```
 
-Fill all `<num>` values from the lightcap runs. Replace `<slug>` placeholders with actual slugs and `<catchall route>` with the actual route used.
+Fill all `<num>` values from the lightcap runs. Replace `<slug>` placeholders with actual slugs and `<catchall route>` with the actual route used. If the spotlight detail page 404'd in the production build, note that in the row and in the Notes section.
 
-- [ ] **Step 4: Commit the baseline (no version bump — docs only)**
+- [ ] **Step 5: Stop the static server**
+
+Stop `npx serve` (background process or separate terminal). Do not leave it running across phases.
+
+- [ ] **Step 6: Commit the baseline (no version bump — docs only)**
 
 ```bash
 git add docs/perf/baseline-2026-05-07.md
-git commit -m "docs: capture Phase 0 mobile-perf baseline before migration"
+git commit -m "docs: redo Phase 0 baseline against production build"
 ```
 
-- [ ] **Step 5: Phase 0 checkpoint**
+(If a previous dev-build baseline commit exists on this branch, this commit naturally supersedes it. Do not amend; create a new commit.)
+
+- [ ] **Step 7: Phase 0 checkpoint**
 
 Summarize the baseline numbers to the user (worst route, best route, average mobile perf), then say "Phase 0 done. Ready to push the branch for the first Netlify preview, or shall I continue into Phase 1 first?"
 
