@@ -119,11 +119,13 @@
 <script setup>
 import { timeAgo, formatDateShort } from "~/composables/useDateFormat";
 import slugify from "slugify";
-import { useDisplay } from "vuetify";
+import { useBreakpoints, breakpointsTailwind } from "@vueuse/core";
 const { path } = useRoute();
 const router = useRouter();
 const isMounted = ref(false);
-let { mobile, mdAndUp, smAndDown } = useDisplay();
+const breakpoints = useBreakpoints(breakpointsTailwind);
+const smAndDown = breakpoints.smaller("lg");
+const mdAndUp = breakpoints.greaterOrEqual("lg");
 const sections = ref([]);
 let myToc = [];
 const myTocObj = ref({ title: "", searchDepth: 2, depth: 2, links: [] });

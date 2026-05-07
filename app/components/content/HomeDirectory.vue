@@ -23,9 +23,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="heavy-900 directory-card-title">Overview &amp; History</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-              <div class="directory-card-text">
+              <h2 class="heavy-900 directory-card-title">Overview &amp; History</h2>              <div class="directory-card-text">
                 <div>
                   Learn how i2i supports new and emerging localized
                   "grassroorts" community organizations.
@@ -47,9 +45,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="heavy-900 directory-card-title">i2i Inaugural Cohort</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-              <div class="directory-card-text">
+              <h2 class="heavy-900 directory-card-title">i2i Inaugural Cohort</h2>              <div class="directory-card-text">
                 <div>
                   Read about the participating organizations that will recieve
                   training.
@@ -71,9 +67,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="heavy-900 directory-card-title">Resources</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-              <div class="directory-card-text">
+              <h2 class="heavy-900 directory-card-title">Resources</h2>              <div class="directory-card-text">
                 <div>
                   Retrieve resources that will make your organization thrive.
                 </div>
@@ -94,9 +88,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="heavy-900 directory-card-title">Contact Us</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-              <div class="directory-card-text">
+              <h2 class="heavy-900 directory-card-title">Contact Us</h2>              <div class="directory-card-text">
                 <div>
                   Reach out to us with any questions or subscribe to our
                   newsletter!

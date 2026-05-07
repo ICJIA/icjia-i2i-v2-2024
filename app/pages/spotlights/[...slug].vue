@@ -147,7 +147,7 @@
 </template>
 
 <script setup>
-import { useDisplay } from "vuetify";
+import { useBreakpoints, breakpointsTailwind } from "@vueuse/core";
 import { timeAgo } from "~/composables/useDateFormat";
 // let slugify = require("slugify");
 import slugify from "slugify";
@@ -172,7 +172,9 @@ const { data } = await useAsyncData(`content-spotlights-${path}`, async () => {
 //   router.push("/404");
 // };
 
-let { mobile, mdAndUp, smAndDown } = useDisplay();
+const breakpoints = useBreakpoints(breakpointsTailwind);
+const smAndDown = breakpoints.smaller("lg");
+const mdAndUp = breakpoints.greaterOrEqual("lg");
 
 const myTocObj = ref({ title: "", searchDepth: 2, depth: 2, links: [] });
 const isMounted = ref(false);

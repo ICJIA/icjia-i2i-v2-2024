@@ -76,7 +76,7 @@
 definePageMeta({
   middleware: ["is-valid-content"],
 });
-import { useDisplay } from "vuetify";
+import { useBreakpoints, breakpointsTailwind } from "@vueuse/core";
 import { timeAgo } from "~/composables/useDateFormat";
 import slugify from "slugify";
 
@@ -98,7 +98,9 @@ const cols = ref(data.value?.showTableOfContents ? 9 : 12);
 //   router.push("/404");
 // };
 
-let { mobile, mdAndUp, smAndDown } = useDisplay();
+const breakpoints = useBreakpoints(breakpointsTailwind);
+const smAndDown = breakpoints.smaller("lg");
+const mdAndUp = breakpoints.greaterOrEqual("lg");
 
 const myTocObj = ref({ title: "", searchDepth: 2, depth: 2, links: [] });
 const isMounted = ref(false);

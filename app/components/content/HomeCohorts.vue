@@ -41,9 +41,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="resource-title cohort-card-title">CHM Bible Theatre Productions,Inc.</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-            </div>
+              <h2 class="resource-title cohort-card-title">CHM Bible Theatre Productions,Inc.</h2>            </div>
           </div>
 
           <!-- Card 2: Equiticity -->
@@ -56,9 +54,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="resource-title cohort-card-title">Equiticity</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-            </div>
+              <h2 class="resource-title cohort-card-title">Equiticity</h2>            </div>
           </div>
 
           <!-- Card 3: Metro East Organizing coalition (MEOC) -->
@@ -71,9 +67,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="resource-title cohort-card-title">Metro East Organizing coalition(MEOC)</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-            </div>
+              <h2 class="resource-title cohort-card-title">Metro East Organizing coalition(MEOC)</h2>            </div>
           </div>
 
           <!-- Card 4: National Youth Art Movement -->
@@ -86,9 +80,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="resource-title cohort-card-title">National Youth Art Movement</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-            </div>
+              <h2 class="resource-title cohort-card-title">National Youth Art Movement</h2>            </div>
           </div>
 
           <!-- Card 5: Public Narrative -->
@@ -101,9 +93,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="resource-title cohort-card-title">Public Narrative</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-            </div>
+              <h2 class="resource-title cohort-card-title">Public Narrative</h2>            </div>
           </div>
 
           <!-- Card 6: RETINC (a11y region) -->
@@ -121,9 +111,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="resource-title cohort-card-title">Reassemble Education &amp; Training Inc(RETINC)</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-            </div>
+              <h2 class="resource-title cohort-card-title">Reassemble Education &amp; Training Inc(RETINC)</h2>            </div>
           </div>
 
           <!-- Card 7: True Believers -->
@@ -155,9 +143,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="resource-title cohort-card-title">Urban Male Network</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-            </div>
+              <h2 class="resource-title cohort-card-title">Urban Male Network</h2>            </div>
           </div>
 
           <!-- Card 9: Vision of Restoration (a11y region) -->
@@ -175,9 +161,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <h2 class="resource-title cohort-card-title">Vision of Restoration</h2>
-              <!-- <v-card-subtitle class="pt-4"> Number 10 </v-card-subtitle> -->
-            </div>
+              <h2 class="resource-title cohort-card-title">Vision of Restoration</h2>            </div>
           </div>
 
         </div>

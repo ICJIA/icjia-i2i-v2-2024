@@ -178,11 +178,6 @@
         </div>
       </div>
       <div class="grid grid-cols-12">
-        <!-- <v-col
-          ><div class="text-center mt-5">
-            <a href="mailto:i2i@illinois.gov">cja.i2i@illinois.gov</a>
-          </div></v-col
-        > -->
       </div>
     </div>
     <div style="height: 75px" class="hidden-md-and-up"></div>
