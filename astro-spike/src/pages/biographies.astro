@@ -1,0 +1,254 @@
+---
+// Astro spike of the Nuxt /biographies page.
+//
+// Mirrors the production data flow: fetches biographies from the live GraphQL
+// API at build time (same endpoint and same query as
+// creators/createMarkdownBiographies.js), so a Lighthouse comparison reflects
+// real-world data, not hardcoded fixtures.
+//
+// This is a self-contained spike — not part of the main Nuxt build.
+
+const API = import.meta.env.PUBLIC_API_BASE_URL || 'https://i2i.icjia-api.cloud';
+
+const query = `query {
+  biographies {
+    data {
+      id
+      attributes {
+        firstName
+        lastName
+        email
+        body: bio
+        position: title
+        title: fullName
+        summary: bio
+        affiliation
+        fullName
+        slug
+        sortField
+        sortModifier
+        suffix
+        searchMeta
+        updatedAt
+        publishedAt
+        headshot {
+          data {
+            id
+            attributes {
+              name
+              caption
+              formats
+            }
+          }
+        }
+      }
+    }
+  }
+}`;
+
+interface BioAttributes {
+  firstName?: string;
+  lastName?: string;
+  position?: string;
+  title?: string;
+  summary?: string;
+  body?: string;
+  fullName?: string;
+  slug?: string;
+  sortField?: string;
+  sortModifier?: number;
+  headshot?: {
+    data?: {
+      attributes?: {
+        formats?: {
+          thumbnail?: { url?: string };
+        };
+      };
+    };
+  };
+}
+
+interface BioRecord {
+  id: string;
+  attributes: BioAttributes;
+}
+
+interface BioResponse {
+  data?: { biographies?: { data?: BioRecord[] } };
+}
+
+const res = await fetch(`${API}/graphql`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  },
+  body: JSON.stringify({ query }),
+});
+
+if (!res.ok) {
+  throw new Error(`GraphQL fetch failed: ${res.status} ${res.statusText}`);
+}
+
+const json = (await res.json()) as BioResponse;
+const items: BioRecord[] = json.data?.biographies?.data ?? [];
+
+const bios = items
+  .map((item) => {
+    const a = item.attributes;
+    const thumbUrl = a.headshot?.data?.attributes?.formats?.thumbnail?.url;
+    const headshotURL = thumbUrl
+      ? `${API}${thumbUrl}`
+      : 'https://i2i.illinois.gov/headshot.png';
+    return {
+      slug: a.slug || '',
+      title: (a.title || a.fullName || '').trim(),
+      position: (a.position || '').trim(),
+      summary: (a.summary || a.body || '').trim(),
+      lastName: a.lastName || '',
+      sortField: a.sortField || a.lastName || '',
+      sortModifier: typeof a.sortModifier === 'number' ? a.sortModifier : 100,
+      headshotURL,
+    };
+  })
+  .filter((b) => b.slug)
+  .sort((a, b) => {
+    // Match the Nuxt page's `.sort({ lastName: 1 })` ordering.
+    const an = a.lastName.trim().toLowerCase();
+    const bn = b.lastName.trim().toLowerCase();
+    return an.localeCompare(bn);
+  });
+
+const pageTitle = 'Meet the Team';
+const pageDesc = 'Meet the Team';
+const fullPath = 'https://i2i.illinois.gov/biographies/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:url" content={fullPath} />
+    <meta property="og:description" content={pageDesc} />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <link rel="preconnect" href="https://i2i.icjia-api.cloud" />
+  </head>
+  <body>
+    <main id="main-content" style="background: #fff" class="pb-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-12">
+            <h1 style="text-transform: uppercase">Meet the Team</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-12 gap-4">
+          {
+            bios.map((bio) => (
+              <div class="col-span-12 md:col-span-4 mb-8">
+                <a href={`/biographies/${bio.slug}/`} class="list-card bio-card">
+                  <div
+                    class="bio-card-header text-center pt-5"
+                    style="font-size: 20px; background: #ededed; min-height: 200px"
+                  >
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      class="rounded-xl mt-12 bio-card-headshot"
+                      alt={bio.title}
+                      src={bio.headshotURL}
+                      width="175"
+                      height="175"
+                    />
+                    <h2
+                      class="biography-card-title"
+                      style="font-weight: 900; color: #000000 !important"
+                    >
+                      {bio.title}
+                    </h2>
+                    {bio.position && (
+                      <div
+                        class="pb-10 biography-card-subtitle"
+                        style="margin-top: -5px; font-size: 16px; font-weight: 700; color: #000000 !important;"
+                      >
+                        {bio.position}
+                      </div>
+                    )}
+                  </div>
+
+                  {bio.summary && (
+                    <div
+                      class="text-center pt-8 pb-12 px-5 biography-card-text"
+                      style="font-size: 15px; background: #d4a047; color: #000; font-weight: 700; flex-grow: 1;"
+                      set:html={bio.summary}
+                    />
+                  )}
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </main>
+
+    <style>
+      .list-card {
+        display: flex;
+        flex-direction: column;
+        margin-left: auto;
+        margin-right: auto;
+        height: 100%;
+        color: #000;
+        border-radius: 12px;
+        text-decoration: none;
+        overflow: hidden;
+        box-shadow:
+          0 6px 6px -3px rgba(0, 0, 0, 0.2),
+          0 10px 14px 1px rgba(0, 0, 0, 0.14),
+          0 4px 18px 3px rgba(0, 0, 0, 0.12);
+        transition:
+          box-shadow 0.2s,
+          transform 0.2s;
+      }
+      .list-card:hover {
+        box-shadow:
+          0 8px 10px -5px rgba(0, 0, 0, 0.2),
+          0 16px 24px 2px rgba(0, 0, 0, 0.14),
+          0 6px 30px 5px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+      .list-card:focus-visible {
+        outline: 2px solid #1976d2;
+        outline-offset: 2px;
+      }
+      .bio-card-header {
+        padding-top: 1.25rem;
+      }
+      .bio-card-headshot {
+        width: 175px;
+        height: 175px;
+        object-fit: cover;
+        display: inline-block;
+      }
+      .biography-card-title {
+        font-size: 1.25rem;
+        margin: 0.5rem 0 0;
+        padding: 0 1rem;
+        color: #000000 !important;
+      }
+      .biography-card-subtitle {
+        padding: 0 1rem;
+        color: #000000 !important;
+      }
+      .biography-card-text {
+        flex-grow: 1;
+      }
+    </style>
+  </body>
+</html>
