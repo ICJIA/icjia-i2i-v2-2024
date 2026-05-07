@@ -8,49 +8,27 @@
       "
       class="pt-0"
     >
-      <v-container fluid>
-        <v-row>
-          <v-col cols="12" class="text-center"
-            ><h1 class="h2-home">Program Overview</h1></v-col
-          ></v-row
-        ></v-container
-      >
+      <div class="px-4">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-12 text-center">
+            <h1 class="h2-home">Program Overview</h1>
+          </div>
+        </div>
+      </div>
 
-      <v-container>
-        <v-row>
-          <v-col cols="12" md="4">
-            <!-- <v-img
-              class="align-end text-white rounded-xl elevation-10"
-              src="https://i2i.icjia-api.cloud/uploads/overview_Screenshot_2023_11_01_at_10_18_59_PM_c55e0fcda0.png"
-              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_overview_Screenshot_2023_11_01_at_10_18_59_PM_c55e0fcda0.png"
-              cover
-              :height="600"
-              width="100%"
-              alt="Program Overview image"
-            > -->
-
-            <v-img
-              class="align-end text-white rounded-xl elevation-10"
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-12 md:col-span-4">
+            <img
+              class="rounded-xl shadow-xl w-full"
+              loading="lazy"
+              decoding="async"
               src="https://i2i.icjia-api.cloud/uploads/medium_i_Stock_480089578_c15ee58b1b.jpg"
-              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_480089578_c15ee58b1b.jpg"
-              cover
-              :height="600"
-              width="100%"
               alt="Program Overview image"
-            >
-              <template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Loading image"
-                  ></v-progress-circular>
-                </v-row>
-              </template> </v-img
-          ></v-col>
-          <v-col cols="12" md="8">
+              style="height: 600px; object-fit: cover;"
+            />
+          </div>
+          <div class="col-span-12 md:col-span-8">
             <div style="font-size: 24px; color: #000" class="px-5">
               Welcome to Institute 2 Innovate (i2i), the innovative
               capacity-building hub launched by the Illinois Criminal Justice
@@ -72,14 +50,14 @@
               programmatic, financial, and organizational maturity, enabling
               more effective and efficient advancement of their mission into the
               future.
-            </div></v-col
-          ></v-row
-        ></v-container
-      >
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <v-container class="mt-3">
-        <v-row>
-          <v-col cols="12" md="8">
+      <div class="container mx-auto px-4 mt-3">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-12 md:col-span-8">
             <div style="font-size: 24px; color: #000" class="px-5">
               While capacity building often takes a back seat in an
               organization's pursuit of immediate results, the National Council
@@ -104,43 +82,33 @@
                 <li>Strategic relationships</li>
               </ul>
             </div>
-          </v-col>
-          <v-col cols="12" md="4"
-            ><v-img
-              class="align-end text-white rounded-xl elevation-10"
+          </div>
+          <div class="col-span-12 md:col-span-4">
+            <img
+              class="rounded-xl shadow-xl w-full"
+              loading="lazy"
+              decoding="async"
               src="https://i2i.icjia-api.cloud/uploads/medium_i_Stock_1403897238_e54a92a14b.jpg"
-              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_i_Stock_1403897238_e54a92a14b.jpg"
-              cover
-              :height="600"
-              width="100%"
               alt="Program Overview image"
-            >
-              <template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Loading image"
-                  ></v-progress-circular>
-                </v-row>
-              </template> </v-img
-          ></v-col> </v-row
-      ></v-container>
-      <v-container
-        ><v-row
-          ><v-col cols="12"
-            ><div
+              style="height: 600px; object-fit: cover;"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-12">
+            <div
               class="text-center"
               style="font-size: 38px; font-weight: 900; margin-top: 40px"
             >
               "Our commitment to public safety starts with an ongoing investment
               in you, ensuring lasting impact."
-            </div></v-col
-          ></v-row
-        ></v-container
-      >
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>

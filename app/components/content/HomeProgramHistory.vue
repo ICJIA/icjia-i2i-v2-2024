@@ -8,17 +8,17 @@
       "
       class="pt-0"
     >
-      <v-container fluid>
-        <v-row>
-          <v-col cols="12" class="text-center"
-            ><h2 class="h2-home">Program History</h2></v-col
-          ></v-row
-        ></v-container
-      >
+      <div class="px-4">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-12 text-center">
+            <h2 class="h2-home">Program History</h2>
+          </div>
+        </div>
+      </div>
 
-      <v-container
-        ><v-row
-          ><v-col cols="12" md="8">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-12 md:col-span-8">
             <div style="font-size: 24px; color: #000" class="px-5">
               In the diverse landscape of the State of Illinois, thousands of
               organizations diligently engage with communities, striving to make
@@ -38,35 +38,22 @@
               Historical disinvestment has cast a shadow over the resilience of
               grassroots organizations, and i2i stands committed to addressing
               these challenges. Firm in the belief that with the right resources
-              and assistance, these “grassroots” organizations can not only
+              and assistance, these "grassroots" organizations can not only
               weather the storm but thrive.
               <br /><br />
             </div>
-          </v-col>
-          <v-col cols="12" md="4">
-            <v-img
-              class="align-end text-white rounded-xl elevation-10"
+          </div>
+          <div class="col-span-12 md:col-span-4">
+            <img
+              class="rounded-xl shadow-xl w-full"
+              loading="lazy"
+              decoding="async"
               src="https://i2i.icjia-api.cloud/uploads/medium_max_bender_p_MWK_9_Fx_Vri_E_unsplash_1c068f4c5a.jpeg"
-              lazy-src="https://i2i.icjia-api.cloud/uploads/thumbnail_max_bender_p_MWK_9_Fx_Vri_E_unsplash_1c068f4c5a.jpeg"
-              cover
-              :height="600"
-              width="100%"
               alt="Program Overview image"
-            >
-              <template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="purple"
-                    aria-label="Loading image"
-                  ></v-progress-circular>
-                </v-row>
-              </template>
-            </v-img>
-          </v-col>
-          <v-col cols="12">
+              style="height: 600px; object-fit: cover;"
+            />
+          </div>
+          <div class="col-span-12">
             <div
               style="font-size: 24px; color: #000; margin-top: -5px"
               class="px-5"
@@ -78,10 +65,10 @@
               path to sustainability. <br /><br />
               Together, we shape a future where capacity is not a barrier but a
               steppingstone to sustained impact.
-            </div></v-col
-          >
-        </v-row></v-container
-      >
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
