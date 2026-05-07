@@ -1,98 +1,68 @@
 <template>
   <div>
-    <v-sheet
-      class="mx-auto mt-0 d-flex align-center justify-center"
-      elevation="3"
-      style="background: #fafafa"
+    <div
+      class="media-slider-track"
       tabindex="0"
       role="region"
       aria-label="Photo gallery - use arrow keys to navigate"
     >
-      <v-slide-group
-        v-model="model"
-        class="pa-4"
-        selected-class="bg-primary"
-        show-arrows
-      >
-        <v-slide-group-item
+      <div class="media-slider-scroll">
+        <div
           v-for="(n, index) in props.data.media.data.length"
           :key="n"
-          v-slot="{ isSelected, selectedClass }"
+          class="media-slider-slide"
         >
           <button
             type="button"
             class="slide-button"
             @click="clickSlide(n - 1)"
-            @keydown.enter="clickSlide(n - 1)"
-            @keydown.space.prevent="clickSlide(n - 1)"
             :aria-label="getButtonAlt(index)"
             :aria-pressed="model === index"
+            :class="{ 'slide-button--selected': model === (n - 1) }"
           >
-            <v-img
-              cover
-              height="150"
-              width="150"
-              :max-width="150"
+            <img
               :src="`https://i2i.icjia-api.cloud${props.data.media.data[index].attributes.formats.thumbnail.url}`"
               :alt="getThumbnailAlt(index)"
-              class="info-card mx-4"
-            >
-              <template #placeholder>
-                <v-row class="fill-height ma-0" align="center" justify="center">
-                  <v-progress-circular
-                    indeterminate
-                    :size="70"
-                    :width="7"
-                    color="orange"
-                    aria-label="Loading photo"
-                  ></v-progress-circular>
-                </v-row>
-              </template>
-            </v-img>
+              class="info-card mx-4 slide-thumbnail"
+              loading="lazy"
+              decoding="async"
+              width="150"
+              height="150"
+            />
           </button>
-        </v-slide-group-item>
-      </v-slide-group>
-    </v-sheet>
+        </div>
+      </div>
+    </div>
+
     <div
-      style="font-size: 12px; font-weight: 700"
-      class="text-center pr-1 mt-2 mb-4 hidden-sm-and-down"
+      style="font-size: 12px; font-weight: 700;"
+      class="text-center pr-1 mt-2 mb-4 hidden lg:block"
     >
       Image {{ model + 1 }} of {{ data.media.data.length }}
     </div>
 
-    <v-expand-transition>
-      <v-sheet
-        style="background: #fff; min-height: 200px"
-        class="text-center mt-6 py-8 elevation-10"
+    <div
+      class="media-slider-panel text-center mt-6 py-8"
+      style="background: #fff; min-height: 200px;"
+    >
+      <div class="flex items-center justify-center">
+        <img
+          :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
+          :alt="getFullSizeAlt()"
+          class="mx-4 slide-fullsize"
+          loading="lazy"
+          decoding="async"
+          :style="`max-width: ${data.media.data[model].attributes.width}px;`"
+        />
+      </div>
+      <div
+        class="mt-5 mb-0"
+        style="font-weight: 900; font-size: 12px;"
+        v-if="data?.media?.data[model]?.attributes?.caption"
       >
-        <div class="d-flex align-center justify-center">
-          <v-img
-            :max-width="data.media.data[model].attributes.width"
-            :src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.url}`"
-            :lazy-src="`https://i2i.icjia-api.cloud${data.media.data[model].attributes.formats.thumbnail.url}`"
-            :alt="getFullSizeAlt()"
-            class="mx-4"
-            ><template #placeholder>
-              <v-row class="fill-height ma-0" align="center" justify="center">
-                <v-progress-circular
-                  indeterminate
-                  :size="70"
-                  :width="7"
-                  color="orange"
-                  aria-label="Loading photo"
-                ></v-progress-circular>
-              </v-row> </template
-          ></v-img>
-        </div>
-        <div
-          class="mt-5 mb-0"
-          style="font-weight: 900; font-size: 12px"
-          v-if="data?.media?.data[model]?.attributes?.caption"
-        >
-          {{ data.media.data[model].attributes.caption }}
-        </div>
-      </v-sheet>
-    </v-expand-transition>
+        {{ data.media.data[model].attributes.caption }}
+      </div>
+    </div>
   </div>
 </template>
 
@@ -151,6 +121,37 @@ const getFullSizeAlt = () => {
 </script>
 
 <style lang="scss" scoped>
+.media-slider-track {
+  margin: 0 auto;
+  background: #fafafa;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1),
+              0 1px 2px 0 rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-slider-scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1rem;
+  width: 100%;
+}
+
+.media-slider-slide {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.media-slider-panel {
+  background: #fff;
+  box-shadow: 0 6px 6px -3px rgba(0,0,0,0.2),
+              0 10px 14px 1px rgba(0,0,0,0.14),
+              0 4px 18px 3px rgba(0,0,0,0.12);
+}
+
 .slide-button {
   background: none;
   border: none;
@@ -158,14 +159,26 @@ const getFullSizeAlt = () => {
   margin: 0;
   cursor: pointer;
 
-  &:focus {
-    outline: 2px solid #1976d2;
-    outline-offset: 2px;
-  }
-
   &:focus-visible {
     outline: 2px solid #1976d2;
     outline-offset: 2px;
   }
+}
+
+.slide-button--selected .slide-thumbnail {
+  outline: 3px solid #1976d2;
+  outline-offset: -3px;
+}
+
+.slide-thumbnail {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+
+.slide-fullsize {
+  display: block;
+  height: auto;
 }
 </style>

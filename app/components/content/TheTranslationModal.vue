@@ -1,107 +1,87 @@
 <template>
-  <v-no-ssr>
-    <div class="text-center">
-      <v-dialog
-        v-model="dialog"
-        scroll-strategy="none"
-        role="dialog"
-        aria-labelledby="translation-modal-title"
-        aria-describedby="translation-modal-description"
-        @keydown.escape="closeDialog"
-      >
-        <v-card role="document">
-          <v-card-title
-            id="translation-modal-title"
-            class="text-center py-3"
-            style="background: #eee; font-size: 1.25rem; font-weight: 900"
-          >
-            ICJIA Website Translation Options
-          </v-card-title>
-          <v-card-text class="mt-3 mb-3">
-            <div id="translation-modal-description" class="sr-only">
-              Select a language to translate this website. The translation will
-              open in a new window using Google Translate.
-            </div>
-            <v-container fluid>
-              <v-row role="list" aria-label="Available translation languages">
-                <v-col
-                  v-for="language in languages"
-                  :key="language.code"
-                  cols="12"
-                  sm="6"
-                  md="4"
-                  role="listitem"
-                  class="language-option"
-                >
-                  <v-btn
-                    :id="`translate-btn-${language.code}`"
-                    size="small"
-                    variant="text"
-                    class="translate-button"
-                    :aria-label="`Translate website to ${language.name}`"
-                    @click="googleTranslate(language.code)"
-                    @keydown.enter="googleTranslate(language.code)"
-                    @keydown.space.prevent="googleTranslate(language.code)"
-                  >
-                    {{ language.name }}
-                  </v-btn>
-                </v-col>
-              </v-row>
-            </v-container>
-          </v-card-text>
+  <ClientOnly>
+    <UModal
+      v-model:open="dialog"
+      :ui="{ content: 'max-w-2xl' }"
+      :overlay="true"
+      :transition="true"
+    >
+      <template #header>
+        <div
+          id="translation-modal-title"
+          class="text-center py-3"
+          style="background: #eee; font-size: 1.25rem; font-weight: 900; width: 100%;"
+        >
+          ICJIA Website Translation Options
+        </div>
+      </template>
 
-          <v-divider aria-hidden="true"></v-divider>
+      <template #body>
+        <div id="translation-modal-description" class="sr-only">
+          Select a language to translate this website. The translation will
+          open in a new window using Google Translate.
+        </div>
 
-          <v-expand-transition>
-            <div class="mt-3">
-              <v-card-text style="font-size: 0.875rem; font-weight: 700">
-                <p>
-                  The Illinois Criminal Justice Information Authority ('ICJIA')
-                  offers translations of the content through Google Translate.
-                  Because Google Translate is an external website, ICJIA does
-                  not control the quality or accuracy of translated content. All
-                  ICJIA content is filtered through Google Translate which may
-                  result in unexpected and unpredictable degradation of portions
-                  of text, images and the general appearance on translated
-                  pages. Google Translate may maintain unique privacy and use
-                  policies. These policies are not controlled by ICJIA and are
-                  not associated with ICJIA's privacy and use policies.
-                </p>
-                <p>
-                  ICJIA would like to ensure that it provides Limited English
-                  Proficiency (LEP) individuals with meaningful and universal
-                  access to ICJIA services, programs, and activities by all
-                  persons, including those who self-identify as an LEP
-                  individual or have a preference for information and materials
-                  in a language other than English. To support its goals of
-                  being inclusive and accessible to all, ICJIA provides free
-                  language assistance services to individuals whose primary
-                  language is not English. Language assistance services include
-                  providing qualified interpreters and translating documents to
-                  ease access to important information about ICJIA programs,
-                  benefits, and activities.
-                </p>
-                <div
-                  class="text-center mt-3"
-                  style="font-weight: 700; font-size: 0.875rem"
-                >
-                  If you need additional language assistance services, please
-                  email:
-                  <a
-                    href="mailto:LAPRequests@illinois.gov"
-                    aria-label="Email LAP Requests at LAPRequests@illinois.gov"
-                  >
-                    LAPRequests@illinois.gov
-                  </a>
-                  .
-                </div>
-              </v-card-text>
-            </div>
-          </v-expand-transition>
-        </v-card>
-      </v-dialog>
-    </div>
-  </v-no-ssr>
+        <div class="px-4">
+          <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 list-none p-0" role="list" aria-label="Available translation languages">
+            <li v-for="language in languages" :key="language.code" class="language-option">
+              <button
+                :id="`translate-btn-${language.code}`"
+                type="button"
+                class="translate-button"
+                :aria-label="`Translate website to ${language.name}`"
+                @click="googleTranslate(language.code)"
+              >
+                {{ language.name }}
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <hr aria-hidden="true" class="my-4" />
+
+        <div class="mt-3" style="font-size: 0.875rem; font-weight: 700;">
+          <p>
+            The Illinois Criminal Justice Information Authority ('ICJIA')
+            offers translations of the content through Google Translate.
+            Because Google Translate is an external website, ICJIA does
+            not control the quality or accuracy of translated content. All
+            ICJIA content is filtered through Google Translate which may
+            result in unexpected and unpredictable degradation of portions
+            of text, images and the general appearance on translated
+            pages. Google Translate may maintain unique privacy and use
+            policies. These policies are not controlled by ICJIA and are
+            not associated with ICJIA's privacy and use policies.
+          </p>
+          <p>
+            ICJIA would like to ensure that it provides Limited English
+            Proficiency (LEP) individuals with meaningful and universal
+            access to ICJIA services, programs, and activities by all
+            persons, including those who self-identify as an LEP
+            individual or have a preference for information and materials
+            in a language other than English. To support its goals of
+            being inclusive and accessible to all, ICJIA provides free
+            language assistance services to individuals whose primary
+            language is not English. Language assistance services include
+            providing qualified interpreters and translating documents to
+            ease access to important information about ICJIA programs,
+            benefits, and activities.
+          </p>
+          <div class="text-center mt-3" style="font-weight: 700; font-size: 0.875rem;">
+            If you need additional language assistance services, please
+            email:
+            <a
+              href="mailto:LAPRequests@illinois.gov"
+              aria-label="Email LAP Requests at LAPRequests@illinois.gov"
+            >
+              LAPRequests@illinois.gov
+            </a>
+            .
+          </div>
+        </div>
+      </template>
+    </UModal>
+  </ClientOnly>
 </template>
 
 <script setup>
@@ -155,11 +135,39 @@ const googleTranslate = (lang) => {
 <style scoped>
 .translate-button {
   font-weight: 900;
-  min-height: 2.75rem !important; /* WCAG AAA 2.5.5: Minimum 44px height */
-  min-width: 2.75rem !important; /* WCAG AAA 2.5.5: Minimum 44px width */
+  min-height: 2.75rem;
+  min-width: 2.75rem;
   width: 100%;
   justify-content: flex-start;
   text-align: left;
   font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  color: #1976d2;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.0892857143em;
+}
+
+.translate-button:hover { background: rgba(25, 118, 210, 0.08); }
+.translate-button:focus-visible { outline: 2px solid #1976d2; outline-offset: 2px; }
+
+.language-option {
+  list-style: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 </style>
