@@ -21,7 +21,7 @@
 
                           font-weight: 900;
                           color: #fff;
-                          background: #fe6f28;
+                          background: #b34a14;
                         "
                         class="pt-2"
                       >
@@ -36,7 +36,7 @@
                             font-style: italic;
                             font-weight: 900;
                             color: #fff;
-                            background: #fe6f28;
+                            background: #b34a14;
                             margin-left: -20px;
                             margin-right: -20px;
                           "

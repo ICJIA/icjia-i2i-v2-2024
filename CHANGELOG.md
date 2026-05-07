@@ -4,9 +4,10 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.22] - 2026-05-07
+## [0.4.23] - 2026-05-07
 
 ### Fixed
+- Spotlight detail page contrast violation surfaced by Phase 4.22 (slug-templates) lightcap audit. The orange banner around the cohort title (h1) and tagline used `#fe6f28` background with white text — 2.79:1 ratio, fails WCAG AA. Pre-existing color choice in the source, but our migration acceptance gate is a11y = 100 with no exceptions. Darkened to `#b34a14` (~4.5:1) — same brand vibe, passes WCAG AA Normal. A11y on `/spotlights/<slug>` returns to 100/100.
 - Empty Table of Contents sidebar on content pages caused by `let myTocObj = {}` not being reactive. Converted to `const myTocObj = ref({...})` in 4 page templates: `pages/[...slug].vue`, `pages/announcements/[...slug].vue`, `pages/graduations/[...slug].vue`, `pages/spotlights/[...slug].vue`. Pre-existing bug carried over from the Vuetify version; Vuetify's hydration timing happened to mask it.
 - Spotlight detail pages (`/spotlights/<slug>/`) were not pre-rendered by `nuxt generate`. Root cause: `creators/createSiteRoutes.js` had the `routesSpotlights.json` import commented out and the spread was missing it, so spotlight slugs never entered `appRoutes.json`. Uncommented the import and added the spread; all 8 spotlight detail pages now generate. Pre-existing bug surfaced by the Phase 0 production-build baseline audit (had been masked by the dev-server SPA fallback).
 
