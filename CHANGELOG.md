@@ -4,7 +4,7 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.25] - 2026-05-07
+## [0.4.26] - 2026-05-07
 
 ### Fixed
 - Spotlight detail page contrast violation surfaced by Phase 4.22 (slug-templates) lightcap audit. The orange banner around the cohort title (h1) and tagline used `#fe6f28` background with white text — 2.79:1 ratio, fails WCAG AA. Pre-existing color choice in the source, but our migration acceptance gate is a11y = 100 with no exceptions. Darkened to `#b34a14` (~4.5:1) — same brand vibe, passes WCAG AA Normal. A11y on `/spotlights/<slug>` returns to 100/100.
@@ -44,6 +44,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Migrated 4 list-page templates from Vuetify to native HTML + Tailwind grid + `<NuxtLink>`-wrapped cards: `pages/announcements/index.vue`, `pages/biographies/index.vue`, `pages/graduations/index.vue`, `pages/spotlights/index.vue`. Each card is now a real link (a11y improvement; matches the home-section card migrations). Shared scoped `.list-card` / `.list-card-title` / `.list-card-actions` styles reproduce Vuetify card visuals (rounded corners, elevation shadow, hover lift). Also migrated `components/content/CardVertical.vue` (the delegate component used by the spotlights index) from `<v-card>` / `<v-img>` / `<v-progress-circular>` to native `<NuxtLink>` + `<img loading="lazy">` + scoped `.spotlight-card` styles. 4 other list-page indexes (`cohorts`, `resources`, `program-approach`, `program-overview`) were already Vuetify-free; not modified.
 - Migrated `app/pages/search.vue` from Vuetify (`<v-container>`, `<v-row>`, `<v-col>`, `<v-form>`, `<v-text-field>`, `<v-btn>`, `<v-card>`) to native HTML + Tailwind. Search input is now a native `<input type="search">` with explicit `<label>`. Each Fuse.js result is a real `<NuxtLink>` (a11y improvement; dropped `@click`/`@keydown` div-with-click pattern + redundant `role="article"`/`tabindex="0"`). All Fuse search logic preserved untouched. Clear button uses `.search-clear-btn` scoped style.
 - Migrated `app/pages/translate.vue` from Vuetify (`<v-container>`, `<v-row>`, `<v-col>`, `<v-btn>` × N language buttons, `<v-divider>`) to native HTML + Tailwind. Each language button is a native `<button>` with the existing `aria-label` ("Translate website to ... Opens in a new window") preserved. `<v-divider>` replaced with `<hr aria-hidden="true">`. `googleTranslate(code)` handler unchanged.
+- Migrated `app/pages/contact.vue` from Vuetify (`<v-img>`, `<v-container>`, `<v-row>`, `<v-col>`, `<v-btn>` × 6, `<v-icon>` × 6, `<v-progress-circular>`) to native HTML + Tailwind. Same pattern as the earlier HomeContact migration (v0.4.18) but with this page's specific social-button colors preserved verbatim (Facebook `#0d47a1`, Instagram `#7b1a4a`, LinkedIn `#004182`, YouTube `#a51c1c`, Newsletter `#0d4474`, Send-email `#7f1d00`). All external links keep `target="_blank"` + `rel="noopener noreferrer"` + descriptive `aria-label`. Internal Send-email CTA uses `<NuxtLink to="/email">`. Spinner placeholder dropped (native image lazy-loading sufficient).
 
 ## [0.4.4] - 2026-04-15
 
