@@ -4,7 +4,7 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.8] - 2026-05-07
+## [0.4.9] - 2026-05-07
 
 ### Fixed
 - Empty Table of Contents sidebar on content pages caused by `let myTocObj = {}` not being reactive. Converted to `const myTocObj = ref({...})` in 4 page templates: `pages/[...slug].vue`, `pages/announcements/[...slug].vue`, `pages/graduations/[...slug].vue`, `pages/spotlights/[...slug].vue`. Pre-existing bug carried over from the Vuetify version; Vuetify's hydration timing happened to mask it.
@@ -16,6 +16,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `font-awesome` 4.x, `@fortawesome/fontawesome-free`, and `material-design-icons-iconfont` icon-font dependencies (zero usage in the codebase). `@mdi/font` stays through Phase 4 — Vuetify's `<v-icon>` still consumes it; it will be replaced by `@nuxt/icon` in Phase 3.
 - `aos` (animate-on-scroll) dependency and the two `data-aos="fade-in"` attributes from `pages/search.vue` and `pages/translate.vue`. The AOS plugin was already commented out in `nuxt.config.js`, so the attributes were inert; removing them is purely cleanup.
 - `@nuxt/image` package and the unused `image: { screens: {...} }` config block from `nuxt.config.js` (no `<NuxtImg>` or `<NuxtPicture>` usage in app or content).
+
+### Added
+- Installed Nuxt UI 4 stack alongside Vuetify (Phase 3, no removals yet, not yet wired): `@nuxt/ui` ^4.7.1, `@nuxt/icon` ^2.2.2, `tailwindcss` ^4.2.4 (dev). Upgraded `nuxt` from ^4.2.1 to ^4.4.4.
 
 ## [0.4.4] - 2026-04-15
 
