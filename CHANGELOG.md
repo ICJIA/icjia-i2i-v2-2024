@@ -4,13 +4,17 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.6] - 2026-05-07
+## [0.4.7] - 2026-05-07
 
 ### Fixed
 - Spotlight detail pages (`/spotlights/<slug>/`) were not pre-rendered by `nuxt generate`. Root cause: `creators/createSiteRoutes.js` had the `routesSpotlights.json` import commented out and the spread was missing it, so spotlight slugs never entered `appRoutes.json`. Uncommented the import and added the spread; all 8 spotlight detail pages now generate. Pre-existing bug surfaced by the Phase 0 production-build baseline audit (had been masked by the dev-server SPA fallback).
 
 ### Removed
 - Internal-only `app/pages/sandbox.vue` and `app/pages/sandbox2.vue` dev pages (not linked from nav, not in sitemap).
+- `vue-chartjs` dependency (zero usage in the codebase; `chart.js` itself was not installed).
+- `font-awesome` 4.x, `@fortawesome/fontawesome-free`, and `material-design-icons-iconfont` icon-font dependencies (zero usage in the codebase). `@mdi/font` stays through Phase 4 — Vuetify's `<v-icon>` still consumes it; it will be replaced by `@nuxt/icon` in Phase 3.
+- `aos` (animate-on-scroll) dependency and the two `data-aos="fade-in"` attributes from `pages/search.vue` and `pages/translate.vue`. The AOS plugin was already commented out in `nuxt.config.js`, so the attributes were inert; removing them is purely cleanup.
+- `@nuxt/image` package and the unused `image: { screens: {...} }` config block from `nuxt.config.js` (no `<NuxtImg>` or `<NuxtPicture>` usage in app or content).
 
 ## [0.4.4] - 2026-04-15
 
