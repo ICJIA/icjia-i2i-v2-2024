@@ -37,3 +37,6 @@ dist
 /reports/*.json
 /reports/*.html
 test-results
+
+# Local Netlify folder
+.netlify
