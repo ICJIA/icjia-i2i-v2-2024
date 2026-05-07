@@ -1,92 +1,80 @@
 <template>
   <div>
     <keep-alive>
-      <v-container class="mb-12"
-        ><v-row
-          ><v-col>
-            <h1>Search</h1>
-            <div
-              class="text-right"
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
+      <div class="container mx-auto px-4 mb-12">
+        <h1>Search</h1>
+        <div
+          class="text-right"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {{ result.length }} search
+          {{ result.length === 1 ? "result" : "results" }} found
+        </div>
+
+        <form class="pl-2 mt-4" style="margin-top: -15px;">
+          <label for="textfield" class="block font-bold text-sm mb-1">Search i2i</label>
+          <input
+            id="textfield"
+            ref="textfield"
+            v-model="query"
+            type="search"
+            autocomplete="off"
+            placeholder="Enter search term"
+            class="search-input"
+            @input="instantSearch"
+            @keypress.enter.prevent
+          />
+        </form>
+
+        <div class="text-center">
+          <button
+            type="button"
+            class="search-clear-btn"
+            aria-label="Clear search results"
+            @click.prevent="clearAll"
+          >Clear</button>
+        </div>
+        <div v-if="result && query?.length" class="mt-10">
+          <!-- <div class="text-center">
+            <h2>Search results:</h2>
+          </div> -->
+          <div v-if="result.length">
+            <NuxtLink
+              v-for="(result, index) in result"
+              :key="`fuse-${index}`"
+              :to="result.item.path"
+              class="search-result-card hover info-card"
             >
-              {{ result.length }} search
-              {{ result.length === 1 ? "result" : "results" }} found
-            </div>
-
-            <v-form class="pl-2 mt-4" style="margin-top: -15px">
-              <v-text-field
-                id="textfield"
-                ref="textfield"
-                v-model="query"
-                autocomplete="off"
-                clearable
-                label="Search i2i"
-                placeholder="Enter search term"
-                style="font-weight: 900"
-                @input="instantSearch"
-                @keypress.enter.prevent
-              />
-            </v-form>
-
-            <div class="text-center">
-              <v-btn
-                class="mr-3"
-                color="blue-darken-4"
-                aria-label="Clear search results"
-                @click.prevent="clearAll"
-                >Clear</v-btn
+              <div
+                class="text-right mb-8"
+                style="font-weight: 900; font-size: 0.75rem; color: #00376b;"
               >
-            </div>
-            <div v-if="result && query?.length" class="mt-10">
-              <!-- <div class="text-center">
-                <h2>Search results:</h2>
-              </div> -->
-              <div v-if="result.length">
-                <v-card
-                  v-for="(result, index) in result"
-                  :key="`fuse-${index}`"
-                  class="px-5 py-5 mx-5 my-10 hover text-left info-card"
-                  elevation="2"
-                  color="grey-lighten-4"
-                  role="article"
-                  tabindex="0"
-                  :aria-label="`Search result: ${result.item.title}. Press Enter to navigate.`"
-                  @click="navigateTo(result.item)"
-                  @keydown.enter="navigateTo(result.item)"
-                  @keydown.space.prevent="navigateTo(result.item)"
-                >
-                  <div
-                    class="text-right mb-8"
-                    style="font-weight: 900; font-size: 0.75rem; color: #00376b"
-                  >
-                    {{ result.item.url }}
-                  </div>
-                  <h2 style="border-bottom: 0px">{{ result.item.title }}</h2>
-                  <p class="mt-2">{{ result.item.summary }}</p>
-                  <!-- <p>{{ result.item }}</p> -->
-                  <!-- <p
-                    style="
-                      font-size: 11px;
-                      font-weight: 900;
-                      border: 1px solid #ccc;
-                      display: inline-block;
-                      float: right;
-                      padding: 5px;
-                      background: #ddd;
-                      color: #000;
-                    "
-                    class="mt-2"
-                  >
-                    Score: {{ result.score }}
-                  </p> -->
-                </v-card>
+                {{ result.item.url }}
               </div>
-            </div>
-          </v-col></v-row
-        ></v-container
-      >
+              <h2 style="border-bottom: 0px;">{{ result.item.title }}</h2>
+              <p class="mt-2">{{ result.item.summary }}</p>
+              <!-- <p>{{ result.item }}</p> -->
+              <!-- <p
+                style="
+                  font-size: 11px;
+                  font-weight: 900;
+                  border: 1px solid #ccc;
+                  display: inline-block;
+                  float: right;
+                  padding: 5px;
+                  background: #ddd;
+                  color: #000;
+                "
+                class="mt-2"
+              >
+                Score: {{ result.score }}
+              </p> -->
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
     </keep-alive>
   </div>
 </template>
@@ -154,11 +142,6 @@ watch(query, (val) => {
   }
 });
 
-const router = useRouter();
-const navigateTo = (item) => {
-  router.push({ path: item.path });
-};
-
 const clearAll = () => {
   query.value = "";
   result.value = [];
@@ -174,6 +157,74 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
+.search-input {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 900;
+  background: #fff;
+  color: #000;
+}
+
+.search-input:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+.search-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 4px;
+  background: #0d47a1; /* blue-darken-4 */
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.0892857143em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  margin-right: 0.75rem;
+  box-shadow: 0 3px 1px -2px rgba(0,0,0,0.2),
+              0 2px 2px 0 rgba(0,0,0,0.14),
+              0 1px 5px 0 rgba(0,0,0,0.12);
+}
+
+.search-clear-btn:hover { background: #0a3a82; }
+.search-clear-btn:focus-visible { outline: 2px solid #1976d2; outline-offset: 2px; }
+
+.search-result-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #f5f5f5; /* grey-lighten-4 */
+  border-radius: 4px;
+  padding: 1.25rem;
+  margin: 2.5rem 1.25rem;
+  text-align: left;
+  box-shadow: 0 3px 1px -2px rgba(0,0,0,0.2),
+              0 2px 2px 0 rgba(0,0,0,0.14),
+              0 1px 5px 0 rgba(0,0,0,0.12);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.search-result-card:hover {
+  box-shadow: 0 6px 6px -3px rgba(0,0,0,0.2),
+              0 10px 14px 1px rgba(0,0,0,0.14),
+              0 4px 18px 3px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.search-result-card:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
 .info-card:focus {
   outline: 0.125rem solid #1976d2 !important;
   outline-offset: 0.125rem !important;

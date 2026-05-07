@@ -1,8 +1,8 @@
 <template>
   <div>
-    <v-container>
-      <v-row>
-        <v-col>
+    <div class="container mx-auto px-4">
+      <div>
+        <div>
           <h1 id="page-title">Translation Options</h1>
           <p class="mt-3 mb-5" style="font-size: 1rem">
             Select a language below to translate this website using Google
@@ -10,30 +10,25 @@
           </p>
 
           <nav aria-label="Available translation languages" role="navigation">
-            <v-row>
-              <v-col
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+              <div
                 v-for="language in languages"
                 :key="language.code"
-                cols="12"
-                sm="6"
-                md="4"
               >
-                <v-btn
+                <button
                   :id="`translate-btn-${language.code}`"
-                  variant="text"
+                  type="button"
                   class="translate-button"
                   :aria-label="`Translate website to ${language.name}. Opens in a new window.`"
                   @click="googleTranslate(language.code)"
-                  @keydown.enter="googleTranslate(language.code)"
-                  @keydown.space.prevent="googleTranslate(language.code)"
                 >
                   {{ language.name }}
-                </v-btn>
-              </v-col>
-            </v-row>
+                </button>
+              </div>
+            </div>
           </nav>
 
-          <v-divider class="my-6" aria-hidden="true"></v-divider>
+          <hr class="my-6" aria-hidden="true" />
 
           <section aria-labelledby="disclaimer-heading">
             <h2 id="disclaimer-heading" class="sr-only">
@@ -82,9 +77,9 @@
               </div>
             </div>
           </section>
-        </v-col>
-      </v-row>
-    </v-container>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -136,13 +131,35 @@ const googleTranslate = (lang) => {
 
 <style lang="scss" scoped>
 .translate-button {
-  font-weight: 900;
-  min-height: 2.75rem !important; /* WCAG AAA 2.5.5: Minimum 44px height */
-  min-width: 2.75rem !important; /* WCAG AAA 2.5.5: Minimum 44px width */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  justify-content: flex-start;
-  text-align: left;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #1976d2;
   font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.0892857143em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-height: 44px; /* WCAG AAA 2.5.5: Minimum 44px height */
+  min-width: 44px; /* WCAG AAA 2.5.5: Minimum 44px width */
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.translate-button:hover {
+  background: rgba(25, 118, 210, 0.08);
+}
+
+.translate-button:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
 }
 
 .translate-button:focus {
