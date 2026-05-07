@@ -1,97 +1,151 @@
 <template>
   <div>
-    <v-container class="mb-12">
-      <v-row justify="center" align="center" class="row">
-        <v-col cols="12" md="12" class="text-left">
+    <div class="container mx-auto px-4 mb-12">
+      <div class="grid grid-cols-12 gap-4 justify-center items-center">
+        <div class="col-span-12 text-left">
           <h1>Contact i2i</h1>
 
-          <v-form ref="form" class="mx-2" v-model="valid" lazy-validation>
-            <v-row>
-              <v-col cols="12">
-                <v-text-field
+          <form @submit.prevent="submitForm" novalidate class="mx-2">
+            <div class="grid grid-cols-1 gap-4">
+              <div class="form-field">
+                <label for="subject">Subject<span class="required-indicator" aria-hidden="true"> *</span></label>
+                <input
+                  id="subject"
                   v-model="subject"
-                  :rules="subjectRules"
-                  label="Subject"
+                  type="text"
+                  class="form-input"
+                  :class="{ 'form-input--error': errors.subject }"
+                  :aria-invalid="errors.subject ? 'true' : 'false'"
+                  :aria-describedby="errors.subject ? 'subject-error' : undefined"
                   required
                   aria-required="true"
-                  aria-label="Subject"
                   :disabled="successfullySubmitted"
-                  style="font-weight: 700 !important"
-                  persistent-placeholder
                   placeholder="Enter subject"
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" md="6">
-                <v-text-field
-                  v-model="firstname"
-                  :rules="nameRules"
-                  label="First Name"
-                  :disabled="successfullySubmitted"
-                  required
-                  aria-required="true"
-                  aria-label="First Name"
-                  persistent-placeholder
-                  placeholder="Enter first name"
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" md="6">
-                <v-text-field
-                  v-model="lastname"
-                  :rules="nameRules"
-                  label="Last Name"
-                  :disabled="successfullySubmitted"
-                  required
-                  aria-required="true"
-                  aria-label="Last Name"
-                  persistent-placeholder
-                  placeholder="Enter last name"
-                ></v-text-field>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="12" md="6">
-                <v-text-field
-                  v-model="email"
-                  :rules="emailRules"
-                  :disabled="successfullySubmitted"
-                  label="Email"
-                  required
-                  aria-required="true"
-                  aria-label="Email"
-                  persistent-placeholder
-                  placeholder="Enter email address"
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" md="6">
-                <v-text-field
-                  v-model="phone"
-                  label="Phone Number"
-                  :disabled="successfullySubmitted"
-                  :rules="phoneRules"
-                  required
-                  aria-required="true"
-                  aria-label="Phone Number"
-                  persistent-placeholder
-                  placeholder="Enter phone number"
-                ></v-text-field>
-              </v-col>
+                  maxlength="100"
+                  @blur="validateField('subject')"
+                />
+                <div v-if="errors.subject" id="subject-error" class="form-error" role="alert">
+                  {{ errors.subject }}
+                </div>
+              </div>
+            </div>
 
-              <v-col cols="12">
-                <v-textarea
-                  v-model="message"
-                  clearable
-                  clear-icon="mdi-close-circle"
-                  label="Message"
-                  :disabled="successfullySubmitted"
-                  auto-grow
-                  required
-                  aria-required="true"
-                  aria-label="Message"
-                  persistent-placeholder
-                  placeholder="Enter your message"
-                ></v-textarea>
-              </v-col>
-            </v-row>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="form-field">
+                  <label for="firstname">First Name<span class="required-indicator" aria-hidden="true"> *</span></label>
+                  <input
+                    id="firstname"
+                    v-model="firstname"
+                    type="text"
+                    class="form-input"
+                    :class="{ 'form-input--error': errors.firstname }"
+                    :aria-invalid="errors.firstname ? 'true' : 'false'"
+                    :aria-describedby="errors.firstname ? 'firstname-error' : undefined"
+                    required
+                    aria-required="true"
+                    :disabled="successfullySubmitted"
+                    placeholder="Enter first name"
+                    maxlength="100"
+                    @blur="validateField('firstname')"
+                  />
+                  <div v-if="errors.firstname" id="firstname-error" class="form-error" role="alert">
+                    {{ errors.firstname }}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="form-field">
+                  <label for="lastname">Last Name<span class="required-indicator" aria-hidden="true"> *</span></label>
+                  <input
+                    id="lastname"
+                    v-model="lastname"
+                    type="text"
+                    class="form-input"
+                    :class="{ 'form-input--error': errors.lastname }"
+                    :aria-invalid="errors.lastname ? 'true' : 'false'"
+                    :aria-describedby="errors.lastname ? 'lastname-error' : undefined"
+                    required
+                    aria-required="true"
+                    :disabled="successfullySubmitted"
+                    placeholder="Enter last name"
+                    maxlength="100"
+                    @blur="validateField('lastname')"
+                  />
+                  <div v-if="errors.lastname" id="lastname-error" class="form-error" role="alert">
+                    {{ errors.lastname }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="form-field">
+                  <label for="email">Email<span class="required-indicator" aria-hidden="true"> *</span></label>
+                  <input
+                    id="email"
+                    v-model="email"
+                    type="email"
+                    class="form-input"
+                    :class="{ 'form-input--error': errors.email }"
+                    :aria-invalid="errors.email ? 'true' : 'false'"
+                    :aria-describedby="errors.email ? 'email-error' : undefined"
+                    required
+                    aria-required="true"
+                    :disabled="successfullySubmitted"
+                    placeholder="Enter email address"
+                    @blur="validateField('email')"
+                  />
+                  <div v-if="errors.email" id="email-error" class="form-error" role="alert">
+                    {{ errors.email }}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="form-field">
+                  <label for="phone">Phone Number<span class="required-indicator" aria-hidden="true"> *</span></label>
+                  <input
+                    id="phone"
+                    v-model="phone"
+                    type="tel"
+                    class="form-input"
+                    :class="{ 'form-input--error': errors.phone }"
+                    :aria-invalid="errors.phone ? 'true' : 'false'"
+                    :aria-describedby="errors.phone ? 'phone-error' : undefined"
+                    required
+                    aria-required="true"
+                    :disabled="successfullySubmitted"
+                    placeholder="Enter phone number"
+                    @blur="validateField('phone')"
+                  />
+                  <div v-if="errors.phone" id="phone-error" class="form-error" role="alert">
+                    {{ errors.phone }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message<span class="required-indicator" aria-hidden="true"> *</span></label>
+              <textarea
+                id="message"
+                v-model="message"
+                class="form-input"
+                :class="{ 'form-input--error': errors.message }"
+                :aria-invalid="errors.message ? 'true' : 'false'"
+                :aria-describedby="errors.message ? 'message-error' : undefined"
+                required
+                aria-required="true"
+                :disabled="successfullySubmitted"
+                placeholder="Enter your message"
+                rows="6"
+                @blur="validateField('message')"
+              ></textarea>
+              <div v-if="errors.message" id="message-error" class="form-error" role="alert">
+                {{ errors.message }}
+              </div>
+            </div>
 
             <div
               v-if="valid === false && hasAttemptedSubmit"
@@ -103,9 +157,8 @@
               Please correct the errors above before submitting.
             </div>
             <div class="text-center mt-5" v-if="!successfullySubmitted">
-              <v-btn @click="submitForm"> Submit </v-btn>&nbsp;&nbsp;&nbsp;
-
-              <v-btn @click="clearForm" variant="outlined"> Clear </v-btn>
+              <button type="submit" class="form-btn-primary">Submit</button>&nbsp;&nbsp;&nbsp;
+              <button type="button" class="form-btn-secondary" @click="clearForm">Clear</button>
             </div>
             <div
               class="text-center mt-5"
@@ -114,24 +167,24 @@
             >
               Your form was successfully submitted!
               <div style="color: #111; font-weight: 400" class="mt-2">
-                &laquo;&nbsp;<nuxt-link
+                &laquo;&nbsp;<NuxtLink
                   to="/"
                   style="color: #111; font-weight: 400"
-                  >Back to home</nuxt-link
+                  >Back to home</NuxtLink
                 >
               </div>
             </div>
-          </v-form>
-        </v-col>
-      </v-row>
-      <v-row>
+          </form>
+        </div>
+      </div>
+      <div class="grid grid-cols-12">
         <!-- <v-col
           ><div class="text-center mt-5">
             <a href="mailto:i2i@illinois.gov">cja.i2i@illinois.gov</a>
           </div></v-col
         > -->
-      </v-row>
-    </v-container>
+      </div>
+    </div>
     <div style="height: 75px" class="hidden-md-and-up"></div>
   </div>
 </template>
@@ -147,7 +200,6 @@ function sanitizeString(str) {
   return str.trim();
 }
 
-const form = ref(null);
 const valid = ref(false);
 const successfullySubmitted = ref(false);
 const hasAttemptedSubmit = ref(false);
@@ -157,6 +209,7 @@ const subject = ref("");
 const phone = ref("");
 const email = ref("");
 const message = ref("");
+const errors = ref({});
 
 const nameRules = [
   (v) => !!v || "Name is required",
@@ -177,60 +230,96 @@ const emailRules = [
 
 const stripHtml = (str) => DOMPurify.sanitize(str).replace(/(<([^>]+)>)/gi, "");
 
+const validateField = (fieldName) => {
+  const value = ({ subject, firstname, lastname, email, phone, message })[fieldName].value;
+  const rules = ({
+    subject: subjectRules,
+    firstname: nameRules,
+    lastname: nameRules,
+    email: emailRules,
+    phone: phoneRules,
+    message: [(v) => !!v || "Message is required"],
+  })[fieldName];
+
+  for (const rule of rules) {
+    const result = rule(value);
+    if (result !== true) {
+      errors.value[fieldName] = result;
+      return false;
+    }
+  }
+  delete errors.value[fieldName];
+  return true;
+};
+
+const validateAll = () => {
+  const fields = ["subject", "firstname", "lastname", "email", "phone", "message"];
+  let allValid = true;
+  for (const f of fields) {
+    if (!validateField(f)) allValid = false;
+  }
+  valid.value = allValid;
+  return allValid;
+};
+
 const submitForm = async () => {
   hasAttemptedSubmit.value = true;
-  await form.value.validate();
+  if (!validateAll()) return;
   subject.value = sanitizeString(subject.value);
 
-  if (valid.value) {
-    const myForm = {
-      type: "i2i Contact Form",
-      subject: stripHtml(subject.value),
-      firstname: stripHtml(firstname.value),
-      lastname: stripHtml(lastname.value),
-      email: stripHtml(email.value),
-      phone: stripHtml(phone.value),
-      message: stripHtml(message.value),
-    };
+  const myForm = {
+    type: "i2i Contact Form",
+    subject: stripHtml(subject.value),
+    firstname: stripHtml(firstname.value),
+    lastname: stripHtml(lastname.value),
+    email: stripHtml(email.value),
+    phone: stripHtml(phone.value),
+    message: stripHtml(message.value),
+  };
 
-    const axiosHeaders = {
-      mode: "cors",
-      headers: { "Content-Type": "application/json" },
-    };
+  const axiosHeaders = {
+    mode: "cors",
+    headers: { "Content-Type": "application/json" },
+  };
 
-    const axiosDBSubmitData = {
-      type: myForm.type,
-      email: myForm.email,
-      subject: myForm.subject,
-      form: myForm,
-    };
+  const axiosDBSubmitData = {
+    type: myForm.type,
+    email: myForm.email,
+    subject: myForm.subject,
+    form: myForm,
+  };
 
-    try {
-      await api.post(
-        `https://i2i.icjia-api.cloud/api/forms`,
-        { data: axiosDBSubmitData },
-        axiosHeaders,
-      );
-    } catch (e) {
-      // DB insert failed silently
-    }
-
-    try {
-      await axios({
-        method: "POST",
-        data: myForm,
-        url: "https://mail.icjia.cloud/internet/i2i",
-      });
-    } catch (err) {
-      // Email send failed silently
-    }
-
-    successfullySubmitted.value = true;
+  try {
+    await api.post(
+      `https://i2i.icjia-api.cloud/api/forms`,
+      { data: axiosDBSubmitData },
+      axiosHeaders,
+    );
+  } catch (e) {
+    // DB insert failed silently
   }
+
+  try {
+    await axios({
+      method: "POST",
+      data: myForm,
+      url: "https://mail.icjia.cloud/internet/i2i",
+    });
+  } catch (err) {
+    // Email send failed silently
+  }
+
+  successfullySubmitted.value = true;
 };
 
 const clearForm = () => {
-  form.value.reset();
+  subject.value = "";
+  firstname.value = "";
+  lastname.value = "";
+  email.value = "";
+  phone.value = "";
+  message.value = "";
+  errors.value = {};
   valid.value = false;
   successfullySubmitted.value = false;
   hasAttemptedSubmit.value = false;
@@ -241,159 +330,124 @@ onMounted(() => {
   successfullySubmitted.value = false;
 });
 </script>
+
 <style scoped>
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 0.25rem;
+}
+
+.required-indicator {
+  color: #b71c1c;
+  font-weight: 700;
+}
+
+.form-input,
+textarea.form-input {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 4px;
+  caret-color: #000;
+  font-family: inherit;
+}
+
+.form-input::placeholder {
+  color: #505050;
+  opacity: 1;
+  font-weight: 400;
+}
+
+.form-input:focus,
+textarea.form-input:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+  border-color: #1976d2;
+}
+
+.form-input:disabled,
+textarea.form-input:disabled {
+  background: #f5f5f5;
+  color: #505050;
+  cursor: not-allowed;
+}
+
+.form-input--error {
+  border-color: #b71c1c;
+  border-width: 2px;
+}
+
+.form-error {
+  color: #b71c1c;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.form-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 16px;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.0892857143em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 3px 1px -2px rgba(0,0,0,0.2),
+              0 2px 2px 0 rgba(0,0,0,0.14),
+              0 1px 5px 0 rgba(0,0,0,0.12);
+  transition: background 0.2s;
+}
+
+.form-btn-primary:hover { background: #1565c0; }
+.form-btn-primary:focus-visible { outline: 2px solid #1976d2; outline-offset: 2px; }
+.form-btn-primary:disabled { background: #bdbdbd; cursor: not-allowed; }
+
+.form-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 16px;
+  background: #fff;
+  color: #1976d2;
+  border: 1px solid #1976d2;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.0892857143em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.form-btn-secondary:hover { background: rgba(25, 118, 210, 0.08); }
+.form-btn-secondary:focus-visible { outline: 2px solid #1976d2; outline-offset: 2px; }
+
 .fluid {
   margin: 0;
   padding: 0;
-}
-</style>
-
-<style>
-/* ============================================
-   WCAG AAA High Contrast Form Styles
-   Ensures 7:1 minimum contrast ratio for all form elements
-   ============================================ */
-
-/* Form Labels - Force black text for AAA compliance */
-.v-form .v-field .v-label,
-.v-form .v-field-label,
-.v-form .v-label,
-.v-text-field .v-label,
-.v-textarea .v-label,
-.v-field .v-label {
-  color: #000000 !important;
-  opacity: 1 !important;
-}
-
-/* Floating/Focused Labels */
-.v-form .v-field--focused .v-label,
-.v-form .v-field--active .v-label,
-.v-field--focused .v-label,
-.v-field--active .v-label,
-.v-label--active {
-  color: #000000 !important;
-  opacity: 1 !important;
-}
-
-/* Input Text - Force black text for AAA compliance */
-.v-form .v-field__input,
-.v-form .v-field input,
-.v-form .v-field textarea,
-.v-text-field input,
-.v-textarea textarea,
-.v-field__input {
-  color: #000000 !important;
-  caret-color: #000000 !important;
-}
-
-/* Placeholder Text - Ensure AAA contrast (minimum 7:1) */
-.v-form .v-field input::placeholder,
-.v-form .v-field textarea::placeholder,
-.v-text-field input::placeholder,
-.v-textarea textarea::placeholder {
-  color: #505050 !important; /* Dark gray for 7:1+ contrast on white */
-  opacity: 1 !important;
-}
-
-/* Input Borders/Outlines - Force high contrast borders */
-.v-form .v-field--variant-outlined .v-field__outline,
-.v-form .v-field--variant-outlined .v-field__outline__start,
-.v-form .v-field--variant-outlined .v-field__outline__notch,
-.v-form .v-field--variant-outlined .v-field__outline__end,
-.v-field--variant-outlined .v-field__outline,
-.v-field--variant-outlined .v-field__outline__start,
-.v-field--variant-outlined .v-field__outline__notch,
-.v-field--variant-outlined .v-field__outline__end {
-  border-color: #000000 !important;
-  color: #000000 !important;
-}
-
-/* Underline variant borders */
-.v-form .v-field--variant-underlined::before,
-.v-form .v-field--variant-underlined::after,
-.v-form .v-field--variant-filled::before,
-.v-form .v-field--variant-filled::after,
-.v-field--variant-underlined::before,
-.v-field--variant-underlined::after {
-  border-color: #000000 !important;
-}
-
-/* Default field underline */
-.v-form .v-field .v-field__underline,
-.v-field .v-field__underline {
-  border-color: #000000 !important;
-}
-
-/* Focus states - High contrast focus ring */
-.v-form .v-field--focused .v-field__outline,
-.v-form .v-field--focused .v-field__outline__start,
-.v-form .v-field--focused .v-field__outline__notch,
-.v-form .v-field--focused .v-field__outline__end,
-.v-field--focused .v-field__outline,
-.v-field--focused .v-field__outline__start,
-.v-field--focused .v-field__outline__notch,
-.v-field--focused .v-field__outline__end {
-  border-color: #000000 !important;
-  border-width: 2px !important;
-}
-
-/* Error state - Keep red but ensure AAA contrast */
-.v-form .v-field--error .v-label,
-.v-form .v-field--error .v-field__input,
-.v-field--error .v-label {
-  color: #b71c1c !important; /* Dark red for AAA compliance */
-}
-
-.v-form .v-field--error .v-field__outline,
-.v-form .v-field--error .v-field__outline__start,
-.v-form .v-field--error .v-field__outline__notch,
-.v-form .v-field--error .v-field__outline__end,
-.v-field--error .v-field__outline {
-  border-color: #b71c1c !important;
-}
-
-/* Error messages */
-.v-form .v-messages__message,
-.v-messages__message {
-  color: #b71c1c !important; /* Dark red for AAA compliance */
-}
-
-/* Disabled state - Ensure still readable */
-.v-form .v-field--disabled .v-label,
-.v-form .v-field--disabled .v-field__input,
-.v-field--disabled .v-label,
-.v-field--disabled .v-field__input {
-  color: #505050 !important; /* Dark gray for AAA compliance even when disabled */
-  opacity: 1 !important;
-}
-
-/* Clear icon */
-.v-form .v-field__clearable .v-icon,
-.v-field__clearable .v-icon {
-  color: #000000 !important;
-}
-
-/* Textarea specific */
-.v-form .v-textarea .v-field__input,
-.v-textarea .v-field__input {
-  color: #000000 !important;
-}
-
-/* Required asterisk indicator */
-.v-form .v-label .v-field__required,
-.v-label .v-field__required {
-  color: #b71c1c !important; /* Dark red for AAA */
-}
-
-/* Counter text */
-.v-form .v-counter,
-.v-counter {
-  color: #000000 !important;
-}
-
-/* Hint text */
-.v-form .v-field__hint,
-.v-field__hint {
-  color: #505050 !important; /* Dark gray for AAA compliance */
 }
 </style>
