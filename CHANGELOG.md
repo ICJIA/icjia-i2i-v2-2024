@@ -4,10 +4,13 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.4.5] - 2026-05-07
+## [0.4.6] - 2026-05-07
 
 ### Fixed
 - Spotlight detail pages (`/spotlights/<slug>/`) were not pre-rendered by `nuxt generate`. Root cause: `creators/createSiteRoutes.js` had the `routesSpotlights.json` import commented out and the spread was missing it, so spotlight slugs never entered `appRoutes.json`. Uncommented the import and added the spread; all 8 spotlight detail pages now generate. Pre-existing bug surfaced by the Phase 0 production-build baseline audit (had been masked by the dev-server SPA fallback).
+
+### Removed
+- Internal-only `app/pages/sandbox.vue` and `app/pages/sandbox2.vue` dev pages (not linked from nav, not in sitemap).
 
 ## [0.4.4] - 2026-04-15
 
