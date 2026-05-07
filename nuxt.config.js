@@ -135,6 +135,8 @@ export default defineNuxtConfig({
     download: true,
     display: "swap",
     prefetch: true,
+    preload: true,
+    useStylesheet: false,
     families: {
       Roboto: {
         wght: [100, 400, 700, 900],

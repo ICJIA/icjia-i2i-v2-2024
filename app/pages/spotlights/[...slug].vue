@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-if="!isMounted" class="text-center">
+    <div v-if="!isMounted" class="text-center" style="min-height: 1800px;">
       <ThePageLoader></ThePageLoader>
     </div>
     <div v-else>
@@ -58,6 +58,8 @@
                               <img
                                 alt="Avatar"
                                 :src="`https://i2i.icjia-api.cloud${data.logo.data.attributes.url}`"
+                                width="130"
+                                height="130"
                                 style="height: 130px; width: 130px; object-fit: contain; background: #ddd !important;"
                                 loading="lazy"
                                 decoding="async"

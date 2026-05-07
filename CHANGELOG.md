@@ -4,6 +4,12 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-05-07
+
+### Performance
+- **Spotlight CLS reduction (0.98 → 0.25):** Three-part fix. (1) `MediaSlider.vue` full-size image lacked `width`/`height` HTML attributes (only inline `max-width`), so browser reserved 0px pre-load; added `:width` and `:height` from strapi data + `height: auto; max-width: 100%;` in scoped CSS so aspect ratio is reserved pre-load. (2) `pages/spotlights/[...slug].vue` root placeholder (`v-if="!isMounted"`) had no height reservation — entire page content popped in on mount; added `style="min-height: 1800px"` to the placeholder to approximate page height and reduce mount-shift. (3) Logo avatar image in the spotlight banner lacked `width="130" height="130"` attributes; added. Combined: CLS drops from 0.98 to 0.25 and mobile perf jumps from 55 to 68. Remaining CLS (0.25) comes from the `ClientOnly`-wrapped page content shift on hydration — requires a deeper SSR refactor outside this scope.
+- **Google Fonts render-blocking eliminated:** Added `useStylesheet: false` + `preload: true` to the `googleFonts` config in `nuxt.config.js`. The module no longer emits a synchronous `<link rel="stylesheet" href="https://fonts.googleapis.com/...">` tag; `@font-face` declarations are now inlined in the main Nuxt CSS bundle. Eliminates the Google Fonts render-blocking path entirely (confirmed: no `fonts.googleapis.com` stylesheet in generated HTML). The remaining `render-blocking-insight` savings (450-600ms) on the 91-cluster routes are attributable to `/_nuxt/entry.css` (the Nuxt main bundle CSS) — unavoidable without critical-CSS extraction, which is out of scope for this patch. The 91-cluster (program-overview, announcements, biographies) holds at 91 post-fix; the blocker is Nuxt entry CSS, not fonts.
+
 ## [0.5.0] - 2026-05-07 — Vuetify removed
 
 ### Fixed

@@ -52,7 +52,9 @@
           class="mx-4 slide-fullsize"
           loading="lazy"
           decoding="async"
-          :style="`max-width: ${data.media.data[model].attributes.width}px;`"
+          :width="data.media.data[model].attributes.width"
+          :height="data.media.data[model].attributes.height"
+          :style="`max-width: ${data.media.data[model].attributes.width}px; height: auto;`"
         />
       </div>
       <div
@@ -180,5 +182,6 @@ const getFullSizeAlt = () => {
 .slide-fullsize {
   display: block;
   height: auto;
+  max-width: 100%;
 }
 </style>
