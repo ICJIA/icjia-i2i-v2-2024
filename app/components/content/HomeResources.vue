@@ -1,282 +1,144 @@
 <template>
   <div id="resources">
-    <div style="min-height: 200px; background-color: #f5e7de" class="pb-12">
-      <v-container fluid>
-        <v-row>
-          <v-col cols="12" class="text-center"
-            ><h1 class="h2-home">Resources</h1></v-col
-          ></v-row
-        ></v-container
-      >
-      <v-container
-        ><v-row>
-          <v-col cols="12" md="6" class="d-flex">
-            <v-card
-              color="#fff"
-              width="100%"
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click="routeTo('/biographies')"
-            >
-              <div class="d-flex flex-no-wrap justify-space-between">
-                <div>
-                  <v-card-title tag="h2" class="heavy-900 resource-title"
-                    >Meet the Team</v-card-title
-                  >
-                  <v-spacer></v-spacer>
-                  <v-card-actions>
-                    <v-btn
-                      class="ms-2 resource-action"
-                      variant="text"
-                      style="color: black; font-weight: 900"
-                      to="/biographies"
-                      >Click here&nbsp;&raquo;</v-btn
-                    >
-                  </v-card-actions>
-                </div>
+    <div style="min-height: 200px; background-color: #f5e7de;" class="pb-12">
+      <div class="px-4">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-12 text-center">
+            <h1 class="h2-home">Resources</h1>
+          </div>
+        </div>
+      </div>
 
-                <v-avatar
-                  class="ma-3 rounded-xl"
-                  size="150"
-                  rounded="0"
-                  style=""
-                >
-                  <v-img
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-12 gap-4">
+
+          <!-- Card 1: Meet the Team -->
+          <div class="col-span-12 md:col-span-6 flex">
+            <NuxtLink to="/biographies" class="resource-card">
+              <div class="flex flex-nowrap justify-between w-full">
+                <div class="resource-card-text">
+                  <h2 class="heavy-900 resource-title">Meet the Team</h2>
+                  <div class="flex-grow"></div>
+                  <div class="resource-card-actions">
+                    <span class="ms-2 resource-action heavy-900" style="color: black;">Click here&nbsp;&raquo;</span>
+                  </div>
+                </div>
+                <div class="resource-avatar">
+                  <img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_Meet_the_Team_c494e03eaf.jpg"
                     alt="Meet the Team"
-                    cover
-                  >
-                    <template #placeholder>
-                      <v-row
-                        class="fill-height ma-0"
-                        align="center"
-                        justify="center"
-                      >
-                        <v-progress-circular
-                          indeterminate
-                          :size="70"
-                          :width="7"
-                          color="purple"
-                          aria-label="Loading image"
-                        ></v-progress-circular>
-                      </v-row> </template
-                  ></v-img>
-                </v-avatar>
-              </div>
-            </v-card>
-          </v-col>
-
-          <v-col cols="12" md="6" class="d-flex">
-            <v-card
-              color="#fff"
-              width="100%"
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click.stop.prevent="routeTo('/grant-opportunities')"
-            >
-              <div class="d-flex flex-no-wrap justify-space-between">
-                <div>
-                  <v-card-title tag="h2" class="heavy-900 resource-title"
-                    >Grant Opportunities</v-card-title
-                  >
-                  <v-spacer></v-spacer>
-                  <v-card-actions>
-                    <v-btn
-                      class="ms-2 resource-action"
-                      variant="text"
-                      style="color: black; font-weight: 900"
-                      to="/grant-opportunities"
-                      >Apply here&nbsp;&raquo;</v-btn
-                    >
-                  </v-card-actions>
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
+              </div>
+            </NuxtLink>
+          </div>
 
-                <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
-                  <v-img
+          <!-- Card 2: Grant Opportunities -->
+          <div class="col-span-12 md:col-span-6 flex">
+            <NuxtLink to="/grant-opportunities" class="resource-card">
+              <div class="flex flex-nowrap justify-between w-full">
+                <div class="resource-card-text">
+                  <h2 class="heavy-900 resource-title">Grant Opportunities</h2>
+                  <div class="flex-grow"></div>
+                  <div class="resource-card-actions">
+                    <span class="ms-2 resource-action heavy-900" style="color: black;">Apply here&nbsp;&raquo;</span>
+                  </div>
+                </div>
+                <div class="resource-avatar">
+                  <img
                     src="https://i2i.icjia-api.cloud/uploads/resources_Grants_b34029355c.png"
                     alt="Grant Opportunities"
-                    cover
-                  >
-                    <template #placeholder>
-                      <v-row
-                        class="fill-height ma-0"
-                        align="center"
-                        justify="center"
-                      >
-                        <v-progress-circular
-                          indeterminate
-                          :size="70"
-                          :width="7"
-                          color="purple"
-                          aria-label="Loading image"
-                        ></v-progress-circular>
-                      </v-row> </template
-                  ></v-img>
-                </v-avatar>
-              </div>
-            </v-card>
-          </v-col>
-
-          <v-col cols="12" md="6" class="d-flex">
-            <v-card
-              color="#fff"
-              width="100%"
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click.stop.prevent="
-                routeTo('/training-and-technical-assistance')
-              "
-            >
-              <div class="d-flex flex-no-wrap justify-space-between">
-                <div>
-                  <v-card-title tag="h2" class="heavy-900 resource-title"
-                    >Training & Technical Assistance</v-card-title
-                  >
-                  <v-spacer></v-spacer>
-                  <v-card-actions>
-                    <v-btn
-                      class="ms-2 resource-action"
-                      variant="text"
-                      style="color: black; font-weight: 900"
-                      to="/training-and-technical-assistance"
-                      >Register here&nbsp;&raquo;</v-btn
-                    >
-                  </v-card-actions>
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
+              </div>
+            </NuxtLink>
+          </div>
 
-                <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
-                  <v-img
+          <!-- Card 3: Training & Technical Assistance -->
+          <div class="col-span-12 md:col-span-6 flex">
+            <NuxtLink to="/training-and-technical-assistance" class="resource-card">
+              <div class="flex flex-nowrap justify-between w-full">
+                <div class="resource-card-text">
+                  <h2 class="heavy-900 resource-title">Training &amp; Technical Assistance</h2>
+                  <div class="flex-grow"></div>
+                  <div class="resource-card-actions">
+                    <span class="ms-2 resource-action heavy-900" style="color: black;">Register here&nbsp;&raquo;</span>
+                  </div>
+                </div>
+                <div class="resource-avatar">
+                  <img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_Training_Opportunities_477b53d004.png"
                     alt="Training Opportunities"
-                    cover
-                  >
-                    <template #placeholder>
-                      <v-row
-                        class="fill-height ma-0"
-                        align="center"
-                        justify="center"
-                      >
-                        <v-progress-circular
-                          indeterminate
-                          :size="70"
-                          :width="7"
-                          color="purple"
-                          aria-label="Loading image"
-                        ></v-progress-circular>
-                      </v-row> </template
-                  ></v-img>
-                </v-avatar>
-              </div>
-            </v-card>
-          </v-col>
-
-          <v-col cols="12" md="6" class="d-flex">
-            <v-card
-              color="#fff"
-              width="100%"
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click.stop.prevent="routeTo('/graduations/2023-i2i-graduation')"
-            >
-              <div class="d-flex flex-no-wrap justify-space-between">
-                <div>
-                  <v-card-title tag="h2" class="heavy-900 resource-title"
-                    >I2I Graduation</v-card-title
-                  >
-                  <v-spacer></v-spacer>
-                  <v-card-actions>
-                    <v-btn
-                      class="ms-2 resource-action"
-                      variant="text"
-                      style="color: black; font-weight: 900"
-                      to="/graduations/2023-i2i-graduation"
-                      >Read more&nbsp;&raquo;</v-btn
-                    >
-                  </v-card-actions>
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
+              </div>
+            </NuxtLink>
+          </div>
 
-                <v-avatar class="ma-3 rounded-xl" size="150" rounded="0">
-                  <v-img
+          <!-- Card 4: I2I Graduation -->
+          <div class="col-span-12 md:col-span-6 flex">
+            <NuxtLink to="/graduations/2023-i2i-graduation" class="resource-card">
+              <div class="flex flex-nowrap justify-between w-full">
+                <div class="resource-card-text">
+                  <h2 class="heavy-900 resource-title">I2I Graduation</h2>
+                  <div class="flex-grow"></div>
+                  <div class="resource-card-actions">
+                    <span class="ms-2 resource-action heavy-900" style="color: black;">Read more&nbsp;&raquo;</span>
+                  </div>
+                </div>
+                <div class="resource-avatar">
+                  <img
                     src="https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Graduation_25ff954e38.png"
                     alt="I2I Graduation"
-                    cover
-                  >
-                    <template #placeholder>
-                      <v-row
-                        class="fill-height ma-0"
-                        align="center"
-                        justify="center"
-                      >
-                        <v-progress-circular
-                          indeterminate
-                          :size="70"
-                          :width="7"
-                          color="purple"
-                          aria-label="Loading image"
-                        ></v-progress-circular>
-                      </v-row> </template
-                  ></v-img>
-                </v-avatar>
-              </div>
-            </v-card>
-          </v-col>
-
-          <v-col cols="12" md="6" class="d-flex">
-            <v-card
-              color="#fff"
-              width="100%"
-              class="d-flex flex-column info-card elevation-10 rounded-xl px-3 py-3"
-              @click.stop.prevent="routeTo('/announcements')"
-            >
-              <div class="d-flex flex-no-wrap justify-space-between">
-                <div>
-                  <v-card-title tag="h2" class="heavy-900 resource-title"
-                    >Special Announcements</v-card-title
-                  >
-                  <v-spacer></v-spacer>
-                  <v-card-actions>
-                    <v-btn
-                      class="ms-2 resource-action"
-                      variant="text"
-                      style="color: black; font-weight: 900"
-                      to="/announcements"
-                      >Read more&nbsp;&raquo;</v-btn
-                    >
-                  </v-card-actions>
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
+              </div>
+            </NuxtLink>
+          </div>
 
-                <v-avatar class="ma-3 rounded-xl" size="150">
-                  <v-img
+          <!-- Card 5: Special Announcements -->
+          <div class="col-span-12 md:col-span-6 flex">
+            <NuxtLink to="/announcements" class="resource-card">
+              <div class="flex flex-nowrap justify-between w-full">
+                <div class="resource-card-text">
+                  <h2 class="heavy-900 resource-title">Special Announcements</h2>
+                  <div class="flex-grow"></div>
+                  <div class="resource-card-actions">
+                    <span class="ms-2 resource-action heavy-900" style="color: black;">Read more&nbsp;&raquo;</span>
+                  </div>
+                </div>
+                <div class="resource-avatar">
+                  <img
                     src="https://i2i.icjia-api.cloud/uploads/Special_Announcements_9658d50701.png"
                     alt="Special Announcements"
-                    cover
-                  >
-                    <template #placeholder>
-                      <v-row
-                        class="fill-height ma-0"
-                        align="center"
-                        justify="center"
-                      >
-                        <v-progress-circular
-                          indeterminate
-                          :size="70"
-                          :width="7"
-                          color="purple"
-                          aria-label="Loading image"
-                        ></v-progress-circular>
-                      </v-row> </template
-                  ></v-img>
-                </v-avatar>
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
-            </v-card>
-          </v-col> </v-row
-      ></v-container>
+            </NuxtLink>
+          </div>
+
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
-<script setup>
-const router = useRouter();
-const routeTo = (path) => {
-  router.push(path);
-};
-</script>
+<script setup></script>
 
 <style lang="scss" scoped>
 .h2-home {
@@ -287,6 +149,60 @@ const routeTo = (path) => {
 
 .heavy-900 {
   font-weight: 900;
+}
+
+.resource-card {
+  display: flex;
+  width: 100%;
+  background: #fff;
+  color: #000;
+  border-radius: 12px;
+  padding: 12px;
+  text-decoration: none;
+  box-shadow: 0 6px 6px -3px rgba(0,0,0,0.2),
+              0 10px 14px 1px rgba(0,0,0,0.14),
+              0 4px 18px 3px rgba(0,0,0,0.12);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.resource-card:hover {
+  box-shadow: 0 8px 10px -5px rgba(0,0,0,0.2),
+              0 16px 24px 2px rgba(0,0,0,0.14),
+              0 6px 30px 5px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.resource-card:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+.resource-card-text {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1rem;
+}
+
+.resource-card-actions {
+  margin-top: 0.5rem;
+}
+
+.resource-action {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.0892857143em;
+  text-transform: uppercase;
+}
+
+.resource-avatar {
+  flex: 0 0 150px;
+  width: 150px;
+  height: 150px;
+  margin: 0.75rem;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 @media (max-width: 1282px) {
