@@ -185,6 +185,7 @@ export default defineNuxtConfig({
 
   experimental: {
     inlineSSRStyles: true,
+    payloadExtraction: true,
   },
 
   devtools: {

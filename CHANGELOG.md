@@ -4,6 +4,11 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.4] - 2026-05-07
+
+### Performance
+- **JS bundle hygiene + payloadExtraction.** Investigation confirmed that `@vueuse/components`, `@vueuse/integrations`, and `@vueuse/router` were listed in `dependencies` but never imported anywhere in `app/` (the `@vueuse/nuxt` module's `isPackageExists()` guard would have registered their auto-imports if installed, but no code ever called them). Removed all three via `yarn remove`. Note: the packages were already absent from the Vite output bundle prior to removal — `@vueuse/nuxt` only bundles composables actually tree-shaken in at build time — so the bundle size delta is zero. The removal is correct dependency hygiene (accurate `package.json` manifest, faster `yarn install`). Added `experimental.payloadExtraction: true` to `nuxt.config.js` to extract per-route hydration payloads into separate `_payload.json` files (confirmed: all routes now emit `/_payload.json` and the inline `__NUXT_DATA__` script tag switches to `data-src` for deferred fetch). This reduces synchronous JS dependency tree depth flagged by Lighthouse `network-dependency-tree-insight`. Result: `network-dependency-tree-insight` still flagged on all 6 audited routes — the insight appears to be triggered by the depth of the Vite module graph for `@vueuse/core` and `@nuxt/ui` shared vendor chunk (535 KB), which is beyond the reach of payload extraction alone. `unused-javascript` savings remain at ~64-65 KiB (the auto-imported `@vueuse/core` composable surface area bundled into the shared vendor chunk). A11y = 100 confirmed on all 6 audited routes; no regressions. 0 of 6 audited routes newly clear the 92 mobile-perf floor (prior baseline was already 1 of 15 total routes — /cohorts at 95 — which was not among the 6 audited here).
+
 ## [0.5.3] - 2026-05-07
 
 ### Performance
