@@ -12,7 +12,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
@@ -27,6 +30,8 @@
     "typescript": "^5.7.3"
   },
   "devDependencies": {
-    "@types/markdown-it": "^14.1.2"
+    "@playwright/test": "^1.58.2",
+    "@types/markdown-it": "^14.1.2",
+    "vitest": "^4.1.1"
   }
 }
