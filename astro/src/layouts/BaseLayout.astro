@@ -25,18 +25,47 @@ interface Props {
    * doesn't show as white. Defaults to white.
    */
   pageBackground?: string;
+  /**
+   * Strapi-style createdAt / publishedAt for article-time + JSON-LD.
+   * Pass on detail pages (announcements, graduations, spotlights, biographies)
+   * so AI crawlers and social embeds get content-freshness signals.
+   */
+  publishedAt?: string;
+  /**
+   * Strapi-style updatedAt for article:modified_time + JSON-LD dateModified.
+   * Pass on detail pages alongside publishedAt.
+   */
+  updatedAt?: string;
 }
 
 const {
   title,
-  description = 'Institute 2 Innovate (i2i) — capacity-building hub for Illinois community-based organizations.',
+  description: rawDescription = 'Institute 2 Innovate (i2i) — capacity-building hub for Illinois community-based organizations.',
   ogImage = 'https://i2i.illinois.gov/og-template.png',
   canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://i2i.illinois.gov').toString(),
   preloadImages = [],
   pageBackground = '#ffffff',
+  publishedAt,
+  updatedAt,
 } = Astro.props;
 
-const ldJSON = {
+// Truncate meta description to ≤ 160 chars (SEO best practice; Google truncates
+// snippets longer than ~160). Cut at a word boundary if possible.
+function truncateDescription(s: string, max = 160): string {
+  if (s.length <= max) return s;
+  const sliced = s.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > max * 0.6 ? sliced.slice(0, lastSpace) : sliced).trim() + '…';
+}
+const description = truncateDescription(rawDescription);
+
+// Default to Strapi 'updatedAt' for both if only one is supplied — matches the
+// behavior of the original Nuxt site where most pages show 'page last updated'
+// without a separate published date.
+const datePublished = publishedAt ?? updatedAt;
+const dateModified = updatedAt ?? publishedAt;
+
+const ldJSON: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Institute 2 Innovate (i2i)',
@@ -50,6 +79,8 @@ const ldJSON = {
   },
   inLanguage: 'en',
 };
+if (datePublished) ldJSON['datePublished'] = datePublished;
+if (dateModified) ldJSON['dateModified'] = dateModified;
 ---
 
 <!doctype html>
@@ -88,6 +119,9 @@ const ldJSON = {
       property="og:image:alt"
       content="Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations"
     />
+
+    {datePublished && <meta property="article:published_time" content={datePublished} />}
+    {dateModified && <meta property="article:modified_time" content={dateModified} />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />

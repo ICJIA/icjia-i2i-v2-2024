@@ -41,7 +41,12 @@ const mediaItems: MediaItem[] = mediaField?.data ?? [];
 const showTOC = data.showTableOfContents === true;
 ---
 
-<BaseLayout title={data.title} description={data.summary || data.title}>
+<BaseLayout
+  title={data.title}
+  description={data.summary || data.title}
+  publishedAt={data.publishedAt || data.createdAt}
+  updatedAt={data.updatedAt}
+>
   <div class="pb-12">
     <div class="container mx-auto px-5 mt-6" style="min-height: 50vh;">
       <div class={`grid grid-cols-1 ${showTOC ? 'lg:grid-cols-12' : ''} gap-6`}>
@@ -52,7 +57,7 @@ const showTOC = data.showTableOfContents === true;
 
           {
             mediaItems.length > 0 && (
-              <div class="mt-12 px-12">
+              <div class="mt-12 px-0 md:px-2">
                 <h2 id={data.mediaTitle ? toSlug(data.mediaTitle) : 'photo-gallery'}>
                   {data.mediaTitle || 'Photo Gallery'}
                 </h2>

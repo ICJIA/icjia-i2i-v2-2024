@@ -54,6 +54,8 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
   title={data.title}
   description={data.summary || data.title}
   pageBackground="#eee"
+  publishedAt={data.postDate || data.publishedAt || data.createdAt}
+  updatedAt={data.updatedAt}
 >
   <div style="background: #eee;" class="pb-12">
     {
@@ -91,7 +93,7 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
 
           {
             mediaItems.length > 0 && (
-              <div class="mt-12 px-4 md:px-12">
+              <div class="mt-12 px-0 md:px-2">
                 <h2 id={data.mediaTitle ? toSlug(data.mediaTitle) : 'photo-gallery'}>
                   {data.mediaTitle || 'Photo Gallery'}
                 </h2>

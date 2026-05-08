@@ -55,7 +55,12 @@ const mediaItems: MediaItem[] = mediaField?.data ?? [];
 const showTOC = data.showTableOfContents === true;
 ---
 
-<BaseLayout title={`Spotlight on ${data.title}`} description={data.summary || data.title}>
+<BaseLayout
+  title={`Spotlight on ${data.title}`}
+  description={data.summary || data.title}
+  publishedAt={data.publishedAt || data.createdAt}
+  updatedAt={data.updatedAt}
+>
   <div class="pb-12">
     <div class="text-center" style="margin: 0; padding: 0;">
       <div
@@ -119,7 +124,7 @@ const showTOC = data.showTableOfContents === true;
 
           {
             mediaItems.length > 0 && (
-              <div class="mt-12 px-12">
+              <div class="mt-12 px-0 md:px-2">
                 <h2 id={data.mediaTitle ? toSlug(data.mediaTitle) : 'photo-gallery'}>
                   {data.mediaTitle || 'Photo Gallery'}
                 </h2>

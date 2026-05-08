@@ -84,7 +84,17 @@ const first = slides[0];
         role="region"
         aria-label="Photo gallery — click a thumbnail to view it full size"
       >
-        <div class="media-slider-track">
+        <button
+          type="button"
+          class="thumbs-arrow thumbs-arrow-left"
+          data-scroll="-1"
+          aria-label="Scroll thumbnails left"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+          </svg>
+        </button>
+        <div class="media-slider-track" data-track>
           {slides.map((s, i) => (
             <button
               type="button"
@@ -105,6 +115,16 @@ const first = slides[0];
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          class="thumbs-arrow thumbs-arrow-right"
+          data-scroll="1"
+          aria-label="Scroll thumbnails right"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
       </div>
 
       <div
@@ -124,7 +144,6 @@ const first = slides[0];
             height={first.height || undefined}
             loading="eager"
             decoding="async"
-            style={`max-width: ${first.width || 1200}px; height: auto;`}
             class="slide-fullsize"
           />
         </div>
@@ -176,13 +195,11 @@ const first = slides[0];
         if (!s || !fullImg || !captionEl || !counterEl) return;
         fullImg.src = s.fullURL;
         fullImg.alt = s.fullAlt;
-        if (s.width) {
-          fullImg.style.maxWidth = `${s.width}px`;
-          fullImg.setAttribute('width', String(s.width));
-        }
-        if (s.height) {
-          fullImg.setAttribute('height', String(s.height));
-        }
+        // Set width/height attrs (intrinsic-size hint for browser CLS reservation)
+        // but DO NOT set inline max-width — it would override the CSS rule that
+        // constrains the image to its column.
+        if (s.width) fullImg.setAttribute('width', String(s.width));
+        if (s.height) fullImg.setAttribute('height', String(s.height));
         if (s.caption) {
           captionEl.textContent = s.caption;
           captionEl.hidden = false;
@@ -206,6 +223,18 @@ const first = slides[0];
         btn.addEventListener('click', () => {
           const i = Number(btn.dataset['index']);
           if (!Number.isNaN(i)) setActive(i);
+        });
+      });
+
+      // Arrow buttons scroll the thumbnail track horizontally.
+      const track = slider.querySelector<HTMLElement>('[data-track]');
+      const arrows = slider.querySelectorAll<HTMLButtonElement>('.thumbs-arrow');
+      arrows.forEach((arrow) => {
+        arrow.addEventListener('click', () => {
+          if (!track) return;
+          const dir = Number(arrow.dataset['scroll']) || 0;
+          // Scroll by ~3 thumbnails (3 × 150 + 3 × 16 gap ≈ 500px)
+          track.scrollBy({ left: dir * 500, behavior: 'smooth' });
         });
       });
 
@@ -242,35 +271,76 @@ const first = slides[0];
 </script>
 
 <style>
+  /* Outer wrapper — constrains the slider to its parent column. */
   .media-slider {
     margin: 0 auto;
+    max-width: 100%;
   }
+
+  /* Thumbnail row — elevated card with scroll arrows on each side
+   * matching the original Vuetify v-slide-group show-arrows look. */
   .media-slider-thumbs {
+    position: relative;
     background: #fafafa;
     box-shadow:
-      0 1px 3px 0 rgba(0, 0, 0, 0.1),
-      0 1px 2px 0 rgba(0, 0, 0, 0.06);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 1rem;
+      0 3px 1px -2px rgba(0, 0, 0, 0.2),
+      0 2px 2px 0 rgba(0, 0, 0, 0.14),
+      0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    padding: 0.75rem 0;
+    display: flex;
+    align-items: center;
   }
   .media-slider-thumbs:focus-visible {
     outline: 2px solid #1976d2;
     outline-offset: 2px;
   }
+
+  /* The horizontally-scrolling track of thumbnails. */
   .media-slider-track {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
     display: flex;
     gap: 1rem;
     align-items: center;
-    justify-content: flex-start;
     min-height: 150px;
+    padding: 0 0.5rem;
+    scrollbar-width: thin;
   }
+
+  /* Arrow buttons — sit on either side of the scrollable track. */
+  .thumbs-arrow {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    margin: 0 0.5rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.04);
+    color: #555;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .thumbs-arrow:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: #1976d2;
+  }
+  .thumbs-arrow:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+  }
+
   .slide-button {
     flex: 0 0 auto;
     background: none;
     border: none;
     padding: 0;
-    margin: 0 0.5rem;
+    margin: 0;
     cursor: pointer;
     scroll-snap-align: start;
     border-radius: 4px;
@@ -289,10 +359,14 @@ const first = slides[0];
     height: 150px;
     object-fit: cover;
   }
+
   .media-slider-caption {
     font-size: 12px;
     font-weight: 700;
   }
+
+  /* Active image stage — elevated card with breathing-room padding mirroring
+   * the original Vuetify v-sheet elevation-10 + py-8. */
   .media-slider-stage {
     background: #fff;
     min-height: 200px;
@@ -300,16 +374,21 @@ const first = slides[0];
       0 6px 6px -3px rgba(0, 0, 0, 0.2),
       0 10px 14px 1px rgba(0, 0, 0, 0.14),
       0 4px 18px 3px rgba(0, 0, 0, 0.12);
-    padding: 2rem 1rem;
+    padding: 2rem 1.5rem;
     border-radius: 4px;
     text-align: center;
   }
+
+  /* Active image — capped at 100% of the stage card so high-res source
+   * images don't overflow the parent column. width/height attrs in the
+   * markup still provide aspect-ratio for CLS reservation. */
   .slide-fullsize {
     display: block;
     margin: 0 auto;
     max-width: 100%;
     height: auto;
   }
+
   .media-slider-fullcaption {
     font-weight: 900;
     font-size: 12px;
