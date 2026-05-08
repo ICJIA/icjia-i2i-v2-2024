@@ -4,6 +4,13 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Astro 0.1.0] - 2026-05-08
+
+### Fixed
+
+- Page background extends to footer site-wide on every page that has a colored content wrapper. `announcements/index` (`#eee`), `announcements/[slug]` (`#eee`), `spotlights/index` (`#eee`), `index` (homepage, `#f5e7de`), `resources` (`#f5e7de`), and `program-overview` (`#f5e7de`) now all pass `pageBackground` to `BaseLayout` so the color reaches the footer with no white gap on short pages.
+- Heading styling on every page matches the original Nuxt/Vuetify site. Added explicit font-size rules (h1 = 2em/32px, h2 = 1.5em/24px, h3 = 1.25em/20px) to restore Vuetify's default typography scale that Tailwind 4's preflight had reset to `inherit`. Added `.markdown-body h1/h2/h3/h4` rules to `astro/src/styles/global.css` matching the Nuxt site's `github-markdown.css` (34px/24px/20px/16px, Roboto, font-weight 900, color #000). All heading elements also get `border: 0` to match the Nuxt `h1 { border: 0 !important }` rule.
+
 ## [0.4.4] - 2026-04-15
 
 ### Fixed

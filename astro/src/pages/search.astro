@@ -1,0 +1,253 @@
+---
+// /search — Interactive fuzzy search powered by Fuse.js.
+//
+// Strategy: zero JS on every other page; this single page loads Fuse + the
+// build-time-generated /searchIndex.json. Vanilla JS — no Vue/React/Svelte
+// runtime overhead — so the perf budget stays small.
+//
+// Replaces app/pages/search.vue (which used Vue + Fuse). Same Fuse options
+// for parity in result quality.
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search i2i" description="Search i2i">
+  <div class="container mx-auto px-4 py-8">
+    <h1>Search</h1>
+
+    <div
+      id="search-status"
+      class="text-right text-sm"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      Loading search index…
+    </div>
+
+    <form
+      class="mt-4 flex gap-2"
+      role="search"
+      onsubmit="event.preventDefault();"
+    >
+      <label class="sr-only" for="search-input">Search query</label>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Enter search term"
+        class="search-input flex-1"
+        autocomplete="off"
+        aria-label="Search query"
+        autofocus
+      />
+      <button
+        type="button"
+        id="search-clear"
+        class="search-clear"
+        aria-label="Clear search"
+      >
+        Clear
+      </button>
+    </form>
+
+    <p
+      id="search-empty"
+      class="mt-4 text-sm"
+      style="color: #666;"
+    >
+      Type to search across team biographies, announcements, cohort
+      spotlights, graduations, and program pages.
+    </p>
+
+    <div
+      id="search-results"
+      class="mt-8 grid grid-cols-1 gap-4"
+      aria-live="polite"
+    >
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import Fuse from 'fuse.js';
+
+  interface SearchEntry {
+    id: string;
+    title: string;
+    slug: string;
+    summary: string;
+    searchMeta: string;
+    rawText: string;
+    path: string;
+    url: string;
+    type: string;
+  }
+
+  const status = document.getElementById('search-status') as HTMLElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const clear = document.getElementById('search-clear') as HTMLButtonElement;
+  const empty = document.getElementById('search-empty') as HTMLElement;
+  const resultsEl = document.getElementById('search-results') as HTMLElement;
+
+  let fuse: Fuse<SearchEntry> | null = null;
+
+  // Same options as the Nuxt search page (app/pages/search.vue) so result
+  // ordering and matching feel identical to users.
+  const fuseOptions: Fuse.IFuseOptions<SearchEntry> = {
+    isCaseSensitive: false,
+    includeScore: true,
+    shouldSort: true,
+    includeMatches: true,
+    findAllMatches: true,
+    minMatchCharLength: 2,
+    location: 0,
+    threshold: 0.4,
+    distance: 500,
+    useExtendedSearch: false,
+    ignoreLocation: false,
+    ignoreFieldNorm: false,
+    keys: ['title', 'slug', 'summary', 'searchMeta', 'rawText'],
+  };
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderResults(query: string) {
+    if (!fuse || !query) {
+      resultsEl.innerHTML = '';
+      empty.hidden = false;
+      status.textContent = '';
+      return;
+    }
+    empty.hidden = true;
+    const results = fuse.search(query);
+    status.textContent = `${results.length} search ${results.length === 1 ? 'result' : 'results'} found`;
+
+    if (results.length === 0) {
+      resultsEl.innerHTML =
+        '<p class="text-base" style="color: #555;">No results — try a different term.</p>';
+      return;
+    }
+
+    resultsEl.innerHTML = results
+      .map((r) => {
+        const item = r.item;
+        const summary = item.summary
+          ? `<p class="mt-2">${escapeHtml(item.summary)}</p>`
+          : '';
+        return `<a href="${escapeHtml(item.path)}" class="search-result-card" role="article">
+          <div class="text-right mb-2 search-result-url">${escapeHtml(item.url)}</div>
+          <h2 class="search-result-title">${escapeHtml(item.title)}</h2>
+          ${summary}
+          <div class="mt-2 search-result-type">${escapeHtml(item.type)}</div>
+        </a>`;
+      })
+      .join('');
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('/searchIndex.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const index: SearchEntry[] = await res.json();
+      fuse = new Fuse(index, fuseOptions);
+      status.textContent = `Index ready — ${index.length} pages indexed.`;
+      input.focus();
+    } catch (err) {
+      status.textContent = 'Could not load the search index.';
+      console.error('search index load failed:', err);
+    }
+  }
+
+  input.addEventListener('input', () => {
+    renderResults(input.value.trim());
+  });
+
+  clear.addEventListener('click', () => {
+    input.value = '';
+    renderResults('');
+    input.focus();
+  });
+
+  init();
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .search-input {
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    background: #fff;
+  }
+  .search-input:focus {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+  .search-clear {
+    background: var(--color-brand-blue);
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .search-clear:hover {
+    filter: brightness(1.1);
+  }
+  .search-result-card {
+    display: block;
+    background: #f5f5f5;
+    color: #000;
+    text-decoration: none;
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--i2i-shadow-card);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .search-result-card:hover {
+    box-shadow: var(--i2i-shadow-card-hover);
+    transform: translateY(-1px);
+  }
+  .search-result-card:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+  .search-result-url {
+    font-weight: 900;
+    font-size: 0.75rem;
+    color: #00376b;
+  }
+  .search-result-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin: 0;
+    border-bottom: none;
+  }
+  .search-result-type {
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #666;
+    letter-spacing: 0.05em;
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+// /spotlights — Cohort Spotlights list page.
+// Port of app/pages/spotlights/index.vue.
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { absoluteMediaURL } from '~/lib/strapi';
+
+const spotlights = (await getCollection('spotlights')).sort((a, b) =>
+  a.data.title.toLowerCase().localeCompare(b.data.title.toLowerCase()),
+);
+
+interface LogoData {
+  data?: {
+    attributes?: {
+      url?: string;
+      formats?: { thumbnail?: { url?: string } };
+    };
+  };
+}
+
+function logoURL(logo: unknown): string | null {
+  const d = (logo as LogoData)?.data?.attributes;
+  const u = d?.formats?.thumbnail?.url || d?.url;
+  return u ? absoluteMediaURL(u) : null;
+}
+---
+
+<BaseLayout title="Cohort Spotlights" description="Cohort Spotlights" pageBackground="#eee">
+  <div style="background: #eee; padding-bottom: 100px">
+    <div class="container mx-auto px-4 pt-6">
+      <h1 style="text-transform: uppercase">Cohort Spotlights</h1>
+    </div>
+
+    <div class="container mx-auto px-4 mt-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          spotlights.map((s) => {
+            const logo = logoURL(s.data.logo);
+            return (
+              <a href={`/spotlights/${s.data.slug}/`} class="spot-card flexcard">
+                {logo && (
+                  <img
+                    src={logo}
+                    alt={`${s.data.title} logo`}
+                    width="200"
+                    height="200"
+                    class="spot-card-logo mt-3"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div class="spot-card-body px-5 pb-5 pt-3">
+                  <h2
+                    class="spot-card-title"
+                    style="font-weight: 900; color: #000;"
+                  >
+                    {s.data.title}
+                  </h2>
+                  {s.data.tagline && (
+                    <div
+                      class="spot-card-tagline italic mt-1"
+                      style="color: #555;"
+                    >
+                      {s.data.tagline}
+                    </div>
+                  )}
+                  {s.data.summary && (
+                    <div class="text-sm mt-3" style="color: #000;">
+                      {s.data.summary}
+                    </div>
+                  )}
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .spot-card {
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--i2i-shadow-card);
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+  }
+  .spot-card:hover {
+    box-shadow: var(--i2i-shadow-card-hover);
+    transform: translateY(-2px);
+  }
+  .spot-card:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+  .spot-card-logo {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    background: #fafafa;
+    border-radius: 50%;
+    padding: 1rem;
+  }
+  .spot-card-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .spot-card-body {
+    width: 100%;
+  }
+  .flexcard {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

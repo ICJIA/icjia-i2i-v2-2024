@@ -1,0 +1,167 @@
+---
+// BaseLayout — wraps every page with the same header/footer/skip-links so
+// the migration is visually invisible to end users (matches Nuxt's app.vue).
+
+import '~/styles/global.css';
+import SkipLinks from '~/components/SkipLinks.astro';
+import SiteNav from '~/components/SiteNav.astro';
+import Breadcrumb from '~/components/Breadcrumb.astro';
+import SiteFooter from '~/components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  /**
+   * URLs to preload as images (used by the homepage splash for LCP).
+   * Each entry becomes <link rel="preload" as="image" href="..." />.
+   */
+  preloadImages?: string[];
+  /**
+   * CSS color/background applied to <main> so the page background extends
+   * all the way to the footer when content is shorter than the viewport.
+   * Pages with mid-page section color changes (e.g. /program-overview)
+   * should pass the bottom-most section color so the gap below content
+   * doesn't show as white. Defaults to white.
+   */
+  pageBackground?: string;
+  /**
+   * Strapi-style createdAt / publishedAt for article-time + JSON-LD.
+   * Pass on detail pages (announcements, graduations, spotlights, biographies)
+   * so AI crawlers and social embeds get content-freshness signals.
+   */
+  publishedAt?: string;
+  /**
+   * Strapi-style updatedAt for article:modified_time + JSON-LD dateModified.
+   * Pass on detail pages alongside publishedAt.
+   */
+  updatedAt?: string;
+}
+
+const {
+  title,
+  description: rawDescription = 'Institute 2 Innovate (i2i) — capacity-building hub for Illinois community-based organizations.',
+  ogImage = 'https://i2i.illinois.gov/og-template.png',
+  canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://i2i.illinois.gov').toString(),
+  preloadImages = [],
+  pageBackground = '#ffffff',
+  publishedAt,
+  updatedAt,
+} = Astro.props;
+
+// Truncate meta description to ≤ 160 chars (SEO best practice; Google truncates
+// snippets longer than ~160). Cut at a word boundary if possible.
+function truncateDescription(s: string, max = 160): string {
+  if (s.length <= max) return s;
+  const sliced = s.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > max * 0.6 ? sliced.slice(0, lastSpace) : sliced).trim() + '…';
+}
+const description = truncateDescription(rawDescription);
+
+// Default to Strapi 'updatedAt' for both if only one is supplied — matches the
+// behavior of the original Nuxt site where most pages show 'page last updated'
+// without a separate published date.
+const datePublished = publishedAt ?? updatedAt;
+const dateModified = updatedAt ?? publishedAt;
+
+const ldJSON: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Institute 2 Innovate (i2i)',
+  url: 'https://i2i.illinois.gov',
+  description:
+    "Institute 2 Innovate (i2i) is ICJIA's capacity-building hub for Illinois community-based organizations seeking training and support.",
+  publisher: {
+    '@type': 'GovernmentOrganization',
+    name: 'Illinois Criminal Justice Information Authority',
+    url: 'https://icjia.illinois.gov',
+  },
+  inLanguage: 'en',
+};
+if (datePublished) ldJSON['datePublished'] = datePublished;
+if (dateModified) ldJSON['dateModified'] = dateModified;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+
+    <link rel="preconnect" href="https://i2i.icjia-api.cloud" />
+    <link rel="preconnect" href="https://plausible.icjia.cloud" />
+
+    {
+      preloadImages.map((src) => (
+        <link rel="preload" as="image" href={src} fetchpriority="high" />
+      ))
+    }
+
+    <meta name="author" content="Illinois Criminal Justice Information Authority" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations"
+    />
+
+    {datePublished && <meta property="article:published_time" content={datePublished} />}
+    {dateModified && <meta property="article:modified_time" content={dateModified} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta
+      name="twitter:image:alt"
+      content="Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(ldJSON)} />
+  </head>
+  <body class="page-body" style={`background: ${pageBackground};`}>
+    <SkipLinks />
+    <SiteNav />
+    <main
+      id="main-content"
+      class="markdown-body page-main"
+      style={`padding-top: 90px; background: ${pageBackground};`}
+      tabindex="-1"
+      role="main"
+    >
+      <Breadcrumb />
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <style>
+      /* Sticky-footer pattern: <body> is a vertical flex column at least as
+         tall as the viewport; <main> grows to fill any extra space, which
+         takes its background color all the way down to the footer. This
+         eliminates the white gap that appeared on short pages. */
+      .page-body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+      }
+      .page-main {
+        flex: 1 0 auto;
+      }
+    </style>
+  </body>
+</html>

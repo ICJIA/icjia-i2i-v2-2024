@@ -1,39 +1,21 @@
-node_modules
-*.log*
-.nuxt
-.nitro
-.cache
-.output
+node_modules/
+.cache/
 .env
-dist
-# /public/siteMeta.json
+*.log*
+.DS_Store
 
-/public/biographies.json
-/public/announcements.json
-/public/graduations.json
-/public/spotlights.json
-/public/pages.json
-/public/cohorts.json
-/public/manual.json
+# Astro build artifacts
+astro/dist/
+astro/.astro/
+astro/node_modules/
 
-/public/routesBiographies.json
-/public/routesPages.json
-/public/routesSpotlights.json
-/public/routesCohorts.json
-/public/routesAnnouncements.json
-/public/routesGraduations.json
-/public/routesManual.json
+# Playwright test artifacts
+test-results/
+playwright-report/
 
+# Editor
+.vscode/
+.idea/
 
-/public/sitemap.xml
-
-/src/cohorts.json
-
-
-
-/content/*
-
-# Audit reports (generated files)
-/reports/*.json
-/reports/*.html
-test-results
+# Netlify CLI
+.netlify/

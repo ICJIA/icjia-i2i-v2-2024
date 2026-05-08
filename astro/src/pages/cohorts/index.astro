@@ -1,0 +1,136 @@
+---
+// /cohorts — i2i Inaugural Cohort.
+// Verbatim port of app/components/content/HomeCohorts.vue (the live
+// app/pages/cohorts/index.vue delegates to it). Uses local logo assets in
+// /logos/ to mirror the live site's static layout.
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+interface OrgCard {
+  title: string;
+  alt: string;
+  img: string;
+  textColor?: string;
+}
+
+const orgs: OrgCard[] = [
+  {
+    title: 'CHM Bible Theatre Productions,Inc.',
+    alt: 'CHM Bible Theatre Productions,Inc.',
+    img: '/logos/image-chmbt.png',
+  },
+  {
+    title: 'Equiticity',
+    alt: 'Equiticity',
+    img: '/logos/image-equiticity.jpg',
+  },
+  {
+    title: 'Metro East Organizing coalition(MEOC)',
+    alt: 'Metro East Organizing coalition(MEOC)',
+    img: '/logos/image-meoc2.jpg',
+  },
+  {
+    title: 'National Youth Art Movement',
+    alt: 'National Youth Art Movement',
+    img: '/logos/image-nation-youth-art-movement.jpg',
+  },
+  {
+    title: 'Public Narrative',
+    alt: 'Public Narrative',
+    img: '/logos/image-public-narrative.png',
+  },
+  {
+    title: 'Reassemble Education & Training Inc(RETINC)',
+    alt: 'RETINC',
+    img: '/logos/image-ret-in-k.png',
+  },
+  {
+    title: 'True Believers',
+    alt: 'TBCC',
+    img: '/logos/image-TBCC2.jpg',
+  },
+  {
+    title: 'Urban Male Network',
+    alt: 'Urban Male Network',
+    img: '/logos/image-urban-male-network.png',
+  },
+  {
+    title: 'Vision of Restoration',
+    alt: 'Vision of Restoration',
+    img: '/logos/image-vision-of-restoration.png',
+  },
+];
+---
+
+<BaseLayout title="i2i Program Organizations" description="i2i Program Organizations">
+  <div id="i2i-cohort" class="pb-12" style="background-color: #fff; min-height: 800px;">
+    <div class="container mx-auto px-4 pt-12 text-center">
+      <h1 id="cohorts" class="h2-home">i2i Inaugural Cohort</h1>
+    </div>
+
+    <div class="container mx-auto px-4 mt-6 text-center">
+      <div class="px-5 cohorts-intro">
+        The participating organizations will receive training (i.e.,
+        webinars, workshops, in-person workshops, in-person consultation,
+        etc.) on various topics to strengthen their topics to strengthen
+        their organization's infrastructure.
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 mt-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {
+          orgs.map((o) => (
+            <div class="org-card text-center">
+              <img
+                src={o.img}
+                alt={o.alt}
+                width="300"
+                height="150"
+                class="org-card-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <h2 class="org-card-title">{o.title}</h2>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .h2-home {
+    border: none;
+    font-weight: 900;
+    font-size: 2.625rem; /* 42px */
+  }
+  .cohorts-intro {
+    font-size: 1.5rem;
+    color: #333;
+  }
+  .org-card {
+    background: #fff;
+    color: #000;
+    border: 16px solid #fff;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+  .org-card-img {
+    height: 150px;
+    width: 100%;
+    object-fit: contain;
+  }
+  .org-card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #000;
+    margin-top: 1rem;
+    line-height: 1.3;
+  }
+</style>

@@ -1,233 +1,177 @@
 # Institute to Innovate (i2i)
 
-[![Version](https://img.shields.io/badge/version-0.4.2-blue.svg)](CHANGELOG.md)
+The Illinois Criminal Justice Information Authority (ICJIA) capacity-building
+hub for Illinois community-based organizations.
 
-The Illinois Criminal Justice Information Authority (ICJIA) has launched a new capacity-building hub for statewide community-based organizations entitled Institute 2 Innovate (i2i). The i2i staff will help organizations strengthen infrastructure, increase sustainability, and address capacity needs. Cohort members will include local organizations that have yet to receive funding from the state of Illinois and ICJIA grantees with capacity constraints.
+## Tech stack
 
-## Technology Stack
+- **Framework**: Astro 6.3 (static site)
+- **Node.js**: 22.22.2 LTS
+- **Package manager**: Yarn 1.22.x
+- **Styling**: Tailwind CSS 4 (via `@tailwindcss/vite`)
+- **Content source**: Strapi GraphQL — `https://i2i.icjia-api.cloud/graphql`
+- **Search**: Fuse.js (single-page island, ~26 KB on `/search` only)
+- **Deployment**: Netlify static hosting
 
-- **Framework**: Nuxt 4.2.1 (Vue.js 3)
-- **Node.js**: 20.19.5 (LTS)
-- **Package Manager**: Yarn 1.22.22
-- **Deployment**: Netlify (Static Site Generation)
-- **Content Management**: Strapi CMS (Headless)
-- **Styling**: Vuetify 3 + Custom SCSS
+The live source lives in [`astro/`](./astro/). The `astro/reference/` directory
+holds archived legacy code (Nuxt source, the prior `/creators` prebuild
+pipeline, accessibility-audit history, and dev docs) for reference only —
+none of it is part of the current build.
+
+## Quick start
+
+```bash
+cd astro
+yarn install
+yarn dev          # http://localhost:4321
+```
+
+## Build
+
+```bash
+cd astro
+yarn build        # writes to astro/dist/ (36 routes, ~1.5 s)
+yarn preview      # serve the build at http://localhost:4321
+```
+
+## Tests
+
+```bash
+cd astro
+yarn test         # vitest unit tests (43 tests, ~150 ms)
+yarn test:e2e     # playwright e2e (builds + serves first; slower)
+```
+
+## Deployment
+
+Netlify is configured (see [`netlify.toml`](./netlify.toml)) to:
+
+- `cd astro/`, then `yarn build`
+- publish `astro/dist/`
+- pin Node 22.22.2 and skip browser-binary downloads (Playwright is dev-only)
+
+The build pulls live data from Strapi at build time — there is **no**
+prebuild pipeline. See [`astro/MIGRATION.md`](./astro/MIGRATION.md) for the
+full story on how the previous `/creators/` directory collapsed into one
+content config.
+
+## Project structure
+
+```
+astro/
+  src/
+    pages/             route-driven pages (.astro)
+    layouts/           BaseLayout — site shell
+    components/        SiteNav, SiteFooter, SkipLinks
+    lib/               strapi GraphQL helper, markdown renderer,
+                       date format, slug, navConfig, manualPages
+    content.config.ts  Strapi → Astro Content Collections (the heart
+                       of the migration; replaces /creators/)
+    styles/
+  public/              static assets (favicon, splash images, robots.txt)
+  tests/
+    unit/              vitest unit tests
+    e2e/               playwright e2e tests
+  reference/           archived legacy code (not built/served)
+  astro.config.ts
+  package.json
+  ...
+
+netlify.toml           build configuration (cd astro && yarn build)
+.gitignore
+.nvmrc                 22.22.2
+README.md              this file
+CHANGELOG.md
+```
+
+## Why Astro (vs. the previous Nuxt+Vuetify stack)
+
+The site shipped on Nuxt 3 + Vuetify 3 from 2022 through May 2026. Vuetify
+was migrated out (Vuetify → Nuxt UI 4 + Tailwind, on `feat/nuxt-ui-migration`)
+to recover mobile Lighthouse scores, but the 91-cluster ceiling on the
+Nuxt build turned out to be structural — Vue runtime, hydration data, and
+the shared `@vueuse/core` + `@nuxt/ui` vendor chunk add a fixed cost on
+every route. A green-field Astro spike on the same Strapi data scored
+100/100/100/100 on its first audit. We rebuilt on Astro from there.
+
+### Astro pros (specific to this project)
+
+- **Zero JS by default.** No Vue runtime, no Nuxt runtime, no per-page
+  hydration payload. This site has only 3 small interactive islands
+  (search, gallery slider, TOC) — every other page ships HTML + CSS only.
+- **Per-page CSS scoping.** Each route gets only the styles it uses,
+  inlined into the HTML when small enough. Eliminates the monolithic
+  `/_nuxt/entry.css` blocker that pinned the Nuxt build at 90–91 mobile
+  perf even after critical-CSS extraction.
+- **Direct Strapi build-time fetching.** Astro Content Collections accept
+  any source (REST, GraphQL, DB). The previous `/creators/` directory
+  (15 Node scripts that fetched Strapi → wrote markdown fixtures →
+  Nuxt Content read them) collapsed into one `src/content.config.ts`.
+- **HTML-first mental model.** Pages are `.astro` files (HTML + a
+  build-time JS frontmatter block). You opt into reactivity per island
+  with `client:load` / `client:visible` / `client:idle` directives.
+  See [`astro/CRASH_COURSE.md`](./astro/CRASH_COURSE.md) for the Vue/Nuxt
+  developer's guide.
+- **Faster builds and deploys.** ~1.5 s `astro build` vs. ~22 s
+  `nuxt generate` for the same content. ~17 s Netlify deploy total
+  (install + build + upload) vs. several minutes for Nuxt.
+- **Smaller dist.** ~44 KB total output for the migrated routes vs.
+  ~119 MB on Nuxt (107 routes with JS chunks + CSS).
+
+### Astro cons (honest tradeoffs)
+
+- **Less mature ecosystem.** Fewer first-party integrations than the
+  Nuxt module catalog. For example, Nuxt UI 4 does not exist on
+  Astro — accessible primitives (modals, dropdowns, tooltips) are
+  hand-rolled or come from generic libraries with manual a11y wiring.
+- **`.astro` syntax is JSX-flavored.** `{expr}` not `{{ expr }}`,
+  `.map()` not `v-for`, ternaries not `v-if`. Vue developers need a
+  brief mental shift, though `<style>` and `<slot>` work the same.
+- **No reactivity in frontmatter.** The build-time JS at the top of
+  every `.astro` file runs once. If you need state changes after page
+  load, you write an island (Vue/React/Svelte/vanilla — your pick).
+- **Content Collections schema is up-front work.** The `zod` validators
+  in `content.config.ts` are stricter than `useAsyncData()` was. They
+  catch schema drift early, which is good — but it's writing-discipline
+  the Nuxt build didn't require.
+- **Strapi data is stale until rebuild.** A static-only build means
+  publishing a new article in Strapi requires triggering a rebuild
+  (Netlify build hook or scheduled deploy). The Nuxt site had the
+  same property since it deployed via `nuxt generate`, but worth
+  flagging if you're tempted to compare to Astro's SSR mode.
+
+### Performance comparison (mobile Lighthouse, production build)
+
+| | Nuxt+Vuetify (Phase 0) | Nuxt+Nuxt UI (v0.5.4) | Astro 6 (current) |
+| --- | ---: | ---: | ---: |
+| Avg Performance | 76 | 87 | 99 |
+| Avg Accessibility | 100 | 100 | 100 |
+| Worst route | 35–44 | 50–55 | 98 |
+| Routes ≥ 92 | 3 | 1 | 16 |
+| `astro build` / `nuxt generate` | n/a | ~22 s | **~1.5–3 s** |
+| `dist/` size | 119 MB | 119 MB | **~44 KB** (migrated routes) |
+| Netlify deploy total | ~2–3 min | ~2–3 min | **~17 s** |
+
+The performance gap is largely structural — driven by the points in
+"Astro pros" above (no JS bundle, per-page CSS, direct content fetch).
+It is not a configuration tweak that could have been applied to the
+Nuxt build; the four perf-tuning passes against the Nuxt v0.5.x stack
+(non-blocking fonts, inlined SSR styles, async entry CSS, payload
+extraction) eliminated render-blocking resources but didn't move the
+mobile-perf score because the Vue+hydration runtime is the binding
+constraint.
 
 ## Documentation
 
-- **[CHANGELOG](CHANGELOG.md)** - Version history and release notes
-- **[Documentation Portal](https://i2i.illinois.gov/docs/)** - Project documentation and reports
-- **[Accessibility Audit Report](https://i2i.illinois.gov/docs/accessibility/)** - WCAG 2.1 Level AA compliance report with axe-core testing across desktop, tablet, and mobile viewports
-
-## Quick Start
-
-### Prerequisites
-
-- **Node.js**: 20.19.5 (LTS) - Use `nvm` for version management
-- **Yarn**: 1.22.22 or later
-- **Git**: Latest version
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/ICJIA/icjia-i2i-v2-2024.git
-cd icjia-i2i-v2-2024
-
-# Use the correct Node.js version
-nvm use
-
-# Copy environment configuration
-cp .env.sample .env
-
-# Install dependencies
-yarn install
-```
-
-> **Note**: If you don't have `nvm` installed:
->
-> - **macOS**: `brew install nvm`
-> - **Linux/WSL**: `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash`
-
-## Development
-
-### Start Development Server
-
-Start the development server on http://localhost:8000
-
-```bash
-yarn dev
-```
-
-This command will:
-
-1. Clear cache (`yarn clear:cache`)
-2. Run creator scripts (`yarn scripts`)
-3. Start Nuxt development server with hot reload
-
-### Available Scripts
-
-| Command               | Description                              |
-| --------------------- | ---------------------------------------- |
-| `yarn dev`            | Start development server (port 8000)     |
-| `yarn build`          | Build for production                     |
-| `yarn generate`       | Generate static site                     |
-| `yarn generate:serve` | Generate and serve locally (port 3000)   |
-| `yarn preview`        | Preview production build                 |
-| `yarn scripts`        | Run all creator scripts                  |
-| `yarn clear:cache`    | Clear Nuxt cache                         |
-| `yarn test`           | Run test suite (Vitest)                  |
-| `yarn test:watch`     | Run tests in watch mode                  |
-| `yarn audit:a11y`     | Run full accessibility audit (all pages) |
-
-### Creator Scripts
-
-The project uses custom creator scripts to generate content from the Strapi CMS:
-
-```bash
-# Run all creator scripts
-yarn scripts
-
-# Run individual scripts
-yarn create:pages          # Generate page content
-yarn create:spotlights     # Generate spotlight content
-yarn create:announcements  # Generate announcements
-yarn create:biographies    # Generate biography content
-yarn create:graduations    # Generate graduation content
-yarn create:searchIndex    # Generate search index
-yarn create:sitemap        # Generate XML sitemap
-yarn create:routes         # Generate route definitions
-```
-
-### Testing
-
-```bash
-# Run unit tests (119 tests)
-yarn test
-
-# Run tests in watch mode during development
-yarn test:watch
-```
-
-**Test Coverage:**
-
-- Date formatting utilities (useDateFormat composable)
-- Accessibility compliance (skip links, landmarks, ARIA, keyboard navigation, reduced motion)
-- Component integrity (all components exist, use Composition API)
-- Content data validation (JSON files, search index, content directories)
-- App configuration (version, scripts, dependencies)
-
-### Pre-Push Checklist
-
-Before pushing to trigger a Netlify deploy:
-
-```bash
-yarn test            # Run unit tests
-yarn dev             # Start dev server, then in another terminal:
-yarn audit:a11y      # Run accessibility audit
-```
-
-### Accessibility Audit
-
-The project includes an automated WCAG 2.1 Level AA accessibility audit:
-
-```bash
-# Run full accessibility audit (requires dev server running)
-yarn audit:a11y
-```
-
-**Audit Features:**
-
-- **Full Site Coverage**: Tests all pages from sitemap.xml
-- **Multi-Viewport Testing**: Desktop (1920x1080), Tablet (768x1024), Mobile (375x812)
-- **Theme Testing**: Tests both light and dark themes
-- **axe-core Integration**: Uses axe-core 4.11 for WCAG compliance testing
-- **Automated Report Generation**: Creates HTML report at `/public/docs/accessibility/index.html`
-
-**Generated Reports:**
-
-- `/public/docs/accessibility/index.html` - Interactive HTML accessibility report
-- `/public/docs/accessibility/results.json` - Full audit data
-- `/public/docs/accessibility/violations.json` - Violations only (if any)
-
-## Production
-
-### Build for Production
-
-```bash
-yarn generate
-```
-
-This creates a static site in the `dist` directory.
-
-### Deployment
-
-- **Platform**: Netlify
-- **Branch**: `main` (auto-deploy)
-- **Build Command**: `yarn generate`
-- **Publish Directory**: `dist`
-- **Node Version**: 20.19.5
-
-The site automatically deploys when changes are pushed to the `main` branch.
-
-## Project Structure
-
-```
-├── app/                    # Nuxt 4 application directory
-│   ├── assets/            # Static assets and JSON data
-│   ├── components/        # Vue components
-│   ├── composables/       # Vue composables
-│   ├── pages/            # Page components (auto-routing)
-│   ├── plugins/          # Nuxt plugins
-│   └── middleware/       # Route middleware
-├── creators/             # Content generation scripts
-├── public/              # Static files
-│   └── docs/            # Documentation portal & accessibility reports
-├── nuxt.config.js       # Nuxt configuration
-├── netlify.toml         # Netlify deployment config
-└── package.json         # Dependencies and scripts
-```
-
-## Environment Variables
-
-Required environment variables (see `.env.sample`):
-
-- `NUXT_PUBLIC_API_BASE_URL` - Strapi CMS API endpoint
-- `NUXT_PUBLIC_BASE_URL` - Site base URL
-- `NUXT_COMPATIBILITY_VERSION` - Force Nuxt 4 behavior
-
-## Troubleshooting
-
-For common issues and solutions, see:
-
-- **[Documentation Portal](https://i2i.illinois.gov/docs/)** - Project documentation
-- **[Accessibility Report](https://i2i.illinois.gov/docs/accessibility/)** - Current accessibility status
-
-### Accessibility Report Updates
-
-To regenerate the accessibility report after making changes:
-
-```bash
-# Start the dev server (if not running)
-yarn dev
-
-# In another terminal, run the accessibility audit
-yarn audit:a11y
-```
-
-The report is automatically saved to `public/docs/accessibility/` and will be deployed with the site.
-
-### Quick Fixes
-
-```bash
-# Clear cache and rebuild
-yarn clear:cache && yarn dev
-
-# Reinstall dependencies
-rm -rf node_modules yarn.lock
-yarn install
-
-# Check Node.js version
-node --version  # Should be 20.19.5
-nvm use         # Switch to correct version
-```
+- [`astro/CRASH_COURSE.md`](./astro/CRASH_COURSE.md) — Astro 6 for a
+  Vue/Nuxt developer. Mental model, file equivalence, anatomy of a
+  `.astro` file, Content Collections, islands, build pipeline.
+- [`astro/MIGRATION.md`](./astro/MIGRATION.md) — Nuxt+Vuetify → Astro 6
+  migration playbook, including the answer to "do we still need
+  /creators?" and the per-page mapping.
+- [`astro/CHANGELOG.md`](./astro/CHANGELOG.md) — Astro-rebuild version
+  history.
+- [`CHANGELOG.md`](./CHANGELOG.md) — root project history (Nuxt era +
+  Vuetify→Nuxt UI migration).
+- [`astro/reference/documentation/`](./astro/reference/documentation/) —
+  archived internal dev docs from the Nuxt era.

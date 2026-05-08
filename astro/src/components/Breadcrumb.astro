@@ -1,0 +1,97 @@
+---
+// Breadcrumb — port of app/components/content/TheBreadcrumbBar.vue.
+//
+// Dark navy bar showing the current route's path as a clickable breadcrumb.
+// Always shows "i2i HOME" as the first link; each subsequent path segment
+// becomes a link (capitalized, hyphens → spaces) except the last one which
+// is the current page (truncated to 25 chars).
+//
+// Hidden on the home route (/) — matches Nuxt's `v-if="!isHome"` in app.vue.
+
+const path = Astro.url.pathname;
+
+interface Section {
+  url: string;
+  name: string;
+}
+
+function buildSections(p: string): Section[] {
+  // Strip trailing slash for processing, then split. Empty parts (leading
+  // slash, doubled slashes) are filtered out.
+  const cleaned = p.replace(/\/+$/, '');
+  const parts = cleaned.split('/').filter(Boolean);
+  const out: Section[] = [];
+  let cumulative = '';
+  for (const part of parts) {
+    cumulative += `/${part}`;
+    out.push({ url: `${cumulative}/`, name: part });
+  }
+  return out;
+}
+
+function truncate(s: string, max = 25): string {
+  return s.length <= max ? s : s.slice(0, max) + '...';
+}
+
+function makeTitle(slug: string): string {
+  return slug
+    .split('-')
+    .map((w) => (w.length ? w[0]!.toUpperCase() + w.slice(1) : w))
+    .join(' ');
+}
+
+const sections = buildSections(path);
+const isHome = path === '/' || path === '';
+---
+
+{
+  !isHome && (
+    <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+      <a href="/" class="breadcrumb-link">i2i HOME</a>
+      {sections.map((section, index) => (
+        <>
+          <span class="breadcrumb-sep" aria-hidden="true">&nbsp;&nbsp;&gt;&nbsp;&nbsp;</span>
+          {index < sections.length - 1 ? (
+            <a href={section.url} class="breadcrumb-link">
+              {makeTitle(section.name)}
+            </a>
+          ) : (
+            <span class="breadcrumb-link" aria-current="page">
+              {truncate(makeTitle(section.name))}
+            </span>
+          )}
+        </>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .breadcrumb-bar {
+    background: #0e4474;
+    border-bottom: 1px solid #aaa;
+    font-size: 13px;
+    color: #fff;
+    text-align: left;
+    padding: 0.25rem 1.25rem;
+    z-index: 50;
+  }
+
+  .breadcrumb-link {
+    font-size: 12px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .breadcrumb-link:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumb-link[aria-current='page'] {
+    cursor: default;
+  }
+
+  .breadcrumb-sep {
+    color: #fff;
+  }
+</style>

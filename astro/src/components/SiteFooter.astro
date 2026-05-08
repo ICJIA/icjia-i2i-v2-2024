@@ -1,0 +1,107 @@
+---
+// Site footer — verbatim port of app/components/content/TheFooter.vue.
+//
+// Single dark-blue (#0e4474) band with the ICJIA logo on top, copyright
+// line + pipe-separated links underneath. Layout, colors, and link order
+// match the live i2i.illinois.gov footer exactly.
+
+const year = new Date().getFullYear();
+---
+
+<footer
+  id="footer"
+  class="site-footer"
+  style="background: #0e4474; margin: 0; padding: 0; color: #fff;"
+  tabindex="-1"
+>
+  <div class="text-center pb-4 pt-6 px-4">
+    <a
+      href="https://icjia.illinois.gov"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Visit ICJIA website (opens in a new window)"
+      class="inline-block hover-link"
+      style="min-height: 44px; min-width: 120px;"
+    >
+      <img
+        src="/icjia-logo.png"
+        alt="Illinois Criminal Justice Information Authority logo"
+        width="120"
+        height="84"
+        class="mb-3"
+        style="display: inline-block; border: 0;"
+      />
+    </a>
+
+    <div class="footer-links" style="font-size: 12px; font-weight: 400;">
+      <strong>
+        &copy; {year}
+        <a
+          href="https://icjia.illinois.gov"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link-item"
+          aria-label="Illinois Criminal Justice Information Authority (opens in a new window)"
+        >
+          Illinois Criminal Justice Information Authority
+        </a>
+      </strong>
+      &nbsp;|&nbsp;
+      <strong>
+        <a href="/privacy/" class="footer-link-item">Privacy</a>
+      </strong>
+      &nbsp;|&nbsp;
+      <a href="/contact/" class="footer-link-item">Contact</a>
+      &nbsp;|&nbsp;
+      <a
+        href="https://lp.constantcontactpages.com/su/XY9X6Rb"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link-item"
+        aria-label="Newsletter (opens in a new window)"
+      >
+        Newsletter
+      </a>
+      &nbsp;|&nbsp;
+      <a href="/translate/" class="footer-link-item">Translate</a>
+      &nbsp;|&nbsp;
+      <a href="/docs/accessibility/index.html" class="footer-link-item">
+        Accessibility
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    width: 100%;
+    /* Footer must sit flush against the section above with no white gap. */
+    margin: 0;
+  }
+  .footer-link-item {
+    color: #fff;
+    background: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 4px 10px;
+  }
+  .footer-link-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: underline;
+  }
+  .footer-link-item:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .hover-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .footer-links {
+    line-height: 1.8;
+  }
+</style>

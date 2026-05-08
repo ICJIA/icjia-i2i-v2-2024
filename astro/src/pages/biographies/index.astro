@@ -1,0 +1,133 @@
+---
+// /biographies — Meet the Team list page.
+//
+// Astro port of app/pages/biographies/index.vue. Visual structure is
+// identical to the live site so end users won't notice the migration.
+//
+// Data is loaded at build time from the Strapi GraphQL API via the
+// 'biographies' content collection (see ../../content.config.ts).
+// No filesystem fixtures, no creators/createMarkdownBiographies.js step.
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const bios = (await getCollection('biographies')).sort((a, b) =>
+  (a.data.lastName || '').toLowerCase().localeCompare((b.data.lastName || '').toLowerCase()),
+);
+---
+
+<BaseLayout title="Meet the Team">
+  <div style="background: #fff" class="pb-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-12 gap-4">
+        <div class="col-span-12">
+          <h1 style="text-transform: uppercase">Meet the Team</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-12 gap-4">
+        {
+          bios.map((bio) => (
+            <div class="col-span-12 md:col-span-4 mb-8">
+              <a href={`/biographies/${bio.data.slug}/`} class="list-card bio-card">
+                <div
+                  class="bio-card-header text-center pt-5"
+                  style="font-size: 20px; background: #ededed; min-height: 200px"
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    class="rounded-xl mt-12 bio-card-headshot"
+                    alt={bio.data.title}
+                    src={bio.data.headshotURL}
+                    width="175"
+                    height="175"
+                  />
+                  <h2
+                    class="biography-card-title"
+                    style="font-weight: 900; color: #000000 !important"
+                  >
+                    {bio.data.title}
+                  </h2>
+                  {bio.data.position && (
+                    <div
+                      class="pb-10 biography-card-subtitle"
+                      style="margin-top: -5px; font-size: 16px; font-weight: 700; color: #000000 !important;"
+                    >
+                      {bio.data.position}
+                    </div>
+                  )}
+                </div>
+
+                {bio.data.summary && (
+                  <div
+                    class="text-center pt-8 pb-12 px-5 biography-card-text"
+                    style="font-size: 15px; background: #d4a047; color: #000; font-weight: 700; flex-grow: 1;"
+                    set:html={bio.data.summary}
+                  />
+                )}
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .list-card {
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    height: 100%;
+    color: #000;
+    border-radius: 12px;
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: var(--i2i-shadow-card);
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+
+  .list-card:hover {
+    box-shadow: var(--i2i-shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .list-card:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+
+  .bio-card-header {
+    padding-top: 1.25rem;
+  }
+
+  .bio-card-headshot {
+    width: 175px;
+    height: 175px;
+    object-fit: cover;
+    display: inline-block;
+  }
+
+  .biography-card-title {
+    font-size: 1.25rem;
+    margin: 0.5rem 0 0;
+    padding: 0 1rem;
+    color: #000000 !important;
+  }
+
+  .biography-card-subtitle {
+    padding: 0 1rem;
+    color: #000000 !important;
+  }
+
+  .biography-card-text {
+    flex-grow: 1;
+  }
+</style>

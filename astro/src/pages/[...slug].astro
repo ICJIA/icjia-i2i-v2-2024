@@ -1,0 +1,60 @@
+---
+// Catch-all for Strapi-backed CMS pages — port of app/pages/[...slug].vue.
+//
+// Generates a static page for every entry in the `pages` collection that
+// doesn't conflict with a hand-written .astro page (e.g. /program-overview
+// has its own file at src/pages/program-overview.astro and takes priority).
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import TableOfContents from '~/components/TableOfContents.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { renderMarkdown } from '~/lib/markdown';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages
+    .filter((p) => p.data.slug !== 'index') // homepage is at src/pages/index.astro
+    .map((p) => {
+      // Mirror the section-prefixed path logic from createMarkdownPages.js.
+      const section = p.data.section && p.data.section !== 'root'
+        ? p.data.section.toLowerCase()
+        : null;
+      const slug = section ? `${section}/${p.data.slug}` : p.data.slug;
+      return {
+        params: { slug },
+        props: { page: p },
+      };
+    });
+}
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+}
+
+const { page } = Astro.props;
+const data = page.data;
+
+const bodyHTML = renderMarkdown(data.body);
+const showTOC = data.showTableOfContents === true;
+---
+
+<BaseLayout title={data.title} description={data.summary || data.title}>
+  <div class="pb-12" style="min-height: 80vh;">
+    <div class="container mx-auto px-5 mt-6" style="min-height: 60vh;">
+      <div class={`grid grid-cols-1 ${showTOC ? 'lg:grid-cols-12' : ''} gap-6`}>
+        <div class={showTOC ? 'lg:col-span-9' : ''}>
+          <h1>{data.title.toUpperCase()}</h1>
+          <article class="markdown-body" set:html={bodyHTML} />
+        </div>
+
+        {
+          showTOC && (
+            <div class="hidden lg:block lg:col-span-3">
+              <TableOfContents title={data.title} />
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</BaseLayout>

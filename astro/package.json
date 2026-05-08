@@ -1,0 +1,37 @@
+{
+  "name": "icjia-i2i-astro",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Full Astro 6.3 migration of i2i.illinois.gov. Replaces the Nuxt build (./app) and the markdown-fixture pipeline (./creators) with build-time GraphQL content loaders and Astro's auto-generated sitemap. See ./MIGRATION.md for the playbook and the answer to the question about /creators.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@astrojs/sitemap": "^3.7.2",
+    "@tailwindcss/vite": "^4.2.4",
+    "astro": "^6.3.1",
+    "fuse.js": "^7.3.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "slugify": "^1.6.6",
+    "tailwindcss": "^4.2.4",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/markdown-it": "^14.1.2",
+    "vitest": "^4.1.1"
+  }
+}

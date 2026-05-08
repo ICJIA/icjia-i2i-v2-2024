@@ -1,0 +1,48 @@
+// E2E tests for the Fuse.js-backed /search page.
+// Adapted from app/tests/e2e/search.test.js — selectors updated.
+
+import { test, expect } from '@playwright/test';
+
+test.describe('Search', () => {
+  test('search input is present and labelled', async ({ page }) => {
+    await page.goto('/search/');
+    const input = page.locator('#search-input');
+    await expect(input).toBeVisible();
+    await expect(input).toHaveAttribute('aria-label', /Search query/i);
+  });
+
+  test('typing returns at least one result', async ({ page }) => {
+    await page.goto('/search/');
+    // Wait for search index to load (status text changes).
+    await expect(page.locator('#search-status')).toContainText(/Index ready/i, {
+      timeout: 10_000,
+    });
+    await page.locator('#search-input').fill('program');
+    // Allow Fuse to compute results.
+    await page.waitForTimeout(300);
+    const status = page.locator('#search-status');
+    const text = (await status.textContent()) || '';
+    const match = text.match(/(\d+)\s+search\s+result/);
+    expect(match).not.toBeNull();
+    expect(parseInt(match![1] ?? '0', 10)).toBeGreaterThan(0);
+  });
+
+  test('clear button resets the search', async ({ page }) => {
+    await page.goto('/search/');
+    await expect(page.locator('#search-status')).toContainText(/Index ready/i, {
+      timeout: 10_000,
+    });
+    await page.locator('#search-input').fill('program');
+    await page.waitForTimeout(300);
+    await page.locator('#search-clear').click();
+    await expect(page.locator('#search-input')).toHaveValue('');
+    await expect(page.locator('#search-empty')).toBeVisible();
+  });
+
+  test('status region uses aria-live', async ({ page }) => {
+    await page.goto('/search/');
+    const status = page.locator('#search-status');
+    await expect(status).toHaveAttribute('aria-live', 'polite');
+    await expect(status).toHaveAttribute('role', 'status');
+  });
+});

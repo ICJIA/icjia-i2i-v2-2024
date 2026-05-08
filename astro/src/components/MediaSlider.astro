@@ -1,0 +1,396 @@
+---
+// MediaSlider — port of app/components/content/MediaSlider.vue.
+//
+// Click-to-select photo gallery: a horizontal strip of 150x150 thumbnails
+// at top, the active full-size image displayed below. Click or keyboard
+// (Enter/Space) on a thumbnail to swap the active image.
+//
+// Vanilla-JS island — no Vue/React. The full-size <img> is server-rendered
+// for the first photo so the page paints instantly with valid content; JS
+// only swaps the src/alt/caption on click.
+
+import { absoluteMediaURL } from '~/lib/strapi';
+
+interface MediaItemAttrs {
+  url?: string;
+  width?: number;
+  height?: number;
+  caption?: string | null;
+  formats?: {
+    thumbnail?: { url?: string };
+  };
+}
+
+interface MediaItem {
+  id: string;
+  attributes: MediaItemAttrs;
+}
+
+export interface Props {
+  /** The Strapi media field — the same `data.media` object the live site uses. */
+  media: { data?: MediaItem[] } | undefined;
+  /** Gallery name for screen-reader alt text (mediaTitle or page title). */
+  galleryName?: string;
+}
+
+const { media, galleryName = 'Gallery' } = Astro.props;
+const items: MediaItem[] = media?.data ?? [];
+
+if (items.length === 0) {
+  // No items — render nothing.
+}
+
+// Pre-compute serializable view data so JS doesn't have to re-resolve URLs.
+const slides = items.map((m, i) => {
+  const a = m.attributes;
+  const fullURL = absoluteMediaURL(a.url);
+  const thumbURL = absoluteMediaURL(a.formats?.thumbnail?.url || a.url);
+  const caption = a.caption?.trim() || '';
+  const total = items.length;
+  const buttonAlt = caption
+    ? `View ${caption} (photo ${i + 1} of ${total})`
+    : `View photo ${i + 1} of ${total} from ${galleryName}`;
+  const thumbAlt = caption
+    ? `${caption} (${galleryName}, photo ${i + 1} of ${total})`
+    : `${galleryName}: photo ${i + 1} of ${total}`;
+  const fullAlt = caption
+    ? `${caption} - ${galleryName}, full size view (photo ${i + 1} of ${total})`
+    : `${galleryName}: full size photo ${i + 1} of ${total}`;
+  return {
+    fullURL,
+    thumbURL,
+    caption,
+    buttonAlt,
+    thumbAlt,
+    fullAlt,
+    width: a.width || 0,
+    height: a.height || 0,
+  };
+});
+
+const total = slides.length;
+const first = slides[0];
+---
+
+{
+  total > 0 && first && (
+    <div
+      class="media-slider"
+      data-slides={JSON.stringify(slides)}
+    >
+      <div
+        class="media-slider-thumbs"
+        tabindex="0"
+        role="region"
+        aria-label="Photo gallery — click a thumbnail to view it full size"
+      >
+        <button
+          type="button"
+          class="thumbs-arrow thumbs-arrow-left"
+          data-scroll="-1"
+          aria-label="Scroll thumbnails left"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+          </svg>
+        </button>
+        <div class="media-slider-track" data-track>
+          {slides.map((s, i) => (
+            <button
+              type="button"
+              class={`slide-button ${i === 0 ? 'is-active' : ''}`}
+              data-index={i}
+              aria-label={s.buttonAlt}
+              aria-pressed={i === 0}
+            >
+              <img
+                src={s.thumbURL}
+                alt={s.thumbAlt}
+                width="150"
+                height="150"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="slide-thumb"
+              />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          class="thumbs-arrow thumbs-arrow-right"
+          data-scroll="1"
+          aria-label="Scroll thumbnails right"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
+      </div>
+
+      <div
+        class="media-slider-caption text-center mt-2 mb-4"
+        aria-live="polite"
+      >
+        Image <span data-counter>1</span> of {total}
+      </div>
+
+      <div class="media-slider-stage">
+        <div class="flex items-center justify-center">
+          <img
+            data-full
+            src={first.fullURL}
+            alt={first.fullAlt}
+            width={first.width || undefined}
+            height={first.height || undefined}
+            loading="eager"
+            decoding="async"
+            class="slide-fullsize"
+          />
+        </div>
+        <div
+          data-caption
+          class="media-slider-fullcaption mt-5 mb-0"
+          hidden={!first.caption}
+        >
+          {first.caption}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  interface Slide {
+    fullURL: string;
+    thumbURL: string;
+    caption: string;
+    buttonAlt: string;
+    thumbAlt: string;
+    fullAlt: string;
+    width: number;
+    height: number;
+  }
+
+  function initSliders() {
+    const sliders = document.querySelectorAll<HTMLElement>('.media-slider');
+    sliders.forEach((slider) => {
+      const slidesJSON = slider.dataset['slides'];
+      if (!slidesJSON) return;
+      let slides: Slide[];
+      try {
+        slides = JSON.parse(slidesJSON) as Slide[];
+      } catch {
+        return;
+      }
+      if (slides.length === 0) return;
+
+      const buttons = slider.querySelectorAll<HTMLButtonElement>('.slide-button');
+      const fullImg = slider.querySelector<HTMLImageElement>('img[data-full]');
+      const captionEl = slider.querySelector<HTMLElement>('[data-caption]');
+      const counterEl = slider.querySelector<HTMLElement>('[data-counter]');
+      if (!fullImg || !captionEl || !counterEl) return;
+
+      function setActive(index: number) {
+        const s = slides[index];
+        if (!s || !fullImg || !captionEl || !counterEl) return;
+        fullImg.src = s.fullURL;
+        fullImg.alt = s.fullAlt;
+        // Set width/height attrs (intrinsic-size hint for browser CLS reservation)
+        // but DO NOT set inline max-width — it would override the CSS rule that
+        // constrains the image to its column.
+        if (s.width) fullImg.setAttribute('width', String(s.width));
+        if (s.height) fullImg.setAttribute('height', String(s.height));
+        if (s.caption) {
+          captionEl.textContent = s.caption;
+          captionEl.hidden = false;
+        } else {
+          captionEl.textContent = '';
+          captionEl.hidden = true;
+        }
+        counterEl.textContent = String(index + 1);
+        buttons.forEach((b, i) => {
+          if (i === index) {
+            b.classList.add('is-active');
+            b.setAttribute('aria-pressed', 'true');
+          } else {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-pressed', 'false');
+          }
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset['index']);
+          if (!Number.isNaN(i)) setActive(i);
+        });
+      });
+
+      // Arrow buttons scroll the thumbnail track horizontally.
+      const track = slider.querySelector<HTMLElement>('[data-track]');
+      const arrows = slider.querySelectorAll<HTMLButtonElement>('.thumbs-arrow');
+      arrows.forEach((arrow) => {
+        arrow.addEventListener('click', () => {
+          if (!track) return;
+          const dir = Number(arrow.dataset['scroll']) || 0;
+          // Scroll by ~3 thumbnails (3 × 150 + 3 × 16 gap ≈ 500px)
+          track.scrollBy({ left: dir * 500, behavior: 'smooth' });
+        });
+      });
+
+      // Arrow-key nav from the strip region.
+      const region = slider.querySelector<HTMLElement>('.media-slider-thumbs');
+      region?.addEventListener('keydown', (e) => {
+        const ke = e as KeyboardEvent;
+        const active = slider.querySelector<HTMLButtonElement>(
+          '.slide-button.is-active',
+        );
+        const cur = active ? Number(active.dataset['index']) : 0;
+        if (ke.key === 'ArrowRight') {
+          ke.preventDefault();
+          setActive(Math.min(slides.length - 1, cur + 1));
+        } else if (ke.key === 'ArrowLeft') {
+          ke.preventDefault();
+          setActive(Math.max(0, cur - 1));
+        } else if (ke.key === 'Home') {
+          ke.preventDefault();
+          setActive(0);
+        } else if (ke.key === 'End') {
+          ke.preventDefault();
+          setActive(slides.length - 1);
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSliders);
+  } else {
+    initSliders();
+  }
+</script>
+
+<style>
+  /* Outer wrapper — constrains the slider to its parent column. */
+  .media-slider {
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  /* Thumbnail row — elevated card with scroll arrows on each side
+   * matching the original Vuetify v-slide-group show-arrows look. */
+  .media-slider-thumbs {
+    position: relative;
+    background: #fafafa;
+    box-shadow:
+      0 3px 1px -2px rgba(0, 0, 0, 0.2),
+      0 2px 2px 0 rgba(0, 0, 0, 0.14),
+      0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    padding: 0.75rem 0;
+    display: flex;
+    align-items: center;
+  }
+  .media-slider-thumbs:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+  }
+
+  /* The horizontally-scrolling track of thumbnails. */
+  .media-slider-track {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    min-height: 150px;
+    padding: 0 0.5rem;
+    scrollbar-width: thin;
+  }
+
+  /* Arrow buttons — sit on either side of the scrollable track. */
+  .thumbs-arrow {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    margin: 0 0.5rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.04);
+    color: #555;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+  }
+  .thumbs-arrow:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: #1976d2;
+  }
+  .thumbs-arrow:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+  }
+
+  .slide-button {
+    flex: 0 0 auto;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    scroll-snap-align: start;
+    border-radius: 4px;
+  }
+  .slide-button:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+  }
+  .slide-button.is-active .slide-thumb {
+    outline: 3px solid #1976d2;
+    outline-offset: -3px;
+  }
+  .slide-thumb {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  .media-slider-caption {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Active image stage — elevated card with breathing-room padding mirroring
+   * the original Vuetify v-sheet elevation-10 + py-8. */
+  .media-slider-stage {
+    background: #fff;
+    min-height: 200px;
+    box-shadow:
+      0 6px 6px -3px rgba(0, 0, 0, 0.2),
+      0 10px 14px 1px rgba(0, 0, 0, 0.14),
+      0 4px 18px 3px rgba(0, 0, 0, 0.12);
+    padding: 2rem 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  /* Active image — capped at 100% of the stage card so high-res source
+   * images don't overflow the parent column. width/height attrs in the
+   * markup still provide aspect-ratio for CLS reservation. */
+  .slide-fullsize {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .media-slider-fullcaption {
+    font-weight: 900;
+    font-size: 12px;
+  }
+</style>
