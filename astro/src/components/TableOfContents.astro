@@ -197,21 +197,28 @@ const { title = 'On this page', selector = 'main h2[id]' } = Astro.props;
   .toc-list li {
     margin-bottom: 0.5rem;
   }
-  .toc-item {
+  /* These selectors target JS-injected elements (the script populates the TOC
+   * list at runtime via list.innerHTML) which do not receive Astro's scoping
+   * data-attribute. :global() opts these specific rules out of scoping so
+   * they actually match the dynamically-created links. Without this, the
+   * browser-default link box (~17px tall) fails WCAG 2.5.8 AA target-size. */
+  :global(.toc-item) {
     color: #333;
     text-decoration: none;
     font-size: 14px;
-    display: inline-block;
-    padding: 2px 0;
+    display: block;
+    min-height: 24px;
+    padding: 6px 0;
+    line-height: 1.4;
   }
-  .toc-item:hover {
+  :global(.toc-item:hover) {
     text-decoration: underline;
   }
-  .toc-item:focus-visible {
+  :global(.toc-item:focus-visible) {
     outline: 2px solid #1976d2;
     outline-offset: 2px;
   }
-  .toc-item-active {
+  :global(.toc-item-active) {
     color: rgb(34, 18, 104);
     font-weight: 900;
     border-left: 5px solid #aaa;
