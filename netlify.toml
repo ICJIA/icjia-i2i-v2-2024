@@ -3,13 +3,19 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20.19.5"
+  NODE_VERSION = "22.22.2"
   YARN_VERSION = "1.22.22"
   # Force Nuxt 4 behavior - cache buster
   NUXT_COMPATIBILITY_VERSION = "4"
   # Required API environment variables for creator scripts
   NUXT_PUBLIC_API_BASE_URL = "https://i2i.icjia-api.cloud"
   NUXT_PUBLIC_BASE_URL = "https://i2i.icjia.dev"
+  # Skip puppeteer/playwright Chrome downloads — they're devDependencies for
+  # local testing only; the static build doesn't need a browser binary, and
+  # downloading Chrome was failing the Install Dependencies stage in CI.
+  PUPPETEER_SKIP_DOWNLOAD = "1"
+  PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
 
 [[headers]]
   for = "/*"
