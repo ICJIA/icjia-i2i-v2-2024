@@ -1,17 +1,64 @@
 # Institute to Innovate (i2i)
 
-[![Version](https://img.shields.io/badge/version-0.4.2-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.5-blue.svg)](CHANGELOG.md)
 
 The Illinois Criminal Justice Information Authority (ICJIA) has launched a new capacity-building hub for statewide community-based organizations entitled Institute 2 Innovate (i2i). The i2i staff will help organizations strengthen infrastructure, increase sustainability, and address capacity needs. Cohort members will include local organizations that have yet to receive funding from the state of Illinois and ICJIA grantees with capacity constraints.
 
+## Stack
+
+- **Nuxt 4** (`^4.4.4`) — Vue 3 application framework, static-site generation
+- **Nuxt UI 4** (`^4.7.1`) — UI primitives (UModal, UDropdownMenu, UTooltip, UIcon, UApp, UInput)
+- **Tailwind CSS v4** (`^4.2.4`) — utility-first styling (CSS-first import via `app/assets/css/main.css`)
+- **`@nuxt/icon`** (`^2.2.2`) — Iconify-backed icons (MDI set: `i-mdi-*`)
+- **`@nuxt/content`** — markdown content processing
+- **Native HTML / semantic elements** wherever Nuxt UI doesn't add value
+
+## Migrated away from
+
+| Package | Replacement |
+|---|---|
+| `vuetify` | Nuxt UI 4 + Tailwind + native HTML |
+| `vite-plugin-vuetify` | (no equivalent needed) |
+| `@mdi/font` | `@nuxt/icon` Iconify MDI set |
+| `font-awesome` 4.x, `@fortawesome/fontawesome-free`, `material-design-icons-iconfont` | `@nuxt/icon` (none of the FA fonts were actually used) |
+| `aos` (animate-on-scroll) | (removed — scroll-in animations dropped) |
+| `@nuxt/image` | Native `<img loading="lazy" decoding="async">` |
+| `vue-chartjs` | (removed — was unused dead dep) |
+
+## Component-authoring conventions
+
+- **Buttons:** `<UButton>` for actionable, `<NuxtLink>` for navigation. **Never** `<component :is="…">` with a string component name (confirmed antipattern; production builds drop the link).
+- **Icons:** `<UIcon name="i-mdi-…">` (Iconify MDI set). For dynamic icon names from data, normalize: `:name="\`i-\${name.startsWith('mdi-') ? name : 'mdi-' + name}\`"`.
+- **Closed drawers / modals when not visible:** use the `inert` attribute, not `aria-hidden`.
+- **Markdown images:** rendered through the local `app/components/content/ProseImg.vue` override (plain `<img loading="lazy" decoding="async">`, no zoom dialog). The default Nuxt UI 4 ProseImg wraps images in a Reka UI `DialogTrigger` with invalid ARIA on `<img>`.
+- **Reactive objects in `onMounted`:** `const x = ref({...}); x.value = …` — never `let x = {}; x = …` (`let` reassignment doesn't trigger reactivity).
+- **External vs internal links:** explicit `v-if`/`v-else` (not the `<component :is>` antipattern):
+  ```vue
+  <a v-if="external" :href="url" target="_blank" rel="noopener noreferrer">…</a>
+  <NuxtLink v-else :to="url">…</NuxtLink>
+  ```
+- **`<UApp>` is required** as the outer wrapper in `app/app.vue` to provide tooltip/dialog provider context for Nuxt UI 4.
+
+## Performance
+
+Mobile Lighthouse scores against the production static build (post-migration, v0.5.x):
+
+- **A11y: 100 on all 15 audited routes** (hard gate; maintained throughout migration)
+- **Avg mobile Performance: 87** (+11 vs. pre-migration baseline of 76)
+- See `docs/perf/baseline-2026-05-07.md` and `docs/perf/final-2026-05-08.md` for the full per-route comparison.
+
+## Migration history
+
+This site migrated from Vuetify 3 to Nuxt UI 4 in May 2026 (branch `feat/nuxt-ui-migration`, v0.4.4 → v0.5.5, ~40 commits on 2026-05-07/08). The migration playbook was the DVFR site (`icjia-dvfr-nuxt4`). See `docs/superpowers/specs/2026-05-07-vuetify-to-nuxt-ui-migration-design.md` for the design spec, `docs/superpowers/plans/2026-05-07-vuetify-to-nuxt-ui-migration.md` for the per-task implementation plan, and `CHANGELOG.md` for the full commit-by-commit history.
+
 ## Technology Stack
 
-- **Framework**: Nuxt 4.2.1 (Vue.js 3)
+- **Framework**: Nuxt 4 (`^4.4.4`) with Vue.js 3
 - **Node.js**: 20.19.5 (LTS)
 - **Package Manager**: Yarn 1.22.22
 - **Deployment**: Netlify (Static Site Generation)
 - **Content Management**: Strapi CMS (Headless)
-- **Styling**: Vuetify 3 + Custom SCSS
+- **Styling**: Nuxt UI 4 + Tailwind CSS v4 + Custom SCSS
 
 ## Documentation
 

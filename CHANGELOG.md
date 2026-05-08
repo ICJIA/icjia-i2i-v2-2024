@@ -4,6 +4,18 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.5] - 2026-05-08 — Migration complete
+
+### Performance
+- **Trailing-slash redirect (Phase 1.5).** Set `site.url` + `site.trailingSlash: true` in `nuxt.config.js`. Internal `<NuxtLink to="/contact">` links now emit `href="/contact/"` (with trailing slash) — matches Netlify's directory-style serving and eliminates the 770-870ms 301 redirect penalty Lighthouse flags on every directory-style internal link. Final per-route mobile-perf scores captured in `docs/perf/final-2026-05-08.md`.
+
+### Documentation
+- `docs/perf/final-2026-05-08.md` — final mobile-perf report. Per-route comparison vs. Phase 0 baseline (avg 76 → 87, +11pt; a11y 100 maintained on all 15 routes; worst route /announcements/i2i-team-growth +33pt). Documents remaining structural ceiling factors (Nuxt vendor chunk, hydration runtime, Strapi image optimization) as out-of-scope for this migration.
+- `README.md` — replaced/added Stack section, "Migrated away from" table, "Component-authoring conventions" with code examples (specifically calling out the `<component :is>` antipattern), Performance summary, and Migration history pointers to the spec/plan/changelog.
+
+### Branch merged
+This version corresponds to the merge of `feat/nuxt-ui-migration` into `main`. The Vuetify → Nuxt UI 4 migration is complete.
+
 ## [0.5.4] - 2026-05-07
 
 ### Performance

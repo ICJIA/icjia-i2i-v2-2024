@@ -18,7 +18,9 @@ sitemap.pipe(writeStream);
 
 siteIndex.forEach((item) => {
   if (item && !item.hideFromSitemap) {
-    const url = `${process.env.NUXT_PUBLIC_BASE_URL}${item.path}`;
+    const path =
+      item.path === "/" ? item.path : item.path.replace(/\/?$/, "/");
+    const url = `${process.env.NUXT_PUBLIC_BASE_URL}${path}`;
     sitemap.write({ url, changefreq: "weekly", priority: 0.3 });
   }
 });

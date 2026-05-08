@@ -186,6 +186,11 @@ export default defineNuxtConfig({
   experimental: {
     inlineSSRStyles: true,
     payloadExtraction: true,
+    defaults: {
+      nuxtLink: {
+        trailingSlash: "append",
+      },
+    },
   },
 
   devtools: {
@@ -196,6 +201,11 @@ export default defineNuxtConfig({
     preference: "light",
     fallback: "light",
     classSuffix: "",
+  },
+
+  site: {
+    url: "https://i2i.illinois.gov",
+    trailingSlash: true,
   },
 
   compatibilityDate: "2025-10-15",
