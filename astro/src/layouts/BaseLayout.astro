@@ -17,6 +17,14 @@ interface Props {
    * Each entry becomes <link rel="preload" as="image" href="..." />.
    */
   preloadImages?: string[];
+  /**
+   * CSS color/background applied to <main> so the page background extends
+   * all the way to the footer when content is shorter than the viewport.
+   * Pages with mid-page section color changes (e.g. /program-overview)
+   * should pass the bottom-most section color so the gap below content
+   * doesn't show as white. Defaults to white.
+   */
+  pageBackground?: string;
 }
 
 const {
@@ -25,6 +33,7 @@ const {
   ogImage = 'https://i2i.illinois.gov/og-template.png',
   canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://i2i.illinois.gov').toString(),
   preloadImages = [],
+  pageBackground = '#ffffff',
 } = Astro.props;
 
 const ldJSON = {
@@ -89,18 +98,34 @@ const ldJSON = {
 
     <script type="application/ld+json" set:html={JSON.stringify(ldJSON)} />
   </head>
-  <body>
+  <body class="page-body" style={`background: ${pageBackground};`}>
     <SkipLinks />
     <SiteNav />
     <main
       id="main-content"
-      class="markdown-body"
-      style="min-height: 80vh; padding-top: 90px;"
+      class="markdown-body page-main"
+      style={`padding-top: 90px; background: ${pageBackground};`}
       tabindex="-1"
       role="main"
     >
       <slot />
     </main>
     <SiteFooter />
+
+    <style>
+      /* Sticky-footer pattern: <body> is a vertical flex column at least as
+         tall as the viewport; <main> grows to fill any extra space, which
+         takes its background color all the way down to the footer. This
+         eliminates the white gap that appeared on short pages. */
+      .page-body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+      }
+      .page-main {
+        flex: 1 0 auto;
+      }
+    </style>
   </body>
 </html>

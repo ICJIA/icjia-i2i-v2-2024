@@ -1,82 +1,95 @@
 ---
 // /resources — Resources hub.
-// Port of app/pages/resources/index.vue (which delegates to <HomeResources />).
+// Verbatim port of app/components/content/HomeResources.vue (which the live
+// app/pages/resources/index.vue delegates to). Five resource cards in a 2-up
+// grid; each card has a title + thumbnail image + CTA link.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 
-const resourceCards = [
-  {
-    title: 'Special Announcements',
-    description:
-      'Stay up to date on i2i news, events, and program highlights.',
-    link: '/announcements/',
-    cta: 'Read announcements',
-  },
+interface ResourceCard {
+  title: string;
+  cta: string;
+  link: string;
+  external?: boolean;
+  img: string;
+  alt: string;
+}
+
+const cards: ResourceCard[] = [
   {
     title: 'Meet the Team',
-    description:
-      "Meet the i2i Capacity Building Coaches and program staff.",
+    cta: 'Click here',
     link: '/biographies/',
-    cta: 'Meet the team',
+    img: 'https://i2i.icjia-api.cloud/uploads/thumbnail_Meet_the_Team_c494e03eaf.jpg',
+    alt: 'Meet the Team',
   },
   {
-    title: 'Inaugural Cohort',
-    description:
-      'Read about the participating organizations in the i2i program.',
-    link: '/cohorts/',
-    cta: 'See the cohort',
+    title: 'Grant Opportunities',
+    cta: 'Apply here',
+    link: '/grant-opportunities/',
+    img: 'https://i2i.icjia-api.cloud/uploads/resources_Grants_b34029355c.png',
+    alt: 'Grant Opportunities',
   },
   {
-    title: 'Cohort Spotlights',
-    description:
-      'Featured stories from organizations in the i2i program.',
-    link: '/spotlights/',
-    cta: 'View spotlights',
+    title: 'Training & Technical Assistance',
+    cta: 'Register here',
+    link: '/training-and-technical-assistance/',
+    img: 'https://i2i.icjia-api.cloud/uploads/thumbnail_Training_Opportunities_477b53d004.png',
+    alt: 'Training Opportunities',
   },
   {
-    title: 'Graduations',
-    description:
-      'Celebrate cohorts that have completed the i2i program.',
-    link: '/graduations/',
-    cta: 'View graduations',
+    title: 'I2I Graduation',
+    cta: 'Read more',
+    link: '/graduations/2023-i2i-graduation/',
+    img: 'https://i2i.icjia-api.cloud/uploads/thumbnail_i2i_Graduation_25ff954e38.png',
+    alt: 'I2I Graduation',
   },
   {
-    title: 'Newsletter',
-    description: 'Subscribe to the i2i Newsletter.',
-    link: 'https://lp.constantcontactpages.com/su/XY9X6Rb',
-    cta: 'Subscribe',
-    external: true,
+    title: 'Special Announcements',
+    cta: 'Read more',
+    link: '/announcements/',
+    img: 'https://i2i.icjia-api.cloud/uploads/Special_Announcements_9658d50701.png',
+    alt: 'Special Announcements',
   },
 ];
 ---
 
-<BaseLayout title="Resources" description="i2i Resources">
-  <div class="py-16 px-4" style="background: #fff;">
-    <div class="container mx-auto">
-      <h1 class="h2-home text-center">Resources</h1>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+<BaseLayout
+  title="Resources"
+  description="i2i Resources"
+  pageBackground="#f5e7de"
+>
+  <div id="resources" class="pb-12" style="background-color: #f5e7de; min-height: 200px;">
+    <div class="container mx-auto px-4 pt-12 text-center">
+      <h1 class="h2-home">Resources</h1>
+    </div>
+
+    <div class="container mx-auto px-4 mt-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {
-          resourceCards.map((c) => (
+          cards.map((c) => (
             <a
               href={c.link}
-              class="resource-card flexcard"
+              class="resource-card rounded-xl px-3 py-3"
               target={c.external ? '_blank' : undefined}
               rel={c.external ? 'noopener noreferrer' : undefined}
             >
-              <div class="px-5 py-6">
-                <h2
-                  class="resource-card-title"
-                  style="font-weight: 900; color: #000;"
-                >
-                  {c.title}
-                </h2>
-                <p class="text-sm mt-3" style="color: #222;">
-                  {c.description}
-                </p>
-              </div>
-              <div class="flex-grow" />
-              <div class="px-5 pb-5">
-                <span class="resource-card-cta">{c.cta} &raquo;</span>
+              <div class="flex flex-no-wrap justify-between gap-3 items-start">
+                <div class="flex-1 flex flex-col">
+                  <h2 class="resource-title heavy-900">{c.title}</h2>
+                  <div class="flex-grow" />
+                  <div class="resource-action">{c.cta} &raquo;</div>
+                </div>
+                <img
+                  src={c.img}
+                  alt={c.alt}
+                  width="150"
+                  height="150"
+                  class="rounded-xl"
+                  style="width: 150px; height: 150px; object-fit: cover; flex-shrink: 0; margin: 0.75rem;"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </a>
           ))
@@ -90,18 +103,17 @@ const resourceCards = [
   .h2-home {
     border: none;
     font-weight: 900;
-    font-size: 2.625rem;
+    font-size: 2.625rem; /* 42px */
+  }
+  .heavy-900 {
+    font-weight: 900;
   }
   .resource-card {
     background: #fff;
     color: #000;
     text-decoration: none;
-    border-radius: 12px;
-    overflow: hidden;
     box-shadow: var(--i2i-shadow-card);
-    transition:
-      box-shadow 0.2s,
-      transform 0.2s;
+    transition: box-shadow 0.2s, transform 0.2s;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -114,16 +126,24 @@ const resourceCards = [
     outline: 2px solid var(--color-brand-blue);
     outline-offset: 2px;
   }
-  .resource-card-title {
-    font-size: 1.25rem;
+  .resource-title {
+    font-size: 1.5rem;
     line-height: 1.2;
+    color: #000;
+    padding: 1rem 1rem 0;
   }
-  .resource-card-cta {
-    font-weight: 700;
-    color: var(--color-brand-blue);
+  .resource-action {
+    color: #000;
+    font-weight: 900;
+    padding: 0.5rem 1rem 1rem;
   }
-  .flexcard {
-    display: flex;
-    flex-direction: column;
+
+  @media (max-width: 1282px) {
+    .resource-title {
+      font-size: 1.125rem;
+    }
+    .resource-action {
+      font-size: 0.875rem;
+    }
   }
 </style>

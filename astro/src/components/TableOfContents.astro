@@ -1,0 +1,219 @@
+---
+// Table of Contents — sticky sidebar that auto-discovers H2 headings on
+// the page and renders smooth-scroll links to each. Highlights the
+// currently visible section as the user scrolls.
+//
+// Port of app/components/content/TheTableOfContents.vue. Kept as a small
+// vanilla-JS island (no Vue/React) so non-TOC pages still ship zero JS.
+//
+// Usage:
+//   <TableOfContents title="On this page" />
+//
+// Pages must give their <h2> elements an `id` attribute for the TOC to
+// pick them up — most ported pages already do this via the toSlug() helper.
+
+interface Props {
+  /** Heading shown above the TOC list, also clickable to scroll-to-top. */
+  title?: string;
+  /** CSS selector for the headings to include. Defaults to all in-page H2s. */
+  selector?: string;
+}
+
+const { title = 'On this page', selector = 'main h2[id]' } = Astro.props;
+---
+
+<aside
+  class="toc"
+  data-toc-selector={selector}
+  aria-label="Table of contents"
+>
+  <div
+    id="toc-top"
+    class="toc-top"
+    role="button"
+    tabindex="0"
+  >
+    {title}
+  </div>
+  <nav aria-label="Table of contents">
+    <ul id="toc-list" class="toc-list">
+      <!-- Populated client-side by the inline script below.
+           Server-rendered placeholder kept hidden until JS runs so the
+           empty TOC doesn't briefly flash on first paint. -->
+    </ul>
+  </nav>
+</aside>
+
+<script>
+  // Find every TOC island on the page and populate it with the h2[id]
+  // headings present in <main>. Single inline script for the whole page —
+  // no framework runtime.
+  function initTocs() {
+    const tocs = document.querySelectorAll<HTMLElement>('aside.toc');
+    tocs.forEach((toc) => {
+      const selector = toc.dataset['tocSelector'] || 'main h2[id]';
+      const list = toc.querySelector<HTMLUListElement>('#toc-list');
+      const top = toc.querySelector<HTMLElement>('#toc-top');
+      if (!list || !top) return;
+
+      const headings = Array.from(
+        document.querySelectorAll<HTMLHeadingElement>(selector),
+      ).filter((h) => h.id && h.textContent?.trim());
+
+      if (headings.length === 0) {
+        // No usable headings — hide the whole sidebar so we don't render
+        // an empty card.
+        toc.hidden = true;
+        return;
+      }
+
+      list.innerHTML = headings
+        .map(
+          (h) =>
+            `<li><a href="#${h.id}" class="toc-item" data-target="${h.id}">${h.textContent!.trim()}</a></li>`,
+        )
+        .join('');
+
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scrollBehavior: ScrollBehavior = prefersReducedMotion
+        ? 'auto'
+        : 'smooth';
+
+      const items = Array.from(list.querySelectorAll<HTMLAnchorElement>('a.toc-item'));
+
+      function scrollTo(id: string) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const top =
+          el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: scrollBehavior });
+      }
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
+      }
+
+      // Smooth-scroll on click instead of letting the anchor jump.
+      items.forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const id = a.dataset['target'];
+          if (id) scrollTo(id);
+        });
+      });
+
+      // Title click = scroll to top.
+      top.addEventListener('click', scrollToTop);
+      top.addEventListener('keydown', (e) => {
+        const ke = e as KeyboardEvent;
+        if (ke.key === 'Enter' || ke.key === ' ') {
+          ke.preventDefault();
+          scrollToTop();
+        }
+      });
+
+      // Highlight the heading currently in view as the user scrolls.
+      // Uses IntersectionObserver — cheaper than a scroll listener.
+      const seen = new Set<string>();
+      const setActive = (id: string) => {
+        items.forEach((i) => {
+          if (i.dataset['target'] === id) {
+            i.classList.add('toc-item-active');
+          } else {
+            i.classList.remove('toc-item-active');
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const id = entry.target.id;
+            if (entry.isIntersecting) {
+              seen.add(id);
+              setActive(id);
+            } else {
+              seen.delete(id);
+            }
+          }
+          // If nothing's in view (e.g. between sections), keep the most
+          // recent active state — no-op.
+        },
+        { rootMargin: '-100px 0px -60% 0px', threshold: 0 },
+      );
+      headings.forEach((h) => observer.observe(h));
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTocs);
+  } else {
+    initTocs();
+  }
+</script>
+
+<style>
+  .toc {
+    position: sticky;
+    top: 115px;
+    background: #fafafa;
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 14px;
+    align-self: flex-start;
+  }
+  .toc-top {
+    border: 0;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    padding-bottom: 1rem;
+    color: #222;
+  }
+  .toc-top:hover,
+  .toc-top:focus-visible {
+    text-decoration: underline;
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0 0 0 0.75rem;
+    margin: 0;
+  }
+  .toc-list li {
+    margin-bottom: 0.5rem;
+  }
+  .toc-item {
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+    padding: 2px 0;
+  }
+  .toc-item:hover {
+    text-decoration: underline;
+  }
+  .toc-item:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+  }
+  .toc-item-active {
+    color: rgb(34, 18, 104);
+    font-weight: 900;
+    border-left: 5px solid #aaa;
+    padding-left: 10px;
+    margin-left: 2px;
+  }
+
+  @media (max-width: 1023px) {
+    /* Hide the sidebar TOC below the breakpoint where the page already
+       collapses to one column — the headings are right there to scroll
+       through manually. */
+    .toc {
+      display: none;
+    }
+  }
+</style>

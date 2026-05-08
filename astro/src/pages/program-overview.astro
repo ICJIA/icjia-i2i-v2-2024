@@ -1,60 +1,230 @@
 ---
-// /program-overview — Program Overview & History.
-// Port of app/pages/program-overview/index.vue (which composes 3 Home* sections).
-// Static content only; matches live site structure.
+// /program-overview — Program History + Program Overview + Program Approach.
+//
+// Verbatim port of the live i2i.illinois.gov/program-overview page, which
+// composes three Vuetify-era components (HomeProgramHistory, HomeProgramOverview,
+// HomeProgramApproach) into one route. Body copy, image URLs, section colors,
+// and the PARLOR card grid match the live site exactly.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const parlorCards = [
+  { title: 'Planning', text: 'Mission, Vision, and Strategic Plan Development' },
+  { title: 'Administration', text: 'Board and Executive Staff Establishment' },
+  { title: 'Resources', text: 'Proven Fiscal Management and Financial Standards' },
+  { title: 'Learning', text: 'Human Capital/Staff Needs Assessment' },
+  { title: 'Optimization', text: 'Protocols for Effectiveness and Program Outcomes' },
+  { title: 'Relationships', text: 'Expansion of External Networks and Partnerships' },
+];
+
+const capacityServices = [
+  'Vision and Impact',
+  'Governance and leadership',
+  'Program delivery',
+  'Resource generation',
+  'Internal operations and management',
+  'Evaluation and learning',
+  'Strategic relationships',
+];
 ---
 
 <BaseLayout
   title="Program Overview"
   description="i2i Program Overview"
+  pageBackground="#f5e7de"
 >
   <h1 class="sr-only">Program Overview</h1>
 
-  <section id="program-history" class="py-16 px-4" style="background: #fff;">
-    <div class="container mx-auto">
+  <!-- ─── Program History ──────────────────────────────────────── -->
+  <section
+    id="program-history"
+    style="background-color: #ffc658; padding-top: 0; padding-bottom: 50px; min-height: 400px;"
+  >
+    <div class="container mx-auto px-4 pt-12">
       <h2 class="h2-home text-center">Program History</h2>
-      <div class="max-w-3xl mx-auto mt-8 text-base leading-relaxed" style="color: #222;">
-        <p>
-          The Institute 2 Innovate (i2i) is a capacity-building hub of the
-          Illinois Criminal Justice Information Authority (ICJIA), launched
-          in 2023 to support new and emerging community-based organizations
-          across Illinois.
-        </p>
-        <p class="mt-4">
-          Working in close partnership with grassroots leaders, i2i provides
-          training, technical assistance, and grant opportunities to
-          strengthen organizational infrastructure and impact.
-        </p>
+    </div>
+
+    <div class="container mx-auto px-4 mt-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-8 px-5 history-prose">
+          <p>
+            In the diverse landscape of the State of Illinois, thousands of
+            organizations diligently engage with communities, striving to make
+            a difference. However, the struggle with capacity remains a common
+            challenge, exacerbated by historical disinvestment that has left
+            many "grassroots" organizations vulnerable and at risk of
+            dissolution.
+          </p>
+          <p>
+            These organizations face fundamental challenges and organizational
+            needs that demand urgent attention. i2i emerged as a response to
+            this pressing issue, aiming to be a transformative force. Its
+            inception acknowledges the precarious position of grassroots
+            organizations and their essential role in community well-being
+            amid historical disinvestments.
+          </p>
+          <p>
+            Historical disinvestment has cast a shadow over the resilience of
+            grassroots organizations, and i2i stands committed to addressing
+            these challenges. Firm in the belief that with the right resources
+            and assistance, these "grassroots" organizations can not only
+            weather the storm but thrive.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <img
+            src="https://i2i.icjia-api.cloud/uploads/medium_max_bender_p_MWK_9_Fx_Vri_E_unsplash_1c068f4c5a.jpeg"
+            alt="Program History image"
+            width="600"
+            height="600"
+            class="rounded-xl"
+            style="width: 100%; height: 600px; object-fit: cover; box-shadow: var(--i2i-shadow-card);"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="md:col-span-12 px-5 history-prose" style="margin-top: -5px;">
+          <p>
+            i2i focuses on grassroots organizations dedicated to changing the
+            circumstances of violence in their communities. By providing
+            essential support, i2i becomes a resource to ensure that their
+            capacity is not merely sustained but elevated, guiding them on a
+            path to sustainability.
+          </p>
+          <p>
+            Together, we shape a future where capacity is not a barrier but a
+            steppingstone to sustained impact.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="program-overview" class="py-16 px-4" style="background: #f5e7de;">
-    <div class="container mx-auto">
+  <!-- ─── Program Overview ─────────────────────────────────────── -->
+  <section
+    id="program-overview"
+    style="background-color: #ffc658; padding-top: 0; padding-bottom: 50px; min-height: 400px;"
+  >
+    <div class="container mx-auto px-4 pt-12">
       <h2 class="h2-home text-center">Program Overview</h2>
-      <div class="max-w-3xl mx-auto mt-8 text-base leading-relaxed" style="color: #222;">
-        <p>
-          Through a combination of webinars, workshops, in-person training,
-          and direct consultation, i2i helps organizations build the systems
-          and skills they need to thrive — from financial management and
-          governance to program design and grant readiness.
-        </p>
+    </div>
+
+    <div class="container mx-auto px-4 mt-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-4">
+          <img
+            src="https://i2i.icjia-api.cloud/uploads/medium_i_Stock_480089578_c15ee58b1b.jpg"
+            alt="Program Overview image"
+            width="600"
+            height="600"
+            class="rounded-xl"
+            style="width: 100%; height: 600px; object-fit: cover; box-shadow: var(--i2i-shadow-card);"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="md:col-span-8 px-5 history-prose">
+          <p>
+            Welcome to Institute 2 Innovate (i2i), the innovative
+            capacity-building hub launched by the Illinois Criminal Justice
+            Information Authority (ICJIA). At i2i, our mission is to empower
+            statewide community-based organizations by providing tailored
+            support to strengthen infrastructure, increase sustainability, and
+            address critical capacity needs.
+          </p>
+          <p>
+            In adopting an inclusive cohort approach, i2i welcomes cohort
+            members, including local organizations awaiting funding from the
+            state of Illinois and ICJIA grantees facing capacity constraints.
+            Our commitment lies in fostering an inclusive environment, ensuring
+            that organizations at various stages of development benefit from
+            our expertise. Drawing from the wisdom of the National Council of
+            Nonprofits, we define nonprofit capacity building as more than a
+            one-time effort; it's a continuous improvement strategy. This
+            strategic approach serves as the key to bringing a nonprofit to the
+            next level of operational, programmatic, financial, and
+            organizational maturity, enabling more effective and efficient
+            advancement of their mission into the future.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 mt-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-8 px-5 history-prose">
+          <p>
+            While capacity building often takes a back seat in an
+            organization's pursuit of immediate results, the National Council
+            of Nonprofits warns against this oversight. They emphasize that
+            capacity building is an investment in the effectiveness and future
+            sustainability of a nonprofit, strengthening its ability to fulfill
+            its mission over time and enhancing its positive impact on lives
+            and communities.
+          </p>
+          <p>
+            At i2i, we are dedicated to providing support to "grassroots"
+            organizations and community groups by strengthening their capacity
+            in the following dimensions:
+          </p>
+          <p><strong>Capacity Building Services:</strong></p>
+          <ul class="mt-3 list-disc pl-6">
+            {capacityServices.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <img
+            src="https://i2i.icjia-api.cloud/uploads/medium_i_Stock_1403897238_e54a92a14b.jpg"
+            alt="Program Overview image"
+            width="600"
+            height="600"
+            class="rounded-xl"
+            style="width: 100%; height: 600px; object-fit: cover; box-shadow: var(--i2i-shadow-card);"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 mt-10">
+      <div class="text-center pull-quote">
+        "Our commitment to public safety starts with an ongoing investment in
+        you, ensuring lasting impact."
       </div>
     </div>
   </section>
 
-  <section id="program-approach" class="py-16 px-4" style="background: #fff;">
-    <div class="container mx-auto">
+  <!-- ─── Program Approach (PARLOR) ────────────────────────────── -->
+  <section
+    id="program-approach"
+    style="background-color: #f5e7de; padding-top: 48px; padding-bottom: 50px; min-height: 800px;"
+  >
+    <div class="container mx-auto px-4">
       <h2 class="h2-home text-center">Program Approach</h2>
-      <div class="max-w-3xl mx-auto mt-8 text-base leading-relaxed" style="color: #222;">
-        <p>
-          The i2i approach centers community-driven solutions: organizations
-          come into the program with their own goals, and i2i's Capacity
-          Building Coaches walk alongside them to identify gaps, set
-          milestones, and provide the resources to reach them.
-        </p>
+      <div class="px-5 text-center mt-4 approach-intro">
+        The <span class="parlor-highlight">PARLOR</span> Process is an
+        evidence-informed approach designed to address the comprehensive needs
+        of organizations. Therefore, each
+        <span class="parlor-highlight">PARLOR</span> step will address specific
+        needs to strengthen the organization's infrastructure.
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 mt-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {
+          parlorCards.map((c) => (
+            <div class="parlor-card flex flex-col rounded-xl pt-4 px-3 pb-3">
+              <h3 class="parlor-card-title">{c.title}</h3>
+              <div class="parlor-card-body mt-5">{c.text}</div>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -75,6 +245,45 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
   .h2-home {
     border: none;
     font-weight: 900;
-    font-size: 2.625rem;
+    font-size: 2.625rem; /* 42px */
+  }
+  .history-prose {
+    font-size: 1.5rem;
+    color: #000;
+    line-height: 1.6;
+  }
+  .history-prose p + p {
+    margin-top: 1.25rem;
+  }
+  .history-prose ul {
+    font-size: 1.5rem;
+  }
+  .pull-quote {
+    font-size: 2.375rem; /* 38px */
+    font-weight: 900;
+    color: #000;
+  }
+  .approach-intro {
+    font-size: 1.5rem;
+    color: #333;
+  }
+  .parlor-highlight {
+    color: #555;
+    font-weight: 900;
+  }
+  .parlor-card {
+    background: #1950a0;
+    color: #fff;
+    width: 100%;
+    box-shadow: var(--i2i-shadow-card);
+  }
+  .parlor-card-title {
+    font-weight: 900;
+    font-size: 2.375rem; /* 38px */
+    line-height: 1.1;
+  }
+  .parlor-card-body {
+    font-size: 1.5rem;
+    line-height: 38px;
   }
 </style>

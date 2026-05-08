@@ -1,72 +1,107 @@
 ---
-// Site footer — port of app/components/content/TheFooter.vue.
-import { footerMenu } from '~/lib/navConfig';
+// Site footer — verbatim port of app/components/content/TheFooter.vue.
+//
+// Single dark-blue (#0e4474) band with the ICJIA logo on top, copyright
+// line + pipe-separated links underneath. Layout, colors, and link order
+// match the live i2i.illinois.gov footer exactly.
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer mt-16 py-12 px-5" style="background: #1a1a1a; color: #f0f0f0;">
-  <div class="max-w-6xl mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-      <div>
-        <a href="/" class="inline-block hover">
-          <img
-            src="/i2iSmallFB.png"
-            alt="i2i Logo"
-            width="60"
-            height="60"
-            class="mb-3"
-          />
-          <div class="text-xl font-black">INSTITUTE 2 INNOVATE</div>
-        </a>
-        <p class="mt-3 text-sm opacity-80">
-          A capacity-building hub of the Illinois Criminal Justice Information
-          Authority for Illinois community-based organizations.
-        </p>
-      </div>
-
-      <nav aria-label="Footer">
-        <h2 class="text-sm font-black uppercase tracking-wide mb-3">Site</h2>
-        <ul class="space-y-2 text-sm">
-          {
-            footerMenu.map((menu) => (
-              <li>
-                <a
-                  href={menu.link}
-                  class="hover:underline"
-                  target={menu.external ? '_blank' : undefined}
-                  rel={menu.external ? 'noopener noreferrer' : undefined}
-                >
-                  {menu.main}
-                  {menu.external && <span class="sr-only"> (opens in new tab)</span>}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <div>
-        <h2 class="text-sm font-black uppercase tracking-wide mb-3">
-          Illinois Criminal Justice Information Authority
-        </h2>
-        <p class="text-sm opacity-80">
-          60 East Van Buren Street, Suite 650<br />
-          Chicago, IL 60605<br />
-          (312) 793-8550
-        </p>
-        <p class="mt-4">
-          <a href="https://icjia.illinois.gov" class="hover:underline text-sm">
-            icjia.illinois.gov
-          </a>
-        </p>
-      </div>
-    </div>
-
-    <div
-      class="border-t border-gray-700 pt-6 text-xs opacity-70 flex flex-col md:flex-row justify-between gap-2"
+<footer
+  id="footer"
+  class="site-footer"
+  style="background: #0e4474; margin: 0; padding: 0; color: #fff;"
+  tabindex="-1"
+>
+  <div class="text-center pb-4 pt-6 px-4">
+    <a
+      href="https://icjia.illinois.gov"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Visit ICJIA website (opens in a new window)"
+      class="inline-block hover-link"
+      style="min-height: 44px; min-width: 120px;"
     >
-      <div>&copy; {year} Illinois Criminal Justice Information Authority</div>
-      <div>Institute 2 Innovate (i2i)</div>
+      <img
+        src="/icjia-logo.png"
+        alt="Illinois Criminal Justice Information Authority logo"
+        width="120"
+        height="84"
+        class="mb-3"
+        style="display: inline-block; border: 0;"
+      />
+    </a>
+
+    <div class="footer-links" style="font-size: 12px; font-weight: 400;">
+      <strong>
+        &copy; {year}
+        <a
+          href="https://icjia.illinois.gov"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link-item"
+          aria-label="Illinois Criminal Justice Information Authority (opens in a new window)"
+        >
+          Illinois Criminal Justice Information Authority
+        </a>
+      </strong>
+      &nbsp;|&nbsp;
+      <strong>
+        <a href="/privacy/" class="footer-link-item">Privacy</a>
+      </strong>
+      &nbsp;|&nbsp;
+      <a href="/contact/" class="footer-link-item">Contact</a>
+      &nbsp;|&nbsp;
+      <a
+        href="https://lp.constantcontactpages.com/su/XY9X6Rb"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link-item"
+        aria-label="Newsletter (opens in a new window)"
+      >
+        Newsletter
+      </a>
+      &nbsp;|&nbsp;
+      <a href="/translate/" class="footer-link-item">Translate</a>
+      &nbsp;|&nbsp;
+      <a href="/docs/accessibility/index.html" class="footer-link-item">
+        Accessibility
+      </a>
     </div>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    width: 100%;
+    /* Footer must sit flush against the section above with no white gap. */
+    margin: 0;
+  }
+  .footer-link-item {
+    color: #fff;
+    background: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 4px 10px;
+  }
+  .footer-link-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: underline;
+  }
+  .footer-link-item:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .hover-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .footer-links {
+    line-height: 1.8;
+  }
+</style>
