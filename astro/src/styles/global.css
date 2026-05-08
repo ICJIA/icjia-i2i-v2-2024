@@ -143,6 +143,9 @@ h4 {
   margin-bottom: 1rem;
 }
 
+/* Tailwind 4's preflight resets `list-style: none` on ul/ol; restore the
+ * default disc/decimal markers inside markdown-rendered content so the
+ * Astro pages match the live Nuxt site. */
 .markdown-body ul,
 .markdown-body ol {
   padding-left: 2em;
@@ -150,6 +153,26 @@ h4 {
   margin-bottom: 1rem;
 }
 
+.markdown-body ul {
+  list-style-type: disc;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+}
+
+.markdown-body ul ul,
+.markdown-body ol ul {
+  list-style-type: circle;
+}
+
+.markdown-body ul ul ul,
+.markdown-body ol ul ul,
+.markdown-body ul ol ul {
+  list-style-type: square;
+}
+
 .markdown-body li {
   margin-bottom: 0.25rem;
+  display: list-item;
 }
