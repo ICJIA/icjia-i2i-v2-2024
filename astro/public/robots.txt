@@ -1,0 +1,12 @@
+# Robots.txt for ICJIA I2I v2 2024 website
+# https://i2i.illinois.gov
+
+# Allow web crawlers to index all pages
+User-agent: *
+Allow: /
+
+# Disallow documentation directory (internal use only)
+Disallow: /documentation/
+
+# Sitemap location
+Sitemap: https://i2i.illinois.gov/sitemap.xml

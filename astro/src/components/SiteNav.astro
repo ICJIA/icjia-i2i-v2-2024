@@ -1,0 +1,265 @@
+---
+// Site navigation — Astro port of app/components/content/TheNav.vue.
+//
+// Vuetify dependencies (v-app-bar, v-btn, v-menu) replaced with semantic HTML
+// + Tailwind. Visual parity target: live i2i.illinois.gov nav (white bg,
+// fixed top, 90px height, elevation-3 shadow, brand logo + title left,
+// menu items right).
+//
+// Mobile menu uses a <details> element (no JS) so the page stays zero-JS.
+
+import { navMenu } from '~/lib/navConfig';
+
+const currentPath = Astro.url.pathname;
+const isCurrent = (link: string | undefined) =>
+  !!link && (currentPath === link || currentPath === link + '/');
+---
+
+<header
+  id="main-navigation"
+  class="site-nav fixed top-0 left-0 right-0 z-50 bg-white px-5 flex items-center"
+  style="height: 90px; box-shadow: var(--i2i-shadow-nav);"
+>
+  <a
+    href="/"
+    class="flex items-center no-underline text-inherit"
+    style="height: 55px; min-width: 44px;"
+    aria-current={isCurrent('/') ? 'page' : undefined}
+  >
+    <img
+      alt="i2i Logo"
+      class="hover ml-4 mr-4"
+      src="/i2iSmallFB.png"
+      width="55"
+      height="55"
+    />
+    <span
+      class="agency app-title hidden md:inline"
+      style="font-weight: 900; font-size: 22px; letter-spacing: 0.004em;"
+      >INSTITUTE 2 INNOVATE</span
+    >
+  </a>
+
+  <div class="flex-1"></div>
+
+  <nav class="hidden md:flex items-center gap-2" aria-label="Main">
+    {
+      navMenu.map((menu) =>
+        menu.children ? (
+          <details class="nav-menu relative">
+            <summary class="nav-item" style="font-weight: 900; font-size: 16px;">
+              {menu.main}
+              <svg
+                class="inline-block w-4 h-4 ml-1"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M7 10l5 5 5-5z" />
+              </svg>
+            </summary>
+            <ul class="nav-dropdown" role="menu">
+              {menu.children.map((child) =>
+                child.divider ? (
+                  <li class="border-t border-gray-200 my-1" role="separator" />
+                ) : child.section ? (
+                  <li
+                    class="px-4 pt-2 pb-1 text-xs font-black text-gray-600 uppercase"
+                    role="presentation"
+                  >
+                    {child.section}
+                  </li>
+                ) : child.link ? (
+                  <li role="none">
+                    <a
+                      href={child.link}
+                      class="block px-4 py-2 text-sm hover:bg-gray-100"
+                      role="menuitem"
+                      aria-current={
+                        !child.external && isCurrent(child.link)
+                          ? 'page'
+                          : undefined
+                      }
+                      target={child.external ? '_blank' : undefined}
+                      rel={child.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {child.title}
+                      {child.external && (
+                        <span class="sr-only"> (opens in new tab)</span>
+                      )}
+                    </a>
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          </details>
+        ) : (
+          <a
+            href={menu.link}
+            class="nav-item rounded-lg px-3 py-2"
+            style={`font-weight: 900; font-size: 16px;${menu.background ? ` background: ${menu.background};` : ''}`}
+            target={menu.external ? '_blank' : undefined}
+            rel={menu.external ? 'noopener noreferrer' : undefined}
+            aria-current={
+              !menu.external && isCurrent(menu.link) ? 'page' : undefined
+            }
+          >
+            {menu.main}
+            {menu.external && <span class="sr-only"> (opens in new tab)</span>}
+          </a>
+        ),
+      )
+    }
+    <a href="/contact/" class="nav-item rounded-lg px-3 py-2 ml-2" aria-label="Contact">
+      Contact
+    </a>
+    <a href="/search/" class="nav-item rounded-lg px-3 py-2" aria-label="Search">
+      Search
+    </a>
+  </nav>
+
+  <details class="md:hidden ml-auto mobile-menu">
+    <summary class="hamburger" aria-label="Open menu">
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z" />
+      </svg>
+      <span class="block text-[10px] font-black mt-1">MENU</span>
+    </summary>
+    <nav
+      class="absolute top-[90px] left-0 right-0 bg-white border-t border-gray-200 shadow-lg"
+      aria-label="Mobile"
+    >
+      <ul class="py-2">
+        {
+          navMenu.map((menu) => (
+            <li>
+              <a
+                href={menu.link}
+                class="block px-5 py-3 text-base font-bold hover:bg-gray-100"
+                target={menu.external ? '_blank' : undefined}
+                rel={menu.external ? 'noopener noreferrer' : undefined}
+              >
+                {menu.main}
+              </a>
+              {menu.children && (
+                <ul class="pl-4 pb-1">
+                  {menu.children.map((child) =>
+                    child.divider ? null : child.link ? (
+                      <li>
+                        <a
+                          href={child.link}
+                          class="block px-5 py-2 text-sm hover:bg-gray-100"
+                          target={child.external ? '_blank' : undefined}
+                          rel={
+                            child.external ? 'noopener noreferrer' : undefined
+                          }
+                        >
+                          {child.title}
+                        </a>
+                      </li>
+                    ) : null,
+                  )}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="/contact/"
+            class="block px-5 py-3 text-base font-bold hover:bg-gray-100"
+            >Contact</a
+          >
+        </li>
+        <li>
+          <a
+            href="/search/"
+            class="block px-5 py-3 text-base font-bold hover:bg-gray-100"
+            >Search</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </details>
+</header>
+
+<style>
+  .nav-item {
+    color: #333 !important;
+    font-weight: 900;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-item:hover,
+  .nav-menu summary:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .nav-item:focus-visible,
+  .nav-menu summary:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+
+  .nav-menu summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    color: #333;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    min-width: 220px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    z-index: 60;
+  }
+
+  .hamburger {
+    list-style: none;
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.5rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hamburger::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu[open] .hamburger {
+    background: rgba(0, 0, 0, 0.04);
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+// BaseLayout — wraps every page with the same header/footer/skip-links so
+// the migration is visually invisible to end users (matches Nuxt's app.vue).
+
+import '~/styles/global.css';
+import SkipLinks from '~/components/SkipLinks.astro';
+import SiteNav from '~/components/SiteNav.astro';
+import SiteFooter from '~/components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+}
+
+const {
+  title,
+  description = 'Institute 2 Innovate (i2i) — capacity-building hub for Illinois community-based organizations.',
+  ogImage = 'https://i2i.illinois.gov/og-template.png',
+  canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://i2i.illinois.gov').toString(),
+} = Astro.props;
+
+const ldJSON = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Institute 2 Innovate (i2i)',
+  url: 'https://i2i.illinois.gov',
+  description:
+    "Institute 2 Innovate (i2i) is ICJIA's capacity-building hub for Illinois community-based organizations seeking training and support.",
+  publisher: {
+    '@type': 'GovernmentOrganization',
+    name: 'Illinois Criminal Justice Information Authority',
+    url: 'https://icjia.illinois.gov',
+  },
+  inLanguage: 'en',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+
+    <link rel="preconnect" href="https://i2i.icjia-api.cloud" />
+    <link rel="preconnect" href="https://plausible.icjia.cloud" />
+
+    <meta name="author" content="Illinois Criminal Justice Information Authority" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta
+      name="twitter:image:alt"
+      content="Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(ldJSON)} />
+  </head>
+  <body>
+    <SkipLinks />
+    <SiteNav />
+    <main
+      id="main-content"
+      class="markdown-body"
+      style="min-height: 80vh; padding-top: 90px;"
+      tabindex="-1"
+      role="main"
+    >
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

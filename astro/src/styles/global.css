@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+/* Tailwind 4 theme — replaces tailwind.config.mjs from v3.
+ * Brand colors and breakpoints mirror the live Nuxt+Vuetify site so the
+ * Astro migration is visually invisible to end users. */
+@theme {
+  /* Vuetify primary blue used across nav, focus rings, scroll-to-top button */
+  --color-brand-blue: #1976d2;
+  /* Spotlight detail page banner (post-WCAG-AA fix in v0.5.0) */
+  --color-brand-orange: #b34a14;
+  /* Bio card description background */
+  --color-brand-gold: #d4a047;
+  /* Newsletter button highlight in nav */
+  --color-brand-yellow: #ffab05;
+
+  /* Match the existing Vuetify md/lg breakpoints (used for hidden-md-and-up etc) */
+  --breakpoint-md: 960px;
+  --breakpoint-lg: 1264px;
+}
+
+/* App-shell scaffolding — ports the most-used helpers from
+ * app/assets/css/app.css so component styling carries over without
+ * needing a full Vuetify shim. */
+:root {
+  --i2i-shadow-card:
+    0 6px 6px -3px rgba(0, 0, 0, 0.2),
+    0 10px 14px 1px rgba(0, 0, 0, 0.14),
+    0 4px 18px 3px rgba(0, 0, 0, 0.12);
+  --i2i-shadow-card-hover:
+    0 8px 10px -5px rgba(0, 0, 0, 0.2),
+    0 16px 24px 2px rgba(0, 0, 0, 0.14),
+    0 6px 30px 5px rgba(0, 0, 0, 0.12);
+  --i2i-shadow-nav:
+    0 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0 2px 2px 0 rgba(0, 0, 0, 0.14),
+    0 1px 5px 0 rgba(0, 0, 0, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family:
+    Roboto,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: Roboto, sans-serif;
+  font-weight: 900;
+}
