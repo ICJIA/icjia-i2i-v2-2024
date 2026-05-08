@@ -62,49 +62,53 @@ const showTOC = data.showTableOfContents === true;
   updatedAt={data.updatedAt}
 >
   <div class="pb-12">
-    <div class="text-center" style="margin: 0; padding: 0;">
-      <div
-        class="pt-2"
-        style="font-size: 24px; font-weight: 900; color: #fff; background: #b34a14; margin: -17px -20px 0;"
-      >
-        <h1 id={toSlug(data.title)}>{data.title.toUpperCase()}</h1>
-        {
-          data.tagline && (
-            <div
-              class="mb-4"
-              style="font-size: 20px; margin-top: -30px; font-style: italic; font-weight: 900; color: #fff; background: #b34a14; margin-left: -20px; margin-right: -20px;"
-            >
-              {data.tagline}
-            </div>
-          )
-        }
-        {
-          logoURL && (
-            <div class="pt-8 pb-12">
-              <div
-                class="spotlight-avatar"
-                style="margin-top: -25px; background: #333; cursor: pointer; display: inline-block; height: 130px; width: 130px; border-radius: 50%; overflow: hidden; box-shadow: var(--i2i-shadow-card);"
-              >
-                <img
-                  alt={`${data.title} logo`}
-                  src={logoURL}
-                  width="130"
-                  height="130"
-                  loading="eager"
-                  decoding="async"
-                  style="height: 130px; width: 130px; object-fit: contain; background: #ddd;"
-                />
-              </div>
-            </div>
-          )
-        }
-      </div>
-    </div>
-
     <div class="container mx-auto px-5 py-3 mt-8">
       <div class={`grid grid-cols-1 ${showTOC ? 'lg:grid-cols-12' : ''} gap-6`}>
         <div class={showTOC ? 'lg:col-span-9' : ''}>
-          <article class="markdown-body mb-5" set:html={bodyHTML} />
+          {/* Orange banner — bounded by the same content column as the body
+              text. Negative margins push it slightly past the column's `px-5`
+              padding to the column's outer edge, matching the original Vuetify
+              spotlight page (which placed the banner inside col-span-9). */}
+          <div class="text-center" style="margin: 0; padding: 0;">
+            <div
+              class="pt-2"
+              style="font-size: 24px; font-weight: 900; color: #fff; background: #b34a14; margin: -17px -20px 0;"
+            >
+              <h1 id={toSlug(data.title)}>{data.title.toUpperCase()}</h1>
+              {
+                data.tagline && (
+                  <div
+                    class="mb-4"
+                    style="font-size: 20px; margin-top: -30px; font-style: italic; font-weight: 900; color: #fff; background: #b34a14; margin-left: -20px; margin-right: -20px;"
+                  >
+                    {data.tagline}
+                  </div>
+                )
+              }
+              {
+                logoURL && (
+                  <div class="pt-8 pb-12">
+                    <div
+                      class="spotlight-avatar"
+                      style="margin-top: -25px; background: #333; cursor: pointer; display: inline-block; height: 130px; width: 130px; border-radius: 50%; overflow: hidden; box-shadow: var(--i2i-shadow-card);"
+                    >
+                      <img
+                        alt={`${data.title} logo`}
+                        src={logoURL}
+                        width="130"
+                        height="130"
+                        loading="eager"
+                        decoding="async"
+                        style="height: 130px; width: 130px; object-fit: contain; background: #ddd;"
+                      />
+                    </div>
+                  </div>
+                )
+              }
+            </div>
+          </div>
+
+          <article class="markdown-body mb-5 mt-8" set:html={bodyHTML} />
 
           <h2 id="website">Website</h2>
           {
