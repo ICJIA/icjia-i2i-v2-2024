@@ -78,8 +78,16 @@ const year = new Date().getFullYear();
     /* Footer must sit flush against the section above with no white gap. */
     margin: 0;
   }
-  .footer-link-item {
+  /* Force every link in the footer to white so the logo-wrapping <a> (which
+   * uses .hover-link, not .footer-link-item) doesn't inherit the user-agent
+   * default #0000ee. Siteimprove computes contrast against the link's
+   * accessible name even when the visual content is an image — without this
+   * rule the logo link's "Visit ICJIA website (opens in a new window)"
+   * aria-label was being measured as #0000ee on #082c4f = 1.51:1 (failing). */
+  .site-footer a {
     color: #fff;
+  }
+  .footer-link-item {
     background: none;
     text-decoration: none;
     display: inline-flex;
