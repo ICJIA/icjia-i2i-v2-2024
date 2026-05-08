@@ -84,11 +84,94 @@ README.md              this file
 CHANGELOG.md
 ```
 
+## Why Astro (vs. the previous Nuxt+Vuetify stack)
+
+The site shipped on Nuxt 3 + Vuetify 3 from 2022 through May 2026. Vuetify
+was migrated out (Vuetify → Nuxt UI 4 + Tailwind, on `feat/nuxt-ui-migration`)
+to recover mobile Lighthouse scores, but the 91-cluster ceiling on the
+Nuxt build turned out to be structural — Vue runtime, hydration data, and
+the shared `@vueuse/core` + `@nuxt/ui` vendor chunk add a fixed cost on
+every route. A green-field Astro spike on the same Strapi data scored
+100/100/100/100 on its first audit. We rebuilt on Astro from there.
+
+### Astro pros (specific to this project)
+
+- **Zero JS by default.** No Vue runtime, no Nuxt runtime, no per-page
+  hydration payload. This site has only 3 small interactive islands
+  (search, gallery slider, TOC) — every other page ships HTML + CSS only.
+- **Per-page CSS scoping.** Each route gets only the styles it uses,
+  inlined into the HTML when small enough. Eliminates the monolithic
+  `/_nuxt/entry.css` blocker that pinned the Nuxt build at 90–91 mobile
+  perf even after critical-CSS extraction.
+- **Direct Strapi build-time fetching.** Astro Content Collections accept
+  any source (REST, GraphQL, DB). The previous `/creators/` directory
+  (15 Node scripts that fetched Strapi → wrote markdown fixtures →
+  Nuxt Content read them) collapsed into one `src/content.config.ts`.
+- **HTML-first mental model.** Pages are `.astro` files (HTML + a
+  build-time JS frontmatter block). You opt into reactivity per island
+  with `client:load` / `client:visible` / `client:idle` directives.
+  See [`astro/CRASH_COURSE.md`](./astro/CRASH_COURSE.md) for the Vue/Nuxt
+  developer's guide.
+- **Faster builds and deploys.** ~1.5 s `astro build` vs. ~22 s
+  `nuxt generate` for the same content. ~17 s Netlify deploy total
+  (install + build + upload) vs. several minutes for Nuxt.
+- **Smaller dist.** ~44 KB total output for the migrated routes vs.
+  ~119 MB on Nuxt (107 routes with JS chunks + CSS).
+
+### Astro cons (honest tradeoffs)
+
+- **Less mature ecosystem.** Fewer first-party integrations than the
+  Nuxt module catalog. For example, Nuxt UI 4 does not exist on
+  Astro — accessible primitives (modals, dropdowns, tooltips) are
+  hand-rolled or come from generic libraries with manual a11y wiring.
+- **`.astro` syntax is JSX-flavored.** `{expr}` not `{{ expr }}`,
+  `.map()` not `v-for`, ternaries not `v-if`. Vue developers need a
+  brief mental shift, though `<style>` and `<slot>` work the same.
+- **No reactivity in frontmatter.** The build-time JS at the top of
+  every `.astro` file runs once. If you need state changes after page
+  load, you write an island (Vue/React/Svelte/vanilla — your pick).
+- **Content Collections schema is up-front work.** The `zod` validators
+  in `content.config.ts` are stricter than `useAsyncData()` was. They
+  catch schema drift early, which is good — but it's writing-discipline
+  the Nuxt build didn't require.
+- **Strapi data is stale until rebuild.** A static-only build means
+  publishing a new article in Strapi requires triggering a rebuild
+  (Netlify build hook or scheduled deploy). The Nuxt site had the
+  same property since it deployed via `nuxt generate`, but worth
+  flagging if you're tempted to compare to Astro's SSR mode.
+
+### Performance comparison (mobile Lighthouse, production build)
+
+| | Nuxt+Vuetify (Phase 0) | Nuxt+Nuxt UI (v0.5.4) | Astro 6 (current) |
+| --- | ---: | ---: | ---: |
+| Avg Performance | 76 | 87 | 99 |
+| Avg Accessibility | 100 | 100 | 100 |
+| Worst route | 35–44 | 50–55 | 98 |
+| Routes ≥ 92 | 3 | 1 | 16 |
+| `astro build` / `nuxt generate` | n/a | ~22 s | **~1.5–3 s** |
+| `dist/` size | 119 MB | 119 MB | **~44 KB** (migrated routes) |
+| Netlify deploy total | ~2–3 min | ~2–3 min | **~17 s** |
+
+The performance gap is largely structural — driven by the points in
+"Astro pros" above (no JS bundle, per-page CSS, direct content fetch).
+It is not a configuration tweak that could have been applied to the
+Nuxt build; the four perf-tuning passes against the Nuxt v0.5.x stack
+(non-blocking fonts, inlined SSR styles, async entry CSS, payload
+extraction) eliminated render-blocking resources but didn't move the
+mobile-perf score because the Vue+hydration runtime is the binding
+constraint.
+
 ## Documentation
 
+- [`astro/CRASH_COURSE.md`](./astro/CRASH_COURSE.md) — Astro 6 for a
+  Vue/Nuxt developer. Mental model, file equivalence, anatomy of a
+  `.astro` file, Content Collections, islands, build pipeline.
 - [`astro/MIGRATION.md`](./astro/MIGRATION.md) — Nuxt+Vuetify → Astro 6
   migration playbook, including the answer to "do we still need
-  /creators?" and the per-page mapping
-- [`CHANGELOG.md`](./CHANGELOG.md) — version history
+  /creators?" and the per-page mapping.
+- [`astro/CHANGELOG.md`](./astro/CHANGELOG.md) — Astro-rebuild version
+  history.
+- [`CHANGELOG.md`](./CHANGELOG.md) — root project history (Nuxt era +
+  Vuetify→Nuxt UI migration).
 - [`astro/reference/documentation/`](./astro/reference/documentation/) —
-  archived internal dev docs from the Nuxt era
+  archived internal dev docs from the Nuxt era.
