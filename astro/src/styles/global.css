@@ -117,10 +117,11 @@ h4 {
   font-size: 34px;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid #d8dee4;
 }
 
+/* Only h2 gets the underscore separator (matches the original i2i live site).
+ * h1 is the page title and stands alone; h2 acts as a section divider where
+ * the rule reads visually as "new section". */
 .markdown-body h2 {
   font-size: 24px;
   margin-top: 1.25rem;

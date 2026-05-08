@@ -191,7 +191,10 @@ const isCurrent = (link: string | undefined) =>
 
 <style>
   .nav-item {
-    color: #333 !important;
+    /* WCAG 2.1 AAA contrast: black on white = 21:1, on the gold #ffab05
+     * newsletter button = 11:1 — both pass AAA. The previous #333 only hit
+     * AA on white and failed AAA / AA on the gold pixel-sampled background. */
+    color: #000 !important;
     font-weight: 900;
     min-height: 44px;
     min-width: 44px;
