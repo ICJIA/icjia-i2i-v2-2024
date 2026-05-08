@@ -27,14 +27,11 @@ const { title = 'On this page', selector = 'main h2[id]' } = Astro.props;
   data-toc-selector={selector}
   aria-label="Table of contents"
 >
-  <div
-    id="toc-top"
-    class="toc-top"
-    role="button"
-    tabindex="0"
-  >
-    {title}
-  </div>
+  <h2 class="toc-top-heading">
+    <button id="toc-top" class="toc-top" type="button">
+      {title}
+    </button>
+  </h2>
   <nav aria-label="Table of contents">
     <ul id="toc-list" class="toc-list">
       <!-- Populated client-side by the inline script below.
@@ -104,15 +101,10 @@ const { title = 'On this page', selector = 'main h2[id]' } = Astro.props;
         });
       });
 
-      // Title click = scroll to top.
+      // Title click = scroll to top. Native <button> handles Enter/Space natively
+      // so no keydown shim is needed (also resolves axe DevTools' advanced
+      // heading-markup rule which flagged the previous div+role=button shape).
       top.addEventListener('click', scrollToTop);
-      top.addEventListener('keydown', (e) => {
-        const ke = e as KeyboardEvent;
-        if (ke.key === 'Enter' || ke.key === ' ') {
-          ke.preventDefault();
-          scrollToTop();
-        }
-      });
 
       // Highlight the heading currently in view as the user scrolls.
       // Uses IntersectionObserver — cheaper than a scroll listener.
@@ -164,13 +156,32 @@ const { title = 'On this page', selector = 'main h2[id]' } = Astro.props;
     font-size: 14px;
     align-self: flex-start;
   }
-  .toc-top {
+  /* Wrap heading — strips default h2 margins/border-bottom inherited from the
+   * markdown-body styles so the TOC heading lays out cleanly inside the
+   * sticky sidebar. */
+  .toc-top-heading {
+    margin: 0;
+    padding: 0;
     border: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  /* The clickable title — now a real <button> instead of div+role=button.
+   * Reset the browser's default button styling so it visually matches the
+   * previous div implementation. */
+  .toc-top {
+    background: transparent;
+    border: 0;
+    padding: 0 0 1rem 0;
+    margin: 0;
+    font-family: inherit;
     font-size: 20px;
     font-weight: 700;
-    cursor: pointer;
-    padding-bottom: 1rem;
     color: #222;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    display: block;
   }
   .toc-top:hover,
   .toc-top:focus-visible {
