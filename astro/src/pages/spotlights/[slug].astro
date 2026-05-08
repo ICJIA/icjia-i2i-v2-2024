@@ -9,6 +9,7 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import TableOfContents from '~/components/TableOfContents.astro';
+import MediaSlider from '~/components/MediaSlider.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
@@ -48,8 +49,8 @@ interface MediaItem {
   id: string;
   attributes: MediaAttrs;
 }
-const mediaItems: MediaItem[] =
-  (data.media as { data?: MediaItem[] } | undefined)?.data ?? [];
+const mediaField = data.media as { data?: MediaItem[] } | undefined;
+const mediaItems: MediaItem[] = mediaField?.data ?? [];
 
 const showTOC = data.showTableOfContents === true;
 ---
@@ -118,34 +119,15 @@ const showTOC = data.showTableOfContents === true;
 
           {
             mediaItems.length > 0 && (
-              <div class="mt-12">
+              <div class="mt-12 px-12">
                 <h2 id={data.mediaTitle ? toSlug(data.mediaTitle) : 'photo-gallery'}>
                   {data.mediaTitle || 'Photo Gallery'}
                 </h2>
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
-                  {mediaItems.map((m) => {
-                    const thumb = m.attributes.formats?.thumbnail?.url;
-                    const full = m.attributes.url;
-                    if (!thumb || !full) return null;
-                    return (
-                      <a
-                        href={absoluteMediaURL(full)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="block rounded-lg overflow-hidden hover:opacity-90"
-                      >
-                        <img
-                          src={absoluteMediaURL(thumb)}
-                          alt={m.attributes.caption || data.title}
-                          width="200"
-                          height="200"
-                          loading="lazy"
-                          decoding="async"
-                          style="width: 100%; height: 200px; object-fit: cover;"
-                        />
-                      </a>
-                    );
-                  })}
+                <div class="mt-10">
+                  <MediaSlider
+                    media={mediaField}
+                    galleryName={data.mediaTitle || data.title}
+                  />
                 </div>
               </div>
             )
