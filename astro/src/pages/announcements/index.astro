@@ -1,0 +1,91 @@
+---
+// /announcements — Special Announcements list page.
+// Port of app/pages/announcements/index.vue.
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { formatDateShort } from '~/lib/dateFormat';
+
+const announcements = (await getCollection('announcements')).sort((a, b) => {
+  const ad = new Date(a.data.postDate).getTime();
+  const bd = new Date(b.data.postDate).getTime();
+  return bd - ad;
+});
+---
+
+<BaseLayout title="Special Announcements" description="Special Announcements">
+  <div style="background: #eee" class="pb-12">
+    <div class="container mx-auto px-4 pt-6">
+      <h1 id="special-announcements" style="text-transform: uppercase">
+        Special Announcements
+      </h1>
+    </div>
+
+    <div class="container mx-auto px-4 mt-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          announcements.map((item) => (
+            <a
+              href={`/announcements/${item.data.slug}/`}
+              class="announcement-card flexcard rounded-xl px-5 py-5 hover"
+            >
+              <div>
+                <div style="font-size: 12px; color: #000; font-weight: 900;">
+                  {(item.data.category || 'NEWS').toUpperCase()}
+                </div>
+                <h2
+                  class="announcement-title hover mt-1 mb-3"
+                  style="font-weight: 900; color: #000 !important;"
+                >
+                  {item.data.title.toUpperCase()}
+                </h2>
+                {item.data.summary && (
+                  <div
+                    class="text-sm"
+                    style="color: #000;"
+                    set:html={item.data.summary}
+                  />
+                )}
+              </div>
+              <div class="flex-grow" />
+              <div class="text-right text-sm font-bold mt-4" style="color: #000;">
+                {formatDateShort(item.data.postDate)}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .announcement-card {
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    box-shadow: var(--i2i-shadow-card);
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .announcement-card:hover {
+    box-shadow: var(--i2i-shadow-card-hover);
+    transform: translateY(-2px);
+  }
+  .announcement-card:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+  .announcement-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .flexcard {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

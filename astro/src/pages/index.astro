@@ -1,0 +1,180 @@
+---
+// / — Homepage. Port of app/pages/index.vue.
+//
+// Renders <HomeSplash /> (full-width banner) + <HomeDirectory /> (4-card grid).
+// Pure static markup — same Tailwind/scoped CSS the live Nuxt site uses.
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const directoryCards = [
+  {
+    title: 'Overview & History',
+    description:
+      "Learn how i2i supports new and emerging localized 'grassroots' community organizations.",
+    cta: 'Start Learning',
+    link: '/program-overview/',
+    img: 'https://i2i.icjia-api.cloud/uploads/small_i_Stock_547428764_e70b5b71d1.jpg',
+    alt: 'People collaborating in a community meeting discussing program overview and organizational history',
+  },
+  {
+    title: 'i2i Inaugural Cohort',
+    description:
+      'Read about the participating organizations that will receive training.',
+    cta: 'Check it out',
+    link: '/cohorts/',
+    img: 'https://i2i.icjia-api.cloud/uploads/small_i_Stock_1503273500_9ddbe44ca2.jpg',
+    alt: 'Diverse group of community organization members participating in the inaugural cohort training program',
+  },
+  {
+    title: 'Resources',
+    description:
+      'Retrieve resources that will make your organization thrive.',
+    cta: 'Get ahead',
+    link: '/resources/',
+    img: 'https://i2i.icjia-api.cloud/uploads/i_Stock_1447429801_38b65b9861.jpg',
+    alt: 'Stack of educational resources and training materials for community organizations',
+  },
+  {
+    title: 'Contact Us',
+    description:
+      'Reach out to us with any questions or subscribe to our newsletter!',
+    cta: "Let's hear it",
+    link: '/contact/',
+    img: 'https://i2i.icjia-api.cloud/uploads/medium_istockphoto_1442306672_2048x2048_b36a1a706f.jpg',
+    alt: 'Professional team members ready to assist with questions and provide support to community organizations',
+  },
+];
+---
+
+<BaseLayout
+  title="Home"
+  description="Institute 2 Innovate (i2i) is ICJIA's capacity-building hub for Illinois community-based organizations seeking training and support."
+  preloadImages={['/splash-revised_compressed-min.png']}
+>
+  <h1 class="sr-only">Home - Institute 2 Innovate (i2i)</h1>
+  <p class="sr-only">
+    Welcome to Institute 2 Innovate (i2i), a capacity-building hub by the
+    Illinois Criminal Justice Information Authority for statewide
+    community-based organizations.
+  </p>
+
+  <!-- HomeSplash — LCP candidate. Uses <picture> with a small PNG for
+       mobile (~300 KB) and a higher-res PNG for desktop, instead of the
+       2.1 MB SVG that was tanking LCP. -->
+  <picture>
+    <source
+      media="(min-width: 768px)"
+      srcset="/splash-revised_compressed.png"
+    />
+    <img
+      src="/splash-revised_compressed-min.png"
+      alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
+      class="splash-img w-full"
+      style="max-height: 950px; min-height: 300px; object-fit: cover; aspect-ratio: 16/9;"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      width="1600"
+      height="900"
+    />
+  </picture>
+
+  <!-- HomeDirectory -->
+  <section class="pt-0 pb-12" style="background-color: #f5e7de; min-height: 400px;">
+    <div class="container mx-auto px-4 pt-12">
+      <h2 class="h2-home text-center">Directory</h2>
+    </div>
+
+    <div class="container mx-auto px-4 mt-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          directoryCards.map((c) => (
+            <a href={c.link} class="directory-card flexcard">
+              <img
+                src={c.img}
+                alt={c.alt}
+                class="directory-card-img"
+                width="500"
+                height="375"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="px-3 pt-4">
+                <h3 class="heavy-900" style="font-size: 1.25rem;">
+                  {c.title}
+                </h3>
+                <p class="mt-2 text-sm" style="color: #222;">
+                  {c.description}
+                </p>
+              </div>
+              <div class="flex-grow" />
+              <div class="px-3 pb-4 pt-4 text-center">
+                <span class="directory-card-cta">{c.cta} &raquo;</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .h2-home {
+    border: none;
+    font-weight: 900;
+    font-size: 2.625rem;
+  }
+  .heavy-900 {
+    font-weight: 900;
+  }
+  .directory-card {
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--i2i-shadow-card);
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .directory-card:hover {
+    box-shadow: var(--i2i-shadow-card-hover);
+    transform: translateY(-2px);
+  }
+  .directory-card:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+  .directory-card-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+  }
+  .directory-card-cta {
+    color: #000;
+    font-weight: 900;
+    background: transparent;
+    padding: 0.5rem 0;
+  }
+  .flexcard {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+// /cohorts — Inaugural cohort list page.
+// Port of app/pages/cohorts/index.vue (which delegates to <HomeCohorts />).
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { absoluteMediaURL } from '~/lib/strapi';
+
+const cohorts = await getCollection('cohorts');
+
+interface SpotlightLogoFormats {
+  thumbnail?: { url?: string };
+}
+
+interface Spotlight {
+  id: string;
+  attributes: {
+    title: string;
+    slug: string;
+    summary?: string;
+    logo?: { data?: { attributes?: { url?: string; formats?: SpotlightLogoFormats } } };
+  };
+}
+
+interface CohortSpotlights {
+  data?: Spotlight[];
+}
+
+function spotlightLogoURL(s: Spotlight): string | null {
+  const a = s.attributes.logo?.data?.attributes;
+  const u = a?.formats?.thumbnail?.url || a?.url;
+  return u ? absoluteMediaURL(u) : null;
+}
+---
+
+<BaseLayout title="i2i Program Organizations" description="i2i Program Organizations">
+  <div class="container mx-auto px-4 pt-6">
+    <h1 style="text-transform: uppercase">Program Organizations</h1>
+  </div>
+
+  {
+    cohorts.map((c) => {
+      const spotlights = (c.data.spotlights as CohortSpotlights | undefined)?.data ?? [];
+      return (
+        <section class="container mx-auto px-4 mt-8 pb-16">
+          <h2 style="font-weight: 900;">
+            {c.data.title} {c.data.year ? `(${c.data.year})` : ''}
+          </h2>
+          {c.data.summary && (
+            <p class="mt-2 text-lg" style="color: #444;">
+              {c.data.summary}
+            </p>
+          )}
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-6">
+            {spotlights.map((s) => {
+              const logo = spotlightLogoURL(s);
+              return (
+                <a
+                  href={`/spotlights/${s.attributes.slug}/`}
+                  class="cohort-card flexcard"
+                >
+                  {logo && (
+                    <img
+                      src={logo}
+                      alt={`${s.attributes.title} logo`}
+                      width="180"
+                      height="180"
+                      class="cohort-card-logo mt-4"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div class="px-3 pb-3 pt-2 text-center">
+                    <h3
+                      class="cohort-card-title"
+                      style="font-weight: 900; color: #000;"
+                    >
+                      {s.attributes.title}
+                    </h3>
+                    {s.attributes.summary && (
+                      <div class="text-xs mt-2" style="color: #333;">
+                        {s.attributes.summary}
+                      </div>
+                    )}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })
+  }
+</BaseLayout>
+
+<style>
+  .cohort-card {
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--i2i-shadow-card);
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+  }
+  .cohort-card:hover {
+    box-shadow: var(--i2i-shadow-card-hover);
+    transform: translateY(-2px);
+  }
+  .cohort-card:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+  .cohort-card-logo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    background: #fafafa;
+    border-radius: 50%;
+    padding: 0.75rem;
+  }
+  .cohort-card-title {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  .flexcard {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+// /biographies/[slug] — Bio detail page.
+// Port of app/pages/biographies/[...slug].vue.
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const bios = await getCollection('biographies');
+  return bios.map((bio) => ({
+    params: { slug: bio.data.slug },
+    props: { bio },
+  }));
+}
+
+interface Props {
+  bio: CollectionEntry<'biographies'>;
+}
+
+const { bio } = Astro.props;
+const data = bio.data;
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.summary || data.title}
+>
+  <h1 class="sr-only">{data.title}</h1>
+
+  <div class="container mx-auto mt-12 px-4">
+    <div class="flex items-center justify-center">
+      <div class="bio-detail-card mx-2 rounded-xl">
+        <div
+          class="text-center pt-5 bio-detail-header"
+          style="font-size: 18px; background: #f2f2f2; min-height: 200px;"
+        >
+          <img
+            class="rounded-xl mt-12 bio-detail-headshot"
+            alt={data.title}
+            src={data.headshotURL}
+            width="120"
+            height="120"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="bio-detail-title font-black text-black px-4 pt-2">
+            {data.title}
+          </div>
+          {data.position && (
+            <div
+              class="pb-10 bio-detail-subtitle"
+              style="margin-top: -5px; font-size: 16px; font-weight: 700; color: #000;"
+            >
+              {data.position}
+            </div>
+          )}
+        </div>
+
+        {data.summary && (
+          <div
+            class="text-center pt-8 pb-12 px-5 bio-detail-text"
+            style="font-size: 15px; background: #d4a047; color: #000; font-weight: 700;"
+            set:html={data.summary}
+          />
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="container mx-auto pb-12 mt-8 px-4">
+    <div class="flex items-center justify-center gap-4">
+      <a href="/" class="text-link">&laquo;&nbsp;Back to Home</a>
+      <span>|</span>
+      <a href="/biographies/" class="text-link">All i2i team members&nbsp;&raquo;</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .bio-detail-card {
+    background: #fff;
+    box-shadow: var(--i2i-shadow-card);
+    max-height: 650px;
+    max-width: 600px;
+    overflow: hidden;
+  }
+  .bio-detail-headshot {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    display: inline-block;
+  }
+  .bio-detail-title {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .text-link {
+    color: var(--color-brand-blue);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .text-link:hover {
+    text-decoration: underline;
+  }
+</style>

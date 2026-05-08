@@ -1,15 +1,18 @@
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
 
-// Static-first build for i2i.illinois.gov — Astro 6.3.x.
+// Static-first, zero-JS build for i2i.illinois.gov — Astro 6.3.x.
 //
 // `@astrojs/sitemap` auto-generates /sitemap-index.xml + /sitemap-0.xml from
 // the routes Astro emits, replacing creators/createSitemap.mjs.
 //
 // Tailwind 4 uses the first-party Vite plugin (the legacy @astrojs/tailwind
 // integration is for Tailwind 3 only).
+//
+// No UI-framework integrations: per the migration brief, this site stays
+// pure server-rendered HTML. If interactive islands are needed later, add
+// `@astrojs/vue` (or react/svelte/etc) to deps and to the integrations array.
 export default defineConfig({
   site: 'https://i2i.illinois.gov',
   output: 'static',
@@ -21,10 +24,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [
-    vue({
-      // Vue is loaded only when an island opts in via client:* directives
-      // (e.g. <SearchBox client:load />). Plain .astro pages ship zero JS.
-    }),
     sitemap({
       filter: (page) =>
         // Mirrors the Nuxt pipeline's hideFromSitemap exclusions.

@@ -1,0 +1,80 @@
+---
+// /program-overview — Program Overview & History.
+// Port of app/pages/program-overview/index.vue (which composes 3 Home* sections).
+// Static content only; matches live site structure.
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Program Overview"
+  description="i2i Program Overview"
+>
+  <h1 class="sr-only">Program Overview</h1>
+
+  <section id="program-history" class="py-16 px-4" style="background: #fff;">
+    <div class="container mx-auto">
+      <h2 class="h2-home text-center">Program History</h2>
+      <div class="max-w-3xl mx-auto mt-8 text-base leading-relaxed" style="color: #222;">
+        <p>
+          The Institute 2 Innovate (i2i) is a capacity-building hub of the
+          Illinois Criminal Justice Information Authority (ICJIA), launched
+          in 2023 to support new and emerging community-based organizations
+          across Illinois.
+        </p>
+        <p class="mt-4">
+          Working in close partnership with grassroots leaders, i2i provides
+          training, technical assistance, and grant opportunities to
+          strengthen organizational infrastructure and impact.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="program-overview" class="py-16 px-4" style="background: #f5e7de;">
+    <div class="container mx-auto">
+      <h2 class="h2-home text-center">Program Overview</h2>
+      <div class="max-w-3xl mx-auto mt-8 text-base leading-relaxed" style="color: #222;">
+        <p>
+          Through a combination of webinars, workshops, in-person training,
+          and direct consultation, i2i helps organizations build the systems
+          and skills they need to thrive — from financial management and
+          governance to program design and grant readiness.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="program-approach" class="py-16 px-4" style="background: #fff;">
+    <div class="container mx-auto">
+      <h2 class="h2-home text-center">Program Approach</h2>
+      <div class="max-w-3xl mx-auto mt-8 text-base leading-relaxed" style="color: #222;">
+        <p>
+          The i2i approach centers community-driven solutions: organizations
+          come into the program with their own goals, and i2i's Capacity
+          Building Coaches walk alongside them to identify gaps, set
+          milestones, and provide the resources to reach them.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .h2-home {
+    border: none;
+    font-weight: 900;
+    font-size: 2.625rem;
+  }
+</style>
