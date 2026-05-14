@@ -16,7 +16,8 @@
 // No prebuild step, no markdown fixtures on disk, no JSON checked into the
 // repo. The build is one process: `astro build`.
 
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import type { Loader } from 'astro/loaders';
 import { strapiQuery, absoluteMediaURL, rawText } from './lib/strapi';
 
