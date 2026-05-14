@@ -7,6 +7,43 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.6] - 2026-05-14
+
+### Added
+
+- **`dev.sh` launcher at the repo root.** The Astro app lives in `./astro`;
+  this wrapper `cd`s in and starts the dev server so you don't have to —
+  run `./dev.sh` from the project root. Installs dependencies first on a
+  fresh clone and passes extra args through to `astro dev`.
+
+### Changed
+
+- **`z` now imported from `astro/zod`, not `astro:content`.**
+  `import { z } from 'astro:content'` is deprecated in Astro 6 and slated
+  for removal in Astro 7. `astro/zod` re-exports the version-matched Zod 4
+  `z`. Clears ~113 deprecation hints from `astro check` (118 → 5).
+
+### Fixed
+
+- **Footer "Translate" and "Accessibility" links 404'd.** `/translate/` and
+  `/docs/accessibility/index.html` have no backing route or static file —
+  both links removed from `SiteFooter.astro`. Also dropped the stale
+  `manual-translate` entry from `manualPages.ts`, which was seeding
+  `/translate` into the Fuse search index as a dead result.
+- **`astro check` reported 8 type errors — now zero.**
+  - `content.config.ts` (6): `strapiLoader()` hand-rolled the `LoaderContext`
+    parameter shape with types that didn't match Astro 6.3's real `Loader`
+    API (`data: unknown` instead of `Record<string, unknown>`, `store.set`
+    typed `=> void` instead of `=> boolean`). Replaced with Astro's exported
+    `Loader` type — the loader's runtime behavior was already correct.
+  - `search.astro` (1): `Fuse.IFuseOptions` is fuse.js v6 namespace syntax;
+    v7 publishes its types as named exports. Switched to
+    `import Fuse, { type IFuseOptions }`.
+  - `biographies/[slug].astro` (1): referenced `data.createdAt`, but the
+    biographies collection omitted it (the other four content collections
+    include it). Added `createdAt` to the biographies GraphQL query and
+    Zod schema.
+
 ## [0.1.5] - 2026-05-08
 
 ### Fixed
