@@ -17,6 +17,7 @@
 // repo. The build is one process: `astro build`.
 
 import { defineCollection, z } from 'astro:content';
+import type { Loader } from 'astro/loaders';
 import { strapiQuery, absoluteMediaURL, rawText } from './lib/strapi';
 
 // ─── Shared zod helpers ─────────────────────────────────────────────────
@@ -53,21 +54,10 @@ interface StrapiItem {
   attributes: Record<string, unknown> & { slug?: string };
 }
 
-function strapiLoader(collectionName: string, query: string) {
+function strapiLoader(collectionName: string, query: string): Loader {
   return {
     name: `strapi-${collectionName}`,
-    load: async ({
-      store,
-      parseData,
-      logger,
-    }: {
-      store: {
-        clear: () => void;
-        set: (entry: { id: string; data: unknown }) => void;
-      };
-      parseData: (input: { id: string; data: unknown }) => Promise<unknown>;
-      logger: { info: (msg: string) => void };
-    }) => {
+    load: async ({ store, parseData, logger }) => {
       const items = await strapiQuery<StrapiItem>(collectionName, query);
       store.clear();
       for (const item of items) {
@@ -101,7 +91,7 @@ const biographies = defineCollection({
             title: fullName
             summary: bio
             affiliation fullName slug sortField sortModifier suffix
-            searchMeta updatedAt publishedAt
+            searchMeta createdAt updatedAt publishedAt
             headshot {
               data {
                 attributes {
@@ -131,6 +121,7 @@ const biographies = defineCollection({
       sortModifier: z.number().nullable().optional(),
       suffix: z.string().nullable().optional(),
       searchMeta: z.string().nullable().optional(),
+      createdAt: z.string().optional(),
       updatedAt: z.string().optional(),
       publishedAt: z.string().optional(),
       headshot: z
