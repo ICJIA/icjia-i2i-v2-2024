@@ -47,15 +47,6 @@ export const manualPages: ManualPage[] = [
     url: `${SITE}/search`,
   },
   {
-    id: 'manual-translate',
-    title: 'Translate',
-    slug: 'translate',
-    summary: 'Translate I2I',
-    searchMeta: 'translate google',
-    path: '/translate',
-    url: `${SITE}/translate`,
-  },
-  {
     id: 'manual-contact',
     title: 'Contact',
     slug: 'contact',
