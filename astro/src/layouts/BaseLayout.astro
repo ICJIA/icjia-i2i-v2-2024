@@ -133,6 +133,26 @@ if (dateModified) ldJSON['dateModified'] = dateModified;
 
     <script type="application/ld+json" set:html={JSON.stringify(ldJSON)} />
 
+    <!-- Normalize URL to canonical (trailing slash) BEFORE Plausible reads it.
+         i2i canonical URLs always end in /. Bare paths reach the site from
+         old external links, typed URLs, etc. Without this, Plausible logs
+         /foo and /foo/ as separate rows. history.replaceState updates the
+         URL bar (and what Plausible reads from location.pathname) without a
+         navigation or extra request. Runs synchronously so it executes
+         before the deferred Plausible script. -->
+    <script is:inline>
+      if (
+        location.pathname !== '/' &&
+        !location.pathname.endsWith('/')
+      ) {
+        history.replaceState(
+          null,
+          '',
+          location.pathname + '/' + location.search + location.hash,
+        );
+      }
+    </script>
+
     <!-- Plausible Analytics. Self-hosted ICJIA instance. The official Plausible
          script no-ops on localhost / 127.0.0.1 / file:// by default, so dev runs
          don't pollute the dashboard. `is:inline` prevents Astro from trying to

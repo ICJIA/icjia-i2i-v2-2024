@@ -7,6 +7,31 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.8] - 2026-05-15
+
+### Fixed
+
+- **Plausible trailing-slash inconsistency.** Plausible dashboard was
+  logging the same page under both `/foo` and `/foo/` rows because
+  internal nav clicks produced bare paths while external referrers and
+  typed URLs produced slashed paths. Three-part fix:
+  - `src/lib/navConfig.ts` — every internal `link` in `navMenu` and
+    `footerMenu` now ends with `/` (10 links updated).
+  - `src/lib/manualPages.ts` — `path` and `url` on every manual search
+    entry now end with `/` (8 entries).
+  - `src/layouts/BaseLayout.astro` — inline normalizer script runs
+    synchronously before the deferred Plausible script. If
+    `location.pathname` doesn't end with `/`, `history.replaceState`
+    rewrites the URL bar (no navigation, no extra request). Plausible
+    reads the normalized path when it fires. This catches *every*
+    bare-path arrival — internal click, typed URL, external referrer —
+    in a single client-side hook, with no Netlify redirect needed.
+
+  Astro's own `trailingSlash: 'always'` config (set since 0.1.0) only
+  governs canonical-URL emission and the sitemap; it doesn't change
+  what users navigate to or what Plausible logs from
+  `location.pathname`. This release closes that gap.
+
 ## [0.1.7] - 2026-05-15
 
 ### Added

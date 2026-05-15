@@ -3,6 +3,9 @@
 // These are sitemap/search-index entries for routes that aren't backed by a
 // Strapi CMS entry but are still real pages on the site.
 // (Used by buildSearchIndex.ts to round out the search index.)
+//
+// `path` and `url` use trailing slashes to match the site's canonical form
+// (astro.config.ts: trailingSlash: 'always').
 
 export interface ManualPage {
   id: string;
@@ -25,8 +28,8 @@ export const manualPages: ManualPage[] = [
     slug: 'graduations',
     summary: 'I2I Graduations',
     searchMeta: 'graduations cohorts inaugural',
-    path: '/graduations',
-    url: `${SITE}/graduations`,
+    path: '/graduations/',
+    url: `${SITE}/graduations/`,
   },
   {
     id: 'manual-program-overview',
@@ -34,8 +37,8 @@ export const manualPages: ManualPage[] = [
     slug: 'program-overview',
     summary: 'Program Overview and History',
     searchMeta: 'overview history approach parlor',
-    path: '/program-overview',
-    url: `${SITE}/program-overview`,
+    path: '/program-overview/',
+    url: `${SITE}/program-overview/`,
   },
   {
     id: 'manual-search',
@@ -43,8 +46,8 @@ export const manualPages: ManualPage[] = [
     slug: 'search',
     summary: 'Search I2I',
     searchMeta: 'search seo google bing',
-    path: '/search',
-    url: `${SITE}/search`,
+    path: '/search/',
+    url: `${SITE}/search/`,
   },
   {
     id: 'manual-contact',
@@ -52,8 +55,8 @@ export const manualPages: ManualPage[] = [
     slug: 'contact',
     summary: 'Contact I2I',
     searchMeta: 'contact email seo social facebook twitter instagram linkedin',
-    path: '/contact',
-    url: `${SITE}/contact`,
+    path: '/contact/',
+    url: `${SITE}/contact/`,
   },
   {
     id: 'manual-biographies',
@@ -61,8 +64,8 @@ export const manualPages: ManualPage[] = [
     slug: 'biographies',
     summary: 'Meet the Team',
     searchMeta: 'meet coaches team bios team capacity building',
-    path: '/biographies',
-    url: `${SITE}/biographies`,
+    path: '/biographies/',
+    url: `${SITE}/biographies/`,
   },
   {
     id: 'manual-announcements',
@@ -70,8 +73,8 @@ export const manualPages: ManualPage[] = [
     slug: 'announcements',
     summary: 'I2I News & Announcements',
     searchMeta: 'news posts blog',
-    path: '/announcements',
-    url: `${SITE}/announcements`,
+    path: '/announcements/',
+    url: `${SITE}/announcements/`,
   },
   {
     id: 'manual-resources',
@@ -80,8 +83,8 @@ export const manualPages: ManualPage[] = [
     summary: 'I2I Resources',
     searchMeta:
       'resources overview approach graduations spotlights cohorts training',
-    path: '/resources',
-    url: `${SITE}/resources`,
+    path: '/resources/',
+    url: `${SITE}/resources/`,
   },
   {
     id: 'manual-cohorts',
@@ -90,7 +93,7 @@ export const manualPages: ManualPage[] = [
     summary:
       "Participating organizations will receive training (i.e., webinars, workshops, in-person workshops, in-person consultation, etc.) on various topics to strengthen their organization's infrastructure.",
     searchMeta: 'cohorts graduations spotlights logo training',
-    path: '/cohorts',
-    url: `${SITE}/cohorts`,
+    path: '/cohorts/',
+    url: `${SITE}/cohorts/`,
   },
 ];

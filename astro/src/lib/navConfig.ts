@@ -1,5 +1,9 @@
 // Navigation menus, ported verbatim from app/app.config.js so the Astro
 // migration keeps the same nav/footer structure as the live Nuxt site.
+//
+// Trailing slashes on all internal `link` values are required — i2i's
+// canonical URLs use trailing slashes (astro.config.ts: trailingSlash:
+// 'always'). Bare paths split the same page across two analytics rows.
 
 export interface NavChild {
   title?: string;
@@ -24,22 +28,22 @@ export interface NavItem {
 export const navMenu: NavItem[] = [
   {
     main: 'Overview',
-    link: '/program-overview',
+    link: '/program-overview/',
   },
   {
     main: 'Resources',
-    link: '/resources',
+    link: '/resources/',
     children: [
-      { title: 'Special Announcements', link: '/announcements' },
+      { title: 'Special Announcements', link: '/announcements/' },
       {
         title: 'Training & Technical Assistance',
-        link: '/training-and-technical-assistance',
+        link: '/training-and-technical-assistance/',
       },
-      { title: 'Meet the Team', link: '/biographies' },
-      { title: 'Grant Opportunities', link: '/grant-opportunities' },
+      { title: 'Meet the Team', link: '/biographies/' },
+      { title: 'Grant Opportunities', link: '/grant-opportunities/' },
       { divider: true },
-      { title: '2023 Inaugural cohort', link: '/cohorts' },
-      { title: '2023 I2I Graduation', link: '/graduations/2023-i2i-graduation' },
+      { title: '2023 Inaugural cohort', link: '/cohorts/' },
+      { title: '2023 I2I Graduation', link: '/graduations/2023-i2i-graduation/' },
     ],
   },
   {
@@ -52,12 +56,12 @@ export const navMenu: NavItem[] = [
 
 export const footerMenu: NavItem[] = [
   { main: 'Home', link: '/' },
-  { main: 'Program Overview', link: '/program-overview' },
-  { main: 'Inaugural Cohort', link: '/cohorts' },
-  { main: 'Resources', link: '/resources' },
-  { main: 'Meet the Team', link: '/biographies' },
-  { main: 'Special Announcements', link: '/announcements' },
-  { main: 'Contact', link: '/contact' },
+  { main: 'Program Overview', link: '/program-overview/' },
+  { main: 'Inaugural Cohort', link: '/cohorts/' },
+  { main: 'Resources', link: '/resources/' },
+  { main: 'Meet the Team', link: '/biographies/' },
+  { main: 'Special Announcements', link: '/announcements/' },
+  { main: 'Contact', link: '/contact/' },
   {
     main: 'Newsletter',
     external: true,
