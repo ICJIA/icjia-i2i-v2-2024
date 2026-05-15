@@ -7,6 +7,32 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.7] - 2026-05-15
+
+### Added
+
+- **Plausible Analytics restored.** Self-hosted ICJIA instance at
+  `plausible.icjia.cloud`. Added the Plausible `<script>` tag to
+  `BaseLayout.astro` `<head>` after the JSON-LD block, with `is:inline`
+  so Astro doesn't try to bundle the third-party URL. The preconnect to
+  `plausible.icjia.cloud` had been in place since 0.1.0; the script tag
+  is the missing companion — the deployed site had been running without
+  page-view tracking since the Astro cutover. Plausible's official script
+  no-ops on `localhost` / `127.0.0.1` / `file://`, so dev runs don't
+  pollute the dashboard.
+
+### Verification
+
+- **Zero broken internal links across the deployed site.** Audited all 35
+  sitemap pages → 41 unique internal `<a href>` targets → all 41 returned
+  200 OK. Confirms the Siteimprove "broken links at page level N" rows
+  are stale dashboard data, not real findings.
+- **External links: 16 of 17 reachable.** One dead: `http://www.chmbt.org`
+  (NXDOMAIN), linked from `/spotlights/chm-bible-theatre-productions/`.
+  The same page already correctly links to `www.chmbibletheatre.org`;
+  the organization moved domains and one reference was missed. **Strapi
+  content fix** — not in the codebase.
+
 ## [0.1.6] - 2026-05-14
 
 ### Added

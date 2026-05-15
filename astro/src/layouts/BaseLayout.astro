@@ -132,6 +132,17 @@ if (dateModified) ldJSON['dateModified'] = dateModified;
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(ldJSON)} />
+
+    <!-- Plausible Analytics. Self-hosted ICJIA instance. The official Plausible
+         script no-ops on localhost / 127.0.0.1 / file:// by default, so dev runs
+         don't pollute the dashboard. `is:inline` prevents Astro from trying to
+         bundle the third-party URL. -->
+    <script
+      is:inline
+      defer
+      data-domain="i2i.illinois.gov"
+      src="https://plausible.icjia.cloud/js/script.js"
+    ></script>
   </head>
   <body class="page-body" style={`background: ${pageBackground};`}>
     <SkipLinks />
