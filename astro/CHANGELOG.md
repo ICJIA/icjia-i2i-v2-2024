@@ -7,6 +7,81 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-05-24
+
+Post-PR-review fixes layered onto the v0.2.0 branch before merge. No
+public-API change versus 0.2.0; the [0.2.0] entry below has been
+updated in-place to describe the cumulative final state (so anyone
+reading just that one section gets an accurate picture of what
+actually ships). This [0.2.1] note exists as the changelog record
+of the review pass itself.
+
+### Fixed
+
+- **Stale unit tests** (`tests/unit/build.test.ts`)
+  - Splash assertion expected the old `<picture>` + bare
+    `splash-revised_compressed-min.png` PNG; now matches the
+    `<img srcset>` pattern Astro's `<Image>` emits, and asserts
+    `fetchpriority="high"` is still set on the LCP element.
+  - CSS bundle cap raised 50 KB → 80 KB to accommodate the
+    ~10 KB delta from the `@fontsource/roboto` self-host.
+
+### Security
+
+- **CSP `script-src 'unsafe-inline'` → SHA-256 hash.** The one
+  inline executable script (the URL-trailing-slash normalizer in
+  `BaseLayout.astro`) is now allowed via
+  `'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU='`. The
+  JSON-LD `<script type="application/ld+json">` is a non-executable
+  data block and is not subject to script-src in modern browsers.
+  The Plausible `<script>` has a `src=` and is covered by the
+  `plausible.icjia.cloud` allow-list.
+- **Added `X-XSS-Protection: 0`** — explicit disable of the legacy
+  XSS filter (modern guidance: leaving it unset is worse than
+  explicit 0, because the filter itself has had CVEs).
+- **Added `Cross-Origin-Opener-Policy: same-origin`** for process
+  isolation.
+- **Added `Cross-Origin-Resource-Policy: same-origin`** to block
+  third-party cross-origin embeds of our responses.
+- **Context-scoped CSP.** The `https://app.netlify.com` allowance in
+  `frame-src` (needed for Netlify's deploy-preview admin overlay)
+  no longer ships to production. `[[context.deploy-preview.headers]]`
+  and `[[context.branch-deploy.headers]]` blocks override the CSP
+  for those contexts only.
+
+### Build / CI
+
+- **`PNPM_VERSION = "10.33.0"`** added to `netlify.toml`
+  `[build.environment]` as a belt-and-suspenders pin alongside the
+  `packageManager` field in `package.json`. Guards against an older
+  corepack on Netlify's image silently falling back to npm and
+  breaking the `pnpm.onlyBuiltDependencies` Sharp postinstall.
+
+### Tooling
+
+- **`scripts/audit-lh.mjs` + `scripts/audit-axe.mjs` process-group
+  cleanup.** Both now spawn the preview server with `detached:true`
+  and register SIGINT/SIGTERM handlers that `process.kill(-pid, ...)`
+  to take the whole pnpm → astro preview chain down. Previously a
+  Ctrl-C orphaned the grandchild and held the port. Each script
+  also probes the port for free-ness before spawning so it fails
+  loudly on a busy port instead of racing a stale listener.
+- **`scripts/check-links.mjs` `decodeURIComponent`s** the path
+  before filesystem lookup. Current slugs are slugify-d ASCII so
+  the bug was latent, but cost is trivial.
+- **`scripts/check-links.mjs`** — documented that `<img>` /
+  `srcset` scanning is intentionally out of scope (Astro fails the
+  build on missing image imports, so a stale reference can't reach
+  `dist/` in the first place).
+
+### Documentation
+
+- **CHANGELOG [0.2.0]** updated in-place to reflect the cumulative
+  final state of the branch (including all of the above), with
+  accuracy fixes on the SEO bullet (astro-seo emits `<meta
+  name="robots">` and a defensive `og:image:url` mirror, so the
+  earlier "same emitted markup" claim was slightly off).
+
 ## [0.2.0] - 2026-05-24
 
 Multi-area perf / a11y / SEO / tooling pass, driven by the patterns in
