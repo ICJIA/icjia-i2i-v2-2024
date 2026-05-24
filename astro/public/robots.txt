@@ -8,5 +8,6 @@ Allow: /
 # Disallow documentation directory (internal use only)
 Disallow: /documentation/
 
-# Sitemap location
-Sitemap: https://i2i.illinois.gov/sitemap.xml
+# Sitemap location (emitted by @astrojs/sitemap as a sitemap index pointing
+# to sitemap-0.xml; both files live at the site root).
+Sitemap: https://i2i.illinois.gov/sitemap-index.xml
