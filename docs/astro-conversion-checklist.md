@@ -344,10 +344,114 @@ for (const url of collectUrls(cmsData)) {
 - **Commit the manifest, gitignore the generated WebPs.** Manifest is
   small and useful diffs; the WebPs are large and regenerable.
 
+### Tier 2 alternative: Netlify Image CDN (only if you're on Netlify)
+
+For Netlify-hosted sites that want to skip the build-time pipeline,
+Netlify ships `/.netlify/images?url=…&w=…&fm=webp` as a runtime CDN.
+i2i v0.2.3 shipped this alternative; v0.2.4 fixed the regressions
+that surfaced. Useful experience, but **for new projects prefer
+Tier 2 (Sharp pre-build).** The reasons:
+
+- **Vendor lock-in.** The URL pattern is Netlify-proprietary. Moving
+  off Netlify (procurement-driven host changes happen on .gov sites)
+  means standing up a replacement service or doing Tier 2 anyway.
+- **Cold-start latency.** First request per (url, width, format)
+  triggers a real transformation (~200–500 ms vs ~30–50 ms for a
+  pre-built static asset). Edge cache hits after, but post-deploy
+  the cache is empty.
+- **Live dependency on the upstream CMS.** Each cache-miss
+  transformation re-fetches the original image from the CMS
+  origin. If the CMS is down / slow / suddenly auth-gated, the CDN
+  can't refresh — broken images cascade. Pre-built static assets
+  are baked into the deploy and survive any CMS outage.
+- **No CI-time verification of image bytes.** Lighthouse can verify
+  the URL responds; Sharp at build time lets you grep dist/_astro/
+  for sizes + run perf budgets against actual emitted bytes.
+- **Stable-filename cache invalidation friction.** If the CMS ever
+  overwrites an image at the same URL, the CDN may serve stale
+  until purged. (i2i is fine here — Strapi's upload filenames
+  always include hash suffixes — but worth knowing.)
+
+If you do use Netlify Image CDN anyway, here are the gotchas i2i hit:
+
+1. **`remote_images` allowlist is required for cross-origin sources.**
+   By default Netlify Image CDN only transforms same-origin URLs;
+   `i2i.icjia-api.cloud` returned 400 on every request until the
+   allowlist regex was added:
+
+   ```toml
+   # netlify.toml
+   [images]
+     remote_images = ['^https://i2i\.icjia-api\.cloud/.*']
+   ```
+
+2. **Astro's scoped CSS doesn't reach into child components.** When
+   `<img class="card-img">` becomes `<CmsImage class="card-img">`,
+   the rendered img is outside the parent's scope. Selectors like
+   `.card-img[data-astro-cid-…]` stop matching and the img falls
+   back to its `width=` HTML attr (rendering narrow, with whitespace
+   gutters). Fix: wrap the affected selectors in `:global()` so they
+   reach across the boundary.
+
+   ```css
+   /* in the page's <style> block */
+   :global(.card-img) {
+     width: 100%;
+     height: 300px;
+     object-fit: cover;
+   }
+   ```
+
+3. **Lighthouse `image-size-responsive` BP expects 3× DPR variants.**
+   srcset arrays with just 1× + 2× drop BP to 96 on high-DPR mobile.
+   Include a 3× variant for every responsive image:
+
+   ```astro
+   <!-- bad: 1x + 2x only -->
+   <CmsImage widths={[120, 240]} sizes="120px" ... />
+   <!-- good: 1x + 2x + 3x -->
+   <CmsImage widths={[120, 240, 360]} sizes="120px" ... />
+   ```
+
+4. **Markdown body images need width/height or aspect-ratio.** With
+   `loading="lazy"` and no intrinsic dimensions, the late-arriving
+   CDN image triggers a layout shift (CLS spike). i2i's
+   `rewriteImages` post-processor now injects an `aspect-ratio: 3/2;
+   max-width: 100%; height: auto;` style fallback whenever no
+   width/height/aspect-ratio is present on a CMS-routed `<img>`. The
+   3:2 is a guess; if it's wrong the image fits within the reserved
+   box (whitespace, not full reflow). The real fix is to have CMS
+   authors include width/height in the body img tags.
+
+5. **Wrapper helper pattern.** A two-file shim is enough — a helper
+   that builds the URL + srcset, and an `<CmsImage>` Astro component
+   that wraps it as a drop-in `<img>`. Helper sketch:
+
+   ```ts
+   // src/lib/cmsImage.ts
+   export function getCmsImage(url, { widths, sizes, quality = 82 }) {
+     if (!import.meta.env.PROD) return { src: url, srcset: '', sizes };  // dev pass-through
+     const enc = encodeURIComponent(url);
+     const v = (w) => `/.netlify/images?url=${enc}&w=${w}&fm=webp&q=${quality}`;
+     return {
+       src: v(widths.at(-1)),
+       srcset: widths.map(w => `${v(w)} ${w}w`).join(', '),
+       sizes,
+     };
+   }
+   ```
+
+   Note the dev-mode pass-through: Netlify Image CDN is deploy-only,
+   so `astro dev` falls back to the original URL. `astro preview`
+   shows broken CMS images locally — expected, verify on the branch
+   deploy.
+
 i2i v0.2.0 only did Tier 1 — Tier 2 is the biggest remaining mobile
 perf lever on the homepage (the four directory-card images come
 straight from Strapi). If you start a new ICJIA Astro project with
-significant CMS imagery, do Tier 2 early.
+significant CMS imagery, do Tier 2 (Sharp pre-build) early. Reserve
+the Netlify Image CDN alternative for projects where simplicity beats
+portability.
 
 ### Tier 3: inline base64 data URIs from CMS
 
