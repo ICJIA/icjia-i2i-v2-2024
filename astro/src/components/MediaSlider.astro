@@ -10,6 +10,7 @@
 // only swaps the src/alt/caption on click.
 
 import { absoluteMediaURL } from '~/lib/strapi';
+import { getCmsImage } from '~/lib/cmsImage';
 
 interface MediaItemAttrs {
   url?: string;
@@ -41,10 +42,16 @@ if (items.length === 0) {
 }
 
 // Pre-compute serializable view data so JS doesn't have to re-resolve URLs.
+// Full images go through the Netlify Image CDN at 1280w (largest variant
+// the JS swaps to on click). Thumbnails at 300w cover 1x + 2x density on
+// the 150 px thumb cells. In dev, getCmsImage passes the original URL
+// through so local rendering still works.
 const slides = items.map((m, i) => {
   const a = m.attributes;
-  const fullURL = absoluteMediaURL(a.url);
-  const thumbURL = absoluteMediaURL(a.formats?.thumbnail?.url || a.url);
+  const fullOriginal  = absoluteMediaURL(a.url);
+  const thumbOriginal = absoluteMediaURL(a.formats?.thumbnail?.url || a.url);
+  const fullURL  = getCmsImage(fullOriginal,  { widths: [1280] }).src || fullOriginal;
+  const thumbURL = getCmsImage(thumbOriginal, { widths: [300] }).src  || thumbOriginal;
   const caption = a.caption?.trim() || '';
   const total = items.length;
   const buttonAlt = caption

@@ -5,6 +5,7 @@
 // grid; each card has a title + thumbnail image + CTA link.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import CmsImage from '~/components/CmsImage.astro';
 
 interface ResourceCard {
   title: string;
@@ -80,15 +81,16 @@ const cards: ResourceCard[] = [
                   <div class="flex-grow" />
                   <div class="resource-action">{c.cta} &raquo;</div>
                 </div>
-                <img
-                  src={c.img}
+                <CmsImage
+                  url={c.img}
                   alt={c.alt}
-                  width="150"
-                  height="150"
+                  widths={[150, 300]}
+                  sizes="150px"
+                  width={150}
+                  height={150}
                   class="rounded-xl"
                   style="width: 150px; height: 150px; object-fit: cover; flex-shrink: 0; margin: 0.75rem;"
                   loading="lazy"
-                  decoding="async"
                 />
               </div>
             </a>

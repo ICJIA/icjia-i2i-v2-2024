@@ -1,7 +1,7 @@
 {
   "name": "icjia-i2i-astro",
   "type": "module",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "description": "Full Astro 6.3 migration of i2i.illinois.gov. Replaces the Nuxt build (./app) and the markdown-fixture pipeline (./creators) with build-time GraphQL content loaders and Astro's auto-generated sitemap. See ./MIGRATION.md for the playbook and the answer to the question about /creators.",
   "packageManager": "pnpm@10.33.0",

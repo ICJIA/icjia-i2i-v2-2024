@@ -5,6 +5,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { absoluteMediaURL } from '~/lib/strapi';
+import CmsImage from '~/components/CmsImage.astro';
 
 const spotlights = (await getCollection('spotlights')).sort((a, b) =>
   a.data.title.toLowerCase().localeCompare(b.data.title.toLowerCase()),
@@ -40,14 +41,15 @@ function logoURL(logo: unknown): string | null {
             return (
               <a href={`/spotlights/${s.data.slug}/`} class="spot-card flexcard">
                 {logo && (
-                  <img
-                    src={logo}
+                  <CmsImage
+                    url={logo}
                     alt={`${s.data.title} logo`}
-                    width="200"
-                    height="200"
+                    widths={[200, 400]}
+                    sizes="200px"
+                    width={200}
+                    height={200}
                     class="spot-card-logo mt-3"
                     loading="lazy"
-                    decoding="async"
                   />
                 )}
                 <div class="spot-card-body px-5 pb-5 pt-3">

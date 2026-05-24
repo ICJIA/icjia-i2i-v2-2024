@@ -3,6 +3,7 @@
 // Port of app/pages/biographies/[...slug].vue.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import CmsImage from '~/components/CmsImage.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -36,14 +37,15 @@ const data = bio.data;
           class="text-center pt-5 bio-detail-header"
           style="font-size: 18px; background: #f2f2f2; min-height: 200px;"
         >
-          <img
+          <CmsImage
             class="rounded-xl mt-12 bio-detail-headshot"
             alt={data.title}
-            src={data.headshotURL}
-            width="120"
-            height="120"
+            url={data.headshotURL}
+            widths={[120, 240]}
+            sizes="120px"
+            width={120}
+            height={120}
             loading="eager"
-            decoding="async"
           />
           <div class="bio-detail-title font-black text-black px-4 pt-2">
             {data.title}

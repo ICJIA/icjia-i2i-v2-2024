@@ -3,6 +3,7 @@
 // Port of app/pages/contact.vue (no interactive elements).
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import CmsImage from '~/components/CmsImage.astro';
 ---
 
 <BaseLayout title="Contact i2i" description="Contact i2i">
@@ -11,13 +12,17 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     class="pt-0 pb-12"
     style="min-height: 400px; background-color: #fff;"
   >
-    <img
-      src="https://i2i.icjia-api.cloud/uploads/istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
+    <CmsImage
+      url="https://i2i.icjia-api.cloud/uploads/istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
       alt="Contact Us"
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      width={1920}
+      height={800}
       class="w-full mt-0"
       style="height: 800px; object-fit: cover;"
       loading="eager"
-      decoding="async"
+      fetchpriority="high"
     />
 
     <div class="container mx-auto px-4 mt-8 text-center">

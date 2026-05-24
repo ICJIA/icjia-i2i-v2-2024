@@ -1,0 +1,72 @@
+---
+// CmsImage — wraps `getCmsImage()` as a drop-in <img> replacement for
+// Strapi-hosted images. Routes through Netlify Image CDN in production,
+// passes through the original URL in `astro dev`. See ~/lib/cmsImage.ts
+// for the full rationale.
+//
+// Usage:
+//   <CmsImage
+//     url={data.featuredImage.url}
+//     alt="..."
+//     widths={[640, 960, 1280]}
+//     sizes="(min-width: 768px) 50vw, 100vw"
+//     width={1280}
+//     height={720}
+//     loading="eager"
+//     fetchpriority="high"
+//   />
+
+import { getCmsImage } from '~/lib/cmsImage';
+
+interface Props {
+  /** Strapi-hosted image URL (absolute). Falsy renders nothing. */
+  url: string | undefined | null;
+  alt: string;
+  /** Pixel widths for srcset variants. */
+  widths?: number[];
+  /** `sizes` attribute for the browser variant picker. */
+  sizes?: string;
+  /** Intrinsic width/height for CLS reservation. */
+  width?: number;
+  height?: number;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
+  class?: string;
+  style?: string;
+}
+
+const {
+  url,
+  alt,
+  widths,
+  sizes,
+  width,
+  height,
+  loading = 'lazy',
+  fetchpriority,
+  decoding = 'async',
+  class: className,
+  style,
+} = Astro.props;
+
+const img = getCmsImage(url, { widths, sizes });
+---
+
+{
+  img.src && (
+    <img
+      src={img.src}
+      srcset={img.srcset || undefined}
+      sizes={img.srcset ? img.sizes : undefined}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={decoding}
+      fetchpriority={fetchpriority}
+      class={className}
+      style={style}
+    />
+  )
+}

@@ -6,6 +6,7 @@
 
 import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import CmsImage from '~/components/CmsImage.astro';
 import splash from '~/assets/splash.png';
 
 const directoryCards = [
@@ -89,14 +90,15 @@ const directoryCards = [
         {
           directoryCards.map((c) => (
             <a href={c.link} class="directory-card flexcard">
-              <img
-                src={c.img}
+              <CmsImage
+                url={c.img}
                 alt={c.alt}
+                widths={[400, 800]}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                width={500}
+                height={375}
                 class="directory-card-img"
-                width="500"
-                height="375"
                 loading="lazy"
-                decoding="async"
               />
               <div class="px-3 pt-4">
                 <h3 class="heavy-900" style="font-size: 1.25rem;">

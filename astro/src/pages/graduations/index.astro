@@ -5,6 +5,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { absoluteMediaURL } from '~/lib/strapi';
+import CmsImage from '~/components/CmsImage.astro';
 import { formatDateMonthYear } from '~/lib/dateFormat';
 
 const graduations = (await getCollection('graduations')).sort((a, b) => {
@@ -53,14 +54,15 @@ function cohortTitle(cohort: unknown): string {
           return (
             <a href={`/graduations/${g.data.slug}/`} class="grad-card flexcard">
               {preview && (
-                <img
-                  src={preview}
+                <CmsImage
+                  url={preview}
                   alt={`${g.data.title} - ${cohort} graduation ceremony`}
-                  width="600"
-                  height="300"
+                  widths={[600, 1200]}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  width={600}
+                  height={300}
                   class="grad-card-img"
                   loading="lazy"
-                  decoding="async"
                 />
               )}
               <div class="px-3 py-3">

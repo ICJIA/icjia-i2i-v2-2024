@@ -7,6 +7,7 @@
 
 import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
+import { getCmsImage, isCmsUrl } from './cmsImage';
 
 const md: MarkdownIt = new MarkdownIt({
   html: true,
@@ -45,16 +46,59 @@ function stripMDC(body: string): string {
       const widthAttr = props['width'] ? ` width="${props['width']}"` : '';
       const heightAttr = props['height'] ? ` height="${props['height']}"` : '';
 
+      // Route Strapi URLs through Netlify Image CDN; pass other URLs as-is.
+      const cdn = getCmsImage(url, {
+        widths: [640, 960, 1280],
+        sizes: '(min-width: 768px) 50vw, 100vw',
+      });
+      const srcAttr = cdn.src || url;
+      const srcsetAttr = cdn.srcset ? ` srcset="${cdn.srcset}" sizes="${cdn.sizes}"` : '';
+
       return `<figure class="my-8 text-center">
-  <img src="${url}" alt="${alt}"${widthAttr}${heightAttr} loading="lazy" decoding="async" class="mx-auto rounded-xl" />
+  <img src="${srcAttr}"${srcsetAttr} alt="${alt}"${widthAttr}${heightAttr} loading="lazy" decoding="async" class="mx-auto rounded-xl" />
   ${caption ? `<figcaption class="mt-2 text-xs font-black">${caption}</figcaption>` : ''}
 </figure>`;
     },
   );
 }
 
+// Post-process markdown-rendered HTML: find raw <img> tags whose src points
+// at the Strapi CMS and rewrite them to use the Netlify Image CDN (adding
+// srcset + sizes for proper responsive variants). Also adds lazy/async on
+// any img missing them — CMS authors don't always include those attrs.
+//
+// Markdown-it's image rule only fires for ![]() syntax; bodies authored as
+// raw HTML (which CMSes often produce) need this post-pass to opt-in.
+const IMG_RX = /<img\b([^>]*?)\s*\/?\s*>/gi;
+const SRC_ATTR_RX = /\bsrc=("|')([^"']+)\1/i;
+
+function rewriteImages(html: string): string {
+  return html.replace(IMG_RX, (_, attrs: string) => {
+    let out = attrs;
+
+    const srcMatch = out.match(SRC_ATTR_RX);
+    if (srcMatch && isCmsUrl(srcMatch[2])) {
+      const cdn = getCmsImage(srcMatch[2], {
+        widths: [640, 960, 1280],
+        sizes: '(min-width: 768px) 50vw, 100vw',
+      });
+      if (cdn.src && cdn.src !== srcMatch[2]) {
+        out = out.replace(SRC_ATTR_RX, `src="${cdn.src}"`);
+      }
+      if (cdn.srcset && !/\bsrcset=/i.test(out)) {
+        out += ` srcset="${cdn.srcset}" sizes="${cdn.sizes}"`;
+      }
+    }
+
+    if (!/\bloading\s*=/i.test(out)) out += ' loading="lazy"';
+    if (!/\bdecoding\s*=/i.test(out)) out += ' decoding="async"';
+    return `<img${out}>`;
+  });
+}
+
 export function renderMarkdown(body: string | null | undefined): string {
   if (!body) return '';
   const stripped = stripMDC(body);
-  return md.render(stripped);
+  const rendered = md.render(stripped);
+  return rewriteImages(rendered);
 }

@@ -9,6 +9,7 @@
 // No filesystem fixtures, no creators/createMarkdownBiographies.js step.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import CmsImage from '~/components/CmsImage.astro';
 import { getCollection } from 'astro:content';
 
 const bios = (await getCollection('biographies')).sort((a, b) =>
@@ -36,14 +37,15 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
                   class="bio-card-header text-center pt-5"
                   style="font-size: 20px; background: #ededed; min-height: 200px"
                 >
-                  <img
+                  <CmsImage
                     loading="lazy"
-                    decoding="async"
                     class="rounded-xl mt-12 bio-card-headshot"
                     alt={bio.data.title}
-                    src={bio.data.headshotURL}
-                    width="175"
-                    height="175"
+                    url={bio.data.headshotURL}
+                    widths={[175, 350]}
+                    sizes="175px"
+                    width={175}
+                    height={175}
                   />
                   <h2
                     class="biography-card-title"

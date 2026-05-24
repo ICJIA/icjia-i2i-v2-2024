@@ -7,6 +7,90 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.3] - 2026-05-24
+
+The Tier-2 Strapi-image pipeline that was flagged as "future work" in
+v0.2.0 / v0.2.2 — now shipping via **Netlify Image CDN** instead of a
+build-time Sharp pipeline (simpler, hosted, no manifest to maintain).
+
+### Performance
+
+- **Every Strapi-hosted image now routes through `/.netlify/images`**
+  in production builds. Netlify proxies the request, transforms to
+  WebP at the requested width, and caches the result at the CDN edge.
+  Subsequent loads hit the edge cache (no transformation cost).
+
+- New helper `src/lib/cmsImage.ts` builds the CDN URLs with `srcset`
+  and `sizes` for proper responsive selection. In `astro dev` it
+  passes the original Strapi URL through unchanged so local rendering
+  still works (Netlify Image CDN is deploy-only).
+
+- New component `src/components/CmsImage.astro` is a drop-in `<img>`
+  replacement that takes `url`, `widths`, `sizes`, etc. Used across
+  every page that embeds a Strapi image.
+
+- Coverage:
+  - Homepage 4 directory cards (`/`)
+  - Resources page 5 thumbnails (`/resources/`)
+  - Contact page hero (`/contact/`) — LCP image, `fetchpriority="high"`
+  - Program-overview 3 hero panels (`/program-overview/`)
+  - Bio detail headshot (`/biographies/<slug>/`)
+  - Bio index card headshots (`/biographies/`)
+  - Spotlight detail logo (`/spotlights/<slug>/`)
+  - Spotlight index card logos (`/spotlights/`)
+  - Announcement detail splash (`/announcements/<slug>/`) — LCP image
+  - Graduation index preview cards (`/graduations/`)
+  - **MediaSlider** (used on spotlights / announcements / graduations
+    detail pages) — both full-size and thumbnail URLs routed through
+    the CDN; initial server-rendered `<img>` gets full `srcset`, JS
+    swap-on-click uses the largest single variant
+  - **Markdown body images** — `src/lib/markdown.ts` now post-
+    processes rendered HTML to rewrite `<img src="https://i2i.icjia-
+    api.cloud/...">` to CDN URLs and add `srcset` / `sizes`. Covers
+    both `::image-single` MDC blocks and raw `<img>` tags in
+    announcement / spotlight / graduation bodies.
+
+- **Verified**: `pnpm build` succeeds, dist HTML grep finds **0**
+  unrewritten Strapi `<img src>` references. Every Strapi image goes
+  through the CDN.
+
+- Expected impact: the 7 pages still scoring sub-100 mobile Perf in
+  the v0.2.2 audit (`/announcements/i2i-team-growth/`, `/contact/`,
+  `/graduations/`, `/program-approach/`, `/resources/`, `/search/`,
+  `/spotlights/`) should now hit 100. The 2.8 MB outlier on
+  `/spotlights/chm-bible-theatre-productions/` shrinks proportionally.
+
+### CSP
+
+- No CSP change. `/.netlify/images?…` URLs are same-origin (start
+  with `/`), so the existing `img-src 'self'` directive already
+  covers them. The original Strapi origin remains in `img-src` for
+  the `astro dev` passthrough.
+
+### Notes
+
+- Netlify Image CDN free tier covers ~5,000 source-image
+  transformations / month. i2i's image footprint is well within
+  that; if usage grows, Netlify meters above the free tier.
+- `astro preview` (the local prod-build preview) shows broken images
+  for CMS-hosted assets because `/.netlify/images` only runs on
+  deployed Netlify sites. To verify locally, use `astro dev` (which
+  passes through to Strapi) or the branch deploy.
+
+### Files changed
+
+- New: `src/lib/cmsImage.ts`, `src/components/CmsImage.astro`
+- Modified: `src/pages/index.astro`, `src/pages/resources.astro`,
+  `src/pages/contact.astro`, `src/pages/program-overview.astro`,
+  `src/pages/biographies/index.astro`,
+  `src/pages/biographies/[slug].astro`,
+  `src/pages/spotlights/index.astro`,
+  `src/pages/spotlights/[slug].astro`,
+  `src/pages/announcements/[slug].astro`,
+  `src/pages/graduations/index.astro`,
+  `src/components/MediaSlider.astro`,
+  `src/lib/markdown.ts`
+
 ## [0.2.2] - 2026-05-24
 
 Post-v0.2.1 polish: a scripted dark-mode OpenGraph image with the real

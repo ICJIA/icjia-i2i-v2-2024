@@ -13,6 +13,7 @@ import MediaSlider from '~/components/MediaSlider.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
+import CmsImage from '~/components/CmsImage.astro';
 import { toSlug } from '~/lib/slug';
 import { timeAgo } from '~/lib/dateFormat';
 
@@ -92,13 +93,14 @@ const showTOC = data.showTableOfContents === true;
                       class="spotlight-avatar"
                       style="margin-top: -25px; background: #333; cursor: pointer; display: inline-block; height: 130px; width: 130px; border-radius: 50%; overflow: hidden; box-shadow: var(--i2i-shadow-card);"
                     >
-                      <img
+                      <CmsImage
                         alt={`${data.title} logo`}
-                        src={logoURL}
-                        width="130"
-                        height="130"
+                        url={logoURL}
+                        widths={[130, 260]}
+                        sizes="130px"
+                        width={130}
+                        height={130}
                         loading="eager"
-                        decoding="async"
                         style="height: 130px; width: 130px; object-fit: contain; background: #ddd;"
                       />
                     </div>

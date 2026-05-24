@@ -9,6 +9,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { formatDateShort, timeAgo } from '~/lib/dateFormat';
 import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
+import CmsImage from '~/components/CmsImage.astro';
 import { toSlug } from '~/lib/slug';
 
 export async function getStaticPaths() {
@@ -61,13 +62,15 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
     {
       splashURL && (
         <div>
-          <img
-            src={splashURL}
+          <CmsImage
+            url={splashURL}
             alt={splash?.caption || data.title}
+            widths={[640, 960, 1280, 1920]}
+            sizes="100vw"
             class="w-full object-cover"
             style="max-height: 1100px; min-height: 300px; aspect-ratio: 16/9;"
             loading="eager"
-            decoding="async"
+            fetchpriority="high"
           />
           {splash?.caption && (
             <div class="text-center mt-3 font-bold">{splash.caption}</div>
