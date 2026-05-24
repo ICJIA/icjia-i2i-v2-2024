@@ -7,23 +7,45 @@
 The Illinois Criminal Justice Information Authority (ICJIA) capacity-building
 hub for Illinois community-based organizations.
 
-Live site: **<https://i2i.illinois.gov>** · Mobile Lighthouse: A11y 100 /
-Perf 100 / BP 100 / SEO 100 (as of v0.2.1).
+Live site: **<https://i2i.illinois.gov>** · Mobile Lighthouse on prod
+(v0.2.5, audited across all 35 routes): **A11y 100 / BP 100 / SEO 100,
+avg Perf 99.8** (28 routes at 100, 7 routes at 96–99 from minor
+Strapi-image-size deltas).
 
 ## Tech stack
 
-- **Framework**: Astro 6.3 (static site)
+- **Framework**: [Astro 6.3](https://astro.build) (static site)
 - **Node.js**: 22.22.2 LTS
 - **Package manager**: pnpm 10.33+ (`packageManager` field in
   [`astro/package.json`](./astro/package.json) pins it; `corepack enable`
   fetches the right version)
 - **Styling**: Tailwind CSS 4 (via `@tailwindcss/vite`)
-- **Fonts**: Self-hosted Roboto via `@fontsource/roboto`
-- **Image pipeline**: `astro:assets` + Sharp → build-time WebP variants
+- **Fonts**: Self-hosted Roboto via `@fontsource/roboto` (weights
+  400 / 700 / 900; unicode-range subsets so English visitors pull
+  ~30–45 KB of font bytes total)
+- **Image pipeline**:
+  - **Local assets** (`src/assets/`) → `astro:assets` + Sharp →
+    build-time WebP variants written to `dist/_astro/*.webp`
+  - **Strapi-hosted CMS images** → Netlify Image CDN
+    (`/.netlify/images?url=…&w=…&fm=webp`) — runtime transform,
+    edge-cached. Allowed via `[images].remote_images` in
+    `netlify.toml`. See checklist §5 for the Sharp-pre-build
+    alternative (recommended for non-Netlify hosts).
 - **Content source**: Strapi GraphQL — `https://i2i.icjia-api.cloud/graphql`
+  (fetched once at build time, validated with Zod, served as Astro
+  Content Collections from `src/content.config.ts`)
+- **SEO**: [`astro-seo`](https://github.com/jonasmerlin/astro-seo) `<SEO>`
+  component in `BaseLayout.astro` + manual JSON-LD with
+  `datePublished` + `dateModified` on every page
 - **Search**: Fuse.js (single-page island, ~26 KB on `/search` only)
-- **Analytics**: Self-hosted Plausible (`plausible.icjia.cloud`)
-- **Deployment**: Netlify static hosting
+- **Analytics**: Self-hosted Plausible
+  (`plausible.icjia.cloud/js/script.file-downloads.outbound-links.js`
+  — bundled extensions for free outbound-click + file-download
+  tracking)
+- **Security headers**: Strict CSP with SHA-256 hashes for inline
+  scripts (no `'unsafe-inline'` on `script-src`), COOP, CORP, HSTS,
+  Permissions-Policy, X-Frame-Options. See [`netlify.toml`](./netlify.toml).
+- **Deployment**: Netlify static hosting (auto-deploy on push to `main`)
 
 The live source lives in [`astro/`](./astro/). The `astro/reference/` directory
 holds archived legacy code (Nuxt source, the prior `/creators` prebuild
@@ -51,25 +73,66 @@ pnpm dev          # http://localhost:4321
 
 ```bash
 cd astro
-yarn build        # writes to astro/dist/ (36 routes, ~1.5 s)
-yarn preview      # serve the build at http://localhost:4321
+pnpm build        # writes to astro/dist/ (36 routes, ~2 s)
+pnpm preview      # serve the build at http://localhost:4321
 ```
+
+Note: `pnpm preview` serves CMS images as broken (404) because the
+Netlify Image CDN (`/.netlify/images`) is deploy-only. Use `pnpm dev`
+(which passes CMS URLs through directly to Strapi) or the Netlify
+branch deploy for visual verification.
 
 ## Tests
 
 ```bash
 cd astro
-yarn test         # vitest unit tests (43 tests, ~150 ms)
-yarn test:e2e     # playwright e2e (builds + serves first; slower)
+pnpm test         # vitest unit tests (43 tests, ~150 ms)
+pnpm test:e2e     # playwright e2e (builds + serves first; slower)
 ```
+
+## Tooling & scripts
+
+```bash
+cd astro
+
+# Auditing
+pnpm check:links             # internal + external link sweep (~280 LoC)
+pnpm check:links:internal    # filesystem-only (fast, CI-friendly)
+pnpm audit:lh                # mobile Lighthouse against /
+pnpm audit:lh -- --all       # every page (slow; spawns local preview)
+pnpm audit:axe               # axe-core a11y against /
+pnpm audit:axe -- --all      # every page
+
+# Image generation
+pnpm build:og                # regenerate the OG image (SVG → PNG)
+                             # writes public/og-template.svg + .png
+```
+
+The `audit:lh` and `audit:axe` scripts each spawn their own ephemeral
+preview server (ports 4322 / 4323) with process-group cleanup +
+SIGINT handlers, so Ctrl-C never orphans them. For ad-hoc interactive
+audits, the `lightcap` / `axecap` MCP servers are faster; the scripts
+are for batch / CI runs. Reports land in `astro/reports/` (gitignored).
 
 ## Deployment
 
 Netlify is configured (see [`netlify.toml`](./netlify.toml)) to:
 
-- `cd astro/`, then `yarn build`
+- `cd astro/`, then `pnpm build`
 - publish `astro/dist/`
-- pin Node 22.22.2 and skip browser-binary downloads (Playwright is dev-only)
+- pin Node 22.22.2 + `PNPM_VERSION=10.33.0` (belt-and-suspenders
+  alongside the `packageManager` field in `package.json`)
+- allow Sharp + esbuild postinstall via
+  `pnpm.onlyBuiltDependencies` (otherwise pnpm 10's safe-default
+  blocks the Sharp native-binary download and the build aborts
+  with `MissingSharp` on the first `<Image>`)
+- enable Netlify Image CDN with `[images] remote_images` pointed
+  at the Strapi origin (otherwise every CDN request returns 400)
+- emit context-scoped CSP overrides for deploy previews so
+  Netlify's admin overlay can iframe back to itself (production
+  stays strict)
+- long-cache `/_astro/*` (immutable, max-age=31536000) and the
+  OG image (`/og-template.*`, max-age=86400 + cross-origin)
 
 The build pulls live data from Strapi at build time — there is **no**
 prebuild pipeline. See [`astro/MIGRATION.md`](./astro/MIGRATION.md) for the
@@ -81,27 +144,63 @@ content config.
 ```
 astro/
   src/
-    pages/             route-driven pages (.astro)
-    layouts/           BaseLayout — site shell
-    components/        SiteNav, SiteFooter, SkipLinks
-    lib/               strapi GraphQL helper, markdown renderer,
-                       date format, slug, navConfig, manualPages
-    content.config.ts  Strapi → Astro Content Collections (the heart
-                       of the migration; replaces /creators/)
-    styles/
-  public/              static assets (favicon, splash images, robots.txt)
+    pages/                 route-driven pages (.astro)
+    layouts/
+      BaseLayout.astro     site shell (head meta via astro-seo,
+                           JSON-LD, URL normalizer, Plausible
+                           script)
+    components/
+      SiteNav.astro
+      SiteFooter.astro
+      SkipLinks.astro      WCAG 2.1 AA skip-link pattern
+      CmsImage.astro       Netlify Image CDN <img> wrapper
+      MediaSlider.astro    accessible photo gallery (vanilla JS)
+      TableOfContents.astro
+    lib/
+      cmsImage.ts          /.netlify/images URL builder
+      markdown.ts          markdown-it + xss + body-image rewrite
+                           (auto-CDN-routes CMS <img> tags + adds
+                           aspect-ratio CLS fallback when dims absent)
+      strapi.ts
+      dates.ts
+      slug.ts
+      navConfig.ts         nav menu + footer link config
+      manualPages.ts       static routes added to the search index
+    content.config.ts      Strapi → Astro Content Collections (the
+                           heart of the migration; replaces /creators/)
+    styles/global.css      Tailwind 4 entry + @theme tokens +
+                           @fontsource/roboto imports
+    assets/                local images optimized via astro:assets
+  public/                  static assets (favicon, og-template.{png,svg},
+                           llms.txt, robots.txt, headshot.png fallback)
+  scripts/
+    check-links.mjs        post-build link sweep
+    audit-lh.mjs           Lighthouse wrapper (process-group cleanup)
+    audit-axe.mjs          axe-core CLI wrapper
+    build-og-image.mjs     OG SVG master → PNG via Sharp
   tests/
-    unit/              vitest unit tests
-    e2e/               playwright e2e tests
-  reference/           archived legacy code (not built/served)
+    unit/                  vitest unit tests
+    e2e/                   playwright e2e tests
+  reference/               archived legacy code (not built/served)
   astro.config.ts
-  package.json
-  ...
+  package.json             packageManager: pnpm@10.33.0
+                           pnpm.onlyBuiltDependencies: [esbuild, sharp]
+  pnpm-lock.yaml
+  CHANGELOG.md             Astro-rebuild version history
+  MIGRATION.md             Nuxt+Vuetify → Astro 6 playbook
+  CRASH_COURSE.md          Astro 6 for a Vue/Nuxt developer
 
-netlify.toml           build configuration (cd astro && yarn build)
+docs/
+  astro-conversion-checklist.md  v2 canonical migration checklist
+                                 (~43 KB, 20 sections)
+  MIGRATION_PLAYBOOK.md          two-path Nuxt+Vuetify migration record
+
+netlify.toml               build + headers + image CDN allowlist
+start-dev-server           canonical dev launcher (pnpm dev)
+dev.sh                     backward-compat shim → start-dev-server
 .gitignore
-.nvmrc                 22.22.2
-README.md              this file
+.nvmrc                     22.22.2
+README.md                  this file
 CHANGELOG.md
 ```
 
@@ -133,7 +232,7 @@ every route. A green-field Astro spike on the same Strapi data scored
   with `client:load` / `client:visible` / `client:idle` directives.
   See [`astro/CRASH_COURSE.md`](./astro/CRASH_COURSE.md) for the Vue/Nuxt
   developer's guide.
-- **Faster builds and deploys.** ~1.5 s `astro build` vs. ~22 s
+- **Faster builds and deploys.** ~1.5–2 s `astro build` vs. ~22 s
   `nuxt generate` for the same content. ~17 s Netlify deploy total
   (install + build + upload) vs. several minutes for Nuxt.
 - **Smaller dist.** ~44 KB total output for the migrated routes vs.
@@ -145,6 +244,12 @@ every route. A green-field Astro spike on the same Strapi data scored
   Nuxt module catalog. For example, Nuxt UI 4 does not exist on
   Astro — accessible primitives (modals, dropdowns, tooltips) are
   hand-rolled or come from generic libraries with manual a11y wiring.
+- **Scoped CSS doesn't cross component boundaries.** Style rules
+  authored in a page's `<style>` block target the page's own
+  elements via auto-injected `data-astro-cid-…` attributes; rules
+  that need to reach into a child component's rendered output
+  (e.g. `<CmsImage class="card-img">`) need `:global(.card-img)`
+  wrappers. We learned this the visible way in v0.2.3 → v0.2.4.
 - **`.astro` syntax is JSX-flavored.** `{expr}` not `{{ expr }}`,
   `.map()` not `v-for`, ternaries not `v-if`. Vue developers need a
   brief mental shift, though `<style>` and `<slot>` work the same.
@@ -163,15 +268,19 @@ every route. A green-field Astro spike on the same Strapi data scored
 
 ### Performance comparison (mobile Lighthouse, production build)
 
-| | Nuxt+Vuetify (Phase 0) | Nuxt+Nuxt UI (v0.5.4) | Astro 6 (current) |
+| | Nuxt+Vuetify (Phase 0) | Nuxt+Nuxt UI (v0.5.4) | Astro 6 (v0.2.5) |
 | --- | ---: | ---: | ---: |
-| Avg Performance | 76 | 87 | 99 |
-| Avg Accessibility | 100 | 100 | 100 |
-| Worst route | 35–44 | 50–55 | 98 |
-| Routes ≥ 92 | 3 | 1 | 16 |
-| `astro build` / `nuxt generate` | n/a | ~22 s | **~1.5–3 s** |
-| `dist/` size | 119 MB | 119 MB | **~44 KB** (migrated routes) |
+| Avg Performance | 76 | 87 | **99.8** |
+| Avg Accessibility | 100 | 100 | **100** |
+| Avg Best Practices | 92 | 95 | **100** |
+| Avg SEO | 94 | 96 | **100** |
+| Worst route | 35–44 | 50–55 | **96** |
+| Routes ≥ 99 | 0 | 0 | **35 / 35** |
+| `astro build` / `nuxt generate` | n/a | ~22 s | **~2 s** |
+| `dist/` size | 119 MB | 119 MB | **~44 KB** (HTML/CSS/JS) |
 | Netlify deploy total | ~2–3 min | ~2–3 min | **~17 s** |
+| First Contentful Paint | 4.7 s | 2.8 s | **~1.1 s** |
+| Largest Contentful Paint | 5.6 s | 3.4 s | **~1.5 s** |
 
 The performance gap is largely structural — driven by the points in
 "Astro pros" above (no JS bundle, per-page CSS, direct content fetch).
@@ -184,6 +293,11 @@ constraint.
 
 ## Documentation
 
+- [`docs/astro-conversion-checklist.md`](./docs/astro-conversion-checklist.md) —
+  v2 canonical ICJIA Astro-migration checklist. Updated through v0.2.5
+  with pnpm + Sharp + Netlify Image CDN + CSP hash + COOP/CORP +
+  context-scoped headers + audit-script lifecycle. Use this for any
+  new ICJIA Astro project.
 - [`astro/CRASH_COURSE.md`](./astro/CRASH_COURSE.md) — Astro 6 for a
   Vue/Nuxt developer. Mental model, file equivalence, anatomy of a
   `.astro` file, Content Collections, islands, build pipeline.
@@ -191,8 +305,11 @@ constraint.
   migration playbook, including the answer to "do we still need
   /creators?" and the per-page mapping.
 - [`astro/CHANGELOG.md`](./astro/CHANGELOG.md) — Astro-rebuild version
-  history.
+  history (current: v0.2.5).
 - [`CHANGELOG.md`](./CHANGELOG.md) — root project history (Nuxt era +
   Vuetify→Nuxt UI migration).
+- [`netlify.toml`](./netlify.toml) — build config + security
+  headers + CSP recipe + Image CDN allowlist; the file is heavily
+  commented and serves as the canonical doc for the deploy surface.
 - [`astro/reference/documentation/`](./astro/reference/documentation/) —
   archived internal dev docs from the Nuxt era.

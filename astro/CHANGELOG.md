@@ -7,6 +7,51 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.5] - 2026-05-24
+
+Perf polish + docs refresh after the v0.2.4 final audit (35/35
+SEO 100, BP 100, real A11y 100, avg Perf 99.8).
+
+### Fixed
+
+- **Dropped the now-unused `<link rel="preconnect" href="https://i2i.icjia-api.cloud">`** from `BaseLayout.astro`.
+  Since v0.2.3 every Strapi-hosted image is routed through
+  `/.netlify/images` (same-origin); the browser never hits the
+  Strapi origin directly, so the preconnect was dead weight on
+  every page and Lighthouse correctly flagged it as an "Unused
+  preconnect". Saves a TCP+TLS handshake attempt on every page
+  load and clears the warning.
+
+### Documentation
+
+- **README.md refreshed** to reflect the actual current state of
+  the app at v0.2.5:
+  - Version + scorecard updated (was v0.2.1)
+  - Image pipeline section now describes both
+    `astro:assets`+Sharp for local assets AND Netlify Image CDN
+    for Strapi images (per checklist §5)
+  - Every `yarn …` command swapped for `pnpm …` (some had been
+    missed in the v0.2.0 migration commit)
+  - New "Tooling & scripts" section documenting `pnpm build:og`,
+    `pnpm check:links`, `pnpm audit:lh`, `pnpm audit:axe`
+  - Perf comparison table updated to current numbers
+  - Added pointer to the v2 conversion checklist + the
+    canonical security-headers / CSP doc in `netlify.toml`
+
+### Known follow-ups (not blocking)
+
+- `/announcements/i2i-team-growth/` BP=96 from `image-aspect-ratio`
+  — the `aspect-ratio: 3/2` fallback injected by
+  `rewriteImages` in `src/lib/markdown.ts` doesn't match the
+  actual image's intrinsic ratio. Cosmetic; doesn't affect CLS
+  (Perf 96, layout reserved). Real fix: probe the image at build
+  time (sharp metadata) and inject the exact aspect-ratio.
+- Render-blocking insight (~360 ms savings) on every page from
+  the CSS bundle (~20 KB) + 3 Roboto WOFF2 files. Doesn't affect
+  Perf score (still 100). Could be addressed by inlining the CSS
+  (`build.inlineStylesheets: 'always'`) and `<link rel="preload">`
+  on the WOFF2 files. Not a v0.2.x priority.
+
 ## [0.2.4] - 2026-05-24
 
 Three real regressions surfaced in the v0.2.3 post-deploy audit —
