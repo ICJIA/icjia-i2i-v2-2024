@@ -1,13 +1,16 @@
 [build]
-  # Run the build from astro/ — Netlify cd's into `base` first, so all
-  # `command` paths (and the `publish` dir) are relative to astro/.
+  # Netlify cd's into `base` first, so `command` and `publish` are relative
+  # to astro/. Build tool switched yarn -> pnpm in v0.2.0; Netlify picks up
+  # the `packageManager` field in astro/package.json and uses pnpm install
+  # automatically. `pnpm.onlyBuiltDependencies` in package.json allows
+  # esbuild + sharp to run their postinstall steps (required for the
+  # build-time WebP pipeline).
   base = "astro"
-  command = "yarn build"
+  command = "pnpm build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22.22.2"
-  YARN_VERSION = "1.22.22"
   # Strapi GraphQL endpoint that astro/src/content.config.ts loads from at
   # build time. Astro uses Vite's PUBLIC_*-prefixed envs for client-safe vars.
   PUBLIC_API_BASE_URL = "https://i2i.icjia-api.cloud"

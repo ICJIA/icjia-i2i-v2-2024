@@ -4,8 +4,16 @@
   "version": "0.1.8",
   "private": true,
   "description": "Full Astro 6.3 migration of i2i.illinois.gov. Replaces the Nuxt build (./app) and the markdown-fixture pipeline (./creators) with build-time GraphQL content loaders and Astro's auto-generated sitemap. See ./MIGRATION.md for the playbook and the answer to the question about /creators.",
+  "packageManager": "pnpm@10.33.0",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   },
   "scripts": {
     "dev": "astro dev",
@@ -25,6 +33,7 @@
     "fuse.js": "^7.3.0",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.2.0",
+    "sharp": "^0.34.5",
     "slugify": "^1.6.6",
     "tailwindcss": "^4.2.4",
     "typescript": "^5.7.3"
