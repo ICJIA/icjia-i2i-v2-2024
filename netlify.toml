@@ -22,6 +22,15 @@
   PUBLIC_API_BASE_URL = "https://i2i.icjia-api.cloud"
   PUBLIC_BASE_URL = "https://i2i.illinois.gov"
 
+# Netlify Image CDN allowlist. By default /.netlify/images only transforms
+# images on the same origin as the site; remote sources have to be added
+# explicitly (otherwise the proxy returns 400 with "url is not an allowed
+# pattern"). i2i serves all CMS-uploaded images from the Strapi origin
+# below, so we allow that entire host. Single-quoted TOML literal strings
+# avoid double-escaping the regex backslashes.
+[images]
+  remote_images = ['^https://i2i\.icjia-api\.cloud/.*']
+
 # ---------------------------------------------------------------------------
 # Production / branch-deploy security headers.
 #
