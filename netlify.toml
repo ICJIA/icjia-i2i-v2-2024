@@ -127,6 +127,25 @@
       object-src 'none'\
     """
 
+# OpenGraph + favicon assets need to be loadable cross-origin so social-
+# preview crawlers (Facebook, Twitter/X, LinkedIn, Slack, Discord, SEO
+# scanners, etc.) and other sites' browsers can actually display them.
+# The global Cross-Origin-Resource-Policy is "same-origin" for defense-
+# in-depth on every other response; these per-path overrides relax it
+# only for the assets that genuinely need to be embedded elsewhere.
+[[headers]]
+  for = "/og-template.*"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+    # Long-cache: this asset URL is stable across deploys (overwritten in
+    # place by `pnpm build:og`); social platforms cache it for days.
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
 # Astro hashes asset filenames in /_astro/ so they can be cached forever.
 [[headers]]
   for = "/_astro/*"
