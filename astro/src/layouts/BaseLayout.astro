@@ -14,11 +14,6 @@ interface Props {
   ogImage?: string;
   canonical?: string;
   /**
-   * URLs to preload as images (used by the homepage splash for LCP).
-   * Each entry becomes <link rel="preload" as="image" href="..." />.
-   */
-  preloadImages?: string[];
-  /**
    * CSS color/background applied to <main> so the page background extends
    * all the way to the footer when content is shorter than the viewport.
    * Pages with mid-page section color changes (e.g. /program-overview)
@@ -44,7 +39,6 @@ const {
   description: rawDescription = 'Institute 2 Innovate (i2i) — capacity-building hub for Illinois community-based organizations.',
   ogImage = 'https://i2i.illinois.gov/og-template.png',
   canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://i2i.illinois.gov').toString(),
-  preloadImages = [],
   pageBackground = '#ffffff',
   publishedAt,
   updatedAt,
@@ -99,12 +93,6 @@ if (dateModified) ldJSON['dateModified'] = dateModified;
     <link rel="icon" type="image/png" href="/favicon.ico" />
 
     <link rel="preconnect" href="https://i2i.icjia-api.cloud" />
-
-    {
-      preloadImages.map((src) => (
-        <link rel="preload" as="image" href={src} fetchpriority="high" />
-      ))
-    }
 
     <meta name="author" content="Illinois Criminal Justice Information Authority" />
 
