@@ -5,6 +5,9 @@
 // line + pipe-separated links underneath. Layout, colors, and link order
 // match the live i2i.illinois.gov footer exactly.
 
+import { Image } from 'astro:assets';
+import icjiaLogo from '~/assets/icjia-logo.png';
+
 const year = new Date().getFullYear();
 ---
 
@@ -23,8 +26,11 @@ const year = new Date().getFullYear();
       class="inline-block hover-link"
       style="min-height: 44px; min-width: 120px;"
     >
-      <img
-        src="/icjia-logo.png"
+      <Image
+        src={icjiaLogo}
+        widths={[120, 240]}
+        sizes="120px"
+        format="webp"
         alt="Illinois Criminal Justice Information Authority logo"
         width="120"
         height="84"

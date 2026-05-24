@@ -8,7 +8,9 @@
 //
 // Mobile menu uses a <details> element (no JS) so the page stays zero-JS.
 
+import { Image } from 'astro:assets';
 import { navMenu } from '~/lib/navConfig';
+import i2iLogo from '~/assets/i2iSmallFB.png';
 
 const currentPath = Astro.url.pathname;
 const isCurrent = (link: string | undefined) =>
@@ -26,10 +28,13 @@ const isCurrent = (link: string | undefined) =>
     style="height: 55px; min-width: 44px;"
     aria-current={isCurrent('/') ? 'page' : undefined}
   >
-    <img
+    <Image
       alt="i2i Logo"
       class="hover ml-4 mr-4"
-      src="/i2iSmallFB.png"
+      src={i2iLogo}
+      widths={[55, 110]}
+      sizes="55px"
+      format="webp"
       width="55"
       height="55"
     />

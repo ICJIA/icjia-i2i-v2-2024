@@ -4,7 +4,9 @@
 // Renders <HomeSplash /> (full-width banner) + <HomeDirectory /> (4-card grid).
 // Pure static markup — same Tailwind/scoped CSS the live Nuxt site uses.
 
+import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import splash from '~/assets/splash.png';
 
 const directoryCards = [
   {
@@ -49,7 +51,6 @@ const directoryCards = [
 <BaseLayout
   title="Home"
   description="Institute 2 Innovate (i2i) is ICJIA's capacity-building hub for Illinois community-based organizations seeking training and support."
-  preloadImages={['/splash-revised_compressed-min.png']}
   pageBackground="#f5e7de"
 >
   <h1 class="sr-only">Home - Institute 2 Innovate (i2i)</h1>
@@ -59,26 +60,23 @@ const directoryCards = [
     community-based organizations.
   </p>
 
-  <!-- HomeSplash — LCP candidate. Uses <picture> with a small PNG for
-       mobile (~300 KB) and a higher-res PNG for desktop, instead of the
-       2.1 MB SVG that was tanking LCP. -->
-  <picture>
-    <source
-      media="(min-width: 768px)"
-      srcset="/splash-revised_compressed.png"
-    />
-    <img
-      src="/splash-revised_compressed-min.png"
-      alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
-      class="splash-img w-full"
-      style="max-height: 950px; min-height: 300px; object-fit: cover; aspect-ratio: 16/9;"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-      width="1600"
-      height="900"
-    />
-  </picture>
+  <!-- HomeSplash — LCP candidate. Astro <Image> generates WebP variants
+       at build time (640/960/1280/1366w). Mobile picks the 640w via
+       sizes="100vw" — typically ~30-50 KB instead of the previous 292 KB
+       palettized PNG. Replaces the prior <picture> + dual PNG dance.
+       No <link rel="preload">: it pins one URL and bypasses srcset. -->
+  <Image
+    src={splash}
+    widths={[640, 960, 1280, 1366]}
+    sizes="100vw"
+    format="webp"
+    alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
+    class="splash-img w-full"
+    style="max-height: 950px; min-height: 300px; object-fit: cover; aspect-ratio: 16/9;"
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
+  />
 
   <!-- HomeDirectory -->
   <section class="pt-0 pb-12" style="background-color: #f5e7de; min-height: 400px;">

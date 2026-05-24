@@ -67,10 +67,14 @@ describe.skipIf(!distExists)('build output', () => {
     expect(html).toContain('og-template.png');
   });
 
-  it('homepage has the LCP splash <picture> element', () => {
+  it('homepage emits the LCP splash <img> with WebP srcset', () => {
+    // v0.2.0: <picture src="/splash-revised_compressed*.png"> replaced with
+    // Astro's <Image> -> <img srcset> targeting /_astro/splash.<hash>.webp
+    // variants. Verifies the build-time Sharp pipeline ran and the LCP
+    // image is being delivered via srcset (not a single pinned URL).
     const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
-    expect(html).toContain('<picture');
-    expect(html).toContain('splash-revised_compressed-min.png');
+    expect(html).toMatch(/<img[^>]+srcset="[^"]*\/_astro\/splash\.[\w-]+\.webp/);
+    expect(html).toContain('fetchpriority="high"');
   });
 
   it('search page loads Fuse.js bundle (the only page that ships JS)', () => {
@@ -78,7 +82,13 @@ describe.skipIf(!distExists)('build output', () => {
     expect(/<script\s+type="module"\s+src="\/_astro\/search/.test(html)).toBe(true);
   });
 
-  it('CSS bundle is reasonably small (<50 KB)', () => {
+  it('CSS bundle stays under the regression cap (<80 KB)', () => {
+    // Baseline ≈ 50 KB Tailwind output. v0.2.0 self-hosted Roboto via
+    // @fontsource/roboto (weights 400/700/900) which adds ~10 KB of
+    // unicode-range @font-face rules to the bundle, taking the working
+    // size to ~58 KB. Cap bumped to 80 KB so a real regression (e.g. a
+    // forgotten Tailwind v3 -> v4 migration, an accidental new font
+    // weight) still trips the alarm.
     const cssDir = path.join(distPath, '_astro');
     const fs = require('node:fs') as typeof import('node:fs');
     const files = fs.readdirSync(cssDir).filter((f) => f.endsWith('.css'));
@@ -86,6 +96,6 @@ describe.skipIf(!distExists)('build output', () => {
       (sum: number, f: string) => sum + statSync(path.join(cssDir, f)).size,
       0,
     );
-    expect(totalCss).toBeLessThan(50_000);
+    expect(totalCss).toBeLessThan(80_000);
   });
 });

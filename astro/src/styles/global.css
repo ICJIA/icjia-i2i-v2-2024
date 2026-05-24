@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+/* Self-hosted Roboto (via @fontsource/roboto). CSS below declares
+ * font-family: Roboto, sans-serif; previously the font itself was never
+ * loaded — pages fell back to system sans-serif. Weights 400, 700, 900
+ * cover everything we use (400 / 600 / 700 / 900 inline weights; 600
+ * resolves to 700 per the CSS font-weight resolution algorithm). All
+ * weights ship as same-origin WOFF2 with font-display: swap. */
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/700.css';
+@import '@fontsource/roboto/900.css';
+
 /* Tailwind 4 theme — replaces tailwind.config.mjs from v3.
  * Brand colors and breakpoints mirror the live Nuxt+Vuetify site so the
  * Astro migration is visually invisible to end users. */
