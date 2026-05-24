@@ -75,16 +75,20 @@ const bgSvg = `<?xml version="1.0" encoding="UTF-8"?>
   <!-- Soft halo behind where the logo will land (composited next) -->
   <circle cx="240" cy="315" r="190" fill="url(#blueGlow)" opacity="0.6"/>
 
-  <!-- Title block (right of the logo). Font sized to fit the canvas at
-       sans-serif fallback widths — at 64px it lands ~1110px wide,
-       leaving ~90px right margin. -->
+  <!-- Title block (right of the logo). Uses SVG textLength +
+       lengthAdjust="spacingAndGlyphs" to force-fit the title into a
+       known 720 px width regardless of which sans-serif fallback the
+       host renderer picks up — previously the 'E' in INNOVATE could
+       clip the right edge depending on font metrics. -->
   <text
     x="410" y="300"
     font-family='${FONT}'
     font-weight="900"
     font-size="64"
     fill="${C.white}"
-    letter-spacing="-2"
+    letter-spacing="-1"
+    textLength="720"
+    lengthAdjust="spacingAndGlyphs"
   >INSTITUTE 2 INNOVATE</text>
 
   <text
