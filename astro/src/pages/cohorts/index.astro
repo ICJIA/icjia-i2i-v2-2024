@@ -1,63 +1,77 @@
 ---
 // /cohorts — i2i Inaugural Cohort.
 // Verbatim port of app/components/content/HomeCohorts.vue (the live
-// app/pages/cohorts/index.vue delegates to it). Uses local logo assets in
-// /logos/ to mirror the live site's static layout.
+// app/pages/cohorts/index.vue delegates to it).
+//
+// Logos go through Astro's <Image> (sourced from src/assets/logos/) so
+// Sharp emits WebP variants at build time. The originals — chmbt.png
+// at 192 KB and TBCC2.jpg at 196 KB — were the heaviest single
+// contributors to this page's mobile transfer size.
 
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import imageChmbt from '~/assets/logos/image-chmbt.png';
+import imageEquiticity from '~/assets/logos/image-equiticity.jpg';
+import imageMeoc2 from '~/assets/logos/image-meoc2.jpg';
+import imageNationYouth from '~/assets/logos/image-nation-youth-art-movement.jpg';
+import imagePublicNarrative from '~/assets/logos/image-public-narrative.png';
+import imageRetInK from '~/assets/logos/image-ret-in-k.png';
+import imageTBCC2 from '~/assets/logos/image-TBCC2.jpg';
+import imageUrbanMaleNetwork from '~/assets/logos/image-urban-male-network.png';
+import imageVisionOfRestoration from '~/assets/logos/image-vision-of-restoration.png';
 
 interface OrgCard {
   title: string;
   alt: string;
-  img: string;
-  textColor?: string;
+  img: ImageMetadata;
 }
 
 const orgs: OrgCard[] = [
   {
     title: 'CHM Bible Theatre Productions,Inc.',
     alt: 'CHM Bible Theatre Productions,Inc.',
-    img: '/logos/image-chmbt.png',
+    img: imageChmbt,
   },
   {
     title: 'Equiticity',
     alt: 'Equiticity',
-    img: '/logos/image-equiticity.jpg',
+    img: imageEquiticity,
   },
   {
     title: 'Metro East Organizing coalition(MEOC)',
     alt: 'Metro East Organizing coalition(MEOC)',
-    img: '/logos/image-meoc2.jpg',
+    img: imageMeoc2,
   },
   {
     title: 'National Youth Art Movement',
     alt: 'National Youth Art Movement',
-    img: '/logos/image-nation-youth-art-movement.jpg',
+    img: imageNationYouth,
   },
   {
     title: 'Public Narrative',
     alt: 'Public Narrative',
-    img: '/logos/image-public-narrative.png',
+    img: imagePublicNarrative,
   },
   {
     title: 'Reassemble Education & Training Inc(RETINC)',
     alt: 'RETINC',
-    img: '/logos/image-ret-in-k.png',
+    img: imageRetInK,
   },
   {
     title: 'True Believers',
     alt: 'TBCC',
-    img: '/logos/image-TBCC2.jpg',
+    img: imageTBCC2,
   },
   {
     title: 'Urban Male Network',
     alt: 'Urban Male Network',
-    img: '/logos/image-urban-male-network.png',
+    img: imageUrbanMaleNetwork,
   },
   {
     title: 'Vision of Restoration',
     alt: 'Vision of Restoration',
-    img: '/logos/image-vision-of-restoration.png',
+    img: imageVisionOfRestoration,
   },
 ];
 ---
@@ -82,11 +96,12 @@ const orgs: OrgCard[] = [
         {
           orgs.map((o) => (
             <div class="org-card text-center">
-              <img
+              <Image
                 src={o.img}
+                widths={[300, 600]}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                format="webp"
                 alt={o.alt}
-                width="300"
-                height="150"
                 class="org-card-img"
                 loading="lazy"
                 decoding="async"
