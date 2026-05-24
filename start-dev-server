@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# start-dev-server — launch the Astro dev server from the repo root.
+#
+# The Astro app lives in ./astro; this script saves cd-ing into astro/
+# every time. From the project root, just run:
+#
+#   ./start-dev-server
+#
+# Any extra flags pass through to `astro dev`, e.g.:
+#   ./start-dev-server --host                  # bind to the LAN
+#   ./start-dev-server --port 5000
+#
+# Requires pnpm (>= 10). The project's packageManager field in
+# astro/package.json pins the version; `corepack enable` will fetch
+# the right pnpm automatically.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/astro"
+
+if ! command -v pnpm >/dev/null 2>&1; then
+  echo "start-dev-server: pnpm not found on PATH." >&2
+  echo "  Install via: corepack enable  (uses the version pinned in package.json)" >&2
+  echo "  Or: npm i -g pnpm" >&2
+  exit 1
+fi
+
+# Fresh clone? Install dependencies before the first run.
+if [ ! -d node_modules ]; then
+  echo "start-dev-server: astro/node_modules not found — running 'pnpm install' first…"
+  pnpm install
+fi
+
+echo "start-dev-server: starting Astro dev server in ./astro (pnpm dev)…"
+exec pnpm dev "$@"
