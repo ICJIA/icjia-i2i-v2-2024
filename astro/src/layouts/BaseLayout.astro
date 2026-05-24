@@ -99,7 +99,6 @@ if (dateModified) ldJSON['dateModified'] = dateModified;
     <link rel="icon" type="image/png" href="/favicon.ico" />
 
     <link rel="preconnect" href="https://i2i.icjia-api.cloud" />
-    <link rel="preconnect" href="https://plausible.icjia.cloud" />
 
     {
       preloadImages.map((src) => (
@@ -156,12 +155,18 @@ if (dateModified) ldJSON['dateModified'] = dateModified;
     <!-- Plausible Analytics. Self-hosted ICJIA instance. The official Plausible
          script no-ops on localhost / 127.0.0.1 / file:// by default, so dev runs
          don't pollute the dashboard. `is:inline` prevents Astro from trying to
-         bundle the third-party URL. -->
+         bundle the third-party URL. The `.file-downloads.outbound-links.js`
+         variant bundles two extensions into one ~2.5 KB request:
+         - `Outbound Link: Click` for any cross-host <a> click
+         - `File Download` for any <a> ending in .pdf, .zip, .docx, .xlsx, etc.
+         No per-link instrumentation needed; events appear under Plausible's
+         "Goals" tab. No preconnect: the script is deferred, so preconnecting
+         only steals a critical-path slot from the LCP image. -->
     <script
       is:inline
       defer
       data-domain="i2i.illinois.gov"
-      src="https://plausible.icjia.cloud/js/script.js"
+      src="https://plausible.icjia.cloud/js/script.file-downloads.outbound-links.js"
     ></script>
   </head>
   <body class="page-body" style={`background: ${pageBackground};`}>
