@@ -23,7 +23,9 @@
     "check": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:links": "node scripts/check-links.mjs",
+    "check:links:internal": "node scripts/check-links.mjs --internal-only"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
