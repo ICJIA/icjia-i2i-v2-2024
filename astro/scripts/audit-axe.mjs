@@ -15,8 +15,20 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import fs from 'node:fs/promises';
+import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Returns true if `port` is bindable (i.e. free). Avoids losing the race
+// with a stale listener and orphaning a fresh `pnpm preview` behind it.
+function isPortFree(port) {
+  return new Promise((resolve) => {
+    const srv = net.createServer()
+      .once('error', () => resolve(false))
+      .once('listening', () => srv.close(() => resolve(true)));
+    srv.listen(port, '127.0.0.1');
+  });
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -61,11 +73,30 @@ console.log(`audit:axe: auditing ${routes.length} route(s) at ${ORIGIN}`);
 
 await fs.mkdir(REPORTS, { recursive: true });
 
+if (!(await isPortFree(PORT))) {
+  console.error(`audit:axe: port ${PORT} is busy. Stop the other listener or rerun once it frees up.`);
+  process.exit(2);
+}
+
+// detached: true puts the child in its own process group, so we can
+// kill(-pid, ...) to take down `pnpm preview` AND the `astro preview`
+// grandchild that actually binds the port.
 const preview = spawn('pnpm', ['preview', '--port', String(PORT)], {
   cwd: ROOT,
   stdio: ['ignore', 'pipe', 'pipe'],
-  detached: false,
+  detached: true,
 });
+
+let cleanedUp = false;
+function cleanup() {
+  if (cleanedUp || !preview.pid) return;
+  cleanedUp = true;
+  try { process.kill(-preview.pid, 'SIGTERM'); } catch {}
+  setTimeout(() => { try { process.kill(-preview.pid, 'SIGKILL'); } catch {} }, 200).unref();
+}
+process.on('SIGINT',  () => { cleanup(); process.exit(130); });
+process.on('SIGTERM', () => { cleanup(); process.exit(143); });
+process.on('exit', cleanup);
 
 async function waitForServer() {
   for (let i = 0; i < 30; i++) {
@@ -122,9 +153,7 @@ try {
 
   console.log(`\naudit:axe: ${totalViolations} total violation(s); reports in ${path.relative(ROOT, REPORTS)}`);
 } finally {
-  preview.kill('SIGTERM');
-  await sleep(200);
-  if (!preview.killed) preview.kill('SIGKILL');
+  cleanup();
 }
 
 process.exit(totalViolations ? 1 : 0);

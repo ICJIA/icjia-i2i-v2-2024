@@ -109,12 +109,28 @@ function classify(href) {
 // "dist/program-overview/index.html". Bare paths like "/favicon.ico" match
 // directly. fs.stat succeeds for both files and dirs — Netlify serves a
 // dir's index.html automatically, so a dir match counts as a valid link.
+//
+// decodeURIComponent guards against future content slugs that contain
+// non-ASCII characters or spaces; current slugs are all slugify-d ASCII
+// but the cost of the decode is trivial.
+//
+// Image assets (<img src>, <img srcset>, <source srcset>) are intentionally
+// NOT scanned here. Astro's <Image> imports the file at build time —
+// `import x from '~/assets/missing.png'` fails the build outright, so a
+// stale import can't reach dist/. Adding a srcset parser would just
+// duplicate that check.
 async function exists(p) {
   try { await fs.stat(p); return true; } catch { return false; }
 }
 
 async function checkInternal(hrefPath) {
-  let rel = hrefPath.replace(/[?#].*$/, '');
+  let rel;
+  try {
+    rel = decodeURIComponent(hrefPath.replace(/[?#].*$/, ''));
+  } catch {
+    // Malformed URL encoding — treat as the raw string.
+    rel = hrefPath.replace(/[?#].*$/, '');
+  }
   if (rel === '' || rel === '/') return exists(path.join(DIST, 'index.html'));
   const direct = path.join(DIST, rel);
   if (await exists(direct)) return true;

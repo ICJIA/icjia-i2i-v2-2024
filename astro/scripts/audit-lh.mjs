@@ -16,8 +16,21 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import fs from 'node:fs/promises';
+import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Returns true if `port` is bindable (i.e. free). Used to bail before
+// spawning a preview that would silently lose to whatever's holding the
+// port, and to avoid leaving orphaned `pnpm preview` processes around.
+function isPortFree(port) {
+  return new Promise((resolve) => {
+    const srv = net.createServer()
+      .once('error', () => resolve(false))
+      .once('listening', () => srv.close(() => resolve(true)));
+    srv.listen(port, '127.0.0.1');
+  });
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -63,11 +76,35 @@ console.log(`audit:lh: auditing ${routes.length} route(s) at ${ORIGIN}`);
 await fs.mkdir(REPORTS, { recursive: true });
 
 // --- Start preview server -------------------------------------------------
+// Bail early if the port is already taken; otherwise pnpm preview happily
+// no-ops and we'd audit whoever happens to be there.
+if (!(await isPortFree(PORT))) {
+  console.error(`audit:lh: port ${PORT} is busy. Stop the other listener or rerun once it frees up.`);
+  process.exit(2);
+}
+
+// detached: true gives the child its own process group, so a single
+// kill(-pid, SIG*) reaches `pnpm preview` AND the `astro preview` grandchild
+// that actually holds the port. Without it, killing pnpm orphans astro.
 const preview = spawn('pnpm', ['preview', '--port', String(PORT)], {
   cwd: ROOT,
   stdio: ['ignore', 'pipe', 'pipe'],
-  detached: false,
+  detached: true,
 });
+
+let cleanedUp = false;
+function cleanup() {
+  if (cleanedUp || !preview.pid) return;
+  cleanedUp = true;
+  try { process.kill(-preview.pid, 'SIGTERM'); } catch {}
+  // Give the group ~200ms to exit gracefully, then force.
+  setTimeout(() => { try { process.kill(-preview.pid, 'SIGKILL'); } catch {} }, 200).unref();
+}
+// Native cleanup paths: parent process gets killed, parent exits normally,
+// or parent throws and `finally` runs.
+process.on('SIGINT',  () => { cleanup(); process.exit(130); });
+process.on('SIGTERM', () => { cleanup(); process.exit(143); });
+process.on('exit', cleanup);
 
 async function waitForServer() {
   for (let i = 0; i < 30; i++) {
@@ -119,9 +156,7 @@ try {
 
   console.log(`\naudit:lh: reports in ${path.relative(ROOT, REPORTS)}`);
 } finally {
-  preview.kill('SIGTERM');
-  await sleep(200);
-  if (!preview.killed) preview.kill('SIGKILL');
+  cleanup();
 }
 
 process.exit(exitCode);
