@@ -7,6 +7,114 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-05-24
+
+Multi-area perf / a11y / SEO / tooling pass, driven by the patterns in
+`adult-redeploy-client-next/docs/astro-conversion-checklist.md`. Minor
+version bump because the build tool changed (yarn → pnpm) and a real
+CSP shipped; both are observable to anyone running the project.
+
+### Performance
+
+- **Hero image → astro:assets / WebP.** `splash-revised_compressed.png`
+  (688 KB palette PNG) moved from `public/` to `src/assets/splash.png`
+  and the homepage's `<picture>` swapped for `<Image src={splash}
+  widths={[640,960,1280,1366]} sizes="100vw" format="webp"
+  loading="eager" fetchpriority="high"/>`. First build emits WebP
+  variants from 23 KB (640w) to 58 KB (1366w). Mobile is the LCP win
+  the rest of this release is built around.
+- **All hard-coded local images → astro:assets.** Nav logo
+  (`i2iSmallFB.png`), footer logo (`icjia-logo.png`), and the nine
+  cohort logos (notably `image-chmbt.png` 192 KB and `image-TBCC2.jpg`
+  196 KB) all moved to `src/assets/` with `<Image>` wrappers. The two
+  big cohort logos drop to ~13-15 KB and ~16-65 KB WebP variants. The
+  unused `i2iSmall.png`, `image-bcc.png`, and `image-meoc.jpg` were
+  deleted outright.
+- **Hero `<link rel="preload">` removed.** It pinned mobile to one URL
+  and bypassed `srcset` selection (checklist §16). The `preloadImages`
+  prop and the `<link rel="preload">` emitter in `BaseLayout.astro`
+  came out with it — no other page was using them.
+- **Plausible preconnect removed.** The script is `defer`ed; preconnecting
+  was burning a critical-path connection slot the LCP image could use.
+- **Roboto self-hosted via `@fontsource/roboto`.** `global.css` had been
+  declaring `font-family: Roboto, sans-serif` in three places but never
+  actually loading the font — pages were rendering with system sans-serif
+  on macOS / iOS / Windows. Added weights 400 / 700 / 900 (the only
+  weights referenced). All shipped same-origin WOFF2 with `font-display:
+  swap`; @fontsource splits by unicode-range so English visitors only pull
+  the `latin` subset (~10-15 KB × 3 weights).
+- **Plausible script swapped to the bundled variant.** `script.js`
+  replaced with `script.file-downloads.outbound-links.js` (still under
+  ~2.5 KB). Outbound clicks and PDF/CSV/DOCX downloads now fire as
+  Plausible Goals automatically with no per-link instrumentation.
+
+### Security
+
+- **Real CSP + standard hardening headers.** `netlify.toml` had a
+  literal `X-Greeting: "Hello from Chicago!"` and
+  `Access-Control-Allow-Origin: *` with every actual security header
+  commented out. Both removed, replaced with:
+  - `X-Frame-Options: SAMEORIGIN`
+  - `X-Content-Type-Options: nosniff`
+  - `Referrer-Policy: strict-origin-when-cross-origin`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=(),
+    interest-cohort=()`
+  - `Strict-Transport-Security: max-age=31536000`
+  - Content-Security-Policy allowing only `'self'` plus
+    `plausible.icjia.cloud` (script-src + connect-src) and
+    `i2i.icjia-api.cloud` (img-src + connect-src for Strapi). `'unsafe-inline'`
+    retained on script-src (URL normalizer + JSON-LD) and style-src
+    (ported Vuetify inline styles).
+
+### SEO
+
+- **astro-seo's `<SEO>` component** replaces the hand-rolled
+  title/description/canonical/og/twitter meta block in `BaseLayout.astro`.
+  Same emitted markup, half the source lines. Manually retained:
+  charset, viewport, hreflang, favicon, preconnect, JSON-LD,
+  URL-normalizer + Plausible scripts (astro-seo doesn't cover those).
+- **`robots.txt` repointed** from `/sitemap.xml` (legacy Nuxt URL,
+  Astro doesn't emit it) to `/sitemap-index.xml` (the actual file
+  `@astrojs/sitemap` produces).
+
+### Build tooling
+
+- **yarn → pnpm.** The repo previously had `astro/yarn.lock` +
+  `dev.sh` using npm + `netlify.toml` using yarn — three different
+  managers across three entry points. Pnpm 10.33.0 normalizes all
+  three. Added `"packageManager": "pnpm@10.33.0"` and
+  `engines.pnpm: ">=10.0.0"` to `astro/package.json` so Netlify
+  auto-detects the right version.
+- **`sharp` added as a direct dependency.** astro:assets needs it
+  explicitly in Astro 6; without it the build aborts with
+  `MissingSharp` on the first `<Image>`. Pnpm's
+  `onlyBuiltDependencies` allowlist (`esbuild`, `sharp`) is required
+  so postinstall scripts can extract platform binaries.
+- **`./start-dev-server`** added at the repo root as the canonical
+  way to start the dev server from any working directory. Auto-runs
+  `pnpm install` on a fresh clone; passes through flags
+  (`./start-dev-server --host`, etc.). `dev.sh` kept as a one-line
+  exec shim for backward compat.
+- **`pnpm check:links`** + **`pnpm check:links:internal`** ports
+  `scripts/check-links.mjs` from adultredeploy (checklist §13).
+  Crawls every `dist/**/index.html`, classifies hrefs, and reports
+  unresolved internal links + dead external links. First-run result:
+  **0 broken internal links across 36 pages, 71 unique hrefs**.
+- **`pnpm audit:lh`** + **`pnpm audit:axe`** wrap Lighthouse and
+  `@axe-core/cli` against an ephemeral preview server (ports 4322 /
+  4323). For ad-hoc audits the `lightcap` / `axecap` MCP servers are
+  still faster; the scripts are for batch / CI runs. Reports land in
+  `./reports/` (gitignored).
+
+### Accessibility
+
+- **Skip-link verification.** `src/components/SkipLinks.astro` uses the
+  off-screen-positioned (`top: -100px`) pattern, not the broken
+  `clip-path` variant the checklist §12a warns about. Both link
+  targets (`#main-content` in `BaseLayout`, `#main-navigation` in
+  `SiteNav`) exist. Visual Tab-test happens on the Netlify branch
+  deploy.
+
 ## [0.1.8] - 2026-05-15
 
 ### Fixed
