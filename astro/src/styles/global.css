@@ -16,6 +16,9 @@
 @theme {
   /* Vuetify primary blue used across nav, focus rings, scroll-to-top button */
   --color-brand-blue: #1976d2;
+  /* Darker variant for body-content links — #1976d2 on white is only
+   * 3.16:1 (fails WCAG 1.4.3 AA, needs 4.5:1). #0e4474 hits ~9.8:1. */
+  --color-brand-blue-dark: #0e4474;
   /* Spotlight detail page banner (post-WCAG-AA fix in v0.5.0) */
   --color-brand-orange: #b34a14;
   /* Bio card description background */

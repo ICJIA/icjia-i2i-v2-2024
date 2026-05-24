@@ -164,7 +164,8 @@ const showTOC = data.showTableOfContents === true;
 
 <style>
   .text-link {
-    color: var(--color-brand-blue);
+    /* brand-blue-dark = 9.8:1 on white (vs brand-blue = 3.16:1 = WCAG AA fail) */
+    color: var(--color-brand-blue-dark);
     text-decoration: underline;
   }
   .text-link:hover {

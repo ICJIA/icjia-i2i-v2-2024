@@ -32,24 +32,36 @@
 #     `https://app.netlify.com` in frame-src so the Netlify preview
 #     admin overlay can iframe back to itself.
 #
-# script-src uses an explicit SHA-256 of the only inline executable script
-# (the URL-trailing-slash normalizer in BaseLayout.astro) instead of
-# 'unsafe-inline', removing the single largest XSS-defense loss a CSP can
-# have. The JSON-LD <script type="application/ld+json"> is a data block,
-# not an executable script type, so script-src doesn't enforce against it
-# in modern Chrome / Firefox / Safari. The Plausible <script> has a src
+# script-src uses explicit SHA-256 hashes for every inline executable
+# script the build emits, instead of 'unsafe-inline'. Removes the single
+# largest XSS-defense loss a CSP can have.
+#
+# Currently allow-listed hashes (each is required by at least one page):
+#   1. URL-trailing-slash normalizer (BaseLayout.astro) — every page
+#   2. MediaSlider component bundle — spotlights/announcements/graduations
+#      detail pages
+#   3. TableOfContents component bundle — pages with showTableOfContents
+#      (privacy + select detail pages)
+#
+# JSON-LD <script type="application/ld+json"> is a data block, not an
+# executable script type, so script-src doesn't enforce against it in
+# modern Chrome / Firefox / Safari. The Plausible <script> has a src=
 # attribute (not inline) and is covered by the plausible.icjia.cloud
 # allow-list.
 #
-# If the URL-normalizer script in BaseLayout.astro ever changes, the
-# sha256 below must be regenerated. Recipe (run from astro/ after a
-# `pnpm build`):
+# If any of those component scripts change (Astro re-bundle, refactor,
+# Astro version upgrade), the corresponding hash must be regenerated.
+# Recipe (run from astro/ after a `pnpm build`) — prints every inline
+# <script> hash on a given page so you can find the new one:
 #
-#   node --input-type=module -e "import fs from 'node:fs'; import c from \
-#     'node:crypto'; const m = fs.readFileSync('dist/index.html','utf8') \
-#     .match(/<script>([^<]*history\\.replaceState[^<]*)<\\/script>/); \
-#     console.log('sha256-' + c.createHash('sha256').update(m[1],'utf8') \
-#     .digest('base64'));"
+#   node --input-type=module -e "import fs from 'node:fs'; \
+#     import c from 'node:crypto'; \
+#     const rx = /<script(?: type=\"module\")?>([\\s\\S]*?)<\\/script>/g; \
+#     const html = fs.readFileSync(process.argv[1], 'utf8'); \
+#     let m; while ((m = rx.exec(html)) !== null) console.log( \
+#       'sha256-' + c.createHash('sha256').update(m[1],'utf8').digest('base64'), \
+#       '(' + m[1].length + ' bytes, starts: ' + m[1].slice(0,40).replace(/\\s+/g,' ') + ')'); \
+#   " dist/spotlights/equiticity/index.html
 #
 # style-src keeps 'unsafe-inline' because ~80 inline style="…" attributes
 # from the ported Vuetify components need it. TODO: migrate those to
@@ -77,7 +89,7 @@
     Cross-Origin-Resource-Policy = "same-origin"
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -98,7 +110,7 @@
   [context.deploy-preview.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -115,7 +127,7 @@
   [context.branch-deploy.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \

@@ -108,7 +108,8 @@ const data = bio.data;
     line-height: 1.2;
   }
   .text-link {
-    color: var(--color-brand-blue);
+    /* brand-blue-dark = 9.8:1 on white (vs brand-blue = 3.16:1 = WCAG AA fail) */
+    color: var(--color-brand-blue-dark);
     font-weight: 700;
     text-decoration: none;
   }
