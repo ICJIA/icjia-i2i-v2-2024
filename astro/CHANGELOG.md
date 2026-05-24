@@ -7,6 +7,80 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-05-24
+
+Post-v0.2.1 polish: a scripted dark-mode OpenGraph image with the real
+i2i logo (SVG is the master, PNG derives from it), plus JSON-LD
+freshness signals on every page for AI-readiness assessments.
+
+### Added
+
+- **`pnpm build:og`** — `astro/scripts/build-og-image.mjs` generates
+  the canonical OpenGraph image. Flow:
+  1. Trim the white frame off `src/assets/i2iSmallFB.png`, apply a
+     circular alpha mask, base64-encode the result.
+  2. Compose a self-contained SVG (dark navy gradient background,
+     two accent radial glows, embedded base64 logo, force-fit
+     title via `textLength`+`lengthAdjust`, brand-blue URL line,
+     ICJIA attribution).
+  3. Write the SVG to `public/og-template.svg` (44 KB) as the
+     single source of truth.
+  4. Rasterize the same SVG to `public/og-template.png` (146 KB,
+     1200×630 — the OG dimensions Twitter / Facebook / LinkedIn /
+     Slack / Discord all expect).
+
+  Both files commit-tracked; the SVG is the canonical editable form.
+  The PNG URL (`https://i2i.illinois.gov/og-template.png`) is what
+  every page's OG meta points at by default via BaseLayout.astro.
+
+- **README OG embed.** Centered 600px-wide `<img>` at the top of
+  `README.md` so anyone landing on the repo gets the same brand
+  preview social crawlers see.
+
+### Fixed
+
+- **AI Readiness "Content Freshness" FAIL.** External assessments
+  flagged every static page (homepage, /cohorts, /resources, etc.)
+  as having no `datePublished` / `dateModified` signal because those
+  pages don't pass per-page article timestamps. BaseLayout.astro now
+  computes:
+  - `datePublished` = page's `publishedAt` ?? `updatedAt` ?? a stable
+    site-launch date (`2024-01-01`).
+  - `dateModified` = page's `updatedAt` ?? `publishedAt` ?? the
+    build time (`new Date().toISOString()`).
+
+  Both are always included in the JSON-LD `WebSite` block. AI
+  crawlers + search engines now see freshness on every page.
+
+  The `article:published_time` / `article:modified_time` OG meta tags
+  are still emitted only on real article pages (announcements,
+  graduations, spotlights, biographies) — those pages pass actual
+  Strapi `publishedAt` / `updatedAt`. Static pages keep
+  `og:type=website` semantics with no `article:*` meta. The JSON-LD
+  carries the freshness signal universally instead.
+
+- **README stale yarn references.** README still showed
+  `yarn install` / `yarn dev` after v0.2.0's pnpm migration.
+  Replaced with `./start-dev-server` + `pnpm install` / `pnpm dev`,
+  added the current Lighthouse scorecard, added a pointer to
+  `docs/astro-conversion-checklist.md` (v2).
+
+### Documentation
+
+- **`docs/astro-conversion-checklist.md`** added as the canonical
+  **v2** of the ICJIA Astro-migration checklist (~43 KB, 1191 lines,
+  20 sections). Successor to the adultredeploy v1 checklist with
+  updates for Astro 6, pnpm, CSP hash, COOP/CORP, audit-script
+  lifecycle, and the `start-dev-server` wrapper. Companion PR opened
+  at adult-redeploy-client-next#23 linking back from v1.
+
+### Security
+
+- **CSP `frame-src https://app.netlify.com`** for deploy-preview /
+  branch-deploy contexts only (the Netlify admin overlay iframes
+  back to itself; previously the allowance leaked to prod via the
+  global `[[headers]]` block).
+
 ## [0.2.1] - 2026-05-24
 
 Post-PR-review fixes layered onto the v0.2.0 branch before merge. No

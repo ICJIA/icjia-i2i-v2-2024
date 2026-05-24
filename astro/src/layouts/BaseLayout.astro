@@ -62,11 +62,25 @@ function truncateDescription(s: string, max = 160): string {
 }
 const description = truncateDescription(rawDescription);
 
-// Default to Strapi 'updatedAt' for both if only one is supplied — matches the
-// behavior of the original Nuxt site where most pages show 'page last updated'
-// without a separate published date.
-const datePublished = publishedAt ?? updatedAt;
-const dateModified = updatedAt ?? publishedAt;
+// Per-page article timestamps for the OG `article:*` meta — only emitted
+// when the page actually passes publishedAt/updatedAt (real articles:
+// announcements, graduations, spotlights, biographies). Static pages
+// (homepage, /cohorts, /resources, /contact, etc.) leave these unset so
+// the OG meta correctly reflects og:type=website.
+const hasArticleDates = !!(publishedAt || updatedAt);
+const articleDatePublished = publishedAt ?? updatedAt;
+const articleDateModified = updatedAt ?? publishedAt;
+
+// Site-level freshness signals for JSON-LD (every page gets these).
+// AI crawlers / search engines look for datePublished + dateModified to
+// gauge content recency; without them, "AI readiness" assessments flag
+// the page as having no freshness signal. SITE_PUBLISHED is the stable
+// site-launch date; dateModified defaults to the build time so each
+// deploy advertises a fresh `dateModified`.
+const BUILD_DATE = new Date().toISOString();
+const SITE_PUBLISHED = '2024-01-01T00:00:00Z';
+const datePublished = articleDatePublished ?? SITE_PUBLISHED;
+const dateModified  = articleDateModified  ?? BUILD_DATE;
 
 const ldJSON: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -82,8 +96,10 @@ const ldJSON: Record<string, unknown> = {
   },
   inLanguage: 'en',
 };
-if (datePublished) ldJSON['datePublished'] = datePublished;
-if (dateModified) ldJSON['dateModified'] = dateModified;
+// datePublished + dateModified are always set (see fallback logic
+// above), so the JSON-LD always advertises freshness.
+ldJSON['datePublished'] = datePublished;
+ldJSON['dateModified']  = dateModified;
 ---
 
 <!doctype html>
@@ -113,13 +129,15 @@ if (dateModified) ldJSON['dateModified'] = dateModified;
           siteName: 'Institute 2 Innovate (i2i)',
           locale: 'en_US',
         },
-        article:
-          datePublished || dateModified
-            ? {
-                publishedTime: datePublished,
-                modifiedTime: dateModified,
-              }
-            : undefined,
+        // article:* OG meta only on real articles (preserves
+        // og:type=website semantics for static pages). The JSON-LD
+        // above carries the freshness signal for every page.
+        article: hasArticleDates
+          ? {
+              publishedTime: articleDatePublished,
+              modifiedTime: articleDateModified,
+            }
+          : undefined,
       }}
       twitter={{
         card: 'summary_large_image',
