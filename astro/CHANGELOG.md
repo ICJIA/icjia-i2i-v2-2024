@@ -56,23 +56,46 @@ CSP shipped; both are observable to anyone running the project.
   commented out. Both removed, replaced with:
   - `X-Frame-Options: SAMEORIGIN`
   - `X-Content-Type-Options: nosniff`
+  - `X-XSS-Protection: 0` (explicit disable of the legacy filter —
+    modern guidance after the in-the-wild vulnerabilities in it)
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `Permissions-Policy: camera=(), microphone=(), geolocation=(),
     interest-cohort=()`
   - `Strict-Transport-Security: max-age=31536000`
+  - `Cross-Origin-Opener-Policy: same-origin` (process isolation)
+  - `Cross-Origin-Resource-Policy: same-origin` (blocks third-party
+    cross-origin embeds of our responses; outbound Strapi requests
+    are not affected)
   - Content-Security-Policy allowing only `'self'` plus
     `plausible.icjia.cloud` (script-src + connect-src) and
-    `i2i.icjia-api.cloud` (img-src + connect-src for Strapi). `'unsafe-inline'`
-    retained on script-src (URL normalizer + JSON-LD) and style-src
-    (ported Vuetify inline styles).
+    `i2i.icjia-api.cloud` (img-src + connect-src for Strapi).
+    script-src does NOT use `'unsafe-inline'`; instead it
+    explicitly hashes the one inline executable script (the
+    URL-trailing-slash normalizer in BaseLayout.astro) via
+    `'sha256-...'`. JSON-LD `<script type="application/ld+json">`
+    is a data block, not an executable script type, so the CSP
+    doesn't need to cover it. style-src keeps `'unsafe-inline'`
+    for now because ~80 inline `style="..."` attributes ported
+    from the Vuetify era still need it (TODO comment in
+    netlify.toml names the cleanup path).
+  - Production keeps the strict CSP; deploy-preview /
+    branch-deploy contexts get an override that allows
+    `https://app.netlify.com` in frame-src so Netlify's preview
+    admin overlay can iframe back to itself. Prod never sees
+    that allowance.
 
 ### SEO
 
 - **astro-seo's `<SEO>` component** replaces the hand-rolled
   title/description/canonical/og/twitter meta block in `BaseLayout.astro`.
-  Same emitted markup, half the source lines. Manually retained:
-  charset, viewport, hreflang, favicon, preconnect, JSON-LD,
-  URL-normalizer + Plausible scripts (astro-seo doesn't cover those).
+  Same effective semantics, half the source lines, plus two
+  defensive-but-positive additions astro-seo emits by convention:
+  `<meta name="robots" content="index, follow">` (explicit, matches what
+  search engines assume in its absence) and `<meta property="og:image:url">`
+  as a mirror of `og:image` (some crawlers prefer the `:url` form).
+  Manually retained: charset, viewport, hreflang, favicon, preconnect,
+  JSON-LD, URL-normalizer + Plausible scripts (astro-seo doesn't cover
+  those).
 - **`robots.txt` repointed** from `/sitemap.xml` (legacy Nuxt URL,
   Astro doesn't emit it) to `/sitemap-index.xml` (the actual file
   `@astrojs/sitemap` produces).
@@ -102,9 +125,14 @@ CSP shipped; both are observable to anyone running the project.
   **0 broken internal links across 36 pages, 71 unique hrefs**.
 - **`pnpm audit:lh`** + **`pnpm audit:axe`** wrap Lighthouse and
   `@axe-core/cli` against an ephemeral preview server (ports 4322 /
-  4323). For ad-hoc audits the `lightcap` / `axecap` MCP servers are
-  still faster; the scripts are for batch / CI runs. Reports land in
-  `./reports/` (gitignored).
+  4323). Both spawn the preview with `detached:true`, register
+  SIGINT/SIGTERM handlers, and `kill(-pid, ...)` to take down the
+  whole process group (otherwise the `astro preview` grandchild
+  orphans when pnpm exits). Each script probes the port before
+  spawning so it fails loudly on a busy port instead of racing a
+  stale listener. For ad-hoc audits the `lightcap` / `axecap` MCP
+  servers are still faster; the scripts are for batch / CI runs.
+  Reports land in `./reports/` (gitignored).
 
 ### Accessibility
 
