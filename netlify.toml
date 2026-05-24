@@ -20,6 +20,12 @@
 # currently uses (self-hosted Plausible + Strapi CMS images) and nothing
 # else. Re-verify on the branch deploy after every CSP change since
 # browsers silently drop matched directives.
+#
+# frame-src includes https://app.netlify.com only so Netlify's deploy-preview
+# admin overlay (injected on *.netlify.app subdomains only) can iframe back
+# to itself. The production domain i2i.illinois.gov never iframes
+# app.netlify.com — nothing in src/ references it — so the allowance is a
+# functional no-op for end users.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -35,7 +41,7 @@
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
       connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud; \
-      frame-src 'self'; \
+      frame-src 'self' https://app.netlify.com; \
       frame-ancestors 'self'; \
       base-uri 'self'; \
       form-action 'self'; \
