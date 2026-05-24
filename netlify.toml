@@ -11,21 +11,50 @@
 
 [build.environment]
   NODE_VERSION = "22.22.2"
+  # Explicit pnpm pin (belt-and-suspenders alongside packageManager in
+  # astro/package.json). If Netlify's image ever ships a corepack older than
+  # the one that auto-honors packageManager, this fallback keeps the right
+  # pnpm in play so the onlyBuiltDependencies allowlist + sharp postinstall
+  # don't silently fail.
+  PNPM_VERSION = "10.33.0"
   # Strapi GraphQL endpoint that astro/src/content.config.ts loads from at
   # build time. Astro uses Vite's PUBLIC_*-prefixed envs for client-safe vars.
   PUBLIC_API_BASE_URL = "https://i2i.icjia-api.cloud"
   PUBLIC_BASE_URL = "https://i2i.illinois.gov"
 
-# Site-wide security headers. Conservative CSP — allows everything the site
-# currently uses (self-hosted Plausible + Strapi CMS images) and nothing
-# else. Re-verify on the branch deploy after every CSP change since
-# browsers silently drop matched directives.
+# ---------------------------------------------------------------------------
+# Production / branch-deploy security headers.
 #
-# frame-src includes https://app.netlify.com only so Netlify's deploy-preview
-# admin overlay (injected on *.netlify.app subdomains only) can iframe back
-# to itself. The production domain i2i.illinois.gov never iframes
-# app.netlify.com — nothing in src/ references it — so the allowance is a
-# functional no-op for end users.
+# Two header blocks because the CSP differs by context:
+#   - Production (i2i.illinois.gov): strictest CSP, no app.netlify.com
+#     allowance — the prod site never iframes Netlify admin.
+#   - Deploy-preview / branch-deploy (*.netlify.app): same CSP plus
+#     `https://app.netlify.com` in frame-src so the Netlify preview
+#     admin overlay can iframe back to itself.
+#
+# script-src uses an explicit SHA-256 of the only inline executable script
+# (the URL-trailing-slash normalizer in BaseLayout.astro) instead of
+# 'unsafe-inline', removing the single largest XSS-defense loss a CSP can
+# have. The JSON-LD <script type="application/ld+json"> is a data block,
+# not an executable script type, so script-src doesn't enforce against it
+# in modern Chrome / Firefox / Safari. The Plausible <script> has a src
+# attribute (not inline) and is covered by the plausible.icjia.cloud
+# allow-list.
+#
+# If the URL-normalizer script in BaseLayout.astro ever changes, the
+# sha256 below must be regenerated. Recipe (run from astro/ after a
+# `pnpm build`):
+#
+#   node --input-type=module -e "import fs from 'node:fs'; import c from \
+#     'node:crypto'; const m = fs.readFileSync('dist/index.html','utf8') \
+#     .match(/<script>([^<]*history\\.replaceState[^<]*)<\\/script>/); \
+#     console.log('sha256-' + c.createHash('sha256').update(m[1],'utf8') \
+#     .digest('base64'));"
+#
+# style-src keeps 'unsafe-inline' because ~80 inline style="…" attributes
+# from the ported Vuetify components need it. TODO: migrate those to
+# scoped <style> blocks or CSS custom properties so this can drop too.
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -34,9 +63,59 @@
     Referrer-Policy       = "strict-origin-when-cross-origin"
     Permissions-Policy    = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
     Strict-Transport-Security = "max-age=31536000"
+    # Modern guidance is to explicitly disable the legacy XSS filter (which
+    # can introduce its own vulnerabilities), not to leave the header unset.
+    X-XSS-Protection = "0"
+    # Process isolation — prevents cross-origin windows from accessing
+    # this origin via window.opener. We don't window.open anything, so
+    # safe to set.
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Prevents third-party origins from embedding our responses cross-origin
+    # (defense against Spectre-style cross-origin reads). Our images served
+    # from i2i.icjia-api.cloud are unaffected — this header governs whether
+    # other sites can embed *our* responses, not the other way around.
+    Cross-Origin-Resource-Policy = "same-origin"
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'unsafe-inline' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' https://plausible.icjia.cloud; \
+      style-src 'self' 'unsafe-inline'; \
+      img-src 'self' data: https://i2i.icjia-api.cloud; \
+      font-src 'self' data:; \
+      connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud; \
+      frame-src 'self'; \
+      frame-ancestors 'self'; \
+      base-uri 'self'; \
+      form-action 'self'; \
+      object-src 'none'\
+    """
+
+# Deploy-preview override — adds https://app.netlify.com to frame-src so
+# Netlify's branch-deploy admin overlay (iframes to app.netlify.com) loads.
+# This override only applies on *.netlify.app subdomains; production
+# i2i.illinois.gov uses the tighter [[headers]] block above.
+[[context.deploy-preview.headers]]
+  for = "/*"
+  [context.deploy-preview.headers.values]
+    Content-Security-Policy = """\
+      default-src 'self'; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' https://plausible.icjia.cloud; \
+      style-src 'self' 'unsafe-inline'; \
+      img-src 'self' data: https://i2i.icjia-api.cloud; \
+      font-src 'self' data:; \
+      connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud; \
+      frame-src 'self' https://app.netlify.com; \
+      frame-ancestors 'self'; \
+      base-uri 'self'; \
+      form-action 'self'; \
+      object-src 'none'\
+    """
+
+[[context.branch-deploy.headers]]
+  for = "/*"
+  [context.branch-deploy.headers.values]
+    Content-Security-Policy = """\
+      default-src 'self'; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
