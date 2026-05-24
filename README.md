@@ -1,16 +1,28 @@
+<p align="center">
+  <img src="astro/public/og-template.png" alt="Institute 2 Innovate (i2i) — Capacity-building hub for Illinois community-based organizations" width="600">
+</p>
+
 # Institute to Innovate (i2i)
 
 The Illinois Criminal Justice Information Authority (ICJIA) capacity-building
 hub for Illinois community-based organizations.
 
+Live site: **<https://i2i.illinois.gov>** · Mobile Lighthouse: A11y 100 /
+Perf 100 / BP 100 / SEO 100 (as of v0.2.1).
+
 ## Tech stack
 
 - **Framework**: Astro 6.3 (static site)
 - **Node.js**: 22.22.2 LTS
-- **Package manager**: Yarn 1.22.x
+- **Package manager**: pnpm 10.33+ (`packageManager` field in
+  [`astro/package.json`](./astro/package.json) pins it; `corepack enable`
+  fetches the right version)
 - **Styling**: Tailwind CSS 4 (via `@tailwindcss/vite`)
+- **Fonts**: Self-hosted Roboto via `@fontsource/roboto`
+- **Image pipeline**: `astro:assets` + Sharp → build-time WebP variants
 - **Content source**: Strapi GraphQL — `https://i2i.icjia-api.cloud/graphql`
 - **Search**: Fuse.js (single-page island, ~26 KB on `/search` only)
+- **Analytics**: Self-hosted Plausible (`plausible.icjia.cloud`)
 - **Deployment**: Netlify static hosting
 
 The live source lives in [`astro/`](./astro/). The `astro/reference/` directory
@@ -18,12 +30,21 @@ holds archived legacy code (Nuxt source, the prior `/creators` prebuild
 pipeline, accessibility-audit history, and dev docs) for reference only —
 none of it is part of the current build.
 
+The repository-wide migration playbook lives at
+[`docs/astro-conversion-checklist.md`](./docs/astro-conversion-checklist.md)
+(the canonical **v2** of the ICJIA Astro-migration checklist — successor to
+the [adultredeploy v1](https://github.com/ICJIA/adult-redeploy-client-next/blob/master/docs/astro-conversion-checklist.md)).
+
 ## Quick start
 
 ```bash
+# From the repo root — auto-installs deps + starts dev on :4321
+./start-dev-server
+
+# Or manually:
 cd astro
-yarn install
-yarn dev          # http://localhost:4321
+pnpm install
+pnpm dev          # http://localhost:4321
 ```
 
 ## Build
