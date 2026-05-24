@@ -1,7 +1,15 @@
 ---
 // BaseLayout — wraps every page with the same header/footer/skip-links so
 // the migration is visually invisible to end users (matches Nuxt's app.vue).
+//
+// SEO meta is delegated to astro-seo's <SEO> component (checklist §8) —
+// it owns title/description/canonical/og/twitter. Manually retained:
+//   - <meta charset> and <meta name="viewport"> (astro-seo doesn't emit these)
+//   - hreflang alternates, favicon links, preconnect (via SEO `extend.link`)
+//   - JSON-LD structured data <script type="application/ld+json">
+//   - The URL-normalizer + Plausible scripts
 
+import { SEO } from 'astro-seo';
 import '~/styles/global.css';
 import SkipLinks from '~/components/SkipLinks.astro';
 import SiteNav from '~/components/SiteNav.astro';
@@ -83,39 +91,57 @@ if (dateModified) ldJSON['dateModified'] = dateModified;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
 
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" href="/favicon.ico" />
-
-    <link rel="preconnect" href="https://i2i.icjia-api.cloud" />
-
-    <meta name="author" content="Illinois Criminal Justice Information Authority" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations"
-    />
-
-    {datePublished && <meta property="article:published_time" content={datePublished} />}
-    {dateModified && <meta property="article:modified_time" content={dateModified} />}
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={ogImage} />
-    <meta
-      name="twitter:image:alt"
-      content="Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations"
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonical}
+      openGraph={{
+        basic: {
+          title,
+          type: 'website',
+          image: ogImage,
+          url: canonical,
+        },
+        image: {
+          width: 1200,
+          height: 630,
+          alt: 'Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations',
+        },
+        optional: {
+          description,
+          siteName: 'Institute 2 Innovate (i2i)',
+          locale: 'en_US',
+        },
+        article:
+          datePublished || dateModified
+            ? {
+                publishedTime: datePublished,
+                modifiedTime: dateModified,
+              }
+            : undefined,
+      }}
+      twitter={{
+        card: 'summary_large_image',
+        image: ogImage,
+        imageAlt:
+          'Institute 2 Innovate (i2i) - Capacity-building hub for Illinois community organizations',
+      }}
+      extend={{
+        link: [
+          { rel: 'alternate', hreflang: 'en', href: canonical },
+          { rel: 'alternate', hreflang: 'x-default', href: canonical },
+          { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+          { rel: 'icon', type: 'image/png', href: '/favicon.ico' },
+          { rel: 'preconnect', href: 'https://i2i.icjia-api.cloud' },
+        ],
+        meta: [
+          {
+            name: 'author',
+            content: 'Illinois Criminal Justice Information Authority',
+          },
+        ],
+      }}
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(ldJSON)} />
