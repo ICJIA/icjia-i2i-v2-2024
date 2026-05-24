@@ -1,10 +1,13 @@
-# Astro Migration Checklist — ICJIA i2i (2026-05 snapshot)
+# Astro Migration Checklist — v2 (ICJIA i2i, 2026-05 snapshot)
 
-> **Successor to** the [adult-redeploy-client-next checklist](https://github.com/ICJIA/adult-redeploy-client-next/blob/master/docs/astro-conversion-checklist.md).
-> Updated with patterns shipped in this repo's v0.2.0 / v0.2.1 release
-> (May 2026). Use this one for any ICJIA Astro migration started after
-> mid-2026. The adultredeploy original still works for projects on the
-> older Astro 5 + yarn stack.
+> **Checklist version: v2 (canonical / current).**
+> v1 lives at [adult-redeploy-client-next/docs/astro-conversion-checklist.md](https://github.com/ICJIA/adult-redeploy-client-next/blob/master/docs/astro-conversion-checklist.md)
+> (Astro 5 + yarn era, mid-2025).
+>
+> This v2 supersedes v1 with patterns shipped in this repo's v0.2.0 /
+> v0.2.1 release (May 2026). Use **v2** for any new ICJIA Astro
+> migration. v1 is still valid for projects already on the older
+> Astro 5 + yarn stack that don't want to upgrade.
 
 Practical patterns that earned their keep on the Vue 2 / Nuxt → Astro 6
 + Tailwind 4 + pnpm rewrite of <https://i2i.illinois.gov>. Copy what
@@ -15,12 +18,12 @@ on launch: A11y 100 / Perf 100 / BP 100 / SEO 100).
 
 ---
 
-## What changed from the adultredeploy original
+## What changed from v1 → v2
 
-The original checklist was written in mid-2025 against Astro 5 + yarn.
-Most of it still holds. The deltas worth knowing before you start:
+v1 was written in mid-2025 against Astro 5 + yarn. Most of it still
+holds. The v2 deltas worth knowing before you start:
 
-| Area | Original (adultredeploy, 2025) | i2i (this snapshot, 2026-05) |
+| Area | v1 (adultredeploy, 2025) | v2 (i2i, 2026-05) |
 |---|---|---|
 | **Package manager** | `npm` / `yarn` | **pnpm 10+** (with `packageManager` field + `onlyBuiltDependencies` allowlist; see §18) |
 | **Astro version** | 5.x | **6.3+** (`<Image>` API tweaked: `format` singular for single-format, `formats` plural is `<Picture>` only; see §5) |
@@ -1149,11 +1152,10 @@ Both `chmod +x`. Flags pass through:
 
 ---
 
-## 20. Migration deltas from the adultredeploy original
+## 20. Migration deltas — v1 → v2 worklist
 
-If you maintained an Astro project against the adultredeploy
-checklist and want to bring it forward to this snapshot, the
-diff-only worklist:
+If you maintained an Astro project against v1 (the adultredeploy
+checklist) and want to bring it forward to v2, the diff-only worklist:
 
 1. **Astro 5 → 6.** Mostly transparent. Watch for `<Image format=>`
    (singular, was `formats=` plural in the adultredeploy docs).
@@ -1188,4 +1190,5 @@ diff-only worklist:
 12. **Add `./start-dev-server`** at the repo root for a friendlier
     contributor entry point (§19).
 
-If you adopt all twelve, you're at the i2i v0.2.0 baseline.
+If you adopt all twelve, you're at the i2i v0.2.0 baseline — and at
+v2 of this checklist.
