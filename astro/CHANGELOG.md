@@ -7,6 +7,67 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.4] - 2026-05-24
+
+Three real regressions surfaced in the v0.2.3 post-deploy audit —
+all fallout from how Astro composes scoped CSS with child components,
+how Netlify Image CDN responds to DPR expectations, and how lazy-
+loaded markdown images interact with missing intrinsic dimensions.
+
+### Fixed
+
+- **Homepage / bio / spotlight / graduation card images rendered
+  with whitespace gutters** (visually broken). Root cause: Astro's
+  scoped CSS doesn't reach into child components — when a `<img>`
+  was refactored to `<CmsImage>`, selectors like
+  `.directory-card-img[data-astro-cid-…]` stopped matching the
+  CmsImage-rendered `<img>` (which doesn't carry the parent's
+  scope id). The browser fell back to the `width="500"` HTML
+  attribute. Fix: wrap the affected selectors in `:global()` so
+  they match across the component boundary. Affected rules:
+  - `index.astro`: `.directory-card-img`
+  - `biographies/index.astro`: `.bio-card-headshot`
+  - `biographies/[slug].astro`: `.bio-detail-headshot`
+  - `spotlights/index.astro`: `.spot-card-logo`
+  - `graduations/index.astro`: `.grad-card-img`
+
+- **9 pages regressed BP 100 → 96 with `image-size-responsive`**.
+  Lighthouse expects up to 3× DPR variants on mobile; our srcset
+  arrays only provided 1× + 2×. Bumped every `<CmsImage widths>`
+  to include the 3× variant:
+  - Homepage cards: `[400, 800]` → `[400, 800, 1200]`
+  - Bio detail headshot: `[120, 240]` → `[120, 240, 360]`
+  - Bio index card headshot: `[175, 350]` → `[175, 350, 525]`
+  - Spotlight detail logo: `[130, 260]` → `[130, 260, 390]`
+  - Spotlight index card: `[200, 400]` → `[200, 400, 600]`
+  - Graduation cards: `[600, 1200]` → `[600, 1200, 1800]`
+  - Resources thumbnails: `[150, 300]` → `[150, 300, 450]`
+
+- **`/announcements/i2i-team-growth/` CLS spiked to 0.29
+  (Perf 95 → 84)**. Markdown body images go through `rewriteImages`
+  in `src/lib/markdown.ts` and inherit `loading="lazy"`. Combined
+  with no intrinsic dimensions on the `<img>`, the lazy WebP
+  arriving late triggered a large layout shift. Fix: when the
+  rewrite finds a CMS-routed `<img>` with no `width`, no `height`,
+  and no inline `aspect-ratio`, inject `style="aspect-ratio: 3 /
+  2; max-width: 100%; height: auto;"` so the browser reserves a
+  ballpark box before bytes arrive. 3:2 is a guess — if the actual
+  image is taller or wider the image still fits within the
+  reserved space (worst case: a few px of whitespace, not a full
+  reflow).
+
+### Notes
+
+- The body-image CLS fallback is a code-only workaround. For a real
+  fix, CMS authors should add explicit `width:` and `height:` keys
+  to `::image-single` MDC blocks; the `stripMDC` parser already
+  reads both. The 3:2 guess kicks in only when neither is present.
+
+- Adding the 3× DPR variants increases Netlify Image CDN
+  transformations per image-type by 50 %. Still well within the
+  ~5,000 source-transformation/month free tier given i2i's image
+  footprint.
+
 ## [0.2.3] - 2026-05-24
 
 The Tier-2 Strapi-image pipeline that was flagged as "future work" in

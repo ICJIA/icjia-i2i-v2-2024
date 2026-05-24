@@ -42,7 +42,7 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
                     class="rounded-xl mt-12 bio-card-headshot"
                     alt={bio.data.title}
                     url={bio.data.headshotURL}
-                    widths={[175, 350]}
+                    widths={[175, 350, 525]}
                     sizes="175px"
                     width={175}
                     height={175}
@@ -110,7 +110,8 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
     padding-top: 1.25rem;
   }
 
-  .bio-card-headshot {
+  /* :global() so the rule reaches the <img> rendered by <CmsImage>. */
+  :global(.bio-card-headshot) {
     width: 175px;
     height: 175px;
     object-fit: cover;

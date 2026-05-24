@@ -44,7 +44,7 @@ function logoURL(logo: unknown): string | null {
                   <CmsImage
                     url={logo}
                     alt={`${s.data.title} logo`}
-                    widths={[200, 400]}
+                    widths={[200, 400, 600]}
                     sizes="200px"
                     width={200}
                     height={200}
@@ -106,7 +106,8 @@ function logoURL(logo: unknown): string | null {
     outline: 2px solid var(--color-brand-blue);
     outline-offset: 2px;
   }
-  .spot-card-logo {
+  /* :global() so the rule reaches the <img> rendered by <CmsImage>. */
+  :global(.spot-card-logo) {
     width: 200px;
     height: 200px;
     object-fit: contain;

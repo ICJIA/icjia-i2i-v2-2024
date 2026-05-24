@@ -41,7 +41,7 @@ const data = bio.data;
             class="rounded-xl mt-12 bio-detail-headshot"
             alt={data.title}
             url={data.headshotURL}
-            widths={[120, 240]}
+            widths={[120, 240, 360]}
             sizes="120px"
             width={120}
             height={120}
@@ -99,7 +99,8 @@ const data = bio.data;
     max-width: 600px;
     overflow: hidden;
   }
-  .bio-detail-headshot {
+  /* :global() so the rule reaches the <img> rendered by <CmsImage>. */
+  :global(.bio-detail-headshot) {
     width: 120px;
     height: 120px;
     object-fit: cover;

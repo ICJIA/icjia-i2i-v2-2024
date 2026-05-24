@@ -93,7 +93,7 @@ const directoryCards = [
               <CmsImage
                 url={c.img}
                 alt={c.alt}
-                widths={[400, 800]}
+                widths={[400, 800, 1200]}
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 width={500}
                 height={375}
@@ -162,7 +162,11 @@ const directoryCards = [
     outline: 2px solid var(--color-brand-blue);
     outline-offset: 2px;
   }
-  .directory-card-img {
+  /* :global() so the rule reaches the <img> rendered by the <CmsImage>
+   * child component — Astro's scoped CSS otherwise stops at the
+   * component boundary and the img falls back to its width/height
+   * HTML attrs (narrow, with whitespace gutters). */
+  :global(.directory-card-img) {
     width: 100%;
     height: 300px;
     object-fit: cover;

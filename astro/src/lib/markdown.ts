@@ -79,7 +79,7 @@ function rewriteImages(html: string): string {
     const srcMatch = out.match(SRC_ATTR_RX);
     if (srcMatch && isCmsUrl(srcMatch[2])) {
       const cdn = getCmsImage(srcMatch[2], {
-        widths: [640, 960, 1280],
+        widths: [640, 960, 1280, 1920],
         sizes: '(min-width: 768px) 50vw, 100vw',
       });
       if (cdn.src && cdn.src !== srcMatch[2]) {
@@ -87,6 +87,30 @@ function rewriteImages(html: string): string {
       }
       if (cdn.srcset && !/\bsrcset=/i.test(out)) {
         out += ` srcset="${cdn.srcset}" sizes="${cdn.sizes}"`;
+      }
+    }
+
+    // CLS guard: CMS authors rarely include width/height on body <img>
+    // tags. Combined with loading="lazy" (added below), that produced a
+    // CLS spike of 0.29 on /announcements/i2i-team-growth/ when the
+    // late-arriving image pushed everything below it. If the img has
+    // no explicit dimensions AND no inline aspect-ratio, inject a
+    // sensible 3:2 default plus the standard responsive-image CSS so
+    // the browser reserves SOME box before the bytes arrive. The
+    // aspect-ratio is a guess (most CMS body images are landscape-ish);
+    // if it's wrong the image still fits within the reserved box —
+    // the worst case is a few pixels of whitespace, not a full reflow.
+    const hasW = /\bwidth\s*=/i.test(out);
+    const hasH = /\bheight\s*=/i.test(out);
+    const hasAR = /aspect-ratio\s*:/i.test(out);
+    if (!hasW && !hasH && !hasAR) {
+      const FALLBACK = 'aspect-ratio: 3 / 2; max-width: 100%; height: auto;';
+      const styleMatch = out.match(/\bstyle=("|')([^"']*)\1/i);
+      if (styleMatch) {
+        const merged = `${styleMatch[2].trim().replace(/;?$/, ';')} ${FALLBACK}`.trim();
+        out = out.replace(/\bstyle=("|')[^"']*\1/i, `style="${merged}"`);
+      } else {
+        out += ` style="${FALLBACK}"`;
       }
     }
 

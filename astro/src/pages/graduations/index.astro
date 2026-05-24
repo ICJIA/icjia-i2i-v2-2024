@@ -57,7 +57,7 @@ function cohortTitle(cohort: unknown): string {
                 <CmsImage
                   url={preview}
                   alt={`${g.data.title} - ${cohort} graduation ceremony`}
-                  widths={[600, 1200]}
+                  widths={[600, 1200, 1800]}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   width={600}
                   height={300}
@@ -119,7 +119,8 @@ function cohortTitle(cohort: unknown): string {
     outline: 2px solid var(--color-brand-blue);
     outline-offset: 2px;
   }
-  .grad-card-img {
+  /* :global() so the rule reaches the <img> rendered by <CmsImage>. */
+  :global(.grad-card-img) {
     width: 100%;
     height: 300px;
     object-fit: cover;
