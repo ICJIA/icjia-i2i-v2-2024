@@ -212,7 +212,9 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     cursor: pointer;
   }
   .search-clear:hover {
-    filter: brightness(1.1);
+    /* Darken, not lighten: white on brand blue sits at 4.6:1, and
+     * brightening drops the hovered state below the WCAG AA 4.5:1 minimum. */
+    filter: brightness(0.9);
   }
   .search-result-card {
     display: block;

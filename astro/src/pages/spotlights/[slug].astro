@@ -75,7 +75,12 @@ const showTOC = data.showTableOfContents === true;
               class="pt-2"
               style="font-size: 24px; font-weight: 900; color: #fff; background: #b34a14; margin: -17px -20px 0;"
             >
-              <h1 id={toSlug(data.title)}>{data.title.toUpperCase()}</h1>
+              {/* Inline color because global `.markdown-body h1 { color: #000 }`
+                  outranks the banner div's inherited #fff and rendered the
+                  title black-on-orange (3.9:1); white restores 5.4:1. */}
+              <h1 id={toSlug(data.title)} style="color: #fff;">
+                {data.title.toUpperCase()}
+              </h1>
               {
                 data.tagline && (
                   <div
