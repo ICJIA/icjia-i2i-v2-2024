@@ -28,6 +28,7 @@
     "check:links:internal": "node scripts/check-links.mjs --internal-only",
     "audit:lh": "node scripts/audit-lh.mjs",
     "audit:axe": "node scripts/audit-axe.mjs",
+    "audit:lineheight": "node scripts/audit-line-height.mjs",
     "build:og": "node scripts/build-og-image.mjs"
   },
   "dependencies": {
