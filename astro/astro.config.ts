@@ -18,7 +18,15 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: {
-    inlineStylesheets: 'auto',
+    // 'always' (was 'auto'): inline the bundled CSS into each page's <head>
+    // instead of shipping it as a separate render-blocking file. The homepage
+    // stylesheet is ~58 KB (~10 KB brotli) and exceeds the 'auto' inline
+    // threshold, so it loaded as a blocking request that delayed the mobile
+    // LCP to ~2.1 s and held Lighthouse mobile Performance at 99. Inlining
+    // removes that round-trip so the above-the-fold splash paints sooner.
+    // Tradeoff: the CSS is repeated in every page's HTML (no cross-page cache);
+    // acceptable for a small static site optimized for first paint.
+    inlineStylesheets: 'always',
   },
   vite: {
     plugins: [tailwindcss()],
