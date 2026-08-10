@@ -67,14 +67,31 @@ describe.skipIf(!distExists)('build output', () => {
     expect(html).toContain('og-template.png');
   });
 
-  it('homepage emits the LCP splash <img> with WebP srcset', () => {
-    // v0.2.0: <picture src="/splash-revised_compressed*.png"> replaced with
-    // Astro's <Image> -> <img srcset> targeting /_astro/splash.<hash>.webp
-    // variants. Verifies the build-time Sharp pipeline ran and the LCP
-    // image is being delivered via srcset (not a single pinned URL).
+  it('homepage emits the LCP image as WebP with high fetchpriority', () => {
+    // v0.2.0 replaced <picture src="/splash-revised_compressed*.png"> with
+    // Astro's <Image> -> <img srcset> so the Sharp pipeline produces WebP.
+    //
+    // v3 went further: splash.png was a 704 KB raster with the wordmark and
+    // tagline baked into the pixels. It is gone, replaced by the i2i logo mark
+    // plus live HTML text, so the LCP candidate is now the logo. What this
+    // test guards is unchanged in spirit — the eager hero image is WebP,
+    // served via srcset rather than one pinned URL, at high fetchpriority.
     const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
-    expect(html).toMatch(/<img[^>]+srcset="[^"]*\/_astro\/splash\.[\w-]+\.webp/);
+    expect(html).toMatch(/<img[^>]+srcset="[^"]*\/_astro\/i2iSmallFB\.[\w-]+\.webp/);
     expect(html).toContain('fetchpriority="high"');
+    // The baked-text raster must not come back.
+    expect(html).not.toMatch(/\/_astro\/splash\.[\w-]+\.(webp|png)/);
+  });
+
+  it('homepage wordmark and tagline are real text, not pixels', () => {
+    // The counterpart to the assertion above: the words that used to live
+    // inside splash.png must be in the markup, where search engines, screen
+    // readers, and translation tools can reach them.
+    const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
+    expect(html).toMatch(/<h1[^>]*>[\s\S]*Institute[\s\S]*Innovate[\s\S]*<\/h1>/);
+    for (const word of ['Capacity', 'Equity', 'Grassroots', 'Community']) {
+      expect(html).toContain(word);
+    }
   });
 
   it('search page loads Fuse.js bundle (the only page that ships JS)', () => {

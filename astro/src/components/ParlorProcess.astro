@@ -6,6 +6,15 @@
 //
 // Semantically an <ol> — PARLOR is a sequence, and the letters spell the
 // acronym in order.
+interface Props {
+  /**
+   * Heading level for each step name. Must sit exactly one level below the
+   * enclosing Section band — 'h2' when that band is an <h1>.
+   */
+  headingAs?: 'h2' | 'h3';
+}
+const { headingAs: StepHeading = 'h3' } = Astro.props;
+
 const steps = [
   { letter: 'P', name: 'Planning', detail: 'Mission, Vision, and Strategic Plan Development' },
   { letter: 'A', name: 'Administration', detail: 'Board and Executive Staff Establishment' },
@@ -22,7 +31,7 @@ const steps = [
       {/* Decorative: the letter restates the step name's initial. */}
       <span class="parlor__letter" aria-hidden="true">{s.letter}</span>
       <div class="parlor__text">
-        <h3 class="parlor__name">{s.name}</h3>
+        <StepHeading class="parlor__name">{s.name}</StepHeading>
         <p class="parlor__detail">{s.detail}</p>
       </div>
     </li>

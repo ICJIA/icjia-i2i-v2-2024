@@ -9,8 +9,19 @@ interface Props {
   title?: string;
   rail?: 'orange' | 'navy' | 'pastel' | 'none';
   tone?: 'white' | 'orange' | 'navy';
+  /**
+   * Heading level for the card title. Must be exactly one level below the
+   * enclosing Section's band: 'h2' under an `as="h1"` Section, 'h3' under a
+   * default one. Skipping a level trips Lighthouse's heading-order rule.
+   */
+  titleAs?: 'h2' | 'h3' | 'h4';
 }
-const { title, rail = 'none', tone = 'white' } = Astro.props;
+const {
+  title,
+  rail = 'none',
+  tone = 'white',
+  titleAs: Heading = 'h3',
+} = Astro.props;
 ---
 
 <article
@@ -20,7 +31,7 @@ const { title, rail = 'none', tone = 'white' } = Astro.props;
     rail !== 'none' && `v3-card--rail-${rail}`,
   ]}
 >
-  {title && <h3 class="v3-card__title">{title}</h3>}
+  {title && <Heading class="v3-card__title">{title}</Heading>}
   <div class="v3-card__body">
     <slot />
   </div>
