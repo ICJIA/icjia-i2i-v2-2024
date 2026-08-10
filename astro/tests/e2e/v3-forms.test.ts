@@ -1,0 +1,134 @@
+import { test, expect, type Page } from '@playwright/test';
+
+const MAIL = '**/internet/i2i';
+const STRAPI = '**/api/forms';
+
+// Scoped to the form: /contact/ also carries a mailto link whose aria-label
+// ("Send an email to ICJIA") matches getByLabel('Email') at page level.
+const formOf = (page: Page) => page.locator('[data-contact-form]');
+
+async function fill(page: Page) {
+  const f = formOf(page);
+  await f.getByLabel('Subject').fill('Question about Cohort 4');
+  await f.getByLabel('First Name').fill('Jane');
+  await f.getByLabel('Last Name').fill('Doe');
+  await f.getByLabel('Email').fill('jane@example.org');
+  await f.getByLabel('Phone Number').fill('555-0100');
+  await f.getByLabel('Message').fill('When does the next cohort open?');
+}
+
+test.describe('v3 contact form', () => {
+  test('shows validation errors and does not submit when empty', async ({ page }) => {
+    let posted = false;
+    await page.route(MAIL, (r) => {
+      posted = true;
+      return r.fulfill({ status: 200, body: '{}' });
+    });
+
+    await page.goto('/contact/');
+    await page.getByRole('button', { name: /^submit$/i }).click();
+
+    await expect(page.getByText('Subject is required')).toBeVisible();
+    await expect(page.getByText('Email is required')).toBeVisible();
+    expect(posted).toBe(false);
+  });
+
+  test('rejects a malformed email address', async ({ page }) => {
+    await page.goto('/contact/');
+    await fill(page);
+    await formOf(page).getByLabel('Email').fill('not-an-address');
+    await page.getByRole('button', { name: /^submit$/i }).click();
+    await expect(page.getByText('Email must be valid')).toBeVisible();
+  });
+
+  test('submits to both endpoints and shows success', async ({ page }) => {
+    const hits: string[] = [];
+    await page.route(STRAPI, (r) => {
+      hits.push('strapi');
+      return r.fulfill({ status: 200, body: '{}' });
+    });
+    await page.route(MAIL, (r) => {
+      hits.push('mail');
+      return r.fulfill({ status: 200, body: '{}' });
+    });
+
+    await page.goto('/contact/');
+    await fill(page);
+    await page.getByRole('button', { name: /^submit$/i }).click();
+
+    await expect(page.getByText(/successfully submitted/i)).toBeVisible();
+    expect(hits).toEqual(['strapi', 'mail']);
+  });
+
+  // The regression guard for the old Nuxt bug.
+  test('shows an error, not success, when the mail service fails', async ({ page }) => {
+    await page.route(STRAPI, (r) => r.fulfill({ status: 200, body: '{}' }));
+    await page.route(MAIL, (r) => r.fulfill({ status: 500, body: '{}' }));
+
+    await page.goto('/contact/');
+    await fill(page);
+    await page.getByRole('button', { name: /^submit$/i }).click();
+
+    // Visibility, not presence: both nodes are always in the DOM and toggled
+    // with `hidden`, so toHaveCount/toContainText would pass either way.
+    await expect(page.locator('[data-error-banner]')).toBeVisible();
+    await expect(page.locator('[data-error-banner]')).toContainText(/could not be submitted/i);
+    await expect(page.locator('[data-success]')).toBeHidden();
+  });
+
+  test('still succeeds when only the Strapi archive fails', async ({ page }) => {
+    await page.route(STRAPI, (r) => r.fulfill({ status: 403, body: '{}' }));
+    await page.route(MAIL, (r) => r.fulfill({ status: 200, body: '{}' }));
+
+    await page.goto('/contact/');
+    await fill(page);
+    await page.getByRole('button', { name: /^submit$/i }).click();
+
+    await expect(page.getByText(/successfully submitted/i)).toBeVisible();
+  });
+
+  test('associates every error message with its input for screen readers', async ({ page }) => {
+    await page.goto('/contact/');
+    await page.getByRole('button', { name: /^submit$/i }).click();
+    const email = formOf(page).getByLabel('Email');
+    await expect(email).toHaveAttribute('aria-invalid', 'true');
+    const describedBy = await email.getAttribute('aria-describedby');
+    expect(describedBy).toBeTruthy();
+    await expect(page.locator(`#${describedBy}`)).toContainText('Email is required');
+  });
+
+  test('silently drops a submission that fills the honeypot', async ({ page }) => {
+    let posted = false;
+    await page.route(MAIL, (r) => {
+      posted = true;
+      return r.fulfill({ status: 200, body: '{}' });
+    });
+
+    await page.goto('/contact/');
+    await fill(page);
+    await page.locator('input[name="company-website"]').fill('http://spam.example');
+    await page.getByRole('button', { name: /^submit$/i }).click();
+
+    await expect(page.getByText(/successfully submitted/i)).toBeVisible();
+    expect(posted).toBe(false);
+  });
+
+  test('sends the submitter email under a key the mailer uses for Reply-To', async ({ page }) => {
+    let body: Record<string, string> = {};
+    await page.route(STRAPI, (r) => r.fulfill({ status: 200, body: '{}' }));
+    await page.route(MAIL, (r) => {
+      body = JSON.parse(r.request().postData() ?? '{}');
+      return r.fulfill({ status: 200, body: '{}' });
+    });
+
+    await page.goto('/contact/');
+    await fill(page);
+    await page.getByRole('button', { name: /^submit$/i }).click();
+    await expect(page.getByText(/successfully submitted/i)).toBeVisible();
+
+    // icjia-nodemailer's findSubmitterEmail() prefers a key matching /e-?mail/i.
+    const emailKey = Object.keys(body).find((k) => /e-?mail/i.test(k));
+    expect(emailKey).toBeTruthy();
+    expect(body[emailKey!]).toBe('jane@example.org');
+  });
+});
