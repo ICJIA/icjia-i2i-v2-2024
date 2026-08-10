@@ -123,6 +123,27 @@ test.describe('v3 home splash', () => {
     await expect(page.locator('img.splash__logo')).toHaveAttribute('loading', 'eager');
   });
 
+  // The splash this replaced was a full-width <Image> with
+  // `aspect-ratio: 16/9; min-height: 300px; max-height: 950px`, so its height
+  // was 56.25vw clamped to 300-950px. The rebuilt section must occupy the same
+  // vertical space or the page's whole rhythm shifts.
+  for (const [width, expected] of [
+    [375, 300],   // below 533px the 300px floor wins
+    [1024, 576],  // 1024 * 0.5625
+    [1440, 810],  // 1440 * 0.5625
+    [1920, 950],  // above 1689px the 950px ceiling wins
+  ] as const) {
+    test(`splash is ${expected}px tall at ${width}px wide`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      const h = await page
+        .locator('.splash')
+        .evaluate((el) => el.getBoundingClientRect().height);
+      // Tolerance covers the 6px navy bottom rule and sub-pixel rounding.
+      expect(Math.abs(h - expected)).toBeLessThanOrEqual(8);
+    });
+  }
+
   test('the wordmark does not shrink below 375px', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto('/');

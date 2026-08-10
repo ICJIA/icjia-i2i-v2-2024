@@ -53,12 +53,21 @@ const tagline = ['Capacity', 'Equity', 'Grassroots', 'Community'];
 <style>
   /* Reproduces the comp's warm ground: pale cream washed with the two brand
    * oranges. Gradients, not a raster — see the header comment. */
+  /* Height matches the splash this replaced. The old <Image> was full-width
+   * with `aspect-ratio: 16/9; min-height: 300px; max-height: 950px`, so its
+   * rendered height was 56.25vw (= 100vw x 9/16) clamped to 300-950px.
+   * clamp() reproduces that curve exactly.
+   *
+   * min-height, not height: an aspect-ratio box would overflow if the logo and
+   * two text lines ever exceeded the computed height at narrow widths. This
+   * way the section grows instead of clipping. */
   .splash {
     position: relative;
     isolation: isolate;
     border-bottom: 6px solid var(--color-i2i-navy);
     display: grid;
     place-items: center;
+    min-height: clamp(300px, 56.25vw, 950px);
     padding: 3rem 1rem;
     background:
       radial-gradient(75% 60% at 8% 12%, rgba(255, 222, 136, 0.55) 0%, transparent 60%),
@@ -113,7 +122,12 @@ const tagline = ['Capacity', 'Equity', 'Grassroots', 'Community'];
    * ground is under 2:1 and would fail as text. */
   .splash__dot { color: var(--color-i2i-orange); font-weight: 900; }
 
+  /* The logo and type scale up with the taller band so the composition keeps
+   * its proportions instead of floating in empty space. */
   @media (min-width: 960px) {
     .splash { padding: 4.5rem 1rem; }
+    .splash :global(.splash__logo) { width: clamp(9.5rem, 13vw, 15rem); }
+    .splash__wordmark { font-size: clamp(3.25rem, 4.6vw, 4.5rem); }
+    .splash__tagline { font-size: clamp(1.5rem, 1.9vw, 2rem); }
   }
 </style>
