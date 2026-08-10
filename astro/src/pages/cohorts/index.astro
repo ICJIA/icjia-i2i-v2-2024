@@ -1,151 +1,361 @@
 ---
-// /cohorts — i2i Inaugural Cohort.
-// Verbatim port of app/components/content/HomeCohorts.vue (the live
-// app/pages/cohorts/index.vue delegates to it).
+// /cohorts — "The i2i Cohorts".
 //
-// Logos go through Astro's <Image> (sourced from src/assets/logos/) so
-// Sharp emits WebP variants at build time. The originals — chmbt.png
-// at 192 KB and TBCC2.jpg at 196 KB — were the heaviest single
-// contributors to this page's mobile transfer size.
-
+// Rebuilt per the docs/v3 annotations: "Should consist of four banners named
+// 'Cohort 1 (Inaugural Cohort)', 'Cohort 2', 'Cohort 3', 'Cohort 4 – Coming
+// Soon!', each banner with an arrow for a dropdown to reveal the cohort
+// members."
+//
+// The accordion is native <details>/<summary>: keyboard-operable and
+// screen-reader-correct for free, no JavaScript, and therefore no new inline
+// script hash to maintain in netlify.toml's CSP.
+//
+// CONTENT GAPS ARE DELIBERATELY VISIBLE. The source mockup drew Cohorts II and
+// III as blank white tiles, which read as a finished design rather than as
+// missing content. Here every organization without a logo renders as an
+// explicit "Logo needed" placeholder, and a status panel at the top totals
+// what is outstanding — so anyone looking at the branch deploy can see exactly
+// what has to be collected. All of it disappears on its own as logos are added
+// to src/lib/cohorts.ts.
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import imageChmbt from '~/assets/logos/image-chmbt.png';
-import imageEquiticity from '~/assets/logos/image-equiticity.jpg';
-import imageMeoc2 from '~/assets/logos/image-meoc2.jpg';
-import imageNationYouth from '~/assets/logos/image-nation-youth-art-movement.jpg';
-import imagePublicNarrative from '~/assets/logos/image-public-narrative.png';
-import imageRetInK from '~/assets/logos/image-ret-in-k.png';
-import imageTBCC2 from '~/assets/logos/image-TBCC2.jpg';
-import imageUrbanMaleNetwork from '~/assets/logos/image-urban-male-network.png';
-import imageVisionOfRestoration from '~/assets/logos/image-vision-of-restoration.png';
+import Section from '~/components/Section.astro';
+import Card from '~/components/Card.astro';
+import { cohorts, cohortGaps } from '~/lib/cohorts';
 
-interface OrgCard {
-  title: string;
-  alt: string;
-  img: ImageMetadata;
-}
-
-const orgs: OrgCard[] = [
-  {
-    title: 'CHM Bible Theatre Productions,Inc.',
-    alt: 'CHM Bible Theatre Productions,Inc.',
-    img: imageChmbt,
-  },
-  {
-    title: 'Equiticity',
-    alt: 'Equiticity',
-    img: imageEquiticity,
-  },
-  {
-    title: 'Metro East Organizing coalition(MEOC)',
-    alt: 'Metro East Organizing coalition(MEOC)',
-    img: imageMeoc2,
-  },
-  {
-    title: 'National Youth Art Movement',
-    alt: 'National Youth Art Movement',
-    img: imageNationYouth,
-  },
-  {
-    title: 'Public Narrative',
-    alt: 'Public Narrative',
-    img: imagePublicNarrative,
-  },
-  {
-    title: 'Reassemble Education & Training Inc(RETINC)',
-    alt: 'RETINC',
-    img: imageRetInK,
-  },
-  {
-    title: 'True Believers',
-    alt: 'TBCC',
-    img: imageTBCC2,
-  },
-  {
-    title: 'Urban Male Network',
-    alt: 'Urban Male Network',
-    img: imageUrbanMaleNetwork,
-  },
-  {
-    title: 'Vision of Restoration',
-    alt: 'Vision of Restoration',
-    img: imageVisionOfRestoration,
-  },
-];
+const gaps = cohortGaps();
+const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
 ---
 
-<BaseLayout title="i2i Program Organizations" description="i2i Program Organizations">
-  <div id="i2i-cohort" class="pb-12" style="background-color: #fff; min-height: 800px;">
-    <div class="container mx-auto px-4 pt-12 text-center">
-      <h1 id="cohorts" class="h2-home">i2i Inaugural Cohort</h1>
+<BaseLayout
+  title="The i2i Cohorts"
+  description="The community organizations that have participated in i2i's capacity building program."
+  pageBackground="#f5e7de"
+>
+  <Section title="The i2i Cohorts" as="h1">
+    <div class="co-intro">
+      <Card rail="orange">
+        <p>
+          These organizations, or <strong>i2i community partners</strong>, are
+          members of the i2i cohort-style training program. The training they
+          received — webinars, in-person and virtual workshops, and one-on-one
+          consultation — strengthened their ability to improve their
+          organization&rsquo;s infrastructure.
+        </p>
+      </Card>
     </div>
 
-    <div class="container mx-auto px-4 mt-6 text-center">
-      <div class="px-5 cohorts-intro">
-        The participating organizations will receive training (i.e.,
-        webinars, workshops, in-person workshops, in-person consultation,
-        etc.) on various topics to strengthen their topics to strengthen
-        their organization's infrastructure.
-      </div>
-    </div>
+    {/* ---- Content status ------------------------------------------------
+         Not decoration: this is the ask. It tells i2i staff precisely what is
+         outstanding, and it empties itself as content lands. */}
+    {gaps.missingLogo > 0 && (
+      <aside class="co-status" aria-labelledby="co-status-heading">
+        <h2 class="co-status__title" id="co-status-heading">
+          Content status — this section is not finished
+        </h2>
 
-    <div class="container mx-auto px-4 mt-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        {
-          orgs.map((o) => (
-            <div class="org-card text-center">
-              <Image
-                src={o.img}
-                widths={[300, 600]}
-                sizes="(min-width: 768px) 33vw, 100vw"
-                format="webp"
-                alt={o.alt}
-                class="org-card-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <h2 class="org-card-title">{o.title}</h2>
-            </div>
-          ))
-        }
-      </div>
+        <div class="co-status__bar" role="img"
+             aria-label={`${gaps.withLogo} of ${gaps.totalOrgs} organization logos supplied`}>
+          <div class="co-status__fill" style={`width: ${pct}%;`} />
+        </div>
+        <p class="co-status__count">
+          <strong>{gaps.withLogo} of {gaps.totalOrgs}</strong> organization logos supplied
+          ({pct}%).
+        </p>
+
+        <ul class="co-status__list">
+          <li>
+            <strong>{gaps.missingLogo} logos needed</strong> — every organization
+            marked “Logo needed” below.
+          </li>
+          <li>
+            <strong>{gaps.missingUrl} website links needed</strong> — organizations with
+            neither a website link nor a spotlight profile.
+          </li>
+          {gaps.incompleteRosters.map((title) => (
+            <li><strong>{title}: the roster itself may be incomplete</strong> — see the note in that panel.</li>
+          ))}
+        </ul>
+
+        <p class="co-status__note">
+          Organizations appearing in more than one cohort are counted once, so a
+          logo supplied for Cohort II also completes its Cohort III entry.
+        </p>
+      </aside>
+    )}
+
+    {/* ---- The accordion ------------------------------------------------ */}
+    <div class="co-accordion">
+      {cohorts.map((cohort, i) => (
+        <details class="co-panel" open={i === 0}>
+          <summary class="co-panel__summary">
+            <span class="co-panel__title">{cohort.title}</span>
+            <span class="co-panel__meta">
+              {cohort.comingSoon
+                ? 'Not yet announced'
+                : `${cohort.orgs.length} organization${cohort.orgs.length === 1 ? '' : 's'}`}
+            </span>
+            <span class="co-panel__chevron" aria-hidden="true" />
+          </summary>
+
+          <div class="co-panel__body">
+            {cohort.note && <p class="co-panel__note">{cohort.note}</p>}
+
+            {cohort.rosterIncomplete && (
+              <p class="co-panel__warn" role="note">
+                <strong>Roster may be incomplete.</strong> {cohort.rosterIncomplete}
+              </p>
+            )}
+
+            {cohort.comingSoon ? (
+              <p class="co-panel__soon">Details will be published when this cohort is announced.</p>
+            ) : (
+              <ul class="co-grid">
+                {cohort.orgs.map((org) => (
+                  <li class:list={['co-org', !org.logo && 'co-org--gap']}>
+                    <div class="co-org__frame">
+                      {org.logo ? (
+                        <Image
+                          src={org.logo}
+                          alt={`${org.name} logo`}
+                          widths={[130, 260]}
+                          sizes="130px"
+                          class="co-org__logo"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span class="co-org__placeholder">Logo needed</span>
+                      )}
+                    </div>
+                    <p class="co-org__name">
+                      {org.spotlight ? (
+                        <a href={`/spotlights/${org.spotlight}/`}>{org.name}</a>
+                      ) : org.url ? (
+                        <a href={org.url}>{org.name}</a>
+                      ) : (
+                        org.name
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </details>
+      ))}
     </div>
-  </div>
+  </Section>
 </BaseLayout>
 
 <style>
-  .h2-home {
-    border: none;
-    font-weight: 900;
-    font-size: 2.625rem; /* 42px */
-  }
-  .cohorts-intro {
-    font-size: 1.5rem;
-    color: #333;
-  }
-  .org-card {
+  .co-intro { max-width: 62rem; margin: 0 auto 2rem; }
+
+  /* ---- Content status panel ---- */
+  .co-status {
+    max-width: 62rem;
+    margin: 0 auto 2.5rem;
     background: #fff;
-    color: #000;
-    border: 16px solid #fff;
-    height: 300px;
+    border-left: 10px solid var(--color-i2i-orange);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: var(--i2i-shadow-card);
+  }
+
+  .co-status__title {
+    color: var(--color-i2i-navy);
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 900;
+    line-height: 1.3;
+    margin: 0 0 1rem;
+  }
+
+  .co-status__bar {
+    height: 14px;
+    border-radius: 7px;
+    background: var(--color-i2i-pastel);
+    overflow: hidden;
+  }
+
+  .co-status__fill {
+    height: 100%;
+    background: var(--color-i2i-navy);
+  }
+
+  .co-status__count {
+    color: var(--color-i2i-ink);
+    line-height: 1.6;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .co-status__list {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+  }
+  .co-status__list li {
+    color: var(--color-i2i-ink);
+    line-height: 1.6;
+    margin-bottom: 0.4rem;
+  }
+
+  .co-status__note {
+    color: var(--color-i2i-ink);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ---- Accordion ---- */
+  .co-accordion {
+    max-width: 62rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .co-panel {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--i2i-shadow-card);
+    background: #fff;
+  }
+
+  /* White on navy = 15.3:1. */
+  .co-panel__summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--color-i2i-navy);
+    color: #fff;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+  }
+  .co-panel__summary::-webkit-details-marker { display: none; }
+
+  .co-panel__summary:focus-visible {
+    outline: 3px solid var(--color-i2i-orange);
+    outline-offset: -3px;
+  }
+
+  .co-panel__title {
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    line-height: 1.3;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .co-panel__meta {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-i2i-pastel); /* 9.6:1 on navy */
+    flex: 0 0 auto;
+  }
+
+  /* Orange chevron — decorative; <details> conveys state to assistive tech. */
+  .co-panel__chevron {
+    flex: 0 0 auto;
+    width: 0;
+    height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 11px solid var(--color-i2i-orange);
+    transition: transform 0.2s ease;
+  }
+  .co-panel[open] .co-panel__chevron { transform: rotate(180deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .co-panel__chevron { transition: none; }
+  }
+
+  .co-panel__body { padding: 1.5rem 1.25rem; background: #fffdf9; }
+
+  .co-panel__note,
+  .co-panel__soon {
+    color: var(--color-i2i-ink);
+    line-height: 1.6;
+    margin: 0 0 1.25rem;
+  }
+
+  /* #7a4a00 on #fff4d6 = 7.4:1. */
+  .co-panel__warn {
+    background: #fff4d6;
+    border-left: 5px solid var(--color-i2i-orange);
+    color: #7a4a00;
+    line-height: 1.6;
+    padding: 0.85rem 1rem;
+    border-radius: 6px;
+    margin: 0 0 1.5rem;
+  }
+
+  /* ---- Organization grid ---- */
+  .co-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .co-org {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    overflow: hidden;
+    gap: 0.6rem;
   }
-  .org-card-img {
-    height: 150px;
+
+  .co-org__frame {
     width: 100%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--i2i-shadow-card);
+    padding: 0.75rem;
+    box-sizing: border-box;
+  }
+
+  /* The gap state. A dashed frame reads as "unfinished" at a glance, where the
+   * mockup's blank white tile read as a finished design. */
+  .co-org--gap .co-org__frame {
+    background: repeating-linear-gradient(
+      45deg,
+      #fff,
+      #fff 8px,
+      #fdf3e6 8px,
+      #fdf3e6 16px
+    );
+    border: 2px dashed var(--color-i2i-orange);
+    box-shadow: none;
+  }
+
+  /* #8a5200 on the near-white gap fill clears 4.5:1. */
+  .co-org__placeholder {
+    color: #8a5200;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .co-org :global(.co-org__logo) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
   }
-  .org-card-title {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: #000;
-    margin-top: 1rem;
-    line-height: 1.3;
+
+  .co-org__name {
+    color: var(--color-i2i-navy);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0;
   }
+
+  .co-org__name a { color: var(--color-i2i-navy); }
 </style>

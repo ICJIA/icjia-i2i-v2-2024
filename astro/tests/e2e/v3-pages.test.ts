@@ -230,3 +230,67 @@ test.describe('v3 PARLOR process', () => {
     expect(overflow).toBe(false);
   });
 });
+
+test.describe('v3 cohorts accordion', () => {
+  test('renders four cohort panels, the first one open', async ({ page }) => {
+    await page.goto('/cohorts/');
+    const panels = page.locator('details.co-panel');
+    await expect(panels).toHaveCount(4);
+    await expect(panels.nth(0)).toHaveAttribute('open', '');
+    await expect(panels.nth(1)).not.toHaveAttribute('open', '');
+  });
+
+  test('panels open and close by keyboard', async ({ page }) => {
+    await page.goto('/cohorts/');
+    const second = page.locator('details.co-panel').nth(1);
+    await expect(second).not.toHaveAttribute('open', '');
+    // <details>/<summary> is natively keyboard-operable — no JS involved.
+    await second.locator('summary').press('Enter');
+    await expect(second).toHaveAttribute('open', '');
+  });
+
+  test('marks every organization without a logo as a visible gap', async ({ page }) => {
+    await page.goto('/cohorts/');
+    const gaps = page.locator('.co-org--gap');
+    // Cohort II (19) + Cohort III (21) memberships, none with logos yet.
+    await expect(gaps).toHaveCount(40);
+    await expect(gaps.first()).toContainText('Logo needed');
+  });
+
+  test('Cohort I organizations render real logos, not placeholders', async ({ page }) => {
+    await page.goto('/cohorts/');
+    const first = page.locator('details.co-panel').nth(0);
+    await expect(first.locator('.co-org--gap')).toHaveCount(0);
+    await expect(first.locator('img')).toHaveCount(9);
+  });
+
+  test('the content status panel states the shortfall', async ({ page }) => {
+    await page.goto('/cohorts/');
+    const status = page.locator('.co-status');
+    await expect(status).toBeVisible();
+    await expect(status).toContainText('9 of 43');
+    await expect(status).toContainText('34 logos needed');
+  });
+
+  test('warns that the Cohort III roster may be incomplete', async ({ page }) => {
+    await page.goto('/cohorts/');
+    const third = page.locator('details.co-panel').nth(2);
+    await third.locator('summary').click();
+    await expect(third.locator('.co-panel__warn')).toContainText(/roster may be incomplete/i);
+  });
+
+  test('Cohort IV is a coming-soon placeholder', async ({ page }) => {
+    await page.goto('/cohorts/');
+    const fourth = page.locator('details.co-panel').nth(3);
+    await expect(fourth.locator('summary')).toContainText(/not yet announced/i);
+  });
+
+  test('has no horizontal overflow at 375px', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/cohorts/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+});
