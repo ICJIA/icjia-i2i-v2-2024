@@ -1,13 +1,20 @@
 ---
-// / — Homepage. Port of app/pages/index.vue.
+// / — Homepage.
 //
-// Renders <HomeSplash /> (full-width banner) + <HomeDirectory /> (4-card grid).
-// Pure static markup — same Tailwind/scoped CSS the live Nuxt site uses.
+// v3: <HomeSplash /> (logo + live text, no baked-text raster) followed by the
+// Directory (four text-and-icon cards, no photos).
+//
+// The previous version topped each Directory card with a remote iStock photo
+// from Strapi; the comp replaces those with an icon in a pale disc. That drops
+// four lazy remote requests and the homepage's only runtime dependency on the
+// Strapi image origin.
+//
+// There is no longer an sr-only <h1> here: HomeSplash renders a real, visible
+// <h1>, and keeping both would give the page two level-one headings.
 
-import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import CmsImage from '~/components/CmsImage.astro';
-import splash from '~/assets/splash.png';
+import HomeSplash from '~/components/HomeSplash.astro';
+import DirectoryIcon from '~/components/DirectoryIcon.astro';
 
 const directoryCards = [
   {
@@ -16,35 +23,35 @@ const directoryCards = [
       "Learn how i2i supports new and emerging localized 'grassroots' community organizations.",
     cta: 'Start Learning',
     link: '/program-overview/',
-    img: 'https://i2i.icjia-api.cloud/uploads/small_i_Stock_547428764_e70b5b71d1.jpg',
-    alt: 'People collaborating in a community meeting discussing program overview and organizational history',
+    icon: 'book' as const,
+    rail: 'orange' as const,
   },
   {
-    title: 'i2i Inaugural Cohort',
+    title: 'The i2i Cohorts',
     description:
-      'Read about the participating organizations that will receive training.',
-    cta: 'Check it out',
+      "Read about the community organizations that have participated in i2i's capacity training program.",
+    cta: 'Check It Out',
     link: '/cohorts/',
-    img: 'https://i2i.icjia-api.cloud/uploads/small_i_Stock_1503273500_9ddbe44ca2.jpg',
-    alt: 'Diverse group of community organization members participating in the inaugural cohort training program',
+    icon: 'people' as const,
+    rail: 'pastel' as const,
   },
   {
     title: 'Resources',
     description:
-      'Retrieve resources that will make your organization thrive.',
-    cta: 'Get ahead',
+      'Discover information and opportunities that will help your organization thrive.',
+    cta: 'Get Ahead',
     link: '/resources/',
-    img: 'https://i2i.icjia-api.cloud/uploads/i_Stock_1447429801_38b65b9861.jpg',
-    alt: 'Stack of educational resources and training materials for community organizations',
+    icon: 'folder' as const,
+    rail: 'navy' as const,
   },
   {
     title: 'Contact Us',
     description:
       'Reach out to us with any questions or subscribe to our newsletter!',
-    cta: "Let's hear it",
+    cta: "Let's Hear It",
     link: '/contact/',
-    img: 'https://i2i.icjia-api.cloud/uploads/medium_istockphoto_1442306672_2048x2048_b36a1a706f.jpg',
-    alt: 'Professional team members ready to assist with questions and provide support to community organizations',
+    icon: 'envelope' as const,
+    rail: 'navy' as const,
   },
 ];
 ---
@@ -54,132 +61,153 @@ const directoryCards = [
   description="Institute 2 Innovate (i2i) is ICJIA's capacity-building hub for Illinois community-based organizations seeking training and support."
   pageBackground="#f5e7de"
 >
-  <h1 class="sr-only">Home - Institute 2 Innovate (i2i)</h1>
-  <p class="sr-only">
-    Welcome to Institute 2 Innovate (i2i), a capacity-building hub by the
-    Illinois Criminal Justice Information Authority for statewide
-    community-based organizations.
-  </p>
+  <HomeSplash />
 
-  <!-- HomeSplash — LCP candidate. Astro <Image> generates WebP variants
-       at build time (640/960/1280/1366w). Mobile picks the 640w via
-       sizes="100vw" — typically ~30-50 KB instead of the previous 292 KB
-       palettized PNG. Replaces the prior <picture> + dual PNG dance.
-       No <link rel="preload">: it pins one URL and bypasses srcset. -->
-  <Image
-    src={splash}
-    widths={[640, 960, 1280, 1366]}
-    sizes="100vw"
-    format="webp"
-    alt="Institute 2 Innovate banner - building capacity for Illinois community organizations"
-    class="splash-img w-full"
-    style="max-height: 950px; min-height: 300px; object-fit: cover; aspect-ratio: 16/9;"
-    loading="eager"
-    decoding="async"
-    fetchpriority="high"
-  />
+  <section class="directory">
+    <h2 class="directory__title">Directory</h2>
+    <p class="directory__lede">
+      Explore our resources and programs to learn, connect, and get involved.
+    </p>
 
-  <!-- HomeDirectory -->
-  <section class="pt-0 pb-12" style="background-color: #f5e7de; min-height: 400px;">
-    <div class="container mx-auto px-4 pt-12">
-      <h2 class="h2-home text-center">Directory</h2>
-    </div>
-
-    <div class="container mx-auto px-4 mt-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {
-          directoryCards.map((c) => (
-            <a href={c.link} class="directory-card flexcard">
-              <CmsImage
-                url={c.img}
-                alt={c.alt}
-                widths={[400, 800, 1200]}
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                width={500}
-                height={375}
-                class="directory-card-img"
-                loading="lazy"
-              />
-              <div class="px-3 pt-4">
-                <h3 class="heavy-900" style="font-size: 1.25rem;">
-                  {c.title}
-                </h3>
-                <p class="mt-2 text-sm leading-normal" style="color: #222;">
-                  {c.description}
-                </p>
-              </div>
-              <div class="flex-grow" />
-              <div class="px-3 pb-4 pt-4 text-center">
-                <span class="directory-card-cta">{c.cta} &raquo;</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
+    <div class="directory__grid">
+      {
+        directoryCards.map((c) => (
+          <a href={c.link} class:list={['directory__card', `directory__card--${c.rail}`]}>
+            <div class="directory__head">
+              <span class="directory__disc"><DirectoryIcon name={c.icon} /></span>
+              <h3 class="directory__card-title">{c.title}</h3>
+            </div>
+            <p class="directory__desc">{c.description}</p>
+            <div class="directory__spacer" />
+            <span class="directory__cta">{c.cta} <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        ))
+      }
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  /* The comp's pale-orange wave field. Decorative vector shape, so it ships as
+   * a gradient: no request, no bytes, no LCP cost. Deliberately NOT a
+   * background-image — a CSS background is discovered only after the CSSOM
+   * builds, so it cannot be preloaded and would compete with the splash. */
+  .directory {
+    background:
+      radial-gradient(120% 65% at 12% 0%, rgba(255, 222, 136, 0.5) 0%, transparent 55%),
+      radial-gradient(90% 55% at 95% 42%, rgba(254, 165, 23, 0.22) 0%, transparent 60%),
+      var(--color-i2i-cream);
+    padding: 3rem 1rem;
   }
-  .h2-home {
-    border: none;
+
+  .directory__title {
+    color: var(--color-i2i-navy);
+    font-size: clamp(2rem, 6vw, 3rem);
     font-weight: 900;
-    font-size: 2.625rem;
+    text-align: center;
+    line-height: 1.3;
+    margin: 0 auto 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 4px solid var(--color-i2i-orange);
+    width: fit-content;
   }
-  .heavy-900 {
-    font-weight: 900;
+
+  .directory__lede {
+    text-align: center;
+    color: var(--color-i2i-ink);
+    line-height: 1.6;
+    margin: 0 0 2.5rem;
   }
-  .directory-card {
-    background: #fff;
-    color: #000;
-    text-decoration: none;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: var(--i2i-shadow-card);
-    transition:
-      box-shadow 0.2s,
-      transform 0.2s;
+
+  /* Mobile-first: one column, widening to two at the md breakpoint. */
+  .directory__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    max-width: 62rem;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 960px) {
+    .directory__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* The whole card is the link — one tab stop, a large target, and the CTA
+   * text still lands in the link's accessible name. */
+  .directory__card {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    background: #fff;
+    color: var(--color-i2i-ink);
+    text-decoration: none;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: var(--i2i-shadow-card);
+    transition: box-shadow 0.2s, transform 0.2s;
   }
-  .directory-card:hover {
+
+  .directory__card--orange { border-left: 10px solid var(--color-i2i-orange); }
+  .directory__card--navy   { border-left: 10px solid var(--color-i2i-navy); }
+  .directory__card--pastel { border-left: 10px solid var(--color-i2i-pastel); }
+
+  .directory__card:hover {
     box-shadow: var(--i2i-shadow-card-hover);
     transform: translateY(-2px);
   }
-  .directory-card:focus-visible {
-    outline: 2px solid var(--color-brand-blue);
-    outline-offset: 2px;
+
+  .directory__card:focus-visible {
+    outline: 3px solid var(--color-i2i-navy);
+    outline-offset: 3px;
   }
-  /* :global() so the rule reaches the <img> rendered by the <CmsImage>
-   * child component — Astro's scoped CSS otherwise stops at the
-   * component boundary and the img falls back to its width/height
-   * HTML attrs (narrow, with whitespace gutters). */
-  :global(.directory-card-img) {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 12px 12px 0 0;
+
+  @media (prefers-reduced-motion: reduce) {
+    .directory__card { transition: none; }
+    .directory__card:hover { transform: none; }
   }
-  .directory-card-cta {
-    color: #000;
-    font-weight: 900;
-    background: transparent;
-    padding: 0.5rem 0;
-  }
-  .flexcard {
+
+  /* Icon + heading row, replacing the photo that used to top each card. */
+  .directory__head {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Navy glyph on pastel = 11.72:1 — comfortably past the 3:1 WCAG 1.4.11 asks
+   * of meaningful graphics, though these are aria-hidden decoration anyway. */
+  .directory__disc {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-i2i-pastel);
+    color: var(--color-i2i-navy);
+  }
+
+  .directory__card-title {
+    color: var(--color-i2i-navy);
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 900;
+    line-height: 1.3;
+    margin: 0;
+    padding-bottom: 0.35rem;
+    border-bottom: 3px solid var(--color-i2i-orange);
+  }
+
+  .directory__desc { line-height: 1.6; margin: 0; }
+
+  .directory__spacer { flex-grow: 1; min-height: 1rem; }
+
+  /* White on navy = 15.3:1. */
+  .directory__cta {
+    align-self: flex-start;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    background: var(--color-i2i-navy);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.6;
   }
 </style>

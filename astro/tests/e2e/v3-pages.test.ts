@@ -34,6 +34,88 @@ test.describe('v3 Training & Technical Assistance', () => {
   });
 });
 
+test.describe('v3 home Directory', () => {
+  test('renders four directory cards with working links', async ({ page }) => {
+    await page.goto('/');
+    const cards = page.locator('.directory__card');
+    await expect(cards).toHaveCount(4);
+    await expect(page.getByRole('link', { name: /start learning/i }))
+      .toHaveAttribute('href', '/program-overview/');
+    await expect(page.getByRole('link', { name: /check it out/i }))
+      .toHaveAttribute('href', '/cohorts/');
+    await expect(page.getByRole('link', { name: /get ahead/i }))
+      .toHaveAttribute('href', '/resources/');
+    await expect(page.getByRole('link', { name: /let's hear it/i }))
+      .toHaveAttribute('href', '/contact/');
+  });
+
+  test('gives each card an accessible name that is not just the CTA verb', async ({ page }) => {
+    await page.goto('/');
+    // "Start Learning" alone is meaningless in a link list; the heading must
+    // carry the destination.
+    await expect(page.getByRole('heading', { name: /overview & history/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /the i2i cohorts/i })).toBeVisible();
+  });
+
+  test('carries no photographic images in the directory cards', async ({ page }) => {
+    await page.goto('/');
+    // v3 replaces the four remote iStock card photos with inline icons. This
+    // asserts the perf win holds: no <img> inside any directory card.
+    await expect(page.locator('.directory__card img')).toHaveCount(0);
+  });
+
+  test('makes no request to the Strapi image origin', async ({ page }) => {
+    const remote: string[] = [];
+    page.on('request', (r) => {
+      if (r.url().includes('i2i.icjia-api.cloud')) remote.push(r.url());
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(remote).toEqual([]);
+  });
+
+  test('marks the directory icons decorative', async ({ page }) => {
+    await page.goto('/');
+    // The icons restate the card heading; announcing them duplicates the label.
+    await expect(page.locator('.directory__icon').first()).toHaveAttribute('aria-hidden', 'true');
+  });
+});
+
+test.describe('v3 home splash', () => {
+  test('renders the wordmark and tagline as real text, not baked pixels', async ({ page }) => {
+    await page.goto('/');
+    // The pre-v3 splash.png had all of this flattened into the raster.
+    await expect(page.getByRole('heading', { name: /institute to innovate/i })).toBeVisible();
+    for (const word of ['Capacity', 'Equity', 'Grassroots', 'Community']) {
+      await expect(page.getByText(word, { exact: false }).first()).toBeVisible();
+    }
+  });
+
+  test('the tagline is selectable text in the DOM', async ({ page }) => {
+    await page.goto('/');
+    const text = await page.locator('.splash__tagline').innerText();
+    expect(text).toMatch(/Capacity.*Equity.*Grassroots.*Community/s);
+  });
+
+  test('the logo is decorative — the adjacent heading carries the name', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('img.splash__logo')).toHaveAttribute('alt', '');
+  });
+
+  test('loads the logo eagerly as the splash LCP candidate', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('img.splash__logo')).toHaveAttribute('loading', 'eager');
+  });
+
+  test('the wordmark does not shrink below 375px', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+    const size = await page
+      .locator('.splash__wordmark')
+      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(size).toBeGreaterThanOrEqual(20);
+  });
+});
+
 test.describe('v3 PARLOR process', () => {
   const STEPS = [
     ['P', 'Planning', 'Mission, Vision, and Strategic Plan Development'],
