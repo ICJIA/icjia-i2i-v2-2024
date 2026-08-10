@@ -1,0 +1,106 @@
+---
+// The PARLOR Process, as the stacked-spine variant from
+// docs/v3/assets/Overview.svg. Pure CSS: the comp's alternative S-curve
+// treatment is a fixed-geometry drawing that cannot reflow on mobile, and this
+// version needs no shipped asset at all.
+//
+// Semantically an <ol> — PARLOR is a sequence, and the letters spell the
+// acronym in order.
+const steps = [
+  { letter: 'P', name: 'Planning', detail: 'Mission, Vision, and Strategic Plan Development' },
+  { letter: 'A', name: 'Administration', detail: 'Board and Executive Staff Establishment' },
+  { letter: 'R', name: 'Resources', detail: 'Proven Fiscal Management and Financial Standards' },
+  { letter: 'L', name: 'Learning', detail: 'Human Capital / Staff Needs Assessment' },
+  { letter: 'O', name: 'Optimization', detail: 'Protocols for Effectiveness and Program Outcomes' },
+  { letter: 'R', name: 'Relationships', detail: 'Expansion of External Networks and Partnerships' },
+];
+---
+
+<ol class="parlor">
+  {steps.map((s) => (
+    <li class="parlor__step">
+      {/* Decorative: the letter restates the step name's initial. */}
+      <span class="parlor__letter" aria-hidden="true">{s.letter}</span>
+      <div class="parlor__text">
+        <h3 class="parlor__name">{s.name}</h3>
+        <p class="parlor__detail">{s.detail}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .parlor {
+    list-style: none;
+    margin: 2rem auto 0;
+    padding: 0 0 0 1.75rem;
+    max-width: 52rem;
+    position: relative;
+  }
+
+  /* The orange spine. Decorative, so it is a pseudo-element with no
+   * accessible presence. */
+  .parlor::before {
+    content: '';
+    position: absolute;
+    left: 1.75rem;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    width: 14px;
+    border-radius: 7px;
+    background: var(--color-i2i-orange);
+  }
+
+  .parlor__step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .parlor__letter {
+    flex: 0 0 auto;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--color-i2i-navy);
+    color: #fff; /* 15.3:1 */
+    font-weight: 700;
+    font-size: 1.4rem;
+    position: relative;
+    z-index: 1;
+    margin-left: -1.75rem;
+  }
+
+  .parlor__text {
+    background: var(--color-i2i-pastel);
+    border-radius: 999px;
+    padding: 0.85rem 1.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Navy on pastel = 11.72:1. */
+  .parlor__name {
+    color: var(--color-i2i-navy);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .parlor__detail {
+    color: var(--color-i2i-ink);
+    line-height: 1.6;
+    margin: 0.15rem 0 0;
+  }
+
+  @media (min-width: 960px) {
+    .parlor__text { padding: 1rem 2rem; }
+    .parlor__name { font-size: 1.2rem; }
+  }
+</style>

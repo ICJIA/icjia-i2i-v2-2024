@@ -33,3 +33,40 @@ test.describe('v3 Training & Technical Assistance', () => {
     expect(res?.status()).toBe(404);
   });
 });
+
+test.describe('v3 PARLOR process', () => {
+  const STEPS = [
+    ['P', 'Planning', 'Mission, Vision, and Strategic Plan Development'],
+    ['A', 'Administration', 'Board and Executive Staff Establishment'],
+    ['R', 'Resources', 'Proven Fiscal Management and Financial Standards'],
+    ['L', 'Learning', 'Human Capital / Staff Needs Assessment'],
+    ['O', 'Optimization', 'Protocols for Effectiveness and Program Outcomes'],
+    ['R', 'Relationships', 'Expansion of External Networks and Partnerships'],
+  ];
+
+  test('renders all six steps in order as an ordered list', async ({ page }) => {
+    await page.goto('/program-approach/');
+    const items = page.locator('.parlor__step');
+    await expect(items).toHaveCount(6);
+    for (let i = 0; i < STEPS.length; i++) {
+      await expect(items.nth(i)).toContainText(STEPS[i][1]);
+      await expect(items.nth(i)).toContainText(STEPS[i][2]);
+    }
+  });
+
+  test('hides the decorative letter glyphs from assistive tech', async ({ page }) => {
+    await page.goto('/program-approach/');
+    // The P/A/R/L/O/R letters restate the step name; exposing them makes a
+    // screen reader announce "R. R. Resources."
+    await expect(page.locator('.parlor__letter').first()).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('stacks without horizontal overflow at 375px', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/program-approach/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+});
