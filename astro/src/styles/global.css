@@ -26,6 +26,28 @@
   /* Newsletter button highlight in nav */
   --color-brand-yellow: #ffab05;
 
+  /* ---- v3 palette (docs/v3 annotations, Aug 6 2026) -------------------
+   * Hues are verbatim from the annotations. The contrast arithmetic behind
+   * the usage rules lives in tests/unit/palette.test.ts, which fails the
+   * build if these values drift.
+   *
+   *   navy   on white  = 15.33:1   navy on orange = 7.74:1
+   *   navy   on pastel = 11.72:1   navy on cream  = 12.68:1
+   *   orange on white  =  1.98:1  <-- fails everything
+   *
+   * So: orange is a BACKGROUND (behind navy) or DECORATION (rules, rails).
+   * Orange is never a text color and never a lone status indicator. */
+  --color-i2i-orange: #fea517;
+  --color-i2i-navy: #041f60;
+  --color-i2i-pastel: #ffde88;
+  /* Page ground — the pale wash the annotations asked for in place of the
+   * current bright-orange field. Value is the ground already shipping on the
+   * homepage Directory (index.astro:83), reused rather than duplicated with a
+   * near-identical new hue. */
+  --color-i2i-cream: #f5e7de;
+  /* Body copy. Not pure black; matches the mockups' near-black body text. */
+  --color-i2i-ink: #1a1a1a;
+
   /* Match the existing Vuetify md/lg breakpoints (used for hidden-md-and-up etc) */
   --breakpoint-md: 960px;
   --breakpoint-lg: 1264px;
