@@ -6,13 +6,19 @@ interface Props {
   title: string;
   /** Optional anchor id so in-page links and the TOC component can target it. */
   id?: string;
+  /**
+   * Heading level for the band. The FIRST Section on a page must be 'h1' —
+   * these bands carry the page's visible title, and without one the page has
+   * no level-one heading at all. Subsequent Sections stay 'h2'.
+   */
+  as?: 'h1' | 'h2';
 }
-const { title, id } = Astro.props;
+const { title, id, as: Heading = 'h2' } = Astro.props;
 ---
 
 <section class="v3-section" id={id}>
   <div class="v3-section__band">
-    <h2 class="v3-section__title">{title}</h2>
+    <Heading class="v3-section__title">{title}</Heading>
   </div>
   <div class="v3-section__body">
     <slot />

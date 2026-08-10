@@ -1,5 +1,22 @@
 import { test, expect } from '@playwright/test';
 
+// Every v3 page must have exactly one <h1>. The Section component defaults to
+// <h2>, so a page whose title lives only in Section bands silently ends up
+// with none — which is what happened when these pages were first rebuilt.
+test.describe('v3 heading structure', () => {
+  for (const path of [
+    '/',
+    '/program-overview/',
+    '/program-approach/',
+    '/training-and-technical-assistance/',
+  ]) {
+    test(`${path} has exactly one h1`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('h1')).toHaveCount(1);
+    });
+  }
+});
+
 test.describe('v3 Training & Technical Assistance', () => {
   test('renders the merged page with both sections', async ({ page }) => {
     await page.goto('/training-and-technical-assistance/');
@@ -113,6 +130,43 @@ test.describe('v3 home splash', () => {
       .locator('.splash__wordmark')
       .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(size).toBeGreaterThanOrEqual(20);
+  });
+});
+
+test.describe('v3 Overview', () => {
+  test('renders every rebuilt subsection', async ({ page }) => {
+    await page.goto('/program-overview/');
+    for (const heading of [
+      /welcome to institute to innovate/i,
+      /what exactly is capacity building\?/i,
+      /an inclusive cohort approach/i,
+      /program structure/i,
+      /how do i know if i qualify/i,
+      /application process/i,
+    ]) {
+      await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    }
+  });
+
+  test('marks up the application process as an ordered list', async ({ page }) => {
+    await page.goto('/program-overview/');
+    await expect(page.locator('.app-process__step')).toHaveCount(5);
+  });
+
+  test('attributes the pull quote to Delrice Adams', async ({ page }) => {
+    await page.goto('/program-overview/');
+    const quote = page.locator('blockquote');
+    await expect(quote).toContainText(/commitment to public safety/i);
+    await expect(quote).toContainText(/Delrice Adams/);
+  });
+
+  test('has no horizontal overflow at 375px', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/program-overview/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(false);
   });
 });
 
