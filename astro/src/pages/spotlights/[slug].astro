@@ -77,16 +77,28 @@ const showTOC = data.showTableOfContents === true;
             >
               {/* Inline color because global `.markdown-body h1 { color: #000 }`
                   outranks the banner div's inherited #fff and rendered the
-                  title black-on-orange (3.9:1); white restores 5.4:1. */}
-              <h1 id={toSlug(data.title)} style="color: #fff;">
+                  title black-on-orange (3.9:1); white restores 5.4:1.
+                  Margins are zeroed here rather than cancelled by a negative
+                  margin on the tagline below — see that comment. */}
+              <h1
+                id={toSlug(data.title)}
+                style="color: #fff; margin: 0; line-height: 1.2;"
+              >
                 {data.title.toUpperCase()}
               </h1>
               {
                 data.tagline && (
                   <div
                     class="mb-4"
-                    style="font-size: 20px; margin-top: -30px; font-style: italic; font-weight: 900; color: #fff; background: #b34a14; margin-left: -20px; margin-right: -20px;"
+                    style="font-size: 20px; margin-top: 0.35rem; font-style: italic; font-weight: 900; color: #fff; background: #b34a14; margin-left: -20px; margin-right: -20px;"
                   >
+                    {/* This used to be margin-top: -30px, hand-tuned to cancel
+                        .markdown-body h1's margin-bottom for a ONE-LINE title.
+                        Any org name long enough to wrap (e.g. "True Believers
+                        Community Connections (TBCC)") pulled the tagline up
+                        into the title's second line. Zeroing the h1's own
+                        margins instead makes the spacing correct at any
+                        number of title lines. */}
                     {data.tagline}
                   </div>
                 )
