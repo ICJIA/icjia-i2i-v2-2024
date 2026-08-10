@@ -13,7 +13,6 @@ import { SEO } from 'astro-seo';
 import '~/styles/global.css';
 import SkipLinks from '~/components/SkipLinks.astro';
 import SiteNav from '~/components/SiteNav.astro';
-import Breadcrumb from '~/components/Breadcrumb.astro';
 import SiteFooter from '~/components/SiteFooter.astro';
 
 interface Props {
@@ -215,7 +214,6 @@ ldJSON['dateModified']  = dateModified;
       tabindex="-1"
       role="main"
     >
-      <Breadcrumb />
       <slot />
     </main>
     <SiteFooter />
