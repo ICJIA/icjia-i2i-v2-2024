@@ -17,7 +17,10 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: 'yarn build && yarn preview --port 4321',
+    // pnpm, not yarn: package.json carries a `packageManager` field pinning
+    // pnpm (build tooling switched in v0.2.0), and corepack refuses to run
+    // yarn here — the e2e suite could not start at all until this was fixed.
+    command: 'pnpm build && pnpm preview --port 4321',
     url: 'http://localhost:4321',
     timeout: 120_000,
     reuseExistingServer: !process.env['CI'],
