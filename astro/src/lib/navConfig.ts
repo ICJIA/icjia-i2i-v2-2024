@@ -34,15 +34,15 @@ export const navMenu: NavItem[] = [
     main: 'Resources',
     link: '/resources/',
     children: [
-      { title: 'Special Announcements', link: '/announcements/' },
+      { title: 'Announcements', link: '/announcements/' },
       {
         title: 'Training & Technical Assistance',
         link: '/training-and-technical-assistance/',
       },
       { title: 'Meet the Team', link: '/biographies/' },
       { divider: true },
-      { title: '2023 Inaugural cohort', link: '/cohorts/' },
-      { title: '2023 I2I Graduation', link: '/graduations/2023-i2i-graduation/' },
+      { title: 'The i2i Cohorts', link: '/cohorts/' },
+      { title: 'Cohort Graduations', link: '/graduations/2023-i2i-graduation/' },
     ],
   },
   {
@@ -55,11 +55,11 @@ export const navMenu: NavItem[] = [
 
 export const footerMenu: NavItem[] = [
   { main: 'Home', link: '/' },
-  { main: 'Program Overview', link: '/program-overview/' },
-  { main: 'Inaugural Cohort', link: '/cohorts/' },
+  { main: 'i2i Overview', link: '/program-overview/' },
+  { main: 'The i2i Cohorts', link: '/cohorts/' },
   { main: 'Resources', link: '/resources/' },
   { main: 'Meet the Team', link: '/biographies/' },
-  { main: 'Special Announcements', link: '/announcements/' },
+  { main: 'Announcements', link: '/announcements/' },
   { main: 'Contact', link: '/contact/' },
   {
     main: 'Newsletter',
