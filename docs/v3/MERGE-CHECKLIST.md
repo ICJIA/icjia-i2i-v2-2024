@@ -89,7 +89,25 @@ will 404 and report failure to submitters.
 
 ---
 
-## 3. Housekeeping
+## 3. Remove the developer cc from the mailer's `/test` route
+
+While v3 is under test, `icjia-nodemailer`'s `test` route cc's
+`cschweda@gmail.com` so v3 form submissions are visible directly rather than
+only in `admin@icjia.cloud`.
+
+`/test` is shared by the whole ICJIA fleet, so this cc receives **every**
+developer's test send, not just i2i's. Remove it when v3 merges:
+
+```bash
+cd /Volumes/satechi/webdev/icjia-nodemailer
+# delete the cc line and its TEMPORARY comment from the `test` config (app.js:35)
+git commit -am "chore: remove i2i developer cc from /test after v3 merge"
+git push origin master
+```
+
+---
+
+## 4. Housekeeping
 
 - **Delete the Strapi test rows.** Connectivity checks during development
   created entries in the `forms` collection (at least id **26**,
