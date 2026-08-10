@@ -79,6 +79,17 @@
 #       '(' + m[1].length + ' bytes, starts: ' + m[1].slice(0,40).replace(/\\s+/g,' ') + ')'); \
 #   " dist/spotlights/equiticity/index.html
 #
+# connect-src includes mail.icjia.cloud because the contact and Community
+# Spotlight forms reach the shared ICJIA mailer with fetch(), and fetch is
+# governed by connect-src rather than form-action. Omitting it fails every
+# submission with a console-only CSP error. i2i.icjia-api.cloud is already
+# present and doubles as the forms archive endpoint.
+#
+# img-src still permits i2i.icjia-api.cloud even though CMS images are now
+# optimized at build time into same-origin /_astro/ files. getCmsImage() falls
+# back to the raw remote URL when an image cannot be processed; blocking that
+# would turn a degraded image into a missing one.
+#
 # style-src keeps 'unsafe-inline' because ~80 inline style="…" attributes
 # from the ported Vuetify components need it. TODO: migrate those to
 # scoped <style> blocks or CSS custom properties so this can drop too.
@@ -109,7 +120,7 @@
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
-      connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud; \
+      connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud https://mail.icjia.cloud; \
       frame-src 'self'; \
       frame-ancestors 'self'; \
       base-uri 'self'; \
@@ -130,7 +141,7 @@
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
-      connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud; \
+      connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud https://mail.icjia.cloud; \
       frame-src 'self' https://app.netlify.com; \
       frame-ancestors 'self'; \
       base-uri 'self'; \
@@ -147,7 +158,7 @@
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
-      connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud; \
+      connect-src 'self' https://plausible.icjia.cloud https://i2i.icjia-api.cloud https://mail.icjia.cloud; \
       frame-src 'self' https://app.netlify.com; \
       frame-ancestors 'self'; \
       base-uri 'self'; \
