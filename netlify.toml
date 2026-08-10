@@ -22,14 +22,12 @@
   PUBLIC_API_BASE_URL = "https://i2i.icjia-api.cloud"
   PUBLIC_BASE_URL = "https://i2i.illinois.gov"
 
-# Netlify Image CDN allowlist. By default /.netlify/images only transforms
-# images on the same origin as the site; remote sources have to be added
-# explicitly (otherwise the proxy returns 400 with "url is not an allowed
-# pattern"). i2i serves all CMS-uploaded images from the Strapi origin
-# below, so we allow that entire host. Single-quoted TOML literal strings
-# avoid double-escaping the regex backslashes.
-[images]
-  remote_images = ['^https://i2i\.icjia-api\.cloud/.*']
+# NOTE: the [images] remote_images allowlist that used to live here is gone.
+# It authorized Netlify's Image CDN (/.netlify/images) to proxy and transform
+# Strapi-hosted images at the edge. CMS images are now optimized at build time
+# by Astro's Sharp pipeline (see `image.domains` in astro/astro.config.ts) and
+# ship as hashed same-origin files under /_astro/, so nothing requests
+# /.netlify/images any more and the allowlist was dead configuration.
 
 # /grant-opportunities/ merged into /training-and-technical-assistance/ in v3
 # (docs/v3 annotations: "Consider combining this section with Grant

@@ -44,7 +44,7 @@ const logo = (data.logo as { data?: { attributes?: MediaAttrs } } | undefined)
   ?.data?.attributes;
 const logoURL = logo?.url ? absoluteMediaURL(logo.url) : null;
 
-const bodyHTML = renderMarkdown(data.body);
+const bodyHTML = await renderMarkdown(data.body);
 
 interface MediaItem {
   id: string;

@@ -1,8 +1,13 @@
 ---
 // CmsImage — wraps `getCmsImage()` as a drop-in <img> replacement for
-// Strapi-hosted images. Routes through Netlify Image CDN in production,
-// passes through the original URL in `astro dev`. See ~/lib/cmsImage.ts
-// for the full rationale.
+// Strapi-hosted images. Optimized to WebP at build time by Astro's Sharp
+// pipeline, emitting hashed same-origin files under /_astro/. See
+// ~/lib/cmsImage.ts for the full rationale.
+//
+// `width`/`height` props stay supported for callers that want to pin a
+// layout box, but when omitted the intrinsic dimensions Sharp read off the
+// source are used instead — which is the better CLS reservation because it
+// matches the real aspect ratio.
 //
 // Usage:
 //   <CmsImage
@@ -50,7 +55,7 @@ const {
   style,
 } = Astro.props;
 
-const img = getCmsImage(url, { widths, sizes });
+const img = await getCmsImage(url, { widths, sizes });
 ---
 
 {
@@ -60,8 +65,8 @@ const img = getCmsImage(url, { widths, sizes });
       srcset={img.srcset || undefined}
       sizes={img.srcset ? img.sizes : undefined}
       alt={alt}
-      width={width}
-      height={height}
+      width={width ?? img.width}
+      height={height ?? img.height}
       loading={loading}
       decoding={decoding}
       fetchpriority={fetchpriority}

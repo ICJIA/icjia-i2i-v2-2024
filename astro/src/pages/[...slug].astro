@@ -49,7 +49,7 @@ interface Props {
 const { page } = Astro.props;
 const data = page.data;
 
-const bodyHTML = renderMarkdown(data.body);
+const bodyHTML = await renderMarkdown(data.body);
 const showTOC = data.showTableOfContents === true;
 ---
 

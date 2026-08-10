@@ -42,16 +42,21 @@ if (items.length === 0) {
 }
 
 // Pre-compute serializable view data so JS doesn't have to re-resolve URLs.
-// Full images go through the Netlify Image CDN at 1280w (largest variant
-// the JS swaps to on click). Thumbnails at 300w cover 1x + 2x density on
-// the 150 px thumb cells. In dev, getCmsImage passes the original URL
-// through so local rendering still works.
-const slides = items.map((m, i) => {
+// Full images are optimized to WebP at 1280w by Sharp at build time (the
+// largest variant the JS swaps to on click); thumbnails at 300w cover 1x + 2x
+// density on the 150 px thumb cells.
+//
+// Promise.all, not a bare .map(): getCmsImage is async now that images are
+// processed at build time rather than proxied by a CDN. Calling it
+// synchronously here silently yielded `undefined` for .src and fell through
+// to the unoptimized remote URL — no error, just full-size originals shipping
+// to the browser.
+const slides = await Promise.all(items.map(async (m, i) => {
   const a = m.attributes;
   const fullOriginal  = absoluteMediaURL(a.url);
   const thumbOriginal = absoluteMediaURL(a.formats?.thumbnail?.url || a.url);
-  const fullURL  = getCmsImage(fullOriginal,  { widths: [1280] }).src || fullOriginal;
-  const thumbURL = getCmsImage(thumbOriginal, { widths: [300] }).src  || thumbOriginal;
+  const fullURL  = (await getCmsImage(fullOriginal,  { widths: [1280] })).src || fullOriginal;
+  const thumbURL = (await getCmsImage(thumbOriginal, { widths: [300] })).src  || thumbOriginal;
   const caption = a.caption?.trim() || '';
   const total = items.length;
   const buttonAlt = caption
@@ -73,7 +78,7 @@ const slides = items.map((m, i) => {
     width: a.width || 0,
     height: a.height || 0,
   };
-});
+}));
 
 const total = slides.length;
 const first = slides[0];

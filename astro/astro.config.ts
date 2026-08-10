@@ -28,6 +28,26 @@ export default defineConfig({
     // acceptable for a small static site optimized for first paint.
     inlineStylesheets: 'always',
   },
+  image: {
+    // Authorize the Strapi origin so Astro's built-in Sharp pipeline may
+    // download and optimize CMS images at build time. Replaces the Netlify
+    // Image CDN (/.netlify/images), which transformed on demand at the edge.
+    //
+    // Why the switch: the CDN endpoint only exists on deployed Netlify sites,
+    // so CMS images 404'd in `astro preview` and local builds could never be
+    // verified. Build-time Sharp emits hashed, same-origin /_astro/*.webp
+    // files instead, which are immutable-cacheable and let img-src drop the
+    // remote origin entirely.
+    //
+    // Tradeoff, deliberately accepted: every build now downloads and processes
+    // ~98 CMS images, so builds are slower and depend on Strapi being
+    // reachable. Content changes already require a rebuild on this static
+    // site, so nothing is lost in freshness.
+    //
+    // `domains` (exact hosts, no wildcards) rather than `remotePatterns` —
+    // there is exactly one CMS origin and an exact match is the tighter rule.
+    domains: ['i2i.icjia-api.cloud'],
+  },
   vite: {
     plugins: [tailwindcss()],
   },

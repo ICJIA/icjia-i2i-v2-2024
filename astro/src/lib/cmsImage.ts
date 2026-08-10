@@ -1,26 +1,28 @@
 // src/lib/cmsImage.ts
 //
-// Builds Netlify Image CDN URLs for Strapi-hosted images.
+// Optimizes Strapi-hosted images with Astro's built-in Sharp pipeline.
 //
-// Why: Strapi serves uploads as raw JPEG/PNG at their original size. On
-// detail pages with multiple images, that adds up — the audit flagged
-// 2-3 MB of unoptimized image bytes on some spotlight pages. Netlify's
-// built-in /.netlify/images endpoint returns WebP variants on-the-fly
-// (cached at the CDN edge), shrinking those payloads by ~80 %.
+// Why: Strapi serves uploads as raw JPEG/PNG at their original size. On detail
+// pages with several images that added up — the audit flagged 2-3 MB of
+// unoptimized bytes on some spotlight pages.
 //
-// Behavior by env:
-//   - PROD build (`astro build`): emits /.netlify/images?url=…&w=…&fm=webp
-//     URLs. Netlify proxies, transforms once, caches at the edge.
-//   - dev (`astro dev`): passes through the original Strapi URL so images
-//     still load locally (the /.netlify/images endpoint only runs on
-//     deployed Netlify sites).
-//   - `astro preview`: PROD is true, so this returns CDN URLs that will
-//     404 locally — expected, just test on the branch deploy.
+// This used to build /.netlify/images?url=… URLs and let Netlify's Image CDN
+// transform on demand at the edge. That endpoint only exists on a deployed
+// Netlify site, so CMS images 404'd under `astro preview` and no local build
+// could be verified end to end. Now `getImage()` downloads and transforms each
+// image at build time, emitting hashed same-origin files under /_astro/.
 //
-// CSP: the emitted /.netlify/images URLs are same-origin (start with /),
-// so `img-src 'self'` already covers them — no netlify.toml change needed.
+// Consequences of the switch:
+//   + works identically in dev, preview, and production
+//   + assets are same-origin and immutable-cacheable (see the /_astro/ rule
+//     in netlify.toml), so `img-src 'self'` covers them
+//   - builds download and process every CMS image, so they take longer and
+//     require Strapi to be reachable
+//
+// The Strapi origin must be listed in `image.domains` in astro.config.ts or
+// getImage() throws for these URLs.
 
-const NETLIFY_IMAGE_ENDPOINT = '/.netlify/images';
+import { getImage } from 'astro:assets';
 
 export interface CmsImageOptions {
   /** Pixel widths for srcset variants. Defaults to [640, 960, 1280]. */
@@ -35,20 +37,25 @@ export interface CmsImageOptions {
 
 export interface CmsImageAttrs {
   src: string;
-  /** Empty string if no srcset (dev mode or single width). */
+  /** Empty string when no srcset could be generated. */
   srcset: string;
   sizes: string;
+  /** Intrinsic dimensions Sharp read from the source, for CLS reservation. */
+  width?: number;
+  height?: number;
 }
 
 /**
- * Returns `src`, `srcset`, and `sizes` for a Strapi-hosted image, routed
- * through Netlify's Image CDN in production builds. Falsy `url` returns
- * empty strings so callers can use the result safely as JSX attrs.
+ * Returns `src`, `srcset`, `sizes`, and intrinsic dimensions for a
+ * Strapi-hosted image, optimized to WebP at build time. Falsy `url` returns
+ * empty strings so callers can use the result directly as element attrs.
+ *
+ * Async because Sharp has to fetch and inspect the remote file.
  */
-export function getCmsImage(
+export async function getCmsImage(
   url: string | undefined | null,
   opts: CmsImageOptions = {},
-): CmsImageAttrs {
+): Promise<CmsImageAttrs> {
   const widths = opts.widths ?? [640, 960, 1280];
   const sizes = opts.sizes ?? '100vw';
   const quality = opts.quality ?? 82;
@@ -56,22 +63,37 @@ export function getCmsImage(
 
   if (!url) return { src: '', srcset: '', sizes };
 
-  // Dev mode: Netlify CDN doesn't run locally — pass the original through.
-  if (!import.meta.env.PROD) {
+  try {
+    const img = await getImage({
+      src: url,
+      // Sharp reads the real dimensions off the downloaded file. Without this
+      // we would have to trust the width/height the caller passed for layout,
+      // which are CLS reservations and not always the true aspect ratio —
+      // handing those to Sharp would distort the output.
+      inferSize: true,
+      widths: [...widths].sort((a, b) => a - b),
+      sizes,
+      format,
+      quality,
+    });
+
+    return {
+      src: img.src,
+      srcset: img.srcSet?.attribute ?? '',
+      sizes,
+      width: typeof img.attributes['width'] === 'number' ? img.attributes['width'] : undefined,
+      height: typeof img.attributes['height'] === 'number' ? img.attributes['height'] : undefined,
+    };
+  } catch (err) {
+    // A single unreachable or corrupt CMS image should degrade to the raw
+    // remote URL rather than fail the whole build. Logged so it is visible in
+    // Netlify's deploy output instead of silently shipping an unoptimized file.
+    console.warn(
+      `[cmsImage] could not optimize ${url} — falling back to the remote URL:`,
+      err instanceof Error ? err.message : err,
+    );
     return { src: url, srcset: '', sizes };
   }
-
-  const enc = encodeURIComponent(url);
-  const buildVariant = (w: number) =>
-    `${NETLIFY_IMAGE_ENDPOINT}?url=${enc}&w=${w}&fm=${format}&q=${quality}`;
-
-  const sorted = [...widths].sort((a, b) => a - b);
-  const largest = sorted[sorted.length - 1] ?? 1280;
-  return {
-    src: buildVariant(largest),
-    srcset: sorted.map((w) => `${buildVariant(w)} ${w}w`).join(', '),
-    sizes,
-  };
 }
 
 /**
@@ -81,7 +103,8 @@ export function getCmsImage(
  */
 const CMS_HOSTS = [
   'i2i.icjia-api.cloud',
-  // Add other CMS / asset hosts here if introduced.
+  // Add other CMS / asset hosts here if introduced — and to `image.domains`
+  // in astro.config.ts, or getImage() will reject them.
 ];
 
 export function isCmsUrl(url: string | undefined | null): boolean {

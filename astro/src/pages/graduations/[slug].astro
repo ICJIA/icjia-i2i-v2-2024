@@ -25,7 +25,7 @@ interface Props {
 const { item } = Astro.props;
 const data = item.data;
 
-const bodyHTML = renderMarkdown(data.body);
+const bodyHTML = await renderMarkdown(data.body);
 
 interface MediaItem {
   id: string;

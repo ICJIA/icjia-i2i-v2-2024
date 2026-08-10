@@ -32,7 +32,7 @@ const splashURL = splash?.formats?.large?.url
   ? absoluteMediaURL(splash.formats.large.url)
   : null;
 
-const bodyHTML = renderMarkdown(data.body);
+const bodyHTML = await renderMarkdown(data.body);
 const showTOC = data.showTableOfContents === true;
 
 interface AnnouncementMediaItem {

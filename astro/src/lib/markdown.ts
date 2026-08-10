@@ -8,6 +8,7 @@
 import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
 import { getCmsImage, isCmsUrl } from './cmsImage';
+import type { CmsImageAttrs, CmsImageOptions } from './cmsImage';
 
 const md: MarkdownIt = new MarkdownIt({
   html: true,
@@ -31,62 +32,120 @@ const md: MarkdownIt = new MarkdownIt({
  *   ---
  *   ::
  */
-function stripMDC(body: string): string {
-  return body.replace(
-    /::image-single\s*\n---\s*\n([\s\S]*?)\n---\s*\n::/g,
-    (_match, yaml) => {
-      const props: Record<string, string> = {};
-      for (const line of (yaml as string).split('\n')) {
-        const m = /^\s*([a-zA-Z]+)\s*:\s*"?([^"]*?)"?\s*$/.exec(line);
-        if (m && m[1]) props[m[1]] = m[2] || '';
-      }
-      const url = props['url'] || '';
-      const alt = (props['alt'] || '').replace(/"/g, '&quot;');
-      const caption = props['caption'] || '';
-      const widthAttr = props['width'] ? ` width="${props['width']}"` : '';
-      const heightAttr = props['height'] ? ` height="${props['height']}"` : '';
+const MDC_IMAGE_RX = /::image-single\s*\n---\s*\n([\s\S]*?)\n---\s*\n::/g;
 
-      // Route Strapi URLs through Netlify Image CDN; pass other URLs as-is.
-      const cdn = getCmsImage(url, {
-        widths: [640, 960, 1280],
-        sizes: '(min-width: 768px) 50vw, 100vw',
-      });
-      const srcAttr = cdn.src || url;
-      const srcsetAttr = cdn.srcset ? ` srcset="${cdn.srcset}" sizes="${cdn.sizes}"` : '';
+function parseMdcProps(yaml: string): Record<string, string> {
+  const props: Record<string, string> = {};
+  for (const line of yaml.split('\n')) {
+    const m = /^\s*([a-zA-Z]+)\s*:\s*"?([^"]*?)"?\s*$/.exec(line);
+    if (m && m[1]) props[m[1]] = m[2] || '';
+  }
+  return props;
+}
 
-      return `<figure class="my-8 text-center">
+/**
+ * Optimize a batch of CMS URLs concurrently and return them keyed by URL.
+ *
+ * Two passes are needed because optimization is async (Sharp downloads and
+ * inspects each remote file) while String.replace callbacks are synchronous:
+ * collect every URL first, resolve them together, then substitute. Resolving
+ * as a batch also means N images cost one round of concurrency rather than N
+ * sequential downloads.
+ */
+async function resolveCmsImages(
+  urls: Iterable<string>,
+  opts: CmsImageOptions,
+): Promise<Map<string, CmsImageAttrs>> {
+  const unique = [...new Set([...urls].filter(Boolean))];
+  const results = await Promise.all(
+    unique.map(async (url) => [url, await getCmsImage(url, opts)] as const),
+  );
+  return new Map(results);
+}
+
+const MDC_IMAGE_OPTS: CmsImageOptions = {
+  widths: [640, 960, 1280],
+  sizes: '(min-width: 768px) 50vw, 100vw',
+};
+
+async function stripMDC(body: string): Promise<string> {
+  // Pass 1 — collect every CMS URL in the body.
+  const urls: string[] = [];
+  for (const match of body.matchAll(MDC_IMAGE_RX)) {
+    const url = parseMdcProps(match[1] ?? '')['url'];
+    if (url && isCmsUrl(url)) urls.push(url);
+  }
+  const optimized = await resolveCmsImages(urls, MDC_IMAGE_OPTS);
+
+  // Pass 2 — substitute synchronously from the resolved map.
+  return body.replace(MDC_IMAGE_RX, (_match, yaml) => {
+    const props = parseMdcProps((yaml as string) ?? '');
+    const url = props['url'] || '';
+    const alt = (props['alt'] || '').replace(/"/g, '&quot;');
+    const caption = props['caption'] || '';
+
+    const img = optimized.get(url);
+    const srcAttr = img?.src || url;
+    const srcsetAttr = img?.srcset
+      ? ` srcset="${img.srcset}" sizes="${img.sizes}"`
+      : '';
+
+    // Prefer the author's explicit dimensions; fall back to the intrinsic
+    // size Sharp read off the source, which reserves the correct box.
+    const w = props['width'] || (img?.width != null ? String(img.width) : '');
+    const h = props['height'] || (img?.height != null ? String(img.height) : '');
+    const widthAttr = w ? ` width="${w}"` : '';
+    const heightAttr = h ? ` height="${h}"` : '';
+
+    return `<figure class="my-8 text-center">
   <img src="${srcAttr}"${srcsetAttr} alt="${alt}"${widthAttr}${heightAttr} loading="lazy" decoding="async" class="mx-auto rounded-xl" />
   ${caption ? `<figcaption class="mt-2 text-xs font-black">${caption}</figcaption>` : ''}
 </figure>`;
-    },
-  );
+  });
 }
 
 // Post-process markdown-rendered HTML: find raw <img> tags whose src points
-// at the Strapi CMS and rewrite them to use the Netlify Image CDN (adding
-// srcset + sizes for proper responsive variants). Also adds lazy/async on
-// any img missing them — CMS authors don't always include those attrs.
+// at the Strapi CMS and rewrite them to the build-time-optimized WebP under
+// /_astro/ (adding srcset + sizes for proper responsive variants). Also adds
+// lazy/async on any img missing them — CMS authors don't always include those.
 //
 // Markdown-it's image rule only fires for ![]() syntax; bodies authored as
 // raw HTML (which CMSes often produce) need this post-pass to opt-in.
 const IMG_RX = /<img\b([^>]*?)\s*\/?\s*>/gi;
 const SRC_ATTR_RX = /\bsrc=("|')([^"']+)\1/i;
 
-function rewriteImages(html: string): string {
+const BODY_IMAGE_OPTS: CmsImageOptions = {
+  widths: [640, 960, 1280, 1920],
+  sizes: '(min-width: 768px) 50vw, 100vw',
+};
+
+async function rewriteImages(html: string): Promise<string> {
+  // Pass 1 — collect (see resolveCmsImages for why this is split in two).
+  const urls: string[] = [];
+  for (const match of html.matchAll(IMG_RX)) {
+    const src = (match[1] ?? '').match(SRC_ATTR_RX)?.[2];
+    if (src && isCmsUrl(src)) urls.push(src);
+  }
+  const optimized = await resolveCmsImages(urls, BODY_IMAGE_OPTS);
+
+  // Pass 2 — substitute synchronously.
   return html.replace(IMG_RX, (_, attrs: string) => {
     let out = attrs;
 
     const srcMatch = out.match(SRC_ATTR_RX);
-    if (srcMatch && isCmsUrl(srcMatch[2])) {
-      const cdn = getCmsImage(srcMatch[2], {
-        widths: [640, 960, 1280, 1920],
-        sizes: '(min-width: 768px) 50vw, 100vw',
-      });
-      if (cdn.src && cdn.src !== srcMatch[2]) {
-        out = out.replace(SRC_ATTR_RX, `src="${cdn.src}"`);
+    if (srcMatch && isCmsUrl(srcMatch[2] ?? '')) {
+      const img = optimized.get(srcMatch[2] ?? '');
+      if (img?.src && img.src !== srcMatch[2]) {
+        out = out.replace(SRC_ATTR_RX, `src="${img.src}"`);
       }
-      if (cdn.srcset && !/\bsrcset=/i.test(out)) {
-        out += ` srcset="${cdn.srcset}" sizes="${cdn.sizes}"`;
+      if (img?.srcset && !/\bsrcset=/i.test(out)) {
+        out += ` srcset="${img.srcset}" sizes="${img.sizes}"`;
+      }
+      // Sharp knows the real dimensions, so prefer a correct reservation over
+      // the 3:2 guess applied further down.
+      if (img?.width != null && img.height != null
+          && !/\bwidth\s*=/i.test(out) && !/\bheight\s*=/i.test(out)) {
+        out += ` width="${img.width}" height="${img.height}"`;
       }
     }
 
@@ -120,9 +179,16 @@ function rewriteImages(html: string): string {
   });
 }
 
-export function renderMarkdown(body: string | null | undefined): string {
+/**
+ * Async because CMS images are now optimized at build time by Sharp, which
+ * has to fetch each remote file. Callers use top-level await in Astro
+ * frontmatter: `const bodyHTML = await renderMarkdown(data.body);`
+ */
+export async function renderMarkdown(
+  body: string | null | undefined,
+): Promise<string> {
   if (!body) return '';
-  const stripped = stripMDC(body);
+  const stripped = await stripMDC(body);
   const rendered = md.render(stripped);
   return rewriteImages(rendered);
 }
