@@ -35,6 +35,7 @@ export const navMenu: NavItem[] = [
     link: '/resources/',
     children: [
       { title: 'Announcements', link: '/announcements/' },
+      { title: 'Community Spotlight Submission', link: '/spotlight-submission/' },
       {
         title: 'Training & Technical Assistance',
         link: '/training-and-technical-assistance/',

@@ -58,7 +58,9 @@
 #      detail pages
 #   3. TableOfContents component bundle — pages with showTableOfContents
 #      (privacy + select detail pages)
-#   4. ContactForm component bundle — /contact/ (validation + dual POST)
+#   4. SiteForm component bundle — /contact/ and /spotlight-submission/
+#      (validation + dual POST). ONE hash covers both: they share the
+#      component, differing only in the field config passed as data- attrs.
 #
 # JSON-LD <script type="application/ld+json"> is a data block, not an
 # executable script type, so script-src doesn't enforce against it in
@@ -117,7 +119,7 @@
     Cross-Origin-Resource-Policy = "same-origin"
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-MUkcUqN99rwfBAepYKMetUsLJmsdFn9cXNebjMqZ8FI=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-gghvSUQ2tCSslioQIglq2HQ4ZhG8iDsXtoXvXwDmups=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -138,7 +140,7 @@
   [context.deploy-preview.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-MUkcUqN99rwfBAepYKMetUsLJmsdFn9cXNebjMqZ8FI=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-gghvSUQ2tCSslioQIglq2HQ4ZhG8iDsXtoXvXwDmups=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -155,7 +157,7 @@
   [context.branch-deploy.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-MUkcUqN99rwfBAepYKMetUsLJmsdFn9cXNebjMqZ8FI=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-gghvSUQ2tCSslioQIglq2HQ4ZhG8iDsXtoXvXwDmups=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \

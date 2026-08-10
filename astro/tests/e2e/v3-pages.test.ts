@@ -102,8 +102,11 @@ test.describe('v3 home splash', () => {
     await page.goto('/');
     // The pre-v3 splash.png had all of this flattened into the raster.
     await expect(page.getByRole('heading', { name: /institute to innovate/i })).toBeVisible();
+    // Scoped to the splash: "Community" also appears in the nav's "Community
+    // Spotlight Submission" item, which lives in a collapsed dropdown.
+    const splash = page.locator('.splash');
     for (const word of ['Capacity', 'Equity', 'Grassroots', 'Community']) {
-      await expect(page.getByText(word, { exact: false }).first()).toBeVisible();
+      await expect(splash.getByText(word, { exact: false }).first()).toBeVisible();
     }
   });
 

@@ -5,7 +5,7 @@ const STRAPI = '**/api/forms';
 
 // Scoped to the form: /contact/ also carries a mailto link whose aria-label
 // ("Send an email to ICJIA") matches getByLabel('Email') at page level.
-const formOf = (page: Page) => page.locator('[data-contact-form]');
+const formOf = (page: Page) => page.locator('[data-site-form]');
 
 async function fill(page: Page) {
   const f = formOf(page);
@@ -130,5 +130,70 @@ test.describe('v3 contact form', () => {
     const emailKey = Object.keys(body).find((k) => /e-?mail/i.test(k));
     expect(emailKey).toBeTruthy();
     expect(body[emailKey!]).toBe('jane@example.org');
+  });
+});
+
+test.describe('v3 community spotlight form', () => {
+  const spotlightForm = (page: Page) => page.locator('[data-site-form]');
+
+  async function fillSpotlight(page: Page) {
+    const f = spotlightForm(page);
+    await f.getByLabel('Organization Name').fill('Free Lunch Academy');
+    await f.getByLabel('Contact Name').fill('Jane Doe');
+    await f.getByLabel('Contact Email').fill('jane@flacademy.org');
+    await f.getByLabel(/What would you like featured/i).fill('Detention event recap');
+    await f.getByLabel('Details').fill('We held a community event last month.');
+  }
+
+  test('renders at /spotlight-submission/', async ({ page }) => {
+    await page.goto('/spotlight-submission/');
+    await expect(page.getByRole('heading', { name: /community spotlight/i })).toBeVisible();
+  });
+
+  test('posts to the spotlight mail route, not the contact route', async ({ page }) => {
+    const hit: string[] = [];
+    await page.route(STRAPI, (r) => r.fulfill({ status: 200, body: '{}' }));
+    await page.route('**/internet/**', (r) => {
+      hit.push(new URL(r.request().url()).pathname);
+      return r.fulfill({ status: 200, body: '{}' });
+    });
+
+    await page.goto('/spotlight-submission/');
+    await fillSpotlight(page);
+    await page.getByRole('button', { name: /^submit$/i }).click();
+
+    await expect(page.getByText(/successfully submitted/i)).toBeVisible();
+    expect(hit).toEqual(['/internet/i2i-spotlight']);
+  });
+
+  test('uses inbox-readable field keys in the mail payload', async ({ page }) => {
+    let body: Record<string, string> = {};
+    await page.route(STRAPI, (r) => r.fulfill({ status: 200, body: '{}' }));
+    await page.route('**/internet/i2i-spotlight', (r) => {
+      body = JSON.parse(r.request().postData() ?? '{}');
+      return r.fulfill({ status: 200, body: '{}' });
+    });
+
+    await page.goto('/spotlight-submission/');
+    await fillSpotlight(page);
+    await page.getByRole('button', { name: /^submit$/i }).click();
+    await expect(page.getByText(/successfully submitted/i)).toBeVisible();
+
+    // These keys become the <li> labels in the notification email.
+    expect(Object.keys(body)).toContain('Organization Name');
+    expect(Object.keys(body)).toContain('Contact Email');
+    expect(body['Organization Name']).toBe('Free Lunch Academy');
+  });
+
+  test('reports failure when the spotlight mail route errors', async ({ page }) => {
+    await page.route(STRAPI, (r) => r.fulfill({ status: 200, body: '{}' }));
+    await page.route('**/internet/i2i-spotlight', (r) => r.fulfill({ status: 500, body: '{}' }));
+
+    await page.goto('/spotlight-submission/');
+    await fillSpotlight(page);
+    await page.getByRole('button', { name: /^submit$/i }).click();
+
+    await expect(page.locator('[data-error-banner]')).toBeVisible();
+    await expect(page.locator('[data-success]')).toBeHidden();
   });
 });

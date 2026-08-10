@@ -4,7 +4,19 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import CmsImage from '~/components/CmsImage.astro';
-import ContactForm from '~/components/ContactForm.astro';
+import SiteForm from '~/components/SiteForm.astro';
+
+// Field names match the previous Nuxt form
+// (reference/nuxt-app/app/pages/email.vue:154-159) so archived Strapi rows
+// stay comparable across the migration.
+const contactFields = [
+  { name: 'subject',   label: 'Subject',      type: 'text'     as const, autocomplete: 'off' },
+  { name: 'firstname', label: 'First Name',   type: 'text'     as const, autocomplete: 'given-name' },
+  { name: 'lastname',  label: 'Last Name',    type: 'text'     as const, autocomplete: 'family-name' },
+  { name: 'email',     label: 'Email',        type: 'email'    as const, autocomplete: 'email' },
+  { name: 'phone',     label: 'Phone Number', type: 'tel'      as const, autocomplete: 'tel' },
+  { name: 'message',   label: 'Message',      type: 'textarea' as const, autocomplete: 'off' },
+];
 ---
 
 <BaseLayout title="Contact i2i" description="Contact i2i">
@@ -110,7 +122,14 @@ import ContactForm from '~/components/ContactForm.astro';
         shared mailer's existing internet/i2i route. */}
     <div class="container mx-auto px-4 mt-12">
       <h2 class="contact-form-heading">Send us a message</h2>
-      <ContactForm />
+      <SiteForm
+        id="contact"
+        fields={contactFields}
+        type="i2i Contact Form"
+        mailRoute="i2i"
+        emailKey="email"
+        subjectKey="subject"
+      />
     </div>
   </div>
 </BaseLayout>

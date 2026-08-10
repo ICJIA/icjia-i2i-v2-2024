@@ -1,0 +1,58 @@
+---
+// /spotlight-submission — Community Spotlight request form.
+//
+// From the docs/v3 annotations: "Add a button at bottom of page that links to
+// a Community Spotlight form, where cohort partners can fill out requests to
+// be featured on page."
+//
+// Field keys are deliberately human-readable. icjia-nodemailer renders each
+// posted key as its label in the notification email, so "Organization Name"
+// reads correctly in an inbox where "orgName" would not. "Contact Email"
+// contains "Email", which is what the mailer's findSubmitterEmail() looks for
+// when setting Reply-To to the submitter.
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from '~/components/Section.astro';
+import Card from '~/components/Card.astro';
+import SiteForm from '~/components/SiteForm.astro';
+
+const spotlightFields = [
+  { name: 'Organization Name', label: 'Organization Name', type: 'text' as const, autocomplete: 'organization' },
+  { name: 'Contact Name',      label: 'Contact Name',      type: 'text' as const, autocomplete: 'name' },
+  { name: 'Contact Email',     label: 'Contact Email',     type: 'email' as const, autocomplete: 'email' },
+  { name: 'Feature Request',   label: 'What would you like featured?', type: 'text' as const, autocomplete: 'off' },
+  { name: 'Details',           label: 'Details',           type: 'textarea' as const, autocomplete: 'off' },
+];
+---
+
+<BaseLayout
+  title="Community Spotlight Submission"
+  description="Cohort partners can request to be featured in the i2i Community Spotlight."
+>
+  <Section title="Community Spotlight" as="h1">
+    <div class="spotlight-intro">
+      <Card rail="orange">
+        <p>
+          Are you an i2i cohort member or graduate with an event, milestone, or
+          story to share? Tell us about it and we may feature your organization
+          in the i2i Community Spotlight.
+        </p>
+      </Card>
+    </div>
+
+    <SiteForm
+      id="spotlight"
+      fields={spotlightFields}
+      type="i2i Community Spotlight"
+      mailRoute="i2i-spotlight"
+      emailKey="Contact Email"
+      subjectKey="Feature Request"
+    />
+  </Section>
+</BaseLayout>
+
+<style>
+  .spotlight-intro {
+    max-width: 45rem;
+    margin: 0 auto 2rem;
+  }
+</style>

@@ -1,0 +1,309 @@
+---
+// Generic public form for i2i: renders the fields, validates, and submits via
+// ~/lib/submitForm (Strapi archive best-effort, then the authoritative mail
+// send). Both /contact/ and /spotlight-submission/ use this.
+//
+// Vanilla — i2i ships no UI framework (astro.config.ts:13), so
+// icjia-infonet-astro's Alpine version could not be ported directly.
+//
+// One component rather than one per form for two reasons: the behavior is
+// identical and only the field list and route differ, and Astro emits a single
+// bundled inline script for it — so there is ONE SHA-256 to keep in
+// netlify.toml's script-src rather than one per form.
+//
+// Astro's <script> is hoisted and bundled, so it cannot read these props
+// directly. Configuration crosses that boundary as data- attributes on the
+// root element, which the script reads at runtime.
+
+export interface FormField {
+  /** Posted key. Becomes the label in the notification email, because
+   *  icjia-nodemailer renders one <li>key: value</li> per posted key. */
+  name: string;
+  label: string;
+  type: 'text' | 'email' | 'tel' | 'textarea';
+  autocomplete?: string;
+}
+
+interface Props {
+  /** Unique per page — prefixes element ids so two forms could coexist. */
+  id: string;
+  fields: FormField[];
+  /** Stored in Strapi and mailed as a field, e.g. 'i2i Contact Form'. */
+  type: string;
+  /** Path segment after /internet/ — e.g. 'i2i' or 'i2i-spotlight'. */
+  mailRoute: string;
+  /** Field whose value is the submitter's address. Must contain "email" so
+   *  the mailer's findSubmitterEmail() picks it for Reply-To. */
+  emailKey: string;
+  /** Field surfaced as the Strapi `subject` column. */
+  subjectKey: string;
+}
+
+const { id, fields, type, mailRoute, emailKey, subjectKey } = Astro.props;
+
+const slug = (name: string) => `${id}-${name.toLowerCase().replace(/\s+/g, '-')}`;
+const errId = (name: string) => `${slug(name)}-err`;
+---
+
+<div
+  class="sf"
+  data-site-form
+  data-form-type={type}
+  data-mail-route={mailRoute}
+  data-email-key={emailKey}
+  data-subject-key={subjectKey}
+  data-id-prefix={id}
+  data-fields={JSON.stringify(fields.map((f) => ({ name: f.name, label: f.label })))}
+>
+  <form class="sf__form" novalidate>
+    {fields.map((f) => (
+      <div class="sf__group">
+        <label class="sf__label" for={slug(f.name)}>{f.label}</label>
+        {f.type === 'textarea' ? (
+          <textarea
+            id={slug(f.name)}
+            name={f.name}
+            rows="6"
+            class="sf__input"
+            autocomplete={f.autocomplete}
+            required
+            aria-required="true"
+            aria-describedby={errId(f.name)}
+          />
+        ) : (
+          <input
+            id={slug(f.name)}
+            name={f.name}
+            type={f.type}
+            class="sf__input"
+            autocomplete={f.autocomplete}
+            required
+            aria-required="true"
+            aria-describedby={errId(f.name)}
+          />
+        )}
+        <span class="sf__error" id={errId(f.name)} role="alert" hidden />
+      </div>
+    ))}
+
+    {/* Honeypot. Real users never see or focus this; bots fill every input
+        they find. Not in the InfoNet original — added because these endpoints
+        email state staff and have no other spam control. */}
+    <div class="sf__hp" aria-hidden="true">
+      <label for={`${id}-company-website`}>Company website</label>
+      <input
+        id={`${id}-company-website`}
+        name="company-website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="sf__banner" data-error-banner role="alert" tabindex="-1" hidden>
+      Sorry &mdash; your message could not be submitted. Please try again in a few minutes.
+    </div>
+
+    <div class="sf__actions">
+      <button type="submit" class="sf__submit">Submit</button>
+      <button type="reset" class="sf__clear">Clear</button>
+    </div>
+  </form>
+
+  <div class="sf__success" data-success role="alert" aria-live="assertive" tabindex="-1" hidden>
+    Your form was successfully submitted!
+  </div>
+</div>
+
+<script>
+  import { submitForm } from '~/lib/submitForm';
+
+  interface FieldMeta { name: string; label: string }
+
+  document.querySelectorAll<HTMLElement>('[data-site-form]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const banner = root.querySelector<HTMLElement>('[data-error-banner]')!;
+    const success = root.querySelector<HTMLElement>('[data-success]')!;
+    const submit = form.querySelector<HTMLButtonElement>('.sf__submit')!;
+
+    const meta: FieldMeta[] = JSON.parse(root.dataset['fields'] ?? '[]');
+    const idPrefix = root.dataset['idPrefix'] ?? 'sf';
+    const emailKey = root.dataset['emailKey'] ?? 'email';
+
+    const slug = (name: string) =>
+      `${idPrefix}-${name.toLowerCase().replace(/\s+/g, '-')}`;
+
+    const field = (name: string) =>
+      form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)!;
+
+    const setError = (name: string, message: string | null) => {
+      const input = field(name);
+      const slot = root.querySelector<HTMLElement>(`#${slug(name)}-err`)!;
+      slot.textContent = message ?? '';
+      slot.hidden = !message;
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    };
+
+    const validate = () => {
+      let valid = true;
+      for (const { name, label } of meta) {
+        const value = field(name).value.trim();
+        if (!value) {
+          setError(name, `${label} is required`);
+          valid = false;
+        } else if (name === emailKey && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          setError(name, `${label} must be valid`);
+          valid = false;
+        } else {
+          setError(name, null);
+        }
+      }
+      return valid;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!validate()) {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
+
+      // Honeypot tripped — behave exactly like success so a bot learns nothing.
+      const honeypot = form.querySelector<HTMLInputElement>('[name="company-website"]')!;
+      if (honeypot.value.trim()) {
+        form.hidden = true;
+        success.hidden = false;
+        return;
+      }
+
+      banner.hidden = true;
+      submit.disabled = true;
+      submit.textContent = 'Submitting…';
+
+      const values: Record<string, string> = {};
+      for (const { name } of meta) values[name] = field(name).value.trim();
+
+      const result = await submitForm({
+        type: root.dataset['formType'] ?? 'i2i Form',
+        fields: values,
+        emailKey,
+        subjectKey: root.dataset['subjectKey'] ?? '',
+        mailRoute: root.dataset['mailRoute'] ?? 'i2i',
+      });
+
+      submit.disabled = false;
+      submit.textContent = 'Submit';
+
+      if (result.ok) {
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } else {
+        banner.hidden = false;
+        banner.focus();
+      }
+    });
+
+    form.addEventListener('reset', () => {
+      meta.forEach(({ name }) => setError(name, null));
+      banner.hidden = true;
+    });
+  });
+</script>
+
+<style>
+  .sf { max-width: 45rem; margin: 0 auto; text-align: left; }
+  .sf__group { margin-bottom: 1rem; }
+
+  .sf__label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--color-i2i-navy);
+    margin-bottom: 0.25rem;
+    line-height: 1.6;
+  }
+
+  .sf__input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem;
+    font: inherit;
+    color: var(--color-i2i-ink);
+    background: #fff;
+    border: 1px solid #6b6b6b; /* 4.6:1 on white — WCAG 1.4.11 for controls */
+    border-radius: 6px;
+  }
+
+  .sf__input:focus-visible {
+    outline: 3px solid var(--color-i2i-navy);
+    outline-offset: 2px;
+  }
+
+  .sf__input[aria-invalid='true'] { border-color: #b3261e; border-width: 2px; }
+
+  /* #b3261e on white = 6.4:1. */
+  .sf__error {
+    display: block;
+    color: #b3261e;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-top: 0.25rem;
+  }
+
+  /* Off-screen rather than display:none — some bots skip hidden inputs. */
+  .sf__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .sf__banner {
+    background: #fce8e6;
+    border-left: 4px solid #b3261e;
+    color: #7f1d1a; /* 8.6:1 on #fce8e6 */
+    font-weight: 700;
+    line-height: 1.6;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .sf__actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .sf__submit, .sf__clear {
+    padding: 0.7rem 1.75rem;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* White on navy = 15.3:1. */
+  .sf__submit {
+    background: var(--color-i2i-navy);
+    color: #fff;
+    border: none;
+  }
+  .sf__submit:disabled { opacity: 0.6; cursor: default; }
+
+  .sf__clear {
+    background: transparent;
+    color: var(--color-i2i-navy);
+    border: 2px solid var(--color-i2i-navy);
+  }
+
+  .sf__success {
+    text-align: center;
+    color: var(--color-i2i-navy);
+    font-weight: 700;
+    line-height: 1.6;
+    padding: 2rem 0;
+  }
+</style>
