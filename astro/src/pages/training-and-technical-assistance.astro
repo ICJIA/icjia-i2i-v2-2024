@@ -1,0 +1,139 @@
+---
+// Training & Technical Assistance, merged with the former /grant-opportunities/
+// page per the docs/v3 annotations. The annotations flag this as the site's
+// weakest page for retention ("93% leave in around 5 seconds"), and the intern
+// wrote replacement copy for it in full.
+//
+// Copy transcribed from docs/v3/assets/Training & Technical Assistance.svg —
+// the navy-on-orange revision. The .docx copy of this mockup renders the banner
+// and CTAs as white-on-orange (1.98:1, a hard contrast fail); it is superseded.
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from '~/components/Section.astro';
+import Card from '~/components/Card.astro';
+
+const courseObjectives = [
+  'Prepare for state grant applications (NOFO).',
+  'Find available grant opportunities.',
+  'Craft a winning grant application.',
+  'Navigate submission guidelines.',
+  'Understand outcomes of grant awards.',
+  'Navigate the post-agreement phase.',
+];
+---
+
+<BaseLayout
+  title="Training & Technical Assistance"
+  description="Grant training, technical assistance, and funding opportunities from ICJIA and i2i."
+>
+  <Section title="Training & Technical Assistance">
+    <p class="tta-lede">
+      i2i strives to make the grant process clearer and simpler for the Illinois
+      community. Look below for available resources, opportunities, and training
+      services to aid you in your journey!
+    </p>
+
+    <div class="tta-stack">
+      <Card title="Crack the Code to Grant Success" rail="orange">
+        <p>
+          Simplify the state grant application process with <strong>Your Recipe for
+          Grant Success,</strong> a self-paced online course by ICJIA. Gain insights
+          into the ICJIA grant process, budgeting, program narrative creation, and
+          compliance with the Grant Accountability and Transparency Act (GATA)
+          requirements.
+        </p>
+        <p><strong>In this course, you will learn to:</strong></p>
+        <ul>{courseObjectives.map((o) => <li>{o}</li>)}</ul>
+        <p>
+          <strong>Discover the steps of the grant process, meet GATA requirements,
+          and stay in good standing with pre-qualification requirements.</strong>
+        </p>
+        <a class="tta-cta tta-cta--orange" href="https://icjia.illinois.gov/grants/training/">
+          Learn More &amp; Register Here
+        </a>
+      </Card>
+
+      <Card title="Grant Opportunities" rail="navy">
+        <p class="tta-subhead">
+          Empowering Change: ICJIA Funding Opportunities for a Safer and More Just Illinois
+        </p>
+        <p>
+          ICJIA is currently providing funding opportunities for initiatives aligned
+          with its mission to improve the criminal justice system in Illinois. These
+          opportunities support projects related to <strong>crime prevention, victim
+          services, law enforcement, and more.</strong>
+        </p>
+        <p>
+          By offering these funds, ICJIA aims to foster innovation and collaboration,
+          encouraging individuals and organizations to contribute to the enhancement
+          of the criminal justice landscape in the state. <strong>Interested parties
+          should review the specific guidelines for each opportunity to ensure
+          compatibility with their proposed projects.</strong>
+        </p>
+        <p>
+          Engaging with ICJIA's funding opportunities provides a platform for making
+          meaningful contributions to building a safer and more just society in Illinois.
+        </p>
+        <a class="tta-cta tta-cta--navy" href="https://icjia.illinois.gov/grants/funding/">
+          Learn More &amp; Apply Here
+        </a>
+      </Card>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  /* Navy on orange = 7.74:1. */
+  .tta-lede {
+    background: var(--color-i2i-orange);
+    color: var(--color-i2i-navy);
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    padding: 1rem;
+    margin: -2rem -1rem 2rem;
+  }
+
+  .tta-stack {
+    display: grid;
+    gap: 2rem;
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+
+  .tta-subhead {
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  .tta-cta {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  /* Navy on orange = 7.74:1. */
+  .tta-cta--orange {
+    background: var(--color-i2i-orange);
+    color: var(--color-i2i-navy);
+  }
+
+  /* White on navy = 15.3:1. */
+  .tta-cta--navy {
+    background: var(--color-i2i-navy);
+    color: #fff;
+  }
+
+  .tta-cta:focus-visible {
+    outline: 3px solid var(--color-i2i-navy);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 960px) {
+    .tta-lede { margin: -3rem -2rem 3rem; }
+  }
+</style>

@@ -11,9 +11,24 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { renderMarkdown } from '~/lib/markdown';
 
 export async function getStaticPaths() {
+  // Served by first-class Astro pages in v3 rather than from Strapi:
+  // training-and-technical-assistance absorbed grant-opportunities (docs/v3
+  // annotations: "Consider combining this section with Grant Opportunities"),
+  // and /grant-opportunities/ now 301s to it via netlify.toml. Leaving either
+  // slug in the dynamic route would be a duplicate-route build error.
+  //
+  // Declared inside getStaticPaths on purpose: Astro hoists this function into
+  // its own module scope at build time, so a frontmatter-level const is not
+  // in scope here and fails with "V3_STATIC_SLUGS is not defined".
+  const V3_STATIC_SLUGS = new Set([
+    'training-and-technical-assistance',
+    'grant-opportunities',
+  ]);
+
   const pages = await getCollection('pages');
   return pages
     .filter((p) => p.data.slug !== 'index') // homepage is at src/pages/index.astro
+    .filter((p) => !V3_STATIC_SLUGS.has(p.data.slug))
     .map((p) => {
       // Mirror the section-prefixed path logic from createMarkdownPages.js.
       const section = p.data.section && p.data.section !== 'root'

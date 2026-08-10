@@ -40,7 +40,6 @@ export const navMenu: NavItem[] = [
         link: '/training-and-technical-assistance/',
       },
       { title: 'Meet the Team', link: '/biographies/' },
-      { title: 'Grant Opportunities', link: '/grant-opportunities/' },
       { divider: true },
       { title: '2023 Inaugural cohort', link: '/cohorts/' },
       { title: '2023 I2I Graduation', link: '/graduations/2023-i2i-graduation/' },

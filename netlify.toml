@@ -31,6 +31,15 @@
 [images]
   remote_images = ['^https://i2i\.icjia-api\.cloud/.*']
 
+# /grant-opportunities/ merged into /training-and-technical-assistance/ in v3
+# (docs/v3 annotations: "Consider combining this section with Grant
+# Opportunities"). 301 so the retired URL keeps its search equity.
+[[redirects]]
+  from = "/grant-opportunities/*"
+  to = "/training-and-technical-assistance/"
+  status = 301
+  force = true
+
 # ---------------------------------------------------------------------------
 # Production / branch-deploy security headers.
 #
