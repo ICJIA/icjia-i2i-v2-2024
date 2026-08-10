@@ -15,8 +15,36 @@
 // fetch.
 
 const STRAPI_ENDPOINT = 'https://i2i.icjia-api.cloud/api/forms';
-const MAIL_ORIGIN = 'https://mail.icjia.cloud/internet';
+const MAIL_ORIGIN = 'https://mail.icjia.cloud';
 const DEFAULT_TIMEOUT_MS = 15_000;
+
+// ===========================================================================
+//  ⚠  TEST MODE — MUST BE SET TO `null` BEFORE v3 MERGES TO main  ⚠
+// ===========================================================================
+//
+// While v3 is a branch deploy, every form posts to the mailer's /test route
+// instead of its real one, so the team can exercise the forms end to end
+// without emailing ICJIA staff. /test delivers to admin@icjia.cloud only,
+// with no cc (icjia-nodemailer/app.js:35).
+//
+// Setting this to `null` restores the real per-form routes:
+//   /contact/              -> /internet/i2i
+//   /spotlight-submission/ -> /internet/i2i-spotlight
+//
+// This is the ONLY line that needs to change. tests/unit/submitForm.test.ts
+// asserts the current mode, so flipping it turns the suite red until the
+// expectation is updated too — deliberate, so it cannot be flipped silently.
+//
+// Tracked in docs/v3/MERGE-CHECKLIST.md.
+const TEST_MODE_ROUTE: string | null = 'test';
+
+/**
+ * True while forms are redirected to the mailer's /test route. Imported by
+ * SiteForm.astro so the page can say so out loud — a test-mode form that looks
+ * identical to a live one is how a "we tested it" turns into "nobody ever got
+ * the email".
+ */
+export const IS_TEST_MODE = TEST_MODE_ROUTE !== null;
 
 export interface SubmitOptions {
   /** Human-readable form identifier, stored in Strapi and mailed as a field. */
@@ -81,8 +109,11 @@ export async function submitForm(options: SubmitOptions): Promise<SubmitResult> 
   }
 
   // 2. Send. This one is authoritative — if it fails the user is told.
+  //    While TEST_MODE_ROUTE is set, every form is redirected to /test so no
+  //    real recipient is mailed from the branch deploy.
+  const path = TEST_MODE_ROUTE ? `/${TEST_MODE_ROUTE}` : `/internet/${mailRoute}`;
   try {
-    const res = await fetch(`${MAIL_ORIGIN}/${mailRoute}`, jsonPost(payload, timeoutMs));
+    const res = await fetch(`${MAIL_ORIGIN}${path}`, jsonPost(payload, timeoutMs));
     if (!res.ok) return { ok: false, reason: 'mail-failed' };
   } catch (err) {
     const name = err instanceof Error ? err.name : '';

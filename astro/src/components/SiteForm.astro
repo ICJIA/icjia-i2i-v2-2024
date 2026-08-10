@@ -39,6 +39,8 @@ interface Props {
   subjectKey: string;
 }
 
+import { IS_TEST_MODE } from '~/lib/submitForm';
+
 const { id, fields, type, mailRoute, emailKey, subjectKey } = Astro.props;
 
 const slug = (name: string) => `${id}-${name.toLowerCase().replace(/\s+/g, '-')}`;
@@ -55,6 +57,14 @@ const errId = (name: string) => `${slug(name)}-err`;
   data-id-prefix={id}
   data-fields={JSON.stringify(fields.map((f) => ({ name: f.name, label: f.label })))}
 >
+  {IS_TEST_MODE && (
+    <p class="sf__testmode" role="status">
+      <strong>Test mode.</strong> Submissions from this branch deploy go to the
+      mailer&rsquo;s test inbox (admin@icjia.cloud) instead of i2i staff. See
+      docs/v3/MERGE-CHECKLIST.md before merging.
+    </p>
+  )}
+
   <form class="sf__form" novalidate>
     {fields.map((f) => (
       <div class="sf__group">
@@ -213,6 +223,19 @@ const errId = (name: string) => `${slug(name)}-err`;
 
 <style>
   .sf { max-width: 45rem; margin: 0 auto; text-align: left; }
+
+  /* Test-mode notice. Rendered only while TEST_MODE_ROUTE is set in
+   * src/lib/submitForm.ts, so it disappears on its own at merge. Navy on
+   * pastel = 11.72:1. */
+  .sf__testmode {
+    background: var(--color-i2i-pastel);
+    border-left: 6px solid var(--color-i2i-orange);
+    color: var(--color-i2i-navy);
+    line-height: 1.6;
+    padding: 0.85rem 1rem;
+    margin: 0 0 1.5rem;
+    border-radius: 6px;
+  }
   .sf__group { margin-bottom: 1rem; }
 
   .sf__label {

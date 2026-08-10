@@ -10,7 +10,11 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { submitForm } from '~/lib/submitForm';
 
 const STRAPI = 'https://i2i.icjia-api.cloud/api/forms';
-const MAIL = 'https://mail.icjia.cloud/internet/i2i';
+// TEST MODE: while src/lib/submitForm.ts sets TEST_MODE_ROUTE, every form
+// posts to /test rather than its real /internet/<route>. See the banner
+// comment in that file and docs/v3/MERGE-CHECKLIST.md.
+const MAIL = 'https://mail.icjia.cloud/test';
+const REAL_CONTACT_ROUTE = 'https://mail.icjia.cloud/internet/i2i';
 
 const baseOptions = {
   type: 'i2i Contact Form',
@@ -130,12 +134,27 @@ describe('submitForm', () => {
     expect(result).toEqual({ ok: true, archived: false });
   });
 
-  it('routes to the mail path built from mailRoute', async () => {
+  // These two pin TEST MODE. When TEST_MODE_ROUTE is set back to null before
+  // v3 merges, they fail — which is the point: the switch cannot happen
+  // silently. Swap the expectations to the REAL_* constants at that time.
+  it('TEST MODE: every form is redirected to /test, whatever its route', async () => {
     const spy = mockFetch(() => ({ ok: true, status: 200 }));
 
-    await submitForm({ ...baseOptions, mailRoute: 'i2i-spotlight' });
+    await submitForm(baseOptions);
+    expect(spy.mock.calls[1]![0]).toBe(MAIL);
 
-    expect(spy.mock.calls[1]![0]).toBe('https://mail.icjia.cloud/internet/i2i-spotlight');
+    await submitForm({ ...baseOptions, mailRoute: 'i2i-spotlight' });
+    expect(spy.mock.calls[3]![0]).toBe(MAIL);
+  });
+
+  it('TEST MODE: no form reaches a real recipient route', async () => {
+    const spy = mockFetch(() => ({ ok: true, status: 200 }));
+
+    await submitForm(baseOptions);
+
+    const urls = spy.mock.calls.map((c) => String(c[0]));
+    expect(urls).not.toContain(REAL_CONTACT_ROUTE);
+    expect(urls.some((u) => u.includes('/internet/'))).toBe(false);
   });
 
   it('passes an abort signal so a hung request cannot spin forever', async () => {

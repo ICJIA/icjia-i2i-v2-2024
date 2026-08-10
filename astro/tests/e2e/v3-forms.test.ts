@@ -1,6 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const MAIL = '**/internet/i2i';
+// TEST MODE: submitForm redirects every form to the mailer's /test route
+// while TEST_MODE_ROUTE is set in src/lib/submitForm.ts. See
+// docs/v3/MERGE-CHECKLIST.md — this reverts to '**/internet/i2i' at merge.
+const MAIL = '**/mail.icjia.cloud/test';
 const STRAPI = '**/api/forms';
 
 // Scoped to the form: /contact/ also carries a mailto link whose aria-label
@@ -153,7 +156,7 @@ test.describe('v3 community spotlight form', () => {
   test('posts to the spotlight mail route, not the contact route', async ({ page }) => {
     const hit: string[] = [];
     await page.route(STRAPI, (r) => r.fulfill({ status: 200, body: '{}' }));
-    await page.route('**/internet/**', (r) => {
+    await page.route('**/mail.icjia.cloud/**', (r) => {
       hit.push(new URL(r.request().url()).pathname);
       return r.fulfill({ status: 200, body: '{}' });
     });
@@ -163,13 +166,14 @@ test.describe('v3 community spotlight form', () => {
     await page.getByRole('button', { name: /^submit$/i }).click();
 
     await expect(page.getByText(/successfully submitted/i)).toBeVisible();
-    expect(hit).toEqual(['/internet/i2i-spotlight']);
+    // TEST MODE: /test, not /internet/i2i-spotlight. Reverts at merge.
+    expect(hit).toEqual(['/test']);
   });
 
   test('uses inbox-readable field keys in the mail payload', async ({ page }) => {
     let body: Record<string, string> = {};
     await page.route(STRAPI, (r) => r.fulfill({ status: 200, body: '{}' }));
-    await page.route('**/internet/i2i-spotlight', (r) => {
+    await page.route('**/mail.icjia.cloud/test', (r) => {
       body = JSON.parse(r.request().postData() ?? '{}');
       return r.fulfill({ status: 200, body: '{}' });
     });
@@ -187,7 +191,7 @@ test.describe('v3 community spotlight form', () => {
 
   test('reports failure when the spotlight mail route errors', async ({ page }) => {
     await page.route(STRAPI, (r) => r.fulfill({ status: 200, body: '{}' }));
-    await page.route('**/internet/i2i-spotlight', (r) => r.fulfill({ status: 500, body: '{}' }));
+    await page.route('**/mail.icjia.cloud/test', (r) => r.fulfill({ status: 500, body: '{}' }));
 
     await page.goto('/spotlight-submission/');
     await fillSpotlight(page);
