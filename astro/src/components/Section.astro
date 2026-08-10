@@ -1,0 +1,51 @@
+---
+// Full-bleed navy heading band + orange rule, matching the "i2i Overview",
+// "The PARLOR Process", and "TRAINING & TECHNICAL ASSISTANCE" bands in the
+// docs/v3 comps. Content follows on the cream ground.
+interface Props {
+  title: string;
+  /** Optional anchor id so in-page links and the TOC component can target it. */
+  id?: string;
+}
+const { title, id } = Astro.props;
+---
+
+<section class="v3-section" id={id}>
+  <div class="v3-section__band">
+    <h2 class="v3-section__title">{title}</h2>
+  </div>
+  <div class="v3-section__body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .v3-section__band {
+    background: var(--color-i2i-navy);
+    border-bottom: 3px solid var(--color-i2i-orange);
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .v3-section__title {
+    color: #fff; /* 15.3:1 on navy */
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+    display: inline-block;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--color-i2i-orange);
+  }
+
+  .v3-section__body {
+    background: var(--color-i2i-cream);
+    padding: 2rem 1rem;
+  }
+
+  @media (min-width: 960px) {
+    .v3-section__body {
+      padding: 3rem 2rem;
+    }
+  }
+</style>
