@@ -36,9 +36,10 @@ today has not changed at all.
 
 Open this address in your web browser:
 
-> `https://v3--i2i.netlify.app`
+> ### [https://v3--i2i.netlify.app](https://v3--i2i.netlify.app)
 >
-> (Note the **two** dashes between "v3" and "i2i".)
+> Click the address above to open it. (If you are typing it by hand instead,
+> note the **two** dashes between "v3" and "i2i".)
 
 Click around it exactly as you would the real site. Nothing you do there can
 affect the public website.
@@ -396,7 +397,7 @@ standards Illinois public bodies are required to meet, so a poor score is not
 merely a marketing problem.
 
 It is also completely public. Anyone — a journalist, an advocacy group, a
-member of the public — can run Lighthouse on i2i.illinois.gov and see the
+member of the public — can run Lighthouse on [i2i.illinois.gov](https://i2i.illinois.gov) and see the
 scores. That is precisely why we treat 100 as the target rather than a
 nice-to-have, and why every change in section 4 was made to protect these
 scores rather than to change how the site reads.
