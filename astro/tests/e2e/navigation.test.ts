@@ -63,3 +63,57 @@ test.describe('Navigation', () => {
     expect(res?.status()).toBe(200);
   });
 });
+
+// The PARLOR page had no menu entry at all after the v3 rebuild moved it onto
+// its own route — reachable only by typing the URL, and absent from search.
+// SiteNav renders navMenu twice (desktop dropdown, mobile drawer), so both
+// need checking: a fix that reaches only one is the bug half-solved.
+test.describe('PARLOR reachability', () => {
+  const PARLOR = 'a[href="/program-approach/"]';
+
+  test('the desktop Resources dropdown links to the PARLOR page', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+
+    const nav = page.locator('nav[aria-label="Main"]');
+    // Native <details>/<summary> — open it the way a visitor would.
+    await nav.getByText('Resources', { exact: true }).click();
+
+    const link = nav.locator(PARLOR);
+    await expect(link).toBeVisible();
+    await expect(link).toContainText(/parlor/i);
+
+    await link.click();
+    await expect(page).toHaveURL(/\/program-approach\/$/);
+    await expect(page.locator('h1')).toContainText(/parlor/i);
+  });
+
+  test('the mobile drawer links to the PARLOR page', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+
+    await page.locator('summary:has-text("MENU")').click();
+    const link = page.locator('nav[aria-label="Mobile"]').locator(PARLOR);
+    await expect(link).toBeVisible();
+
+    await link.click();
+    await expect(page).toHaveURL(/\/program-approach\/$/);
+  });
+
+  test('site search finds the PARLOR page by name', async ({ page }) => {
+    const res = await page.goto('/searchIndex.json');
+    const index = (await res!.json()) as Array<{ title: string; path: string }>;
+
+    const parlor = index.find((e) => e.path === '/program-approach/');
+    expect(parlor, '/program-approach/ is missing from the search index').toBeTruthy();
+    expect(parlor!.title).toMatch(/parlor/i);
+  });
+
+  test('the retired Grant Opportunities page is gone from the search index', async ({ page }) => {
+    // Its Strapi row still exists, so without an explicit filter it kept
+    // showing up under its old title and 301'd the visitor somewhere else.
+    const res = await page.goto('/searchIndex.json');
+    const index = (await res!.json()) as Array<{ path: string }>;
+    expect(index.map((e) => e.path)).not.toContain('/grant-opportunities/');
+  });
+});

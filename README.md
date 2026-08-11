@@ -94,10 +94,19 @@ attribute on every image, and no absolute `i2i.illinois.gov` URL in an image
 `src` (same-origin on production only; cross-origin and CSP-blocked on any
 preview deploy). Adding a page means adding one line to that list.
 
+`tests/unit/build.test.ts` additionally audits the built `dist/` for the
+failures that are invisible in a browser: sitemap/route parity, canonical
+correctness, title length and duplication, thin or missing meta descriptions,
+dead links in `public/llms.txt`, and — most importantly — that every inline
+script's SHA-256 is still allow-listed in `netlify.toml`. Astro bundles each
+inline script together with everything it imports, so editing an ordinary
+module changes that hash; when it drifts, the browser refuses to run the
+script, both forms stop working, and the page still renders perfectly.
+
 ```bash
 cd astro
-pnpm test         # vitest unit tests (121 tests, ~200 ms)
-pnpm test:e2e     # playwright e2e (144 tests; builds + serves first)
+pnpm test         # vitest unit tests (149 tests, ~250 ms)
+pnpm test:e2e     # playwright e2e (157 tests; builds + serves first)
 ```
 
 ## Tooling & scripts
@@ -317,7 +326,7 @@ Active work lives on **`v3`**, a rebuild of the site's presentation layer
 against the design annotations in [`docs/v3/`](./docs/v3/). It is deployed
 for review at **<https://v3--i2i.netlify.app>** and has not been merged.
 
-- [`docs/v3/i2i-v3-progress-report-v1.0.md`](./docs/v3/i2i-v3-progress-report-v1.0.md)
+- [`docs/v3/i2i-v3-progress-report-v1.1.md`](./docs/v3/i2i-v3-progress-report-v1.1.md)
   — plain-language progress report for site owners and managers. Also built
   as `.docx` and single-file `.html` via
   [`docs/v3/build-report.sh`](./docs/v3/build-report.sh), which verifies the

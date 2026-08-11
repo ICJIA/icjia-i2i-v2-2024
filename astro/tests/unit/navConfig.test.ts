@@ -104,4 +104,23 @@ describe('navigation labels', () => {
   it('links to the Community Spotlight form v3 added', () => {
     expect(internalLinks()).toContain('/spotlight-submission/');
   });
+
+  // The PARLOR page moved onto its own route during the v3 rebuild and had no
+  // menu entry at all, so it was reachable only by typing the URL. SiteNav
+  // renders navMenu twice — desktop dropdown and mobile drawer — so one entry
+  // covers both.
+  it('links to the PARLOR page from the Resources menu', () => {
+    const resources = navMenu.find((m) => m.main === 'Resources');
+    expect(resources).toBeTruthy();
+    const links = (resources!.children ?? []).map((c) => c.link);
+    expect(links).toContain('/program-approach/');
+  });
+
+  it('labels the PARLOR link by what the page is called, not its URL', () => {
+    // A visitor looking for "PARLOR" should see the word. /program-approach/
+    // is a legacy slug kept so existing links keep working.
+    const resources = navMenu.find((m) => m.main === 'Resources')!;
+    const parlor = (resources.children ?? []).find((c) => c.link === '/program-approach/');
+    expect(parlor?.title).toMatch(/parlor/i);
+  });
 });

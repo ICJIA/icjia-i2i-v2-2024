@@ -79,15 +79,103 @@ const jsonPost = (body: unknown, timeoutMs: number): RequestInit => ({
   signal: AbortSignal.timeout(timeoutMs),
 });
 
+// ---------------------------------------------------------------------------
+//  Submission receipt
+// ---------------------------------------------------------------------------
+//
+// Every submission writes one line to the browser console, in DEVELOPMENT AND
+// IN PRODUCTION ALIKE. That is deliberate. These two forms are the only thing
+// on the site that hands visitor data to outside services, and the on-page
+// result is a single sentence — "Your form was successfully submitted!" — with
+// no way to see what actually happened underneath. When someone reports "I
+// filled it in and nobody replied", the first question is whether the browser
+// ever got a 200 back from the mailer, and without this that is unanswerable.
+//
+// What it deliberately does NOT print is the message body. On the live site
+// this runs in the visitor's own console, and echoing what they just typed is
+// noise at best. The full payload is printed only while TEST_MODE_ROUTE is set
+// — i.e. only on a branch deploy, where inspecting exactly what was sent is
+// the entire point — so it switches itself off at merge along with the
+// on-page test-mode banner.
+
+const LOG_PREFIX = '[i2i form]';
+
+interface Receipt {
+  ok: boolean;
+  /** Human-readable form identifier, e.g. 'i2i Contact Form'. */
+  type: string;
+  /** The mailer URL actually posted to, test route included. */
+  endpoint: string;
+  /** HTTP status from the mail POST, or the thrown error's name. */
+  mail: number | string;
+  /** HTTP status from the Strapi archive POST, or the thrown error's name. */
+  archive: number | string;
+  archived: boolean;
+  startedAt: number;
+  payload: Record<string, string>;
+}
+
+/** A thrown fetch surfaces as its error name — 'TimeoutError', 'TypeError'. */
+const errorLabel = (err: unknown) =>
+  err instanceof Error ? err.name || 'Error' : 'Error';
+
+function logReceipt(r: Receipt): void {
+  // Guard rather than assume: this module is imported by a bundled browser
+  // script, but the tests import it under Node and a future SSR caller might
+  // too. A missing console must never break a submission.
+  if (typeof console === 'undefined') return;
+
+  const details: Record<string, unknown> = {
+    form: r.type,
+    sentTo: r.endpoint,
+    testMode: IS_TEST_MODE,
+    mailStatus: r.mail,
+    savedToStrapi: r.archived,
+    strapiStatus: r.archive,
+    elapsedMs: Date.now() - r.startedAt,
+    at: new Date().toISOString(),
+    // Names only, so the console shows the shape of what went out without
+    // reprinting the visitor's own words back at them.
+    fields: Object.keys(r.payload),
+  };
+
+  // On a branch deploy nobody real is being emailed, so show everything.
+  if (IS_TEST_MODE) details['payload'] = r.payload;
+
+  if (r.ok) {
+    console.log(
+      `%c${LOG_PREFIX} email sent ✓`,
+      'color:#0a6b2e;font-weight:700',
+      details,
+    );
+    if (!r.archived) {
+      // Not a failure the visitor is told about — the email went out — but it
+      // means this submission is missing from the Strapi archive.
+      console.warn(
+        `${LOG_PREFIX} email sent, but the copy could not be saved to Strapi`,
+        { strapiStatus: r.archive },
+      );
+    }
+  } else {
+    console.error(
+      `%c${LOG_PREFIX} email NOT sent ✗`,
+      'color:#b3261e;font-weight:700',
+      details,
+    );
+  }
+}
+
 export async function submitForm(options: SubmitOptions): Promise<SubmitResult> {
   const { type, fields, emailKey, subjectKey, mailRoute } = options;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const startedAt = Date.now();
 
   const payload = { ...fields, type };
 
   // 1. Archive. Best-effort by design: losing the DB copy is not worth
   //    blocking the email or alarming the submitter.
   let archived = false;
+  let archive: number | string;
   try {
     const res = await fetch(
       STRAPI_ENDPOINT,
@@ -104,19 +192,29 @@ export async function submitForm(options: SubmitOptions): Promise<SubmitResult> 
       ),
     );
     archived = res.ok;
-  } catch {
+    archive = res.status;
+  } catch (err) {
     archived = false;
+    archive = errorLabel(err);
   }
 
   // 2. Send. This one is authoritative — if it fails the user is told.
   //    While TEST_MODE_ROUTE is set, every form is redirected to /test so no
   //    real recipient is mailed from the branch deploy.
   const path = TEST_MODE_ROUTE ? `/${TEST_MODE_ROUTE}` : `/internet/${mailRoute}`;
+  const endpoint = `${MAIL_ORIGIN}${path}`;
+  const receipt = { type, endpoint, archive, archived, startedAt, payload };
+
   try {
-    const res = await fetch(`${MAIL_ORIGIN}${path}`, jsonPost(payload, timeoutMs));
-    if (!res.ok) return { ok: false, reason: 'mail-failed' };
+    const res = await fetch(endpoint, jsonPost(payload, timeoutMs));
+    if (!res.ok) {
+      logReceipt({ ...receipt, ok: false, mail: res.status });
+      return { ok: false, reason: 'mail-failed' };
+    }
+    logReceipt({ ...receipt, ok: true, mail: res.status });
   } catch (err) {
-    const name = err instanceof Error ? err.name : '';
+    const name = errorLabel(err);
+    logReceipt({ ...receipt, ok: false, mail: name });
     return { ok: false, reason: name === 'TimeoutError' ? 'timeout' : 'network' };
   }
 

@@ -24,36 +24,72 @@ const SITE = 'https://i2i.illinois.gov';
 export const manualPages: ManualPage[] = [
   {
     id: 'manual-graduations',
-    title: 'Graduations',
+    title: 'Cohort Graduations',
     slug: 'graduations',
-    summary: 'I2I Graduations',
+    summary: 'i2i cohort graduations',
     searchMeta: 'graduations cohorts inaugural',
     path: '/graduations/',
     url: `${SITE}/graduations/`,
   },
   {
     id: 'manual-program-overview',
-    title: 'Program Overview and History',
+    title: 'i2i Overview',
     slug: 'program-overview',
-    summary: 'Program Overview and History',
+    summary: 'How i2i builds capacity for Illinois grassroots community organizations.',
     searchMeta: 'overview history approach parlor',
     path: '/program-overview/',
     url: `${SITE}/program-overview/`,
   },
+  // v3 moved the PARLOR content off /program-overview/ onto its own route and
+  // renamed it. Nothing added a search entry, so "PARLOR" returned no results
+  // for the page entirely about PARLOR.
+  {
+    id: 'manual-program-approach',
+    title: 'The PARLOR Process',
+    slug: 'program-approach',
+    summary:
+      'The PARLOR Process is an evidence-informed approach used as the primary base of all i2i training: Planning, Administration, Resources, Learning, Optimization, Relationships.',
+    searchMeta:
+      'parlor process approach method planning administration resources learning optimization relationships evidence-informed training',
+    path: '/program-approach/',
+    url: `${SITE}/program-approach/`,
+  },
+  // Likewise new in v3 and likewise unindexed.
+  {
+    id: 'manual-spotlight-submission',
+    title: 'Community Spotlight Submission',
+    slug: 'spotlight-submission',
+    summary: 'Nominate an organization to be featured as a Community Spotlight.',
+    searchMeta: 'community spotlight submission submit nominate feature form',
+    path: '/spotlight-submission/',
+    url: `${SITE}/spotlight-submission/`,
+  },
+  {
+    id: 'manual-spotlights',
+    // Matches the page's own <h1>. The site is inconsistent about "Cohort
+    // Spotlights" vs "Community Spotlight" — the submission form uses the
+    // latter — but a search result must say what the page it opens says.
+    title: 'Cohort Spotlights',
+    slug: 'spotlights',
+    summary: 'Organizations featured in the i2i Community Spotlight.',
+    searchMeta: 'community cohort spotlights featured organizations',
+    path: '/spotlights/',
+    url: `${SITE}/spotlights/`,
+  },
   {
     id: 'manual-search',
-    title: 'Search I2I',
+    title: 'Search i2i',
     slug: 'search',
-    summary: 'Search I2I',
+    summary: 'Search i2i',
     searchMeta: 'search seo google bing',
     path: '/search/',
     url: `${SITE}/search/`,
   },
   {
     id: 'manual-contact',
-    title: 'Contact',
+    title: 'Contact i2i',
     slug: 'contact',
-    summary: 'Contact I2I',
+    summary: 'Contact the i2i team',
     searchMeta: 'contact email seo social facebook twitter instagram linkedin',
     path: '/contact/',
     url: `${SITE}/contact/`,
@@ -69,9 +105,9 @@ export const manualPages: ManualPage[] = [
   },
   {
     id: 'manual-announcements',
-    title: 'Special Announcements',
+    title: 'Announcements',
     slug: 'announcements',
-    summary: 'I2I News & Announcements',
+    summary: 'i2i news and announcements',
     searchMeta: 'news posts blog',
     path: '/announcements/',
     url: `${SITE}/announcements/`,
@@ -80,7 +116,7 @@ export const manualPages: ManualPage[] = [
     id: 'manual-resources',
     title: 'Resources',
     slug: 'resources',
-    summary: 'I2I Resources',
+    summary: 'i2i resources',
     searchMeta:
       'resources overview approach graduations spotlights cohorts training',
     path: '/resources/',
@@ -88,7 +124,7 @@ export const manualPages: ManualPage[] = [
   },
   {
     id: 'manual-cohorts',
-    title: 'Cohorts',
+    title: 'The i2i Cohorts',
     slug: 'cohorts',
     summary:
       "Participating organizations will receive training (i.e., webinars, workshops, in-person workshops, in-person consultation, etc.) on various topics to strengthen their organization's infrastructure.",

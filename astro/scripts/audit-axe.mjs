@@ -110,13 +110,21 @@ async function waitForServer() {
 }
 
 let totalViolations = 0;
+/** Routes whose axe report could not be read — counted as failures, not passes. */
+const unaudited = [];
 try {
   await waitForServer();
   console.log('audit:axe: preview server ready, running axe-core...');
 
   for (const route of routes) {
     const safe = route.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'root';
-    const outFile = path.join(REPORTS, safe + '.json');
+    // --save takes a BARE FILENAME and resolves it against --dir. Handing it an
+    // absolute path makes the CLI join that path onto its cwd, producing
+    // .../astro/Volumes/satechi/... and an ENOENT on every single page — which
+    // is exactly how this audit came to report "0 total violation(s)" while
+    // auditing nothing at all.
+    const outName = safe + '.json';
+    const outFile = path.join(REPORTS, outName);
     const url = ORIGIN + route;
     console.log(`\n--- ${route} ---`);
     await new Promise((resolve) => {
@@ -124,7 +132,8 @@ try {
         '--yes', '@axe-core/cli@latest',
         url,
         '--tags', 'wcag2a,wcag2aa,wcag21a,wcag21aa,best-practice',
-        '--save', outFile,
+        '--dir', REPORTS,
+        '--save', outName,
         '--exit',
       ], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
       let stderr = '';
@@ -147,13 +156,26 @@ try {
       }
       totalViolations += violations.length;
     } catch (err) {
-      console.warn('  (could not parse axe output:', err.message + ')');
+      // A page whose report cannot be read has NOT been audited, and must not
+      // be silently folded into a passing total. This script once printed
+      // "0 total violation(s)" for a run in which every single page failed
+      // this way — @axe-core/cli was not installed, no report was ever
+      // written, and the summary line read exactly like a clean audit.
+      console.error(`  UNAUDITED — could not read ${path.relative(ROOT, outFile)}: ${err.message}`);
+      unaudited.push(route);
     }
   }
 
-  console.log(`\naudit:axe: ${totalViolations} total violation(s); reports in ${path.relative(ROOT, REPORTS)}`);
+  if (unaudited.length) {
+    console.error(`\naudit:axe: ${unaudited.length} of ${routes.length} page(s) were NOT audited:`);
+    for (const r of unaudited) console.error(`  ${r}`);
+    console.error('\nThis is a failure, not a pass. Check that @axe-core/cli can run:');
+    console.error('  npx --yes @axe-core/cli@latest --version');
+  }
+
+  console.log(`\naudit:axe: ${routes.length - unaudited.length}/${routes.length} page(s) audited, ${totalViolations} total violation(s); reports in ${path.relative(ROOT, REPORTS)}`);
 } finally {
   cleanup();
 }
 
-process.exit(totalViolations ? 1 : 0);
+process.exit(totalViolations || unaudited.length ? 1 : 0);

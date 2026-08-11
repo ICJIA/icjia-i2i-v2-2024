@@ -16,7 +16,16 @@ import SiteNav from '~/components/SiteNav.astro';
 import SiteFooter from '~/components/SiteFooter.astro';
 
 interface Props {
+  /**
+   * Page name only — the site name is appended automatically (see
+   * SITE_SUFFIX). Pass the name a visitor would recognise, not a slug.
+   */
   title: string;
+  /**
+   * Set on the one page whose title should stand alone. Only the homepage
+   * qualifies: "Institute 2 Innovate (i2i) | i2i" reads as a mistake.
+   */
+  bareTitle?: boolean;
   description?: string;
   ogImage?: string;
   canonical?: string;
@@ -43,6 +52,7 @@ interface Props {
 
 const {
   title,
+  bareTitle = false,
   description: rawDescription = 'Institute 2 Innovate (i2i) — capacity-building hub for Illinois community-based organizations.',
   ogImage = 'https://i2i.illinois.gov/og-template.png',
   canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://i2i.illinois.gov').toString(),
@@ -60,6 +70,21 @@ function truncateDescription(s: string, max = 160): string {
   return (lastSpace > max * 0.6 ? sliced.slice(0, lastSpace) : sliced).trim() + '…';
 }
 const description = truncateDescription(rawDescription);
+
+// Every <title> carries the site name, so a search result is attributable
+// without reading the URL. "i2i" rather than "Institute 2 Innovate" on
+// purpose: the longest page title here is "Spotlight on True Believers
+// Community Connections" at 49 characters, and Google truncates around 60 —
+// the short form keeps every page inside that budget, the long form would
+// push a third of them over.
+//
+// Titles are collapsed and trimmed first because several come straight from
+// Strapi, where trailing spaces are invisible to whoever typed them. One
+// spotlight title carried three, which pushed the rendered <title> past the
+// SERP truncation limit for no visible reason.
+const SITE_SUFFIX = 'i2i';
+const cleanTitle = title.replace(/\s+/g, ' ').trim();
+const seoTitle = bareTitle ? cleanTitle : `${cleanTitle} | ${SITE_SUFFIX}`;
 
 // Per-page article timestamps for the OG `article:*` meta — only emitted
 // when the page actually passes publishedAt/updatedAt (real articles:
@@ -108,12 +133,12 @@ ldJSON['dateModified']  = dateModified;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <SEO
-      title={title}
+      title={seoTitle}
       description={description}
       canonical={canonical}
       openGraph={{
         basic: {
-          title,
+          title: seoTitle,
           type: 'website',
           image: ogImage,
           url: canonical,
@@ -150,11 +175,11 @@ ldJSON['dateModified']  = dateModified;
           { rel: 'alternate', hreflang: 'x-default', href: canonical },
           { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
           { rel: 'icon', type: 'image/png', href: '/favicon.ico' },
-          // No preconnect to https://i2i.icjia-api.cloud — every CMS image
-          // is now routed through /.netlify/images (same-origin); the
-          // browser never directly hits the Strapi origin, so preconnect
-          // was dead weight on every page and flagged by Lighthouse as
-          // an unused hint.
+          // No preconnect to https://i2i.icjia-api.cloud — CMS images are
+          // downloaded and optimized at build time by Sharp and served from
+          // same-origin /_astro/*.webp, so the browser never reaches the
+          // Strapi origin at all. A preconnect would be dead weight on every
+          // page and Lighthouse flags it as an unused hint.
         ],
         meta: [
           {

@@ -23,6 +23,17 @@ interface SearchEntry {
 
 const SITE = 'https://i2i.illinois.gov';
 
+// Routes v3 retired. The Strapi `pages` collection still carries a
+// /grant-opportunities/ entry, so without this it keeps appearing in search
+// results under its old title while the page itself 301s away to Training &
+// Technical Assistance — a result that answers a different question than the
+// one its title promised. Filtered here rather than in Strapi so the CMS row
+// survives for reference.
+const RETIRED_PATHS = new Set(['/grant-opportunities/']);
+
+const isRetired = (path: string) =>
+  RETIRED_PATHS.has(path.endsWith('/') ? path : `${path}/`);
+
 export const GET: APIRoute = async () => {
   const [bios, announcements, spotlights, graduations, pages] =
     await Promise.all([
@@ -102,6 +113,7 @@ export const GET: APIRoute = async () => {
   for (const p of pages) {
     if (p.data.hideFromSearch) continue;
     const path = p.data.path || '/';
+    if (isRetired(path)) continue;
     index.push({
       id: `page-${p.data.id}`,
       title: p.data.title,

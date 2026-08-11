@@ -40,9 +40,21 @@ const steps = [
 
 <style>
   .parlor {
+    /* Geometry lives here as three values so the spine and the circles cannot
+     * drift apart. Each circle is pulled left by exactly the list's own
+     * padding, which lands its left edge on the list's left edge — so the
+     * column of circles is centered on half a circle's width, and the spine is
+     * then centered on that same axis. Previously the spine was placed at the
+     * padding edge instead, sitting 9px right of where the circles actually
+     * sat. */
+    --parlor-inset: 1.75rem;
+    --parlor-dot: 3.25rem;
+    --parlor-spine: 14px;
+    --parlor-axis: calc(var(--parlor-dot) / 2);
+
     list-style: none;
     margin: 2rem auto 0;
-    padding: 0 0 0 1.75rem;
+    padding: 0 0 0 var(--parlor-inset);
     max-width: 52rem;
     position: relative;
   }
@@ -52,11 +64,11 @@ const steps = [
   .parlor::before {
     content: '';
     position: absolute;
-    left: 1.75rem;
+    left: calc(var(--parlor-axis) - var(--parlor-spine) / 2);
     top: 1.5rem;
     bottom: 1.5rem;
-    width: 14px;
-    border-radius: 7px;
+    width: var(--parlor-spine);
+    border-radius: calc(var(--parlor-spine) / 2);
     background: var(--color-i2i-orange);
   }
 
@@ -70,8 +82,8 @@ const steps = [
 
   .parlor__letter {
     flex: 0 0 auto;
-    width: 3.25rem;
-    height: 3.25rem;
+    width: var(--parlor-dot);
+    height: var(--parlor-dot);
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -81,7 +93,9 @@ const steps = [
     font-size: 1.4rem;
     position: relative;
     z-index: 1;
-    margin-left: -1.75rem;
+    /* Cancels the list's padding, so the circle's left edge lands on the
+     * list's left edge and its center on --parlor-axis. */
+    margin-left: calc(var(--parlor-inset) * -1);
   }
 
   .parlor__text {

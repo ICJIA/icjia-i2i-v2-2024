@@ -40,6 +40,11 @@ export const navMenu: NavItem[] = [
         title: 'Training & Technical Assistance',
         link: '/training-and-technical-assistance/',
       },
+      // Directly under the training entry because PARLOR is the method behind
+      // that training. It had no menu entry at all after the v3 rebuild moved
+      // it off /program-overview/ onto its own route, which left the page
+      // reachable only by typing the URL.
+      { title: 'The PARLOR Process', link: '/program-approach/' },
       { title: 'Meet the Team', link: '/biographies/' },
       { divider: true },
       { title: 'The i2i Cohorts', link: '/cohorts/' },

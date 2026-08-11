@@ -119,7 +119,7 @@
     Cross-Origin-Resource-Policy = "same-origin"
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-iZTc0wPJQeU9cAKF6EuSlhMMovP9kiGXsXehAsSd2oE=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Zed3grlCCk+mKeYJ48zQZnnT7isJwBXY+IeisxYVnM0=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -140,7 +140,7 @@
   [context.deploy-preview.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-iZTc0wPJQeU9cAKF6EuSlhMMovP9kiGXsXehAsSd2oE=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Zed3grlCCk+mKeYJ48zQZnnT7isJwBXY+IeisxYVnM0=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -157,7 +157,7 @@
   [context.branch-deploy.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-iZTc0wPJQeU9cAKF6EuSlhMMovP9kiGXsXehAsSd2oE=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-qwJ6Ca+/ZbzEjev1wRk64t4Z6yNbbZMJ6nHvu2CXj9w=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Zed3grlCCk+mKeYJ48zQZnnT7isJwBXY+IeisxYVnM0=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \

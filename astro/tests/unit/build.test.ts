@@ -3,11 +3,12 @@
 // Confirms the static build emits the routes and assets we expect — sitemap,
 // search index, and a representative sample of pages from each collection.
 //
-// Run after `yarn build`. Skipped if dist/ doesn't exist so this test file
+// Run after `pnpm build`. Skipped if dist/ doesn't exist so this test file
 // is safe to include in `vitest run` even on a clean checkout.
 
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -140,6 +141,264 @@ describe.skipIf(!distExists)('build output', () => {
   it('search page loads Fuse.js bundle (the only page that ships JS)', () => {
     const html = readFileSync(path.join(distPath, 'search/index.html'), 'utf8');
     expect(/<script\s+type="module"\s+src="\/_astro\/search/.test(html)).toBe(true);
+  });
+
+  // -------------------------------------------------------------------
+  //  Sitemap + SEO
+  // -------------------------------------------------------------------
+  //
+  // These are invisible failures: a page missing from the sitemap, a stale
+  // canonical, or a description that just repeats the title all render
+  // perfectly and cost traffic silently. Asserted against the built HTML
+  // rather than the source, because that is what a crawler actually reads.
+
+  const SITE = 'https://i2i.illinois.gov';
+
+  /** Every built page as { route, html }, excluding 404.html. */
+  const builtPages = (): Array<{ route: string; html: string }> => {
+    const out: Array<{ route: string; html: string }> = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name === 'index.html') {
+          out.push({
+            route: `/${path.relative(distPath, full).replace(/index\.html$/, '')}`,
+            html: readFileSync(full, 'utf8'),
+          });
+        }
+      }
+    };
+    walk(distPath);
+    return out;
+  };
+
+  const metaOf = (html: string, re: RegExp) => (html.match(re) ?? [])[1] ?? null;
+  const titleOf = (html: string) => metaOf(html, /<title[^>]*>([\s\S]*?)<\/title>/);
+  const descOf = (html: string) => metaOf(html, /<meta name="description" content="([^"]*)"/);
+
+  it('every built page appears in the sitemap, and every sitemap URL is built', () => {
+    const xml = readFileSync(path.join(distPath, 'sitemap-0.xml'), 'utf8');
+    const listed = new Set([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]!));
+    const built = builtPages().map((p) => SITE + p.route);
+
+    expect(built.filter((u) => !listed.has(u)), 'built but not in the sitemap').toEqual([]);
+    expect([...listed].filter((u) => !built.includes(u)), 'in the sitemap but not built').toEqual(
+      [],
+    );
+  });
+
+  it('the sitemap does not advertise a route v3 retired', () => {
+    const xml = readFileSync(path.join(distPath, 'sitemap-0.xml'), 'utf8');
+    expect(xml).not.toContain('/grant-opportunities/');
+  });
+
+  it('every page has a canonical matching its own URL', () => {
+    // A canonical pointing anywhere but the page itself tells Google to index
+    // something else instead — the most damaging single line of meta on a page.
+    const wrong: string[] = [];
+    for (const { route, html } of builtPages()) {
+      const canonical = metaOf(html, /<link rel="canonical" href="([^"]*)"/);
+      if (canonical !== SITE + route) wrong.push(`${route} -> ${canonical}`);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('every page has a title, and it carries the site name', () => {
+    const bad: string[] = [];
+    for (const { route, html } of builtPages()) {
+      const title = titleOf(html);
+      if (!title?.trim()) bad.push(`${route}: empty`);
+      // The homepage names the site outright; every other page gets "| i2i".
+      else if (!/i2i/i.test(title)) bad.push(`${route}: "${title}" does not name the site`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('no title exceeds the length Google truncates at', () => {
+    // ~60-65 characters. Includes the site suffix, and catches the case that
+    // actually happened: trailing whitespace in a Strapi title.
+    const tooLong = builtPages()
+      .map(({ route, html }) => ({ route, title: titleOf(html) ?? '' }))
+      .filter((p) => p.title.length > 65)
+      .map((p) => `${p.route}: ${p.title.length} chars`);
+    expect(tooLong).toEqual([]);
+  });
+
+  it('no title carries leading, trailing, or doubled whitespace', () => {
+    const messy = builtPages()
+      .map(({ route, html }) => ({ route, title: titleOf(html) ?? '' }))
+      .filter((p) => p.title !== p.title.replace(/\s+/g, ' ').trim())
+      .map((p) => `${p.route}: "${p.title}"`);
+    expect(messy).toEqual([]);
+  });
+
+  it('every page has a meta description that is not just its title again', () => {
+    // "Resources" describing the page titled "Resources" gives a searcher
+    // nothing, and Google discards it and writes its own snippet.
+    const thin: string[] = [];
+    for (const { route, html } of builtPages()) {
+      const desc = descOf(html);
+      const title = (titleOf(html) ?? '').replace(/\s*\|\s*i2i$/, '');
+      if (!desc?.trim()) thin.push(`${route}: missing`);
+      else if (desc.trim().toLowerCase() === title.trim().toLowerCase()) {
+        thin.push(`${route}: description repeats the title ("${desc}")`);
+      } else if (desc.trim().length < 40) {
+        thin.push(`${route}: description only ${desc.trim().length} chars ("${desc}")`);
+      }
+    }
+    expect(thin).toEqual([]);
+  });
+
+  it('no meta description exceeds the snippet limit', () => {
+    const long = builtPages()
+      .map(({ route, html }) => ({ route, d: descOf(html) ?? '' }))
+      .filter((p) => p.d.length > 160)
+      .map((p) => `${p.route}: ${p.d.length} chars`);
+    expect(long).toEqual([]);
+  });
+
+  it('every page carries og:image, og:url and a twitter card', () => {
+    const bad: string[] = [];
+    for (const { route, html } of builtPages()) {
+      if (!metaOf(html, /<meta property="og:image" content="([^"]*)"/)) bad.push(`${route}: og:image`);
+      if (!metaOf(html, /<meta name="twitter:card" content="([^"]*)"/)) bad.push(`${route}: twitter:card`);
+      const ogUrl = metaOf(html, /<meta property="og:url" content="([^"]*)"/);
+      if (ogUrl !== SITE + route) bad.push(`${route}: og:url = ${ogUrl}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('every page ships JSON-LD structured data', () => {
+    const missing = builtPages()
+      .filter(({ html }) => !html.includes('application/ld+json'))
+      .map((p) => p.route);
+    expect(missing).toEqual([]);
+  });
+
+  it('llms.txt points only at routes that actually exist', () => {
+    // The AI-crawler manifest is hand-maintained, so it drifts silently. It
+    // was still advertising /email/, a Nuxt route the Astro build never had.
+    const llms = readFileSync(path.join(distPath, 'llms.txt'), 'utf8');
+    const built = new Set(builtPages().map((p) => p.route));
+    const dead = [...llms.matchAll(/https:\/\/i2i\.illinois\.gov(\/[^)\s]*)/g)]
+      .map((m) => m[1]!)
+      .filter((route) => !built.has(route));
+    expect(dead).toEqual([]);
+  });
+
+  it('robots.txt allows crawling and points at the sitemap index', () => {
+    const robots = readFileSync(path.join(distPath, 'robots.txt'), 'utf8');
+    expect(robots).toMatch(/^User-agent:\s*\*/m);
+    expect(robots).not.toMatch(/^Disallow:\s*\/\s*$/m);
+    expect(robots).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
+    expect(existsSync(path.join(distPath, 'sitemap-index.xml'))).toBe(true);
+  });
+
+  it('search results are titled the same as the pages they lead to', () => {
+    // A result reading "Special Announcements" that opens a page titled
+    // "Announcements" looks like the wrong link was followed.
+    const index = JSON.parse(
+      readFileSync(path.join(distPath, 'searchIndex.json'), 'utf8'),
+    ) as Array<{ title: string; path: string; type: string }>;
+
+    const pageTitle = new Map(
+      builtPages().map((p) => [p.route, (titleOf(p.html) ?? '').replace(/\s*\|\s*i2i$/, '')]),
+    );
+
+    const mismatched = index
+      .filter((e) => e.type === 'manual' && pageTitle.has(e.path))
+      .filter((e) => e.title.trim() !== pageTitle.get(e.path)!.trim())
+      .map((e) => `${e.path}: index says "${e.title}", page says "${pageTitle.get(e.path)}"`);
+    expect(mismatched).toEqual([]);
+  });
+
+  // -------------------------------------------------------------------
+  //  Content-Security-Policy script hashes
+  // -------------------------------------------------------------------
+  //
+  // netlify.toml allow-lists each inline script by SHA-256. Astro bundles
+  // those scripts together with everything they import, so editing an
+  // ordinary module — src/lib/submitForm.ts, say — silently changes the hash
+  // of the SiteForm bundle that imports it.
+  //
+  // When that happens the browser refuses to run the script and the only
+  // symptom is a console CSP error. The contact form and the Community
+  // Spotlight form stop working entirely, on production, with the page still
+  // rendering perfectly. Nothing else in the suite notices, because every
+  // other test runs under `astro preview`, which serves no CSP header at all.
+
+  const netlifyToml = path.join(distDir, '..', 'netlify.toml');
+
+  /** Every inline <script> in the build, mapped hash -> the pages carrying it. */
+  const inlineScriptHashes = (): Map<string, string[]> => {
+    const found = new Map<string, string[]>();
+    const rx = /<script(?: type="module")?>([\s\S]*?)<\/script>/g;
+
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith('.html')) {
+          const html = readFileSync(full, 'utf8');
+          for (const m of html.matchAll(rx)) {
+            const hash = `sha256-${createHash('sha256').update(m[1]!, 'utf8').digest('base64')}`;
+            const pages = found.get(hash) ?? [];
+            pages.push(path.relative(distPath, full));
+            found.set(hash, pages);
+          }
+        }
+      }
+    };
+    walk(distPath);
+    return found;
+  };
+
+  /** The hashes netlify.toml's script-src currently permits. */
+  const allowedHashes = (): Set<string> =>
+    new Set(readFileSync(netlifyToml, 'utf8').match(/sha256-[A-Za-z0-9+/]+=*/g) ?? []);
+
+  it.skipIf(!existsSync(netlifyToml))(
+    'every inline script in the build is allow-listed in netlify.toml',
+    () => {
+      const allowed = allowedHashes();
+      const stale: string[] = [];
+
+      for (const [hash, pages] of inlineScriptHashes()) {
+        if (!allowed.has(hash)) {
+          stale.push(`${hash} — on ${pages.length} page(s), e.g. ${pages[0]}`);
+        }
+      }
+
+      // If this fails: the hashes below are the correct new values. Replace the
+      // stale one in all three script-src blocks of netlify.toml. The recipe in
+      // that file's comment header prints them per-page.
+      expect(stale).toEqual([]);
+    },
+  );
+
+  it.skipIf(!existsSync(netlifyToml))('both form pages carry the same bundled script', () => {
+    // One SHA covers /contact/ and /spotlight-submission/ because they share
+    // SiteForm.astro and differ only in the field config passed as data-
+    // attributes. If this splits into two hashes, netlify.toml needs both.
+    const byHash = inlineScriptHashes();
+    const formHash = [...byHash].find(([, pages]) =>
+      pages.some((p) => p.startsWith('contact/')),
+    );
+    expect(formHash, 'no inline script found on /contact/').toBeTruthy();
+
+    const shared = [...byHash].filter(([, pages]) =>
+      pages.some((p) => p.startsWith('spotlight-submission/')),
+    );
+    expect(shared.map(([h]) => h)).toContain(formHash![0]);
+  });
+
+  it.skipIf(!existsSync(netlifyToml))('netlify.toml carries no hash the build no longer emits', () => {
+    // A leftover hash is not a security hole so much as a sign the allow-list
+    // has drifted — and drift is how the real one goes stale unnoticed.
+    const built = new Set(inlineScriptHashes().keys());
+    const orphaned = [...allowedHashes()].filter((h) => !built.has(h));
+    expect(orphaned).toEqual([]);
   });
 
   it('CSS bundle stays under the regression cap (<80 KB)', () => {

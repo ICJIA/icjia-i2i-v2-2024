@@ -66,9 +66,23 @@ const errId = (name: string) => `${slug(name)}-err`;
   )}
 
   <form class="sf__form" novalidate>
+    {/* Every field on both i2i forms is required — there is no optional one.
+        Saying so once up front is clearer than repeating "(required)" eleven
+        times, and the per-field asterisk below carries the same information
+        for anyone scanning rather than reading. */}
+    <p class="sf__required-note">
+      <span aria-hidden="true" class="sf__req">*</span> All fields are required.
+    </p>
+
     {fields.map((f) => (
       <div class="sf__group">
-        <label class="sf__label" for={slug(f.name)}>{f.label}</label>
+        <label class="sf__label" for={slug(f.name)}>
+          {f.label}
+          {/* aria-hidden because the input already carries
+              aria-required="true" — without this a screen reader announces
+              the label, then "star", then "required". */}
+          <span class="sf__req" aria-hidden="true">*</span>
+        </label>
         {f.type === 'textarea' ? (
           <textarea
             id={slug(f.name)}
@@ -110,8 +124,20 @@ const errId = (name: string) => `${slug(name)}-err`;
       />
     </div>
 
-    <div class="sf__banner" data-error-banner role="alert" tabindex="-1" hidden>
-      Sorry &mdash; your message could not be submitted. Please try again in a few minutes.
+    {/* One banner, two messages. An incomplete form and a failed send are
+        different problems with different fixes, and "could not be submitted"
+        for a blank field sends people off to try again later when the actual
+        remedy is right there on screen. Kept as data- attributes so the copy
+        stays in the template rather than buried in the script. */}
+    <div
+      class="sf__banner"
+      data-error-banner
+      data-msg-incomplete="Nothing has been sent yet — every field is required, and some are still empty. The missing ones are marked below."
+      data-msg-failed="Sorry — your message could not be submitted. Please try again in a few minutes."
+      role="alert"
+      tabindex="-1"
+      hidden
+    >
     </div>
 
     <div class="sf__actions">
@@ -154,26 +180,51 @@ const errId = (name: string) => `${slug(name)}-err`;
       input.setAttribute('aria-invalid', message ? 'true' : 'false');
     };
 
-    const validate = () => {
-      let valid = true;
+    /**
+     * Marks every field and returns the labels that failed. Empty array means
+     * the form may be sent. Every field on both i2i forms is required — there
+     * is no optional one — so a blank value always fails here.
+     *
+     * Returns the failures rather than a boolean so the blocked-submit path
+     * can name them in the console alongside the send receipts from
+     * ~/lib/submitForm.
+     */
+    const validate = (): string[] => {
+      const failed: string[] = [];
       for (const { name, label } of meta) {
         const value = field(name).value.trim();
         if (!value) {
           setError(name, `${label} is required`);
-          valid = false;
+          failed.push(label);
         } else if (name === emailKey && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
           setError(name, `${label} must be valid`);
-          valid = false;
+          failed.push(label);
         } else {
           setError(name, null);
         }
       }
-      return valid;
+      return failed;
+    };
+
+    const showBanner = (which: 'incomplete' | 'failed') => {
+      banner.textContent =
+        (which === 'incomplete' ? banner.dataset['msgIncomplete'] : banner.dataset['msgFailed']) ??
+        '';
+      banner.hidden = false;
     };
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!validate()) {
+
+      // Nothing leaves the browser until every field has a value. The button
+      // stays enabled on purpose: a disabled submit is unfocusable and states
+      // no reason, so a screen-reader user meets a dead control with no way to
+      // discover what is missing. Blocking here and naming the gaps is the
+      // accessible equivalent, and it is just as absolute.
+      const missing = validate();
+      if (missing.length) {
+        showBanner('incomplete');
+        console.warn('[i2i form] not sent — required fields are empty:', missing);
         form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
         return;
       }
@@ -209,7 +260,7 @@ const errId = (name: string) => `${slug(name)}-err`;
         success.hidden = false;
         success.focus();
       } else {
-        banner.hidden = false;
+        showBanner('failed');
         banner.focus();
       }
     });
@@ -236,6 +287,23 @@ const errId = (name: string) => `${slug(name)}-err`;
     margin: 0 0 1.5rem;
     border-radius: 6px;
   }
+  /* Navy on white = 15.3:1. */
+  .sf__required-note {
+    color: var(--color-i2i-navy);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+  }
+
+  /* The same red as the inline field errors — #b3261e on white = 6.4:1. The
+   * i2i orange would read as "brand accent" rather than "attention", and at
+   * 1.98:1 on white it fails AA outright. */
+  .sf__req {
+    color: #b3261e;
+    font-weight: 700;
+    margin-left: 0.15rem;
+  }
+
   .sf__group { margin-bottom: 1rem; }
 
   .sf__label {

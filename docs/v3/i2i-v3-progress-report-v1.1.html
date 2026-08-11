@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The New i2i Website — Progress Report</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root{--navy:#041f60;--orange:#fea517;--pastel:#ffde88;--cream:#f5e7de;--ink:#1a1a1a}
+*{box-sizing:border-box}
+html{background:var(--cream)}
+body{max-width:52rem;margin:0 auto;padding:2.5rem 1.5rem 5rem;background:var(--cream);color:var(--ink);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1.title{background:var(--navy);color:#fff;margin:-2.5rem -1.5rem 0;padding:2.25rem 1.5rem 1.5rem;
+text-align:center;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.25;border-bottom:0}
+p.subtitle{background:var(--navy);color:var(--pastel);margin:0 -1.5rem 2.5rem;
+padding:0 1.5rem 2rem;text-align:center;font-weight:700;border-bottom:4px solid var(--orange)}
+h1,h2,h3{color:var(--navy);line-height:1.25}
+h1{font-size:clamp(1.3rem,3vw,1.8rem);margin:2.75rem 0 1rem;border-bottom:3px solid var(--orange);padding-bottom:.4rem}
+h2{font-size:clamp(1.2rem,2.8vw,1.55rem);margin:2.5rem 0 1rem;border-bottom:3px solid var(--orange);padding-bottom:.35rem}
+h3{font-size:1.1rem;margin:1.75rem 0 .6rem}
+p,li{line-height:1.65}
+a{color:#0e4474;text-decoration:underline}
+a:hover{text-decoration:none}
+
+blockquote h3{margin:.3rem 0;font-size:clamp(1rem,2.4vw,1.35rem);word-break:break-all}
+blockquote h3 a{color:#fff;background:var(--navy);display:inline-block;
+padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:900}
+blockquote h3 a:hover{background:#072a80;text-decoration:none}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0;background:#fff;
+box-shadow:0 1px 3px rgba(0,0,0,.08);display:block;overflow-x:auto;border-radius:8px}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid #e6dcd2;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:700}
+tr:last-child td{border-bottom:0}
+blockquote{background:#fff;border-left:8px solid var(--orange);margin:1.5rem 0;
+padding:1rem 1.25rem;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+blockquote p{margin:.4rem 0}
+code{background:#fff;padding:.15em .4em;border-radius:4px;font-size:.95em;font-weight:700}
+hr{border:0;border-top:2px solid var(--orange);margin:2.75rem 0}
+strong{color:var(--navy)}
+ul,ol{padding-left:1.5rem}
+@media print{html,body{background:#fff}
+h1.title,p.subtitle{background:#041f60 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+th{background:#041f60 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The New i2i Website — Progress Report</h1>
+<p class="subtitle">Version 1.1 · August 2026</p>
+</header>
+<p>We have rebuilt the i2i website based on the suggestions in the
+<strong>i2i Website Annotations</strong> document. This report explains
+what has been done, what we adjusted along the way and why, and what we
+still need from you.</p>
+<p><strong>The new website is not public yet.</strong> It is sitting in
+a private preview so you can look at it and tell us what you think. The
+website the public sees today has not changed at all.</p>
+<blockquote>
+<p><strong>The most important thing to know about this report.</strong>
+We did not change any of your content. Every word, every heading, every
+list is exactly what the annotations asked for. Where we adjusted
+something, it was <strong>never</strong> a decision about what the
+website should say. It was always to meet a rule the website has to meet
+— accessibility law, working properly on a phone, or Google&#39;s quality
+standards. Section 4 explains each one.</p>
+</blockquote>
+<hr />
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li>Where to look at the new site</li>
+<li><strong>Work diary — newest first</strong> ← <em>start here if you
+have read this before</em></li>
+<li>What we built (the full picture)</li>
+<li>Small changes we made, and why</li>
+<li>Why the design drawings had to be rebuilt rather than used</li>
+<li>What we still need from you</li>
+<li>How we made sure everything works</li>
+<li>A short word about Lighthouse</li>
+</ol>
+<hr />
+<h2 id="where-to-look-at-the-new-site">1. Where to look at the new
+site</h2>
+<p>Open this address in your web browser:</p>
+<blockquote>
+<h3 id="httpsv3--i2i.netlify.app"><a href="https://v3--i2i.netlify.app" target="_blank" rel="noopener">https://v3--i2i.netlify.app</a></h3>
+<p>Click the address above to open it. (If you are typing it by hand
+instead, note the <strong>two</strong> dashes between &quot;v3&quot; and
+&quot;i2i&quot;.)</p>
+</blockquote>
+<p>Click around it exactly as you would the real site. Nothing you do
+there can affect the public website.</p>
+<p>You are welcome to try the contact form. <strong>While the site is in
+preview, form messages go to a test mailbox instead of to i2i
+staff</strong>, so nobody gets bothered by test messages. There is a
+note above each form reminding you of this. We switch it over to real
+staff when the site goes live.</p>
+<hr />
+<h2 id="work-diary-newest-first">2. Work diary — newest first</h2>
+<p><strong>If you have read this report before, start here.</strong>
+Each entry covers a week of work, most recent at the top, so you can see
+what has changed since you last looked. Nothing below changed any of
+your wording — see section 4. <strong>Page names throughout this report
+are clickable</strong> — they open the relevant page on the preview
+site.</p>
+<h3 id="week-2-august-2026">Week 2 · August 2026</h3>
+<p><strong>The menu, the forms, and the information search engines
+read.</strong></p>
+<h4 id="built">Built</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What changed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://v3--i2i.netlify.app/program-approach/" target="_blank" rel="noopener">The
+PARLOR Process</a> added to the Resources menu</strong></td>
+<td>The page was finished, but nothing anywhere on the site linked to
+it. The only way to reach it was to already know its web address. It now
+appears in the Resources menu on a computer and in the menu on a
+phone.</td>
+</tr>
+<tr>
+<td><strong>Every form field now shows a red star, and a line at the top
+says &quot;All fields are required.&quot;</strong></td>
+<td>Both forms already refused to send until everything was filled in,
+but nothing on screen said so. Now it does.</td>
+</tr>
+<tr>
+<td><strong>A written record of every message sent</strong></td>
+<td>When someone tells us &quot;I filled in the form and never heard back&quot;,
+we previously had no way to check whether the message ever left their
+computer. Every submission now writes a short note in the browser&#39;s own
+log saying whether it went, where it went, and how long it took. It is
+invisible to visitors and appears on both the preview and the finished
+site.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="refined">Refined</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What changed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The PARLOR numbered circles now sit centred on their orange
+line</strong></td>
+<td>They were about a finger&#39;s width to the left of the line running
+through them.</td>
+</tr>
+<tr>
+<td><strong>The blocked-form message now explains itself</strong></td>
+<td>Pressing Submit with an empty box used to show the same message as a
+genuine failure — &quot;your message could not be submitted, try again in a
+few minutes&quot; — which sends people away when the fix is on the screen in
+front of them. It now says the form has not been sent yet and points at
+the boxes that still need an answer.</td>
+</tr>
+<tr>
+<td><strong>Six pages given proper descriptions</strong></td>
+<td>The short grey line under a page&#39;s name in a Google result is called
+the description. Six of ours simply repeated the page&#39;s name — the <a href="https://v3--i2i.netlify.app/resources/" target="_blank" rel="noopener">Resources</a> page was
+described as &quot;i2i Resources&quot;, which tells a searcher nothing. All six
+now describe what is actually on the page.</td>
+</tr>
+<tr>
+<td><strong>Every page name in Google results now ends in
+&quot;i2i&quot;</strong></td>
+<td>So a result is recognisably yours without the reader having to study
+the web address.</td>
+</tr>
+<tr>
+<td><strong>Names in site search now match the pages they
+open</strong></td>
+<td>Searching the site returned a result called &quot;Special Announcements&quot;
+that opened a page titled &quot;Announcements&quot;. Five entries had drifted out
+of step like this.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="fixed">Fixed</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>What was wrong</th>
+<th>How we fixed it</th>
+<th>Where that leaves it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The home page&#39;s name in a Google result was the single word
+&quot;Home.&quot;</strong> The most valuable line of text on the whole site named
+neither the organisation nor what it does.</td>
+<td>Replaced with &quot;Institute 2 Innovate (i2i) — Illinois Capacity
+Building&quot;, which is short enough that Google will not cut it off.</td>
+<td>Anyone finding i2i through a search now sees what the site is before
+they click.</td>
+</tr>
+<tr>
+<td><strong>The PARLOR page could not be found by searching the
+site.</strong> Typing &quot;PARLOR&quot; into the site&#39;s own search returned
+nothing at all — on a website with a page entirely about PARLOR.</td>
+<td>Site search works from a list of pages that has to be kept up to
+date by hand. When the PARLOR content was moved onto its own page,
+nobody added it to that list. We added it, along with two other pages in
+the same position.</td>
+<td>Searching &quot;PARLOR&quot; now finds it. An automatic check now fails if any
+page is left off that list again.</td>
+</tr>
+<tr>
+<td><strong>&quot;Grant Opportunities&quot; still turned up in site
+search</strong>, even though that page was merged into Training &amp;
+Technical Assistance and no longer exists.</td>
+<td>Anyone clicking it was quietly redirected somewhere else, which is a
+confusing thing to happen after clicking a result you chose
+deliberately. We removed it from the search list.</td>
+<td>The old page still forwards correctly for anyone with a bookmark; it
+just no longer advertises itself as a destination.</td>
+</tr>
+<tr>
+<td><strong>The guide we publish for AI assistants pointed at a page
+that does not exist.</strong></td>
+<td>Search engines and AI tools read a plain-text file listing the
+site&#39;s main pages. Ours still listed an old &quot;Email i2i&quot; page from the
+previous version of the site, and used names for four other pages that
+had since changed.</td>
+<td>Rewritten to match the site as it now stands, including Training
+&amp; Technical Assistance, which had been missing from it entirely. A
+check now confirms every address in that file leads to a real page.</td>
+</tr>
+<tr>
+<td><strong>A security setting would have silently switched both forms
+off</strong> the moment anyone edited the code behind them.</td>
+<td>The site tells the browser exactly which pieces of code it is
+allowed to run, identified by a kind of fingerprint. Editing that code
+changes the fingerprint, the browser refuses to run it, and both forms
+stop working — while the page still looks perfectly normal. It happened
+during this week&#39;s work.</td>
+<td>Fingerprint updated, and a check now compares it against the real
+code on every run, so this can never reach the public site
+unnoticed.</td>
+</tr>
+<tr>
+<td><strong>The accessibility checker was reporting a clean bill of
+health without checking anything.</strong></td>
+<td>This is the worrying one. The tool that scans every page for
+accessibility problems was failing to run at all — but instead of saying
+so, it finished by printing &quot;0 total violations&quot;, which reads exactly
+like a perfect result. It had been broken by a single wrong setting in
+how it saves its findings.</td>
+<td>Repaired, and it now audits all 35 pages for real: <strong>0
+problems found</strong>. It has also been changed so that a page it
+could not check counts as a failure rather than a pass, which is what
+let this hide in the first place.</td>
+</tr>
+<tr>
+<td><strong>Photographs of one organisation had extra blank spaces in
+its name</strong>, which pushed its Google result past the length Google
+displays and got it cut off mid-word.</td>
+<td>Extra spaces at the end of a name are invisible to whoever typed
+them. The site now trims them automatically.</td>
+<td>Nobody has to notice them again.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="week-1-august-2026">Week 1 · August 2026</h3>
+<p><strong>The new look, every page rebuilt, and both forms
+working.</strong></p>
+<h4 id="built-1">Built</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What changed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The whole new look</strong></td>
+<td>The three colours from the annotations, the dark blue banners, and
+the white boxes that break up long text.</td>
+</tr>
+<tr>
+<td><strong>Home page rebuilt</strong></td>
+<td>New opening panel and the four-box Directory.</td>
+</tr>
+<tr>
+<td><strong>Overview page rebuilt</strong></td>
+<td>Split into &quot;Behind the Founding of i2i&quot; and &quot;i2i Overview&quot;, with
+everything in readable boxes.</td>
+</tr>
+<tr>
+<td><strong>The PARLOR Process given its own page</strong></td>
+<td>Renamed from &quot;Program Approach&quot; as requested.</td>
+</tr>
+<tr>
+<td><strong>Grant Opportunities merged into Training &amp; Technical
+Assistance</strong></td>
+<td>As the annotations suggested. Old links forward automatically, so
+nothing anyone has bookmarked breaks.</td>
+</tr>
+<tr>
+<td><strong>The i2i Cohorts rebuilt as drop-down panels</strong></td>
+<td>Four panels as described. Where a logo is missing, the space says so
+plainly.</td>
+</tr>
+<tr>
+<td><strong>Spotlight, Announcement and Graduation pages
+restyled</strong></td>
+<td>These were still in the old design. They now match the rest of the
+site.</td>
+</tr>
+<tr>
+<td><strong>Two working forms added</strong></td>
+<td>Contact, and Community Spotlight. Messages are both saved and
+emailed, so nothing is lost.</td>
+</tr>
+<tr>
+<td><strong>Menu wording updated</strong></td>
+<td>&quot;Special Announcements&quot; to Announcements, and the two cohort items
+renamed.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="refined-1">Refined</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What changed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Training &amp; Technical Assistance reworked to match the
+drawing properly</strong></td>
+<td>The first version had the right words but the wrong shape. It is now
+the two mirrored boxes the annotations show, with the large buttons and
+their web addresses printed underneath.</td>
+</tr>
+<tr>
+<td><strong>Home page separation improved</strong></td>
+<td>The top panel and the Directory below it were nearly the same shade,
+so a thick line was doing all the work of separating them. They are now
+different enough that the line could be made thin and subtle.</td>
+</tr>
+<tr>
+<td><strong>Logo sharpened</strong></td>
+<td>The logo was being enlarged past its natural size and looked ragged.
+Replaced with a much larger, cleaner version.</td>
+</tr>
+<tr>
+<td><strong>Search results improved</strong></td>
+<td>Results now appear as neat boxes, and your search words are
+highlighted in yellow within each result.</td>
+</tr>
+<tr>
+<td><strong>Breadcrumb trail and &quot;Page last updated&quot;
+removed</strong></td>
+<td>Both at your request. The date read as neglect on pages that were
+simply current.</td>
+</tr>
+<tr>
+<td><strong>Design drawings saved into the project</strong></td>
+<td>The annotation drawings are now stored alongside the website files
+so they cannot be lost.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="fixed-1">Fixed</h4>
+<p>Each of these was already broken before we started. The middle column
+says what we actually did about it, in plain terms.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>What was wrong</th>
+<th>How we fixed it</th>
+<th>Where that leaves it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text sat on top of other text on spotlight pages.</strong>
+Any organisation with a long name had its motto printed across its own
+title, making both unreadable.</td>
+<td>The old design pulled the motto upwards by a fixed amount, measured
+for a short name. We removed that fixed nudge and let the page space
+things out on its own, so it works for a name of any length.</td>
+<td>Fixed for every organisation, short name or long. We added an
+automatic check so it cannot come back unnoticed.</td>
+</tr>
+<tr>
+<td><strong>Staff photographs looked blurry.</strong></td>
+<td>The website was picking the smallest saved copy of each photo —
+roughly the size of a postage stamp — and stretching it to fill a bigger
+space. We told it to pick a larger saved copy instead.</td>
+<td>Faces are now sharp. This affected the current live website too, so
+it is an improvement on both.</td>
+</tr>
+<tr>
+<td><strong>Some staff photographs did not appear at all on the
+preview.</strong></td>
+<td>When a staff member has no photo, the site shows a generic
+placeholder. That placeholder was being fetched from the live website&#39;s
+address, which the preview site is not allowed to do for security
+reasons. We pointed it at its own copy instead.</td>
+<td>Placeholders appear correctly. A check now scans every page for this
+kind of mistake before anything is published.</td>
+</tr>
+<tr>
+<td><strong>Search results had no styling at all</strong> — just plain
+text on a white page.</td>
+<td>The neat boxes had been designed, but because results are drawn on
+the fly as you type, the styling was never reaching them. We changed how
+the styling is applied so that it does.</td>
+<td>Results now appear as proper boxes, with your search words
+highlighted.</td>
+</tr>
+<tr>
+<td><strong>Photo galleries made pages slow.</strong> The Graduation
+page took about a second and a half longer than it needed to.</td>
+<td>The large gallery photograph was being downloaded before anything
+else, even though it sits near the bottom where nobody sees it straight
+away. We told the page to fetch it only when the reader scrolls near
+it.</td>
+<td>That page now loads in the normal amount of time, and its Google
+speed score went from 95 to a perfect 100.</td>
+</tr>
+<tr>
+<td><strong>Three pages had no main heading behind the scenes.</strong>
+Visitors could see a title, but the page did not declare one in the way
+screen readers and Google expect.</td>
+<td>We gave each page a properly declared main heading.</td>
+<td>Screen readers announce the page correctly and Google can index it
+properly. A check now confirms every page has exactly one.</td>
+</tr>
+<tr>
+<td><strong>The automatic checking system had stopped working
+entirely</strong>, so nothing had been tested for some time.</td>
+<td>It was still calling for a tool the project stopped using a while
+ago. We pointed it at the current one.</td>
+<td>Checks run again — and they are what caught several of the problems
+above.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="what-we-built-the-full-picture">3. What we built (the full
+picture)</h2>
+<h3 id="the-new-look">The new look</h3>
+<p>The annotations asked us to swap the bright orange background for a
+softer one, with coloured headings and boxes, and to break up the long
+walls of text. That is what we have done.</p>
+<p>Every page now starts with a <strong>dark blue banner</strong>
+carrying the page title, with an orange line beneath it. Underneath, the
+content sits in <strong>white boxes</strong> on a soft cream background,
+instead of running on as one long block of writing. It is much easier to
+read, and much easier to skim.</p>
+<p>We used exactly the three colours the annotations asked for: the
+orange, the dark blue, and the pale yellow.</p>
+<p><strong>One thing worth knowing about the orange.</strong> It looks
+wonderful as a background, but orange writing on a white page is too
+pale for many people to read comfortably — including anyone with low
+vision, and anyone reading outdoors on a phone. So we use orange for
+backgrounds, lines and borders, and dark blue for the actual words. We
+also built in an automatic safety net: if anyone ever tries to create
+orange writing in future, the website will refuse to publish until it is
+corrected.</p>
+<h3 id="what-changed-on-each-page">What changed on each page</h3>
+<p><strong><a href="https://v3--i2i.netlify.app/" target="_blank" rel="noopener">Home
+page</a>.</strong> A new opening panel with the i2i logo, &quot;INSTITUTE to
+INNOVATE&quot;, and the &quot;Capacity. Equity. Grassroots. Community.&quot; line.
+Below it is the <strong>Directory</strong> — four boxes leading to
+Overview &amp; History, The i2i Cohorts, Resources, and Contact Us, each
+with a small picture and its own button.</p>
+<p><strong><a href="https://v3--i2i.netlify.app/program-overview/" target="_blank" rel="noopener">Overview</a>.</strong>
+Broken into readable boxes and split into two clearly named parts.
+&quot;Program History&quot; is now <strong>&quot;Behind the Founding of i2i&quot;</strong>
+and &quot;Program Overview&quot; is now <strong>&quot;i2i Overview&quot;</strong>, both as
+requested. The page now includes the &quot;What exactly is capacity
+building?&quot; panel, the quotation from Director Adams, the two-phase
+programme structure, the &quot;How do I know if I qualify?&quot; checklist, and
+the five steps of the application process.</p>
+<p><strong><a href="https://v3--i2i.netlify.app/program-approach/" target="_blank" rel="noopener">The
+PARLOR Process</a>.</strong> Now has a page of its own, renamed from
+&quot;Program Approach&quot; as requested. The six steps run down an orange line,
+one under the other, matching the version in the annotations.</p>
+<p><strong><a href="https://v3--i2i.netlify.app/training-and-technical-assistance/" target="_blank" rel="noopener">Training
+&amp; Technical Assistance</a>.</strong> Combined with Grant
+Opportunities into a single page, as suggested. It is laid out to match
+the drawing in the annotations: two boxes that mirror each other, each
+with a large button and its web address printed underneath. Anyone who
+has bookmarked the old Grant Opportunities page is sent to the new
+combined page automatically, so no old links break.</p>
+<p><strong><a href="https://v3--i2i.netlify.app/cohorts/" target="_blank" rel="noopener">The i2i
+Cohorts</a>.</strong> Rebuilt as the four drop-down panels the
+annotations describe — Cohort I (Inaugural), Cohort II, Cohort III, and
+Cohort IV (Coming Soon). Click a panel and it opens. Cohort I shows all
+nine organisations with their logos. <strong>Cohorts II and III list
+every organisation by name, but where we do not have a logo yet, the
+space says &quot;Logo needed&quot; in plain sight.</strong> There is also a
+summary at the top of the page counting exactly what is missing. More on
+this in section 6.</p>
+<p><strong><a href="https://v3--i2i.netlify.app/spotlights/" target="_blank" rel="noopener">Spotlights</a>, <a href="https://v3--i2i.netlify.app/announcements/" target="_blank" rel="noopener">Announcements</a> and
+<a href="https://v3--i2i.netlify.app/graduations/" target="_blank" rel="noopener">Graduations</a>.</strong>
+These now match the rest of the site, with the same dark blue banner and
+white boxes. Spotlight pages show the organisation&#39;s logo in a white
+circle and a clear button through to their own website.</p>
+<p><strong><a href="https://v3--i2i.netlify.app/search/" target="_blank" rel="noopener">Search</a>.</strong> Results
+now appear as neat boxes, and <strong>the words you searched for are
+highlighted in yellow</strong> so you can spot them at a glance.</p>
+<p><strong>Menu wording.</strong> Updated as requested: &quot;Special
+Announcements&quot; is now <strong>Announcements</strong>, &quot;2023 Inaugural
+Cohort&quot; is now <strong>The i2i Cohorts</strong>, and &quot;2023 i2i
+Graduation&quot; is now <strong>Cohort Graduations</strong>. All the web
+addresses stay the same, so nothing anyone has bookmarked or linked to
+will break.</p>
+<h3 id="two-new-forms">Two new forms</h3>
+<p>Until now the website had no contact form at all — just an email
+address to click. It now has two working forms:</p>
+<ul>
+<li>A <strong><a href="https://v3--i2i.netlify.app/contact/" target="_blank" rel="noopener">contact
+form</a></strong> on the Contact page.</li>
+<li>A <strong><a href="https://v3--i2i.netlify.app/spotlight-submission/" target="_blank" rel="noopener">Community
+Spotlight form</a></strong>, so cohort partners can ask to be featured —
+exactly as the annotations suggested.</li>
+</ul>
+<p>When somebody fills one in, the message is <strong>saved into the
+system where staff manage the website&#39;s content</strong>, and
+<strong>emailed to i2i staff</strong> at the same time. So there are two
+copies, and nothing is lost if an email goes astray.</p>
+<h3 id="problems-we-found-and-fixed-along-the-way">Problems we found and
+fixed along the way</h3>
+<p>While rebuilding, we came across a number of faults that were already
+there. All are now fixed:</p>
+<ul>
+<li><strong>Overlapping text on spotlight pages.</strong> Any
+organisation with a long name had its tagline printed on top of its
+title.</li>
+<li><strong>Blurry staff photographs.</strong> The site had been using
+the smallest stored copy of each photo and stretching it to fit. It now
+uses a larger copy, so faces look sharp.</li>
+<li><strong>Search results had no styling.</strong> The neat boxes had
+been designed, but a technical mix-up meant they never actually
+appeared.</li>
+<li><strong>Photo galleries made pages slow.</strong> The large gallery
+photo was loading before anything else, making the Graduation page take
+about a second and a half longer than it needed to.</li>
+<li><strong>Three pages had no proper title behind the scenes</strong>,
+which makes life harder for people using screen readers and for
+Google.</li>
+<li><strong>The automatic checking system had stopped working
+entirely</strong>, so nothing had been tested for some time.</li>
+</ul>
+<hr />
+<h2 id="small-changes-we-made-and-why">4. Small changes we made, and
+why</h2>
+<p><strong>None of these change your content.</strong> Not one word of
+the website&#39;s wording was altered by us. Every item below is a change to
+<em>how something is presented</em>, made because the design as drawn
+would have broken one of three rules the website has to follow:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>The rule</th>
+<th>What it means</th>
+<th>Why it is not optional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accessibility (WCAG AA)</strong></td>
+<td>The website must be usable by people with visual, motor or cognitive
+disabilities.</td>
+<td>Illinois state websites are legally required to meet this
+standard.</td>
+</tr>
+<tr>
+<td><strong>Works on any screen</strong></td>
+<td>The site must work on a phone, a tablet and a desktop.</td>
+<td>More than half of visitors arrive on a phone. A design that only
+works on a big screen fails most of your audience.</td>
+</tr>
+<tr>
+<td><strong>Google quality scores</strong></td>
+<td>Google measures every site&#39;s speed, accessibility and technical
+quality.</td>
+<td>Poor scores push a site down in search results, so fewer people find
+it. See section 6.</td>
+</tr>
+</tbody>
+</table>
+<p>Here is each change, and which rule caused it. <strong>We can reverse
+any of them if you would rather — just say the word.</strong></p>
+<h3 id="the-opening-panel-uses-colour-instead-of-the-faded-photograph">1.
+The opening panel uses colour instead of the faded photograph</h3>
+<p><strong>Why:</strong> the artwork in the annotations exists only as
+one flattened picture with the words baked into it. There is no separate
+copy of the photograph we could use, and enlarging the flattened one
+would have made it blurry. We recreated the warm background using colour
+instead.</p>
+<p><strong>Effect on content:</strong> none. It looks very close and
+loads faster. <em>If the original photograph turns up, we can drop it in
+quickly.</em></p>
+<h3 id="words-are-real-writing-not-part-of-a-picture">2. Words are real
+writing, not part of a picture</h3>
+<p><strong>Why:</strong> in the drawings, the wording on the opening
+panel is part of an image. Words trapped inside a picture cannot be read
+aloud to blind visitors, cannot be found by Google, cannot be translated
+into another language, and go blurry when the picture shrinks on a
+phone. <strong>This breaks all three rules at once.</strong></p>
+<p><strong>Effect on content:</strong> none — the words are identical.
+They are simply real text now, so all four of those things work
+properly.</p>
+<h3 id="we-used-the-straight-version-of-the-parlor-diagram">3. We used
+the straight version of the PARLOR diagram</h3>
+<p><strong>Why:</strong> the annotations offered two designs — a flowing
+S-shaped curve and a straight stacked list. The curved one is drawn at a
+fixed shape and <strong>cannot shrink to fit a phone screen</strong>;
+below about the width of a tablet it either becomes too small to read or
+runs off the side of the screen. The straight version resizes
+cleanly.</p>
+<p><strong>Effect on content:</strong> none. All six PARLOR steps and
+their descriptions are word for word as drawn.</p>
+<h3 id="the-grant-opportunities-paragraphs-stay-left-aligned">4. The
+Grant Opportunities paragraphs stay left-aligned</h3>
+<p><strong>Why:</strong> the drawing pushes that whole box to the right.
+We did that for the heading, as drawn, but kept the paragraphs starting
+at the left. Right-aligned paragraphs give the reader a ragged left
+edge, and the eye loses its place at the start of each line — a
+recognised readability problem, and a particular barrier for readers
+with dyslexia.</p>
+<p><strong>Effect on content:</strong> none.</p>
+<h3 id="missing-cohort-logos-are-shown-as-obvious-gaps">5. Missing
+cohort logos are shown as obvious gaps</h3>
+<p><strong>Why:</strong> the drawing shows Cohorts II and III as empty
+white boxes. On a real website that looks like a finished design rather
+than missing content, and a visitor would simply think those
+organisations have no logo. We marked each one clearly as &quot;Logo needed&quot;
+instead.</p>
+<p><strong>Effect on content:</strong> none — every organisation name is
+exactly as listed. The markers disappear on their own as logos
+arrive.</p>
+<h3 id="we-removed-the-trail-of-links-at-the-top-of-each-page-and-the-page-last-updated-note">6.
+We removed the trail of links at the top of each page, and the &quot;Page
+last updated&quot; note</h3>
+<p><strong>Why:</strong> both at your request.</p>
+<p><strong>Effect on content:</strong> the date stamp was doing harm —
+it said things like &quot;3 years ago&quot; on pages that were perfectly current
+and simply had not needed changing.</p>
+<h3 id="one-wording-difference-we-left-for-you-to-decide">7. One wording
+difference we left for you to decide</h3>
+<p>The drawing lists the last capacity-building service as
+<strong>&quot;Strategic Management&quot;</strong>. The current website says
+<strong>&quot;Strategic relationships&quot;</strong>. We kept the current wording,
+because changing the published list of services i2i offers is a decision
+for i2i, not for us. <strong>This is the only wording difference
+anywhere, and we did not resolve it on purpose.</strong></p>
+<hr />
+<h2 id="why-the-design-drawings-had-to-be-rebuilt-rather-than-used">5.
+Why the design drawings had to be rebuilt rather than used</h2>
+<p>This one is worth explaining, because it is a common and expensive
+misunderstanding — and knowing about it will save time on every future
+project.</p>
+<h3 id="what-we-were-given">What we were given</h3>
+<p>Three design drawings arrived as <strong>SVG files</strong>. That was
+exactly the right instinct: SVG is normally the best possible format to
+hand a developer.</p>
+<h3 id="what-an-svg-is-supposed-to-be">What an SVG is supposed to
+be</h3>
+<p>Think of an ordinary photograph as a <strong>mosaic</strong> —
+millions of tiny coloured tiles. Blow it up and you see the tiles. It
+goes fuzzy.</p>
+<p>An SVG is not a mosaic. It is a <strong>set of instructions</strong>:
+<em>&quot;draw a blue circle here, put the words INSTITUTE TO INNOVATE across
+it in this typeface.&quot;</em> Because it is instructions rather than tiles,
+the computer redraws it perfectly at any size — on a watch or on a
+billboard — and it never goes fuzzy. Better still, the words inside stay
+<strong>real words</strong>, so a blind visitor&#39;s screen reader can read
+them aloud, Google can find them, and they can be translated.</p>
+<h3 id="what-these-particular-files-actually-contained">What these
+particular files actually contained</h3>
+<p>When we opened them, the words had been <strong>turned into
+shapes</strong>. The letter &quot;i&quot; was no longer the letter &quot;i&quot; — it was a
+drawing of the shape of an &quot;i&quot;. To a person looking at the screen it
+appears identical. To a computer it is meaningless decoration.</p>
+<p>We counted: across all three files there were <strong>zero actual
+letters</strong> and several thousand individual shapes. The photographs
+inside had also been embedded whole, mosaic and all — so the files
+carried the disadvantages of both formats at once.</p>
+<p>This is what design software does when someone chooses &quot;convert text
+to outlines&quot; or &quot;flatten&quot; before exporting. It is a completely normal
+setting, and it makes the file look right everywhere — which is exactly
+why nobody notices it is a problem.</p>
+<h3 id="why-that-made-them-unusable-as-is">Why that made them unusable
+as-is</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>The problem</th>
+<th>What it would have meant for i2i</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The words are shapes, not words</td>
+<td>Blind and low-vision visitors would hear nothing. This is the
+accessibility standard the state requires.</td>
+</tr>
+<tr>
+<td>Google cannot read shapes</td>
+<td>None of the wording on the home page would appear in search
+results.</td>
+</tr>
+<tr>
+<td>Shapes cannot be translated</td>
+<td>Anyone using a browser&#39;s translate feature would see nothing
+change.</td>
+</tr>
+<tr>
+<td>The layout is fixed</td>
+<td>The drawing is a fixed rectangle. It cannot rearrange itself for a
+phone screen, so it would either shrink to unreadable or run off the
+edge.</td>
+</tr>
+<tr>
+<td>Enormous files</td>
+<td>The three drawings together were <strong>15 MB</strong> — larger
+than the entire rest of the website. On a phone that is a slow,
+expensive download.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-we-retooled-them">How we retooled them</h3>
+<p>We used the drawings the way an architect uses a sketch — <strong>as
+a picture of the intended result, not as the building
+material.</strong></p>
+<p>For each one we read off the colours, the spacing, the type sizes and
+the arrangement, and then <strong>rebuilt the page properly</strong>,
+with real headings, real paragraphs and real buttons. The result looks
+like the drawing, but every word is genuine text, the layout rearranges
+itself for phones, and the whole page weighs a fraction of what the
+drawing alone did.</p>
+<p>We also converted the three drawings to ordinary picture files and
+stored them with the project for reference. Revealingly, <strong>the
+converted pictures came out about a third of the size of the &quot;vector&quot;
+originals</strong> — proof that these were never really behaving as
+vector drawings in the first place.</p>
+<h3 id="the-lesson-for-next-time">The lesson for next time</h3>
+<p>If you commission artwork again, two requests will save a great deal
+of work:</p>
+<ol type="1">
+<li><strong>&quot;Please send the editable original, with the text still
+live.&quot;</strong> Not flattened, not outlined.</li>
+<li><strong>&quot;Please treat the drawing as a description of the design,
+not as the final artwork.&quot;</strong> Colours, sizes, spacing and
+arrangement are what a developer needs. The picture itself is almost
+never what ends up on the website.</li>
+</ol>
+<p>Nothing was lost here — the designs were followed faithfully. It
+simply took rebuilding rather than dropping the files straight in.</p>
+<hr />
+<h2 id="what-we-still-need-from-you">6. What we still need from you</h2>
+<p>This is the part that decides how quickly the rest can be finished.
+Almost everything left is <strong>content</strong> — words, photographs
+and logos that have to come from i2i.</p>
+<h3 id="the-big-one-cohort-organisation-logos">The big one: cohort
+organisation logos</h3>
+<table>
+<tbody>
+<tr>
+<td>Organisations listed across all cohorts</td>
+<td><strong>43</strong></td>
+</tr>
+<tr>
+<td>Logos we have</td>
+<td><strong>9</strong> — Cohort I only</td>
+</tr>
+<tr>
+<td><strong>Logos we still need</strong></td>
+<td><strong>34</strong></td>
+</tr>
+<tr>
+<td>Website addresses we still need</td>
+<td><strong>35</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Some organisations appear in more than one cohort. We only count them
+once, so sending us one logo can fill two gaps.</p>
+<p>The Cohorts page on the preview site lists every single organisation
+by name with its gap marked, so <strong>you can use that page itself as
+the shopping list</strong>.</p>
+<blockquote>
+<p><strong>One thing to check.</strong> The Cohort III list in the
+annotations runs alphabetically and stops at &quot;One for One&quot; — there is
+nothing from P to Z. That looks like the drawing was simply cut short,
+rather than the cohort really ending in the middle of the alphabet.
+<strong>Could someone confirm the full Cohort III list against i2i&#39;s own
+records?</strong> There is a note on the page flagging this.</p>
+</blockquote>
+<h3 id="everything-else-we-are-waiting-on">Everything else we are
+waiting on</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What</th>
+<th>What we need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Impact section</strong></td>
+<td>Quotes and success stories from past cohort members, ideally with a
+sense of what they could do before i2i and after. Also any findings from
+the UIC Evaluation. The annotations put this well: <em>&quot;Demonstrating
+impact matters in attracting future cohort members!!&quot;</em></td>
+</tr>
+<tr>
+<td><strong>2026 NOFO announcement</strong></td>
+<td>The announcement itself and its timeline.</td>
+</tr>
+<tr>
+<td><strong>Partner Spotlights</strong></td>
+<td>The Free Lunch Academy Detention event, items from TA98&#39;s
+newsletter, and the Roseland Ceasefire Project event.</td>
+</tr>
+<tr>
+<td><strong>FAQ section</strong></td>
+<td>The existing i2i FAQ sheet, plus updated figures for Cohorts 2 and
+3. <strong>This is probably the quickest win — the document already
+exists.</strong></td>
+</tr>
+<tr>
+<td><strong>Meet the Team</strong></td>
+<td>Better photographs, updated biographies, and a way to contact each
+team member.</td>
+</tr>
+<tr>
+<td><strong>Cohort Graduations</strong></td>
+<td>Information about Cohorts 2 and 3, plus photographs and any video
+from the ceremonies.</td>
+</tr>
+<tr>
+<td><strong>&quot;i2i Team Growth&quot; announcement</strong></td>
+<td>The names of the Capacity Building Coaches, to make it feel more
+personal as the annotations suggested.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="two-questions-for-you">Two questions for you</h3>
+<ol type="1">
+<li><p><strong>Who should receive Community Spotlight requests?</strong>
+At the moment they go to the same people as general contact messages. If
+somebody else looks after that section, let us know and we will point
+them there.</p></li>
+<li><p><strong>Should each cohort organisation get its own
+page?</strong> The annotations offered a simpler option — just a link
+out to the organisation&#39;s own website — and that is what we built.
+Giving all 43 their own page would mean writing a mission, vision and
+impact summary for every one of them.</p></li>
+</ol>
+<h3 id="four-small-jobs-before-it-goes-live">Four small jobs before it
+goes live</h3>
+<p>These are ours, not yours. They are written down so nothing is
+forgotten:</p>
+<ol type="1">
+<li>Switch the forms from the test mailbox over to real i2i staff.</li>
+<li>Turn on the email address for the Community Spotlight form.</li>
+<li>Remove the developer&#39;s temporary copy of test emails.</li>
+<li>Delete the test messages created while checking the forms.</li>
+</ol>
+<hr />
+<h2 id="how-we-made-sure-everything-works">7. How we made sure
+everything works</h2>
+<p>We did not simply assume the new site was fine — every change was
+checked, and the results are below.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What we checked</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automatic checks that catch broken pages</td>
+<td><strong>306 checks, all passing</strong></td>
+</tr>
+<tr>
+<td>Accessibility rules for state websites</td>
+<td><strong>No problems found</strong> — all 35 pages checked</td>
+</tr>
+<tr>
+<td>Google Lighthouse — Accessibility</td>
+<td><strong>100 out of 100</strong></td>
+</tr>
+<tr>
+<td>Google Lighthouse — Speed on a phone</td>
+<td><strong>99–100 out of 100</strong></td>
+</tr>
+<tr>
+<td>Google Lighthouse — Best practice</td>
+<td><strong>100 out of 100</strong></td>
+</tr>
+<tr>
+<td>Google Lighthouse — Findability (SEO)</td>
+<td><strong>100 out of 100</strong></td>
+</tr>
+<tr>
+<td>Links that lead nowhere</td>
+<td><strong>None</strong></td>
+</tr>
+<tr>
+<td>Text spacing for readability</td>
+<td><strong>Passing on all 35 pages</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The site is also lighter than before.</strong> The home page
+used to download a large picture plus four photographs from elsewhere
+before it could finish loading. It now downloads roughly <strong>one
+seventieth</strong> of that, and fetches nothing from anywhere else. On
+a phone, on a slow connection, that is the difference people actually
+feel.</p>
+<hr />
+<h2 id="a-short-word-about-lighthouse">8. A short word about
+Lighthouse</h2>
+<p><strong>Lighthouse is Google&#39;s official website health
+check.</strong> It is built into the Chrome browser, it is free, and
+anyone can run it on any website in about thirty seconds. It gives four
+scores out of 100:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Score</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Performance</strong></td>
+<td>How quickly the page becomes usable, especially on a phone on a slow
+connection.</td>
+</tr>
+<tr>
+<td><strong>Accessibility</strong></td>
+<td>Whether people with disabilities can actually use the page.</td>
+</tr>
+<tr>
+<td><strong>Best Practices</strong></td>
+<td>Whether the site is built safely and correctly.</td>
+</tr>
+<tr>
+<td><strong>SEO</strong></td>
+<td>How easily Google can understand and list the page in search
+results.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why this is not optional.</strong> Google uses these same
+measurements to decide where a site appears in search results. A slow or
+inaccessible site is pushed down the list, so fewer people find i2i at
+all. For a state website there is a second reason: the Accessibility
+score overlaps directly with the accessibility standards Illinois public
+bodies are required to meet, so a poor score is not merely a marketing
+problem.</p>
+<p>It is also completely public. Anyone — a journalist, an advocacy
+group, a member of the public — can run Lighthouse on <a href="https://i2i.illinois.gov" target="_blank" rel="noopener">i2i.illinois.gov</a> and see the scores.
+That is precisely why we treat 100 as the target rather than a
+nice-to-have, and why every change in section 4 was made to protect
+these scores rather than to change how the site reads.</p>
+<p><strong>The new site scores 99–100 across all four categories on a
+phone.</strong></p>
+<hr />
+<h2 id="change-log">Change log</h2>
+<p><strong>Version 1.1 — August 2026, Week 2.</strong> Added the PARLOR
+page to the menu and to site search; made every form field visibly
+required and added a written record of each message sent; corrected the
+home page&#39;s name in search results, rewrote six page descriptions, and
+repaired the guide published for AI assistants. Repaired the
+accessibility checker, which had been reporting a clean result without
+actually checking anything. Automatic checks grew from 164 to 306.</p>
+<p><strong>Version 1.0 — August 2026, Week 1.</strong> First report.
+Covers the new look, all the rebuilt pages, both forms, the cohorts
+section, and the search and photograph improvements.</p>
+<p><em>We update this report whenever significant work is finished,
+adding a new week to the top of the work diary. The version number in
+the filename goes up each time, so the highest number is always the
+newest.</em></p>
+</body>
+</html>
