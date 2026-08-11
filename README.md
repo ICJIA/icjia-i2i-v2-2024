@@ -23,14 +23,17 @@ Strapi-image-size deltas).
 - **Fonts**: Self-hosted Roboto via `@fontsource/roboto` (weights
   400 / 700 / 900; unicode-range subsets so English visitors pull
   ~30–45 KB of font bytes total)
-- **Image pipeline**:
-  - **Local assets** (`src/assets/`) → `astro:assets` + Sharp →
-    build-time WebP variants written to `dist/_astro/*.webp`
-  - **Strapi-hosted CMS images** → Netlify Image CDN
-    (`/.netlify/images?url=…&w=…&fm=webp`) — runtime transform,
-    edge-cached. Allowed via `[images].remote_images` in
-    `netlify.toml`. See checklist §5 for the Sharp-pre-build
-    alternative (recommended for non-Netlify hosts).
+- **Image pipeline**: everything goes through `astro:assets` + Sharp at
+  build time, emitting hashed WebP variants to `dist/_astro/*.webp`.
+  - **Local assets** (`src/assets/`) — imported and optimized directly.
+  - **Strapi-hosted CMS images** — the Strapi origin is authorized in
+    `image.domains` (`astro.config.ts`), so `getImage()` downloads and
+    transforms them at build time too. Wrapped by `CmsImage.astro` /
+    `src/lib/cmsImage.ts`.
+  - This replaced the Netlify Image CDN (`/.netlify/images`), which was
+    deploy-only — CMS images 404'd under `pnpm preview`, so no local build
+    could be verified end to end. Tradeoff: builds now download every CMS
+    image, so they are slower and depend on Strapi being reachable.
 - **Content source**: Strapi GraphQL — `https://i2i.icjia-api.cloud/graphql`
   (fetched once at build time, validated with Zod, served as Astro
   Content Collections from `src/content.config.ts`)
@@ -77,17 +80,24 @@ pnpm build        # writes to astro/dist/ (36 routes, ~2 s)
 pnpm preview      # serve the build at http://localhost:4321
 ```
 
-Note: `pnpm preview` serves CMS images as broken (404) because the
-Netlify Image CDN (`/.netlify/images`) is deploy-only. Use `pnpm dev`
-(which passes CMS URLs through directly to Strapi) or the Netlify
-branch deploy for visual verification.
+`pnpm preview` now renders CMS images correctly — they are baked into
+`dist/_astro/` at build time rather than fetched from a deploy-only CDN,
+so the preview is a faithful copy of what ships.
 
 ## Tests
 
+Every module in `src/lib/` has a unit test, and every top-level route has
+browser coverage. `tests/e2e/site-wide.test.ts` loops over a route list
+asserting the invariants that must hold everywhere — 200 status, non-empty
+`<title>`, exactly one `<h1>`, no horizontal overflow at 375 px, an `alt`
+attribute on every image, and no absolute `i2i.illinois.gov` URL in an image
+`src` (same-origin on production only; cross-origin and CSP-blocked on any
+preview deploy). Adding a page means adding one line to that list.
+
 ```bash
 cd astro
-pnpm test         # vitest unit tests (43 tests, ~150 ms)
-pnpm test:e2e     # playwright e2e (builds + serves first; slower)
+pnpm test         # vitest unit tests (121 tests, ~200 ms)
+pnpm test:e2e     # playwright e2e (144 tests; builds + serves first)
 ```
 
 ## Tooling & scripts
@@ -126,8 +136,9 @@ Netlify is configured (see [`netlify.toml`](./netlify.toml)) to:
   `pnpm.onlyBuiltDependencies` (otherwise pnpm 10's safe-default
   blocks the Sharp native-binary download and the build aborts
   with `MissingSharp` on the first `<Image>`)
-- enable Netlify Image CDN with `[images] remote_images` pointed
-  at the Strapi origin (otherwise every CDN request returns 400)
+- *(the `[images] remote_images` allowlist is gone — CMS images are
+  optimized at build time by Sharp, so nothing requests
+  `/.netlify/images` any more)*
 - emit context-scoped CSP overrides for deploy previews so
   Netlify's admin overlay can iframe back to itself (production
   stays strict)
@@ -153,17 +164,26 @@ astro/
       SiteNav.astro
       SiteFooter.astro
       SkipLinks.astro      WCAG 2.1 AA skip-link pattern
-      CmsImage.astro       Netlify Image CDN <img> wrapper
+      CmsImage.astro       build-time-optimized CMS <img> wrapper
       MediaSlider.astro    accessible photo gallery (vanilla JS)
       TableOfContents.astro
+      Section.astro        navy heading band + orange rule (v3)
+      Card.astro           white panel w/ colored rail (v3)
+      DetailHero.astro     hero band for CMS detail pages (v3)
+      HomeSplash.astro     home hero: logo + live text (v3)
+      DirectoryIcon.astro  inline SVG glyphs for the Directory (v3)
+      ParlorProcess.astro  CSS-only PARLOR diagram (v3)
+      SiteForm.astro       shared public form, vanilla (v3)
     lib/
-      cmsImage.ts          /.netlify/images URL builder
-      markdown.ts          markdown-it + xss + body-image rewrite
-                           (auto-CDN-routes CMS <img> tags + adds
-                           aspect-ratio CLS fallback when dims absent)
-      strapi.ts
-      dates.ts
+      cmsImage.ts          Sharp build-time optimizer for CMS images
+      markdown.ts          markdown-it + body-image rewrite (async:
+                           images are optimized at build time)
+      strapi.ts            GraphQL client + media URL resolution
+      dateFormat.ts
       slug.ts
+      contrast.ts          WCAG relative luminance + contrast ratio (v3)
+      cohorts.ts           cohort rosters + content-gap counts (v3)
+      submitForm.ts        dual-POST form submission, Strapi + mail (v3)
       navConfig.ts         nav menu + footer link config
       manualPages.ts       static routes added to the search index
     content.config.ts      Strapi → Astro Content Collections (the
@@ -195,7 +215,7 @@ docs/
                                  (~43 KB, 20 sections)
   MIGRATION_PLAYBOOK.md          two-path Nuxt+Vuetify migration record
 
-netlify.toml               build + headers + image CDN allowlist
+netlify.toml               build + security headers + redirects
 start-dev-server           canonical dev launcher (pnpm dev)
 dev.sh                     backward-compat shim → start-dev-server
 .gitignore
@@ -290,6 +310,30 @@ Nuxt build; the four perf-tuning passes against the Nuxt v0.5.x stack
 extraction) eliminated render-blocking resources but didn't move the
 mobile-perf score because the Vue+hydration runtime is the binding
 constraint.
+
+## The `v3` branch
+
+Active work lives on **`v3`**, a rebuild of the site's presentation layer
+against the design annotations in [`docs/v3/`](./docs/v3/). It is deployed
+for review at **<https://v3--i2i.netlify.app>** and has not been merged.
+
+- [`docs/v3/i2i-v3-progress-report-v1.0.md`](./docs/v3/i2i-v3-progress-report-v1.0.md)
+  — plain-language progress report for site owners and managers. Also built
+  as `.docx` and single-file `.html` via
+  [`docs/v3/build-report.sh`](./docs/v3/build-report.sh), which verifies the
+  outputs (no Word field codes, preview URL intact, external links open in a
+  new tab). Run it after **any** edit to the `.md`; the three must stay in sync.
+- [`docs/v3/MERGE-CHECKLIST.md`](./docs/v3/MERGE-CHECKLIST.md) — **read before
+  merging.** Things deliberately wrong on the branch so it can be tested
+  safely, chiefly that every form posts to the mailer's `/test` route instead
+  of to real recipients. One constant (`TEST_MODE_ROUTE` in
+  `src/lib/submitForm.ts`) switches it, and the test suite is pinned to the
+  current mode so the flip cannot happen silently.
+
+Design comps are committed as PNG; the source SVGs are gitignored — they are
+15 MB with every glyph outlined to a path (zero `<text>` elements) and the
+photography embedded as base64, so the PNG renders are both smaller and
+equally useful for reference.
 
 ## Documentation
 
