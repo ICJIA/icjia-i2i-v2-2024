@@ -4,12 +4,18 @@
 // weakest page for retention ("93% leave in around 5 seconds"), and the intern
 // wrote replacement copy for it in full.
 //
-// Copy transcribed from docs/v3/assets/Training & Technical Assistance.svg —
-// the navy-on-orange revision. The .docx copy of this mockup renders the banner
-// and CTAs as white-on-orange (1.98:1, a hard contrast fail); it is superseded.
+// Layout follows docs/v3/assets/"Training & Technical Assistance" closely:
+// each card is two columns, and the two cards MIRROR each other — the first
+// runs text-left / CTA-right with a left-aligned heading, the second runs
+// CTA-left / text-right with its heading and subhead right-aligned. The CTAs
+// are rounded squares with the destination URL printed as plain text beneath
+// them, and an orange rule separates the two cards.
+//
+// Colours come from the navy-on-orange revision of that mockup. The .docx copy
+// renders the banner and CTAs as white-on-orange (1.98:1, a hard contrast
+// fail); it is superseded.
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Section from '~/components/Section.astro';
-import Card from '~/components/Card.astro';
 
 const courseObjectives = [
   'Prepare for state grant applications (NOFO).',
@@ -19,6 +25,9 @@ const courseObjectives = [
   'Understand outcomes of grant awards.',
   'Navigate the post-agreement phase.',
 ];
+
+const TRAINING_URL = 'https://icjia.illinois.gov/grants/training/';
+const FUNDING_URL = 'https://icjia.illinois.gov/grants/funding/';
 ---
 
 <BaseLayout
@@ -32,8 +41,10 @@ const courseObjectives = [
       services to aid you in your journey!
     </p>
 
-    <div class="tta-stack">
-      <Card title="Crack the Code to Grant Success" rail="orange" titleAs="h2">
+    {/* ---- Card 1: text left, orange CTA right ---- */}
+    <section class="tta-card" aria-labelledby="crack-the-code">
+      <div class="tta-card__body">
+        <h2 class="tta-card__title" id="crack-the-code">Crack the Code to Grant Success</h2>
         <p>
           Simplify the state grant application process with <strong>Your Recipe for
           Grant Success,</strong> a self-paced online course by ICJIA. Gain insights
@@ -41,19 +52,39 @@ const courseObjectives = [
           compliance with the Grant Accountability and Transparency Act (GATA)
           requirements.
         </p>
-        <p><strong>In this course, you will learn to:</strong></p>
-        <ul>{courseObjectives.map((o) => <li>{o}</li>)}</ul>
+        <p class="tta-card__cue"><strong>In this course, you will learn to:</strong></p>
+        <ul class="tta-card__list">{courseObjectives.map((o) => <li>{o}</li>)}</ul>
         <p>
           <strong>Discover the steps of the grant process, meet GATA requirements,
           and stay in good standing with pre-qualification requirements.</strong>
         </p>
-        <a class="tta-cta tta-cta--orange" href="https://icjia.illinois.gov/grants/training/">
-          Learn More &amp; Register Here
-        </a>
-      </Card>
+      </div>
 
-      <Card title="Grant Opportunities" rail="navy" titleAs="h2">
-        <p class="tta-subhead">
+      <div class="tta-card__aside">
+        <a class="tta-cta tta-cta--orange" href={TRAINING_URL}>
+          Learn More &amp;<br />Register Here!
+        </a>
+        {/* The comp prints the destination under the button. aria-hidden: the
+            link above already carries the accessible name, so announcing the
+            raw URL again would only add noise. */}
+        <p class="tta-cta__url" aria-hidden="true">{TRAINING_URL}</p>
+      </div>
+    </section>
+
+    <hr class="tta-rule" />
+
+    {/* ---- Card 2: navy CTA left, text right — mirrored, per the comp ---- */}
+    <section class="tta-card tta-card--mirrored" aria-labelledby="grant-opportunities">
+      <div class="tta-card__aside">
+        <a class="tta-cta tta-cta--navy" href={FUNDING_URL}>
+          Learn More &amp;<br />Apply Here!
+        </a>
+        <p class="tta-cta__url" aria-hidden="true">{FUNDING_URL}</p>
+      </div>
+
+      <div class="tta-card__body tta-card__body--end">
+        <h2 class="tta-card__title" id="grant-opportunities">Grant Opportunities</h2>
+        <p class="tta-card__subhead">
           Empowering Change: ICJIA Funding Opportunities for a Safer and More Just Illinois
         </p>
         <p>
@@ -73,11 +104,8 @@ const courseObjectives = [
           Engaging with ICJIA's funding opportunities provides a platform for making
           meaningful contributions to building a safer and more just society in Illinois.
         </p>
-        <a class="tta-cta tta-cta--navy" href="https://icjia.illinois.gov/grants/funding/">
-          Learn More &amp; Apply Here
-        </a>
-      </Card>
-    </div>
+      </div>
+    </section>
   </Section>
 </BaseLayout>
 
@@ -90,30 +118,81 @@ const courseObjectives = [
     line-height: 1.6;
     text-align: center;
     padding: 1rem;
-    margin: -2rem -1rem 2rem;
+    margin: -2rem -1rem 2.5rem;
   }
 
-  .tta-stack {
+  .tta-card {
     display: grid;
-    gap: 2rem;
-    max-width: 60rem;
+    grid-template-columns: 1fr;
+    gap: 1.5rem 2.5rem;
+    align-items: center;
+    background: #fff;
+    border-radius: 18px;
+    padding: 2rem;
+    max-width: 66rem;
     margin: 0 auto;
+    box-shadow: var(--i2i-shadow-card);
   }
 
-  .tta-subhead {
+  /* The comp separates the two cards with a full-width orange rule. */
+  .tta-rule {
+    border: 0;
+    border-top: 2px solid var(--color-i2i-orange);
+    max-width: 66rem;
+    margin: 2.5rem auto;
+  }
+
+  .tta-card__title {
+    color: var(--color-i2i-navy);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.25;
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--color-i2i-orange);
+    display: inline-block;
+  }
+
+  .tta-card__subhead {
     font-weight: 700;
     text-transform: uppercase;
     line-height: 1.6;
   }
 
+  .tta-card__body p { line-height: 1.6; margin: 0 0 1rem; }
+  .tta-card__cue { margin-bottom: 0.5rem; }
+
+  .tta-card__list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin: 0 0 1rem;
+  }
+  .tta-card__list li { line-height: 1.6; margin-bottom: 0.15rem; }
+
+  .tta-card__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  /* Rounded square, not a pill — the comp's CTAs are chunky blocks. */
   .tta-cta {
-    display: inline-block;
-    margin-top: 1.25rem;
-    padding: 0.85rem 1.5rem;
-    border-radius: 12px;
-    font-weight: 700;
+    display: grid;
+    place-items: center;
     text-align: center;
+    width: 100%;
+    max-width: 16rem;
+    min-height: 9rem;
+    padding: 1.25rem;
+    border-radius: 20px;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 900;
+    line-height: 1.35;
     text-decoration: none;
+    box-shadow: var(--i2i-shadow-card);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
   /* Navy on orange = 7.74:1. */
@@ -128,12 +207,55 @@ const courseObjectives = [
     color: #fff;
   }
 
+  .tta-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--i2i-shadow-card-hover);
+  }
+
   .tta-cta:focus-visible {
     outline: 3px solid var(--color-i2i-navy);
     outline-offset: 3px;
   }
 
-  @media (min-width: 960px) {
+  @media (prefers-reduced-motion: reduce) {
+    .tta-cta { transition: none; }
+    .tta-cta:hover { transform: none; }
+  }
+
+  /* #5a4636 on white = 7.3:1. */
+  .tta-cta__url {
+    color: #5a4636;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    text-align: center;
+    word-break: break-all;
+    margin: 0;
+  }
+
+  /* Two columns only once there is room. Below this the cards stack, and
+   * `order` puts the copy first in BOTH cards so the mirrored one does not
+   * lead with a bare button on a phone. */
+  @media (min-width: 900px) {
+    .tta-card {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      padding: 2.5rem;
+    }
+
+    .tta-card--mirrored { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+
+    /* The comp right-aligns the second card's heading and subhead ONLY — its
+     * body paragraphs stay left-aligned. Ragged-left body copy is materially
+     * harder to read, so this follows the comp rather than over-applying it. */
+    .tta-card__body--end .tta-card__title,
+    .tta-card__body--end .tta-card__subhead { text-align: right; }
+    .tta-card__body--end { text-align: right; }
+    .tta-card__body--end p:not(.tta-card__subhead) { text-align: left; }
+
     .tta-lede { margin: -3rem -2rem 3rem; }
+  }
+
+  @media (max-width: 899px) {
+    .tta-card__body { order: 1; }
+    .tta-card__aside { order: 2; }
   }
 </style>

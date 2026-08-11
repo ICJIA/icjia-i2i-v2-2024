@@ -41,6 +41,48 @@ test.describe('v3 Training & Technical Assistance', () => {
     ).toHaveAttribute('href', 'https://icjia.illinois.gov/grants/funding/');
   });
 
+  // The comp puts the two cards in MIRRORED two-column layouts: card 1 is
+  // text-left / CTA-right, card 2 is CTA-left / text-right.
+  test('lays the two cards out as mirror images at desktop width', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/training-and-technical-assistance/');
+
+    const first = page.locator('.tta-card').first();
+    const second = page.locator('.tta-card--mirrored');
+
+    const fBody = await first.locator('.tta-card__body').boundingBox();
+    const fAside = await first.locator('.tta-card__aside').boundingBox();
+    // Card 1: copy left of the CTA.
+    expect(fBody!.x).toBeLessThan(fAside!.x);
+
+    const sBody = await second.locator('.tta-card__body').boundingBox();
+    const sAside = await second.locator('.tta-card__aside').boundingBox();
+    // Card 2: CTA left of the copy — the mirror.
+    expect(sAside!.x).toBeLessThan(sBody!.x);
+  });
+
+  test('stacks copy above the CTA on mobile, in both cards', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.goto('/training-and-technical-assistance/');
+
+    for (const card of ['.tta-card', '.tta-card--mirrored']) {
+      const body = await page.locator(card).first().locator('.tta-card__body').boundingBox();
+      const aside = await page.locator(card).first().locator('.tta-card__aside').boundingBox();
+      // Even the mirrored card must not lead with a bare button on a phone.
+      expect(body!.y).toBeLessThan(aside!.y);
+    }
+  });
+
+  test('prints each destination URL under its CTA, hidden from screen readers', async ({ page }) => {
+    await page.goto('/training-and-technical-assistance/');
+    const urls = page.locator('.tta-cta__url');
+    await expect(urls).toHaveCount(2);
+    // The link already carries the accessible name; announcing the raw URL
+    // again would only add noise.
+    await expect(urls.first()).toHaveAttribute('aria-hidden', 'true');
+    await expect(urls.first()).toHaveText('https://icjia.illinois.gov/grants/training/');
+  });
+
   test('no longer builds a standalone /grant-opportunities/ page', async ({ page }) => {
     // The 301 itself lives in netlify.toml and cannot be exercised by `astro
     // preview`; Task 8 verifies it on the branch deploy. What IS verifiable
