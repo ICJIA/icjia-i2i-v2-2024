@@ -148,17 +148,17 @@ const first = slides[0];
 
       <div class="media-slider-stage">
         <div class="flex items-center justify-center">
+          {/* loading="lazy", not eager: the gallery sits below the body card on
+              every detail page, so this full-size image is never in the initial
+              viewport. Eager made it the LCP element on
+              /graduations/2023-i2i-graduation/ at 3.0s (now 1.7s). width/height
+              are still set, so the box is reserved and nothing shifts. */}
           <img
             data-full
             src={first.fullURL}
             alt={first.fullAlt}
             width={first.width || undefined}
             height={first.height || undefined}
-            {/* Lazy, not eager: the gallery sits below the body card on every
-                detail page, so this full-size image is never in the initial
-                viewport. Loading it eagerly made it the LCP element on
-                /graduations/2023-i2i-graduation/ at 3.0s. width/height are
-                still set, so the box is reserved and nothing shifts. */}
             loading="lazy"
             decoding="async"
             class="slide-fullsize"

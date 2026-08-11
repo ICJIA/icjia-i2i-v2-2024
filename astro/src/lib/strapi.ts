@@ -55,7 +55,12 @@ export async function strapiQuery<T = unknown>(
 
 /** Resolve a Strapi-relative upload URL to an absolute one. */
 export function absoluteMediaURL(relativeUrl: string | undefined): string {
-  if (!relativeUrl) return 'https://i2i.illinois.gov/headshot.png';
+  // Root-relative, NOT https://i2i.illinois.gov/headshot.png. That absolute
+  // form is same-origin only on production; on any branch or preview deploy it
+  // is cross-origin and blocked outright by `img-src 'self' data:
+  // https://i2i.icjia-api.cloud` in netlify.toml — which is exactly how every
+  // headshot-less bio broke on the v3 deploy. The file is astro/public/headshot.png.
+  if (!relativeUrl) return '/headshot.png';
   if (relativeUrl.startsWith('http')) return relativeUrl;
   return `${API}${relativeUrl}`;
 }

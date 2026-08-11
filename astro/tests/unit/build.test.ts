@@ -98,6 +98,45 @@ describe.skipIf(!distExists)('build output', () => {
     }
   });
 
+  it('no <img> points at an absolute i2i.illinois.gov URL', () => {
+    // Absolute production URLs are same-origin ONLY on production. On a branch
+    // or preview deploy they are cross-origin and blocked outright by
+    // `img-src 'self' data: https://i2i.icjia-api.cloud` in netlify.toml.
+    //
+    // This is exactly how every headshot-less bio broke on the v3 deploy:
+    // absoluteMediaURL() fell back to https://i2i.illinois.gov/headshot.png
+    // instead of /headshot.png. The failure is invisible on production, which
+    // is what makes it worth pinning here.
+    //
+    // Absolute URLs elsewhere are fine and deliberate — og:image, canonical,
+    // JSON-LD and the sitemap all require them. Only image sources are checked.
+    const fs = require('node:fs') as typeof import('node:fs');
+    const offenders: string[] = [];
+
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith('.html')) {
+          const html = fs.readFileSync(full, 'utf8');
+          const hits = html.match(/<img[^>]*src="https:\/\/i2i\.illinois\.gov[^"]*"/g);
+          if (hits) offenders.push(`${path.relative(distPath, full)}: ${hits[0]}`);
+        }
+      }
+    };
+    walk(distPath);
+
+    expect(offenders).toEqual([]);
+  });
+
+  it('the no-headshot fallback resolves on any origin', () => {
+    const html = readFileSync(
+      path.join(distPath, 'biographies/andrea-gatewood/index.html'),
+      'utf8',
+    );
+    expect(html).toContain('src="/headshot.png"');
+  });
+
   it('search page loads Fuse.js bundle (the only page that ships JS)', () => {
     const html = readFileSync(path.join(distPath, 'search/index.html'), 'utf8');
     expect(/<script\s+type="module"\s+src="\/_astro\/search/.test(html)).toBe(true);

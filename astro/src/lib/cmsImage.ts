@@ -63,6 +63,14 @@ export async function getCmsImage(
 
   if (!url) return { src: '', srcset: '', sizes };
 
+  // Root-relative paths are files in public/, not remote CMS uploads. getImage()
+  // only handles configured remote origins and bundled assets, so passing one
+  // here would throw and fall into the catch below — logging a warning per
+  // occurrence for something that is working exactly as intended.
+  if (!/^https?:\/\//i.test(url)) {
+    return { src: url, srcset: '', sizes };
+  }
+
   try {
     const img = await getImage({
       src: url,
