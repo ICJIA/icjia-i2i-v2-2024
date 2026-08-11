@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+#
+# Rebuilds the manager-facing progress report from its Markdown source into the
+# two formats that get handed out: .docx and a single-file .html.
+#
+# Run this after ANY edit to the .md — the three files must stay in sync.
+#
+#   ./build-report.sh i2i-v3-progress-report-v1.0
+#
+# Two flags here are load-bearing; do not drop them:
+#
+#   -f markdown-smart   Turns OFF pandoc's "smart punctuation". Left on, it
+#                       rewrites the '--' in https://v3--i2i.netlify.app as an
+#                       en dash, silently breaking the one link the report asks
+#                       the reader to click.
+#
+#   (no --toc)          --toc injects a Word FIELD CODE, which makes Word show
+#                       "This document contains links that may refer to other
+#                       files..." on every open — alarming for a non-technical
+#                       reader. The Contents list is written by hand instead.
+#
+# The HTML is post-processed to open external links in a new tab, so a reader
+# clicking through to the preview site does not lose the report.
+#
+# The script verifies all of the above and fails loudly if any check regresses.
+
+set -euo pipefail
+
+BASE="${1:-i2i-v3-progress-report-v1.0}"
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$DIR"
+
+[ -f "$BASE.md" ] || { echo "error: $BASE.md not found"; exit 1; }
+
+TITLE="The New i2i Website — Progress Report"
+
+echo "Building $BASE ..."
+
+pandoc "$BASE.md" -o "$BASE.docx" \
+  --standalone \
+  -f markdown-smart
+
+pandoc "$BASE.md" -o "$BASE.html" \
+  --standalone \
+  --embed-resources \
+  -f markdown-smart \
+  --css=report.css \
+  --metadata title="$TITLE"
+
+# Open external links in a new tab so the reader keeps the report open behind
+# them. rel="noopener" is the standard safety pairing for target="_blank".
+python3 - "$BASE.html" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+html = open(path, encoding='utf-8').read()
+html, n = re.subn(
+    r'<a href="(https?://[^"]+)"(?![^>]*target=)',
+    r'<a href="\1" target="_blank" rel="noopener"',
+    html,
+)
+open(path, 'w', encoding='utf-8').write(html)
+print(f"  external links set to open in a new tab: {n}")
+PYEOF
+
+echo
+echo "Verifying ..."
+
+fail=0
+check() { # name expected actual
+  if [ "$2" = "$3" ]; then printf "  OK    %-44s %s\n" "$1" "$3"
+  else printf "  FAIL  %-44s expected %s, got %s\n" "$1" "$2" "$3"; fail=1; fi
+}
+
+check "docx: Word field codes" "0" \
+  "$(unzip -p "$BASE.docx" word/document.xml | grep -c 'w:instrText\|w:fldChar' || true)"
+check "docx: updateFields" "0" \
+  "$(unzip -p "$BASE.docx" word/settings.xml | grep -c 'updateFields' || true)"
+check "docx: preview URL intact" "v3--i2i.netlify.app" \
+  "$(unzip -p "$BASE.docx" word/document.xml | grep -o 'v3--i2i.netlify.app' | head -1 || true)"
+check "html: preview URL intact" "v3--i2i.netlify.app" \
+  "$(grep -o 'v3--i2i.netlify.app' "$BASE.html" | head -1 || true)"
+check "html: no day-level dates" "0" \
+  "$(grep -cE 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday' "$BASE.html" || true)"
+
+untargeted=$(grep -oE '<a href="https?://[^"]+"[^>]*>' "$BASE.html" | grep -cv 'target="_blank"' || true)
+check "html: every external link opens a new tab" "0" "$untargeted"
+
+echo
+if [ "$fail" -ne 0 ]; then echo "One or more checks FAILED — do not hand this out."; exit 1; fi
+echo "All checks passed. $BASE.docx and $BASE.html are ready."
