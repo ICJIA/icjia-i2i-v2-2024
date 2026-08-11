@@ -137,8 +137,19 @@ const biographies = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      // Prefer a LARGER Strapi format than `thumbnail`. Headshots render at
+      // 120 CSS px with srcset variants up to 360w, but Strapi's thumbnail is
+      // only ~104x156. Sharp will not upscale, so the 240w and 360w candidates
+      // were both capped at 156px while still being ADVERTISED as 240w/360w —
+      // on a 2x display the browser picked a 240w entry, got a 156px file, and
+      // upscaled it itself. That is why headshots looked soft next to the main
+      // site. medium/small are ~500px, covering every variant with room to
+      // spare; Sharp downscales them, so shipped bytes barely move.
       headshotURL: absoluteMediaURL(
-        data.headshot?.data?.attributes?.formats?.thumbnail?.url,
+        data.headshot?.data?.attributes?.formats?.medium?.url ??
+          data.headshot?.data?.attributes?.formats?.small?.url ??
+          data.headshot?.data?.attributes?.formats?.large?.url ??
+          data.headshot?.data?.attributes?.formats?.thumbnail?.url,
       ),
       rawText: rawText(data.body),
       hideFromSearch: false,
