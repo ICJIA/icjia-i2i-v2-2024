@@ -114,14 +114,30 @@ git push origin master
   `type: "connectivity check"`), plus whatever test-mode submissions get made
   while reviewing the branch. Public role has `create` only, so these must be
   removed from the Strapi admin.
+
+  Known rows created while testing the deployed branch (2026-08-11), all
+  identifiable by the sender `cschweda@gmail.com`:
+
+  | Form | Subject / Organization | Note |
+  |---|---|---|
+  | `i2i Contact Form` | "v3 branch deploy test" | Emailed to the test inbox. |
+  | `i2i Community Spotlight` | "v3 Branch Deploy Check" | Emailed to the test inbox. |
+  | `i2i Contact Form` | "failure path check" | **No email** — the mail response was forced to 500 in the browser to confirm the form reports failure rather than success. The archive row still exists. |
 - **Confirm the spotlight recipients.** §2's cc list is copied from the
   existing `internet/i2i` route as a starting point. Spotlight requests may
   belong to whoever curates that section instead.
-- **Re-check the CSP script hash.** If `SiteForm.astro` changes at all, its
-  bundle hash changes and `script-src` needs updating in **all three** blocks
-  of `netlify.toml`. Current hash:
-  `sha256-iZTc0wPJQeU9cAKF6EuSlhMMovP9kiGXsXehAsSd2oE=`. Recipe is in
+- **Re-check the CSP script hash.** If `SiteForm.astro` changes *or any module
+  it imports does* — `src/lib/submitForm.ts` in particular — Astro re-bundles
+  the inline script and its hash changes, so `script-src` needs updating in
+  **all three** blocks of `netlify.toml`. Current hash:
+  `sha256-Zed3grlCCk+mKeYJ48zQZnnT7isJwBXY+IeisxYVnM0=`. Recipe is in
   `netlify.toml`'s header comment.
+
+  This is no longer a manual watch item: `tests/unit/build.test.ts` compares
+  every inline script in `dist/` against the allow-list and fails on drift.
+  It is listed here anyway because the failure mode is severe and silent —
+  a stale hash disables both forms in production while every page still
+  renders perfectly.
 
 ---
 
