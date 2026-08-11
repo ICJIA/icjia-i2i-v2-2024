@@ -216,3 +216,114 @@ h4 {
   margin-bottom: 0.25rem;
   display: list-item;
 }
+
+
+/* ===========================================================================
+ * Detail-page shell — shared by /spotlights/, /announcements/ and
+ * /graduations/[slug].
+ *
+ * Global rather than component-scoped on purpose: these rules style markup
+ * that arrives via set:html from the CMS, which carries no data-astro-cid
+ * attribute, so scoped selectors would never match it. Keeping the three pages
+ * on one set of rules is also why the v3 treatment did not have to be pasted
+ * into each of them.
+ * ======================================================================== */
+
+.detail-page {
+  background: var(--color-i2i-cream);
+  padding: 2rem 0 3rem;
+}
+
+.detail-card {
+  background: #fff;
+  border-left: 10px solid var(--color-i2i-orange);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin: 0 auto 1.75rem;
+  max-width: 60rem;
+  box-shadow: var(--i2i-shadow-card);
+}
+
+.detail-card--cta { border-left-color: var(--color-i2i-navy); }
+.detail-card--gallery { border-left-color: var(--color-i2i-pastel); }
+
+.detail-card__title {
+  color: var(--color-i2i-navy);
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--color-i2i-orange);
+  display: inline-block;
+}
+
+/* White on navy = 15.3:1. */
+.detail-cta {
+  display: inline-block;
+  background: var(--color-i2i-navy);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  word-break: break-all;
+}
+
+.detail-cta:hover { background: #072a80; }
+
+.detail-cta:focus-visible {
+  outline: 3px solid var(--color-i2i-orange);
+  outline-offset: 3px;
+}
+
+/* ---- CMS body copy ---- */
+.detail-body h2 {
+  color: var(--color-i2i-navy);
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--color-i2i-orange);
+  display: inline-block;
+}
+
+.detail-body h2:first-child { margin-top: 0; }
+
+.detail-body h3 {
+  color: var(--color-i2i-navy);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.detail-body p,
+.detail-body li {
+  color: var(--color-i2i-ink);
+  line-height: 1.6;
+}
+
+/* brand-blue-dark = 9.8:1 on white (brand-blue is 3.16:1 — a WCAG AA fail). */
+.detail-body a {
+  color: var(--color-brand-blue-dark);
+  text-decoration: underline;
+}
+
+.detail-body a:hover { text-decoration: none; }
+
+/* markdown-it-anchor (permalink.headerLink) wraps each heading's text in an
+ * <a>, so the rule above would otherwise underline every heading. The
+ * border-bottom already marks them. */
+.detail-body h2 a,
+.detail-body h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.detail-body h2 a:focus-visible,
+.detail-body h3 a:focus-visible {
+  outline: 3px solid var(--color-i2i-orange);
+  outline-offset: 3px;
+}

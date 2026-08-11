@@ -15,7 +15,7 @@ import MediaSlider from '~/components/MediaSlider.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
-import CmsImage from '~/components/CmsImage.astro';
+import DetailHero from '~/components/DetailHero.astro';
 import { toSlug } from '~/lib/slug';
 
 export async function getStaticPaths() {
@@ -63,46 +63,30 @@ const showTOC = data.showTableOfContents === true;
   publishedAt={data.publishedAt || data.createdAt}
   updatedAt={data.updatedAt}
 >
-  {/* Full-bleed hero, outside the content grid so the navy band runs edge to
-      edge like the Section bands on every other v3 page. */}
-  <header class="sp-hero">
-    <div class="sp-hero__band">
-      <h1 class="sp-hero__title" id={toSlug(data.title)}>{data.title}</h1>
-      {data.tagline && <p class="sp-hero__tagline">{data.tagline}</p>}
-    </div>
-    {
-      logoURL && (
-        <div class="sp-hero__logo">
-          <CmsImage
-            alt={`${data.title} logo`}
-            url={logoURL}
-            widths={[150, 300, 450]}
-            sizes="150px"
-            class="sp-hero__logo-img"
-            loading="eager"
-          />
-        </div>
-      )
-    }
-  </header>
+  <DetailHero
+    title={data.title}
+    id={toSlug(data.title)}
+    tagline={data.tagline}
+    logoUrl={logoURL}
+  />
 
-  <div class="sp-page">
+  <div class="detail-page">
     <div class="container mx-auto px-5">
       <div class={`grid grid-cols-1 ${showTOC ? 'lg:grid-cols-12' : ''} gap-6`}>
         <div class={showTOC ? 'lg:col-span-9' : ''}>
-          <div class="sp-card">
-            <article class="markdown-body sp-body" set:html={bodyHTML} />
+          <div class="detail-card">
+            <article class="markdown-body detail-body" set:html={bodyHTML} />
           </div>
 
           {
             data.cohortURL && (
-              <div class="sp-card sp-card--visit">
-                <h2 class="sp-card__title" id="website">Visit {data.title}</h2>
+              <div class="detail-card detail-card--cta">
+                <h2 class="detail-card__title" id="website">Visit {data.title}</h2>
                 <a
                   href={data.cohortURL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="sp-visit-cta"
+                  class="detail-cta"
                 >
                   {data.cohortURL}
                   <span aria-hidden="true"> &rarr;</span>
@@ -114,8 +98,8 @@ const showTOC = data.showTableOfContents === true;
 
           {
             mediaItems.length > 0 && (
-              <div class="sp-card sp-card--gallery">
-                <h2 class="sp-card__title" id={data.mediaTitle ? toSlug(data.mediaTitle) : 'photo-gallery'}>
+              <div class="detail-card detail-card--gallery">
+                <h2 class="detail-card__title" id={data.mediaTitle ? toSlug(data.mediaTitle) : 'photo-gallery'}>
                   {data.mediaTitle || 'Photo Gallery'}
                 </h2>
                 <div class="mt-6">
@@ -143,184 +127,6 @@ const showTOC = data.showTableOfContents === true;
 </BaseLayout>
 
 <style>
-  /* ---- Hero ---------------------------------------------------------- */
-  /* Cream, so the strip the logo overhangs matches the page below it rather
-   * than showing as a white band. */
-  .sp-hero {
-    position: relative;
-    background: var(--color-i2i-cream);
-  }
-
-  .sp-hero__band {
-    background: var(--color-i2i-navy);
-    border-bottom: 3px solid var(--color-i2i-orange);
-    /* Deep bottom padding leaves the logo's upper half sitting on empty navy
-     * instead of over the tagline. */
-    padding: 2.25rem 1rem 5.5rem;
-    text-align: center;
-  }
-
-  /* White on navy = 15.3:1. */
-  .sp-hero__title {
-    color: #fff;
-    font-size: clamp(1.6rem, 4.5vw, 2.6rem);
-    font-weight: 900;
-    text-transform: uppercase;
-    line-height: 1.2;
-    margin: 0 auto;
-    max-width: 60rem;
-    border: 0;
-  }
-
-  /* Pastel on navy = 11.7:1. */
-  .sp-hero__tagline {
-    color: var(--color-i2i-pastel);
-    font-size: clamp(1rem, 2.2vw, 1.25rem);
-    font-style: italic;
-    font-weight: 700;
-    line-height: 1.6;
-    margin: 0.6rem auto 0;
-    max-width: 48rem;
-  }
-
-  /* The logo straddles the band's lower edge — half on navy, half on cream.
-   * A white disc keeps every organization's logo legible regardless of its own
-   * background, which the old #333 disc did not. */
-  .sp-hero__logo {
-    width: 150px;
-    height: 150px;
-    margin: -75px auto 0;
-    position: relative;
-    background: #fff;
-    border: 4px solid var(--color-i2i-orange);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    box-shadow: var(--i2i-shadow-card);
-  }
-
-  /* :global() — the <img> is rendered by <CmsImage>, so Astro's scoped styles
-   * stop at the component boundary (see index.astro:165). */
-  .sp-hero__logo :global(.sp-hero__logo-img) {
-    width: 116px;
-    height: 116px;
-    object-fit: contain;
-  }
-
-  /* ---- Page ---------------------------------------------------------- */
-  .sp-page {
-    background: var(--color-i2i-cream);
-    padding: 2rem 0 3rem;
-  }
-
-  .sp-lede {
-    max-width: 60rem;
-    margin: 0 auto 1.75rem;
-    color: var(--color-i2i-navy);
-    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
-    font-weight: 700;
-    line-height: 1.6;
-    text-align: center;
-  }
-
-  .sp-card {
-    background: #fff;
-    border-left: 10px solid var(--color-i2i-orange);
-    border-radius: 14px;
-    padding: 1.75rem;
-    margin: 0 auto 1.75rem;
-    max-width: 60rem;
-    box-shadow: var(--i2i-shadow-card);
-  }
-
-  .sp-card--visit { border-left-color: var(--color-i2i-navy); }
-  .sp-card--gallery { border-left-color: var(--color-i2i-pastel); }
-
-  .sp-card__title {
-    color: var(--color-i2i-navy);
-    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-    font-weight: 900;
-    line-height: 1.3;
-    margin: 0 0 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 3px solid var(--color-i2i-orange);
-    display: inline-block;
-  }
-
-  /* White on navy = 15.3:1. */
-  .sp-visit-cta {
-    display: inline-block;
-    background: var(--color-i2i-navy);
-    color: #fff;
-    font-weight: 700;
-    line-height: 1.6;
-    text-decoration: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 999px;
-    word-break: break-all;
-  }
-
-  .sp-visit-cta:hover { background: #072a80; }
-
-  .sp-visit-cta:focus-visible {
-    outline: 3px solid var(--color-i2i-orange);
-    outline-offset: 3px;
-  }
-
-  /* ---- Body copy -----------------------------------------------------
-   * :global() because this markup comes from set:html — runtime-injected
-   * content carries no scoping attribute. Restyles the markdown headings to
-   * the v3 palette; the global .markdown-body rules set them to #000. */
-  .sp-body :global(h2) {
-    color: var(--color-i2i-navy);
-    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-    font-weight: 900;
-    line-height: 1.3;
-    margin: 2rem 0 0.75rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 3px solid var(--color-i2i-orange);
-    display: inline-block;
-  }
-
-  .sp-body :global(h2:first-child) { margin-top: 0; }
-
-  .sp-body :global(h3) {
-    color: var(--color-i2i-navy);
-    font-weight: 700;
-    line-height: 1.4;
-    margin: 1.5rem 0 0.5rem;
-  }
-
-  .sp-body :global(p),
-  .sp-body :global(li) {
-    color: var(--color-i2i-ink);
-    line-height: 1.6;
-  }
-
-  /* brand-blue-dark = 9.8:1 on white (brand-blue is 3.16:1 — a WCAG AA fail). */
-  .sp-body :global(a) {
-    color: var(--color-brand-blue-dark);
-    text-decoration: underline;
-  }
-
-  .sp-body :global(a:hover) { text-decoration: none; }
-
-  /* markdown-it-anchor (permalink.headerLink) wraps each heading's text in an
-   * <a>, so the rule above underlined every heading. Headings keep their own
-   * colour and stay unadorned; the border-bottom already marks them. */
-  .sp-body :global(h2 a),
-  .sp-body :global(h3 a) {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .sp-body :global(h2 a:focus-visible),
-  .sp-body :global(h3 a:focus-visible) {
-    outline: 3px solid var(--color-i2i-orange);
-    outline-offset: 3px;
-  }
-
   .sr-only {
     position: absolute;
     width: 1px;

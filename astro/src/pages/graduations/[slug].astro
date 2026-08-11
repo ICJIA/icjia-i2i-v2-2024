@@ -4,6 +4,7 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import TableOfContents from '~/components/TableOfContents.astro';
+import DetailHero from '~/components/DetailHero.astro';
 import MediaSlider from '~/components/MediaSlider.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { renderMarkdown } from '~/lib/markdown';
@@ -46,21 +47,23 @@ const showTOC = data.showTableOfContents === true;
   publishedAt={data.publishedAt || data.createdAt}
   updatedAt={data.updatedAt}
 >
-  <div class="pb-12">
-    <div class="container mx-auto px-5 mt-6" style="min-height: 50vh;">
+  <DetailHero title={data.title} id={toSlug(data.title)} />
+
+  <div class="detail-page">
+    <div class="container mx-auto px-5">
       <div class={`grid grid-cols-1 ${showTOC ? 'lg:grid-cols-12' : ''} gap-6`}>
         <div class={showTOC ? 'lg:col-span-9' : ''}>
-          <h1 id={toSlug(data.title)}>{data.title.toUpperCase()}</h1>
-
-          <article class="markdown-body mb-5" set:html={bodyHTML} />
+          <div class="detail-card">
+            <article class="markdown-body detail-body" set:html={bodyHTML} />
+          </div>
 
           {
             mediaItems.length > 0 && (
-              <div class="mt-12 px-0 md:px-2">
-                <h2 id={data.mediaTitle ? toSlug(data.mediaTitle) : 'photo-gallery'}>
+              <div class="detail-card detail-card--gallery">
+                <h2 class="detail-card__title" id={data.mediaTitle ? toSlug(data.mediaTitle) : 'photo-gallery'}>
                   {data.mediaTitle || 'Photo Gallery'}
                 </h2>
-                <div class="mt-10">
+                <div class="mt-6">
                   <MediaSlider
                     media={mediaField}
                     galleryName={data.mediaTitle || data.title}
