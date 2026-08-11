@@ -1,6 +1,6 @@
 ---
 title: "The New i2i Website — Progress Report"
-subtitle: "Version 1.0 · 11 August 2026"
+subtitle: "Version 1.0 · August 2026"
 ---
 
 We have rebuilt the i2i website based on the suggestions in the **i2i Website
@@ -52,39 +52,50 @@ this. We switch it over to real staff when the site goes live.
 
 ## 2. Work diary — newest first
 
-**If you have read this report before, start here.** Each entry is a day's
-work, most recent at the top, so you can see what has changed since you last
+**If you have read this report before, start here.** Each entry covers a week
+of work, most recent at the top, so you can see what has changed since you last
 looked. Nothing below changed any of your wording — see section 4.
 
-### Monday 11 August 2026
+### Week 1 · August 2026
+
+**The new look, every page rebuilt, and both forms working.**
+
+#### Built
 
 | What changed | Why |
 |---|---|
-| **Training & Technical Assistance rebuilt to match the drawing properly** | Our first attempt had the right words but the wrong shape. It is now the two mirrored boxes the annotations show, with the large buttons and their web addresses printed underneath. |
-| **Staff photographs made sharp** | The site had been using the smallest stored copy of each photo and stretching it. Now uses a larger copy. Faces are noticeably clearer. |
-| **Broken staff photographs on the preview fixed** | Photos for staff without a headshot were failing to appear on the preview site — a link pointing at the wrong place. Fixed, and a check added so it cannot happen again. |
-| **Spotlight, Announcement and Graduation pages restyled** | These three were still in the old design. They now match the rest of the site: dark blue banner, white boxes, organisation logo in a white circle. |
-| **"Page last updated" removed** | At your request. It read as neglect on pages that were simply current. |
-| **Search results improved** | Results now appear as neat boxes, and your search words are highlighted in yellow within each result. |
-| **Home page separation improved** | The top panel and the Directory below it were nearly the same shade, so a thick line was doing all the work of separating them. They are now different enough that the line could be made thin and subtle. |
-| **Logo sharpened** | The logo was being enlarged past its natural size and looked ragged. Replaced with a much larger, cleaner version. |
-| **Design drawings saved into the project** | The annotation drawings are now stored with the website files so they are not lost. |
-
-### Sunday 10 August 2026
-
-| What changed | Why |
-|---|---|
-| **The whole new look built** | The three colours from the annotations, the dark blue banners, and the white boxes that break up long text. |
+| **The whole new look** | The three colours from the annotations, the dark blue banners, and the white boxes that break up long text. |
 | **Home page rebuilt** | New opening panel and the four-box Directory. |
 | **Overview page rebuilt** | Split into "Behind the Founding of i2i" and "i2i Overview", with everything in readable boxes. |
 | **The PARLOR Process given its own page** | Renamed from "Program Approach" as requested. |
-| **Grant Opportunities merged into Training & Technical Assistance** | As the annotations suggested. Old links forward automatically. |
-| **The i2i Cohorts rebuilt as drop-down panels** | Four panels as described. Missing logos are clearly marked. |
-| **Two working forms added** | Contact, and Community Spotlight. Messages are both saved and emailed. |
+| **Grant Opportunities merged into Training & Technical Assistance** | As the annotations suggested. Old links forward automatically, so nothing anyone has bookmarked breaks. |
+| **The i2i Cohorts rebuilt as drop-down panels** | Four panels as described. Where a logo is missing, the space says so plainly. |
+| **Spotlight, Announcement and Graduation pages restyled** | These were still in the old design. They now match the rest of the site. |
+| **Two working forms added** | Contact, and Community Spotlight. Messages are both saved and emailed, so nothing is lost. |
 | **Menu wording updated** | "Special Announcements" to Announcements, and the two cohort items renamed. |
-| **Breadcrumb trail removed** | At your request. |
-| **Photographs made faster to load** | Changed how the site prepares images so they can be checked properly before publishing. |
-| **Several existing faults fixed** | Overlapping spotlight headings, three pages with no proper title, and a testing system that had stopped working. |
+
+#### Refined
+
+| What changed | Why |
+|---|---|
+| **Training & Technical Assistance reworked to match the drawing properly** | The first version had the right words but the wrong shape. It is now the two mirrored boxes the annotations show, with the large buttons and their web addresses printed underneath. |
+| **Home page separation improved** | The top panel and the Directory below it were nearly the same shade, so a thick line was doing all the work of separating them. They are now different enough that the line could be made thin and subtle. |
+| **Logo sharpened** | The logo was being enlarged past its natural size and looked ragged. Replaced with a much larger, cleaner version. |
+| **Search results improved** | Results now appear as neat boxes, and your search words are highlighted in yellow within each result. |
+| **Breadcrumb trail and "Page last updated" removed** | Both at your request. The date read as neglect on pages that were simply current. |
+| **Design drawings saved into the project** | The annotation drawings are now stored alongside the website files so they cannot be lost. |
+
+#### Fixed
+
+| What was wrong | Now |
+|---|---|
+| **Overlapping text on spotlight pages** | Any organisation with a long name had its tagline printed on top of its title. Corrected, with a check so it cannot recur. |
+| **Blurry staff photographs** | The site had been using the smallest stored copy of each photo and stretching it. It now uses a larger copy, so faces are sharp. |
+| **Broken staff photographs on the preview** | Photos for staff without a headshot were not appearing on the preview site. Fixed, with a check added. |
+| **Search results had no styling at all** | The neat boxes had been designed, but a technical mix-up meant they never reached the page. |
+| **Photo galleries made pages slow** | The large gallery photo was loading before anything else, delaying the Graduation page by about a second and a half. |
+| **Three pages had no proper title behind the scenes** | Which makes life harder for screen readers and for Google. |
+| **The automatic checking system had stopped working** | So nothing had been tested for some time. Restored. |
 
 ---
 
@@ -396,9 +407,10 @@ scores rather than to change how the site reads.
 
 ## Change log
 
-**Version 1.0 — 11 August 2026.** First report. Covers the new look, all the
+**Version 1.0 — August 2026, Week 1.** First report. Covers the new look, all the
 rebuilt pages, both forms, the cohorts section, and the search and photograph
 improvements.
 
-*We update this report whenever significant work is finished. The version number
-in the filename goes up each time, so the highest number is always the newest.*
+*We update this report whenever significant work is finished, adding a new week
+to the top of the work diary. The version number in the filename goes up each
+time, so the highest number is always the newest.*
