@@ -24,7 +24,7 @@
 // background: a background is discovered only after the CSSOM builds, so it
 // cannot be preloaded and would delay LCP.
 import { Image } from 'astro:assets';
-import logo from '~/assets/i2iSmallFB.png';
+import logo from '~/assets/i2i-logo.png';
 
 const tagline = ['Capacity', 'Equity', 'Grassroots', 'Community'];
 ---
@@ -36,8 +36,8 @@ const tagline = ['Capacity', 'Equity', 'Grassroots', 'Community'];
       class="splash__logo"
       src={logo}
       alt=""
-      width={200}
-      height={200}
+      widths={[160, 240, 320, 480]}
+      sizes="(min-width: 960px) 240px, 152px"
       loading="eager"
       fetchpriority="high"
     />
@@ -51,28 +51,30 @@ const tagline = ['Capacity', 'Equity', 'Grassroots', 'Community'];
 </section>
 
 <style>
-  /* Reproduces the comp's warm ground: pale cream washed with the two brand
-   * oranges. Gradients, not a raster — see the header comment. */
-  /* Height matches the splash this replaced. The old <Image> was full-width
-   * with `aspect-ratio: 16/9; min-height: 300px; max-height: 950px`, so its
-   * rendered height was 56.25vw (= 100vw x 9/16) clamped to 300-950px.
-   * clamp() reproduces that curve exactly.
+  /* Ground: the comp's warm wash, as gradients rather than a raster (see the
+   * header comment). The splash sits on a near-white #fffcf9 while the
+   * Directory below sits on a deeper peach #f0dbcb — 1.31:1 apart, where both
+   * used to share #f5e7de and were indistinguishable. That separation is what
+   * actually divides the two sections, so the navy rule only marks the seam
+   * rather than carrying it, and is 2px rather than 6px.
    *
-   * min-height, not height: an aspect-ratio box would overflow if the logo and
-   * two text lines ever exceeded the computed height at narrow widths. This
-   * way the section grows instead of clipping. */
+   * Height matches the splash this replaced: that was a full-width <Image> at
+   * `aspect-ratio: 16/9; min-height: 300px; max-height: 950px`, i.e. 56.25vw
+   * clamped to 300-950px, which clamp() reproduces exactly. min-height rather
+   * than an aspect-ratio box so the content can never overflow at narrow
+   * widths — the section grows instead of clipping. */
   .splash {
     position: relative;
     isolation: isolate;
-    border-bottom: 6px solid var(--color-i2i-navy);
+    border-bottom: 2px solid var(--color-i2i-navy);
     display: grid;
     place-items: center;
     min-height: clamp(300px, 56.25vw, 950px);
     padding: 3rem 1rem;
     background:
-      radial-gradient(75% 60% at 8% 12%, rgba(255, 222, 136, 0.55) 0%, transparent 60%),
-      radial-gradient(65% 55% at 96% 78%, rgba(254, 165, 23, 0.28) 0%, transparent 62%),
-      var(--color-i2i-cream);
+      radial-gradient(75% 60% at 8% 12%, rgba(255, 222, 136, 0.4) 0%, transparent 60%),
+      radial-gradient(65% 55% at 96% 78%, rgba(254, 165, 23, 0.2) 0%, transparent 62%),
+      #fffcf9;
   }
 
   .splash__content { text-align: center; max-width: 46rem; }
@@ -80,19 +82,18 @@ const tagline = ['Capacity', 'Equity', 'Grassroots', 'Community'];
   /* :global() is required — Astro's scoped styles do not reach the <img> that
    * <Image> renders, exactly as index.astro:165 already documents for
    * <CmsImage>. Without it these rules silently do nothing. */
-  /* i2iSmallFB.png is RGB with no alpha channel — its circular mark sits on a
-   * baked-in white square, which reads as a white box against the cream
-   * ground. Clipping to a circle removes the corners and leaves a thin white
-   * halo around the orange ring, which is how the comp draws it too. */
+  /* i2i-logo.png is 1352x1380 with a real alpha channel, so it needs no
+   * circle clip — the previous asset (i2iSmallFB.png) was 200x200 RGB with the
+   * mark sitting on a baked-in white square, which had to be clipped away and
+   * was being upscaled ~1.2x at desktop size, hence the ragged edges. At 1352px
+   * source the mark is downscaled at every breakpoint, which is always sharp. */
   .splash :global(.splash__logo) {
     width: clamp(6rem, 18vw, 9.5rem);
     height: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
     margin: 0 auto 1rem;
   }
 
-  /* Navy on the cream ground = 12.68:1. The 1.5rem floor keeps the wordmark
+  /* Navy on this ground clears 14:1. The 1.5rem floor keeps the wordmark
    * legible at 375px instead of scaling into nothing the way the baked-text
    * PNG did. */
   .splash__wordmark {

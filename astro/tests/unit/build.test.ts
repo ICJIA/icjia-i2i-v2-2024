@@ -76,8 +76,12 @@ describe.skipIf(!distExists)('build output', () => {
     // plus live HTML text, so the LCP candidate is now the logo. What this
     // test guards is unchanged in spirit — the eager hero image is WebP,
     // served via srcset rather than one pinned URL, at high fetchpriority.
+    //
+    // The asset is i2i-logo.png (1352x1380, alpha), not the former
+    // i2iSmallFB.png (200x200, opaque white square) which was being upscaled
+    // at desktop size and showed ragged edges.
     const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
-    expect(html).toMatch(/<img[^>]+srcset="[^"]*\/_astro\/i2iSmallFB\.[\w-]+\.webp/);
+    expect(html).toMatch(/<img[^>]+srcset="[^"]*\/_astro\/i2i-logo\.[\w-]+\.webp/);
     expect(html).toContain('fetchpriority="high"');
     // The baked-text raster must not come back.
     expect(html).not.toMatch(/\/_astro\/splash\.[\w-]+\.(webp|png)/);
