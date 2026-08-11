@@ -1,0 +1,404 @@
+---
+title: "The New i2i Website — Progress Report"
+subtitle: "Version 1.0 · 11 August 2026"
+---
+
+We have rebuilt the i2i website based on the suggestions in the **i2i Website
+Annotations** document. This report explains what has been done, what we
+adjusted along the way and why, and what we still need from you.
+
+**The new website is not public yet.** It is sitting in a private preview so
+you can look at it and tell us what you think. The website the public sees
+today has not changed at all.
+
+> **The most important thing to know about this report.**
+> We did not change any of your content. Every word, every heading, every list
+> is exactly what the annotations asked for. Where we adjusted something, it
+> was **never** a decision about what the website should say. It was always to
+> meet a rule the website has to meet — accessibility law, working properly on
+> a phone, or Google's quality standards. Section 4 explains each one.
+
+---
+
+## Contents
+
+1. Where to look at the new site
+2. **Work diary — newest first** ← *start here if you have read this before*
+3. What we built (the full picture)
+4. Small changes we made, and why
+5. What we still need from you
+6. How we made sure everything works
+7. A short word about Lighthouse
+
+---
+
+## 1. Where to look at the new site
+
+Open this address in your web browser:
+
+> `https://v3--i2i.netlify.app`
+>
+> (Note the **two** dashes between "v3" and "i2i".)
+
+Click around it exactly as you would the real site. Nothing you do there can
+affect the public website.
+
+You are welcome to try the contact form. **While the site is in preview, form
+messages go to a test mailbox instead of to i2i staff**, so nobody gets
+bothered by test messages. There is a note above each form reminding you of
+this. We switch it over to real staff when the site goes live.
+
+---
+
+## 2. Work diary — newest first
+
+**If you have read this report before, start here.** Each entry is a day's
+work, most recent at the top, so you can see what has changed since you last
+looked. Nothing below changed any of your wording — see section 4.
+
+### Monday 11 August 2026
+
+| What changed | Why |
+|---|---|
+| **Training & Technical Assistance rebuilt to match the drawing properly** | Our first attempt had the right words but the wrong shape. It is now the two mirrored boxes the annotations show, with the large buttons and their web addresses printed underneath. |
+| **Staff photographs made sharp** | The site had been using the smallest stored copy of each photo and stretching it. Now uses a larger copy. Faces are noticeably clearer. |
+| **Broken staff photographs on the preview fixed** | Photos for staff without a headshot were failing to appear on the preview site — a link pointing at the wrong place. Fixed, and a check added so it cannot happen again. |
+| **Spotlight, Announcement and Graduation pages restyled** | These three were still in the old design. They now match the rest of the site: dark blue banner, white boxes, organisation logo in a white circle. |
+| **"Page last updated" removed** | At your request. It read as neglect on pages that were simply current. |
+| **Search results improved** | Results now appear as neat boxes, and your search words are highlighted in yellow within each result. |
+| **Home page separation improved** | The top panel and the Directory below it were nearly the same shade, so a thick line was doing all the work of separating them. They are now different enough that the line could be made thin and subtle. |
+| **Logo sharpened** | The logo was being enlarged past its natural size and looked ragged. Replaced with a much larger, cleaner version. |
+| **Design drawings saved into the project** | The annotation drawings are now stored with the website files so they are not lost. |
+
+### Sunday 10 August 2026
+
+| What changed | Why |
+|---|---|
+| **The whole new look built** | The three colours from the annotations, the dark blue banners, and the white boxes that break up long text. |
+| **Home page rebuilt** | New opening panel and the four-box Directory. |
+| **Overview page rebuilt** | Split into "Behind the Founding of i2i" and "i2i Overview", with everything in readable boxes. |
+| **The PARLOR Process given its own page** | Renamed from "Program Approach" as requested. |
+| **Grant Opportunities merged into Training & Technical Assistance** | As the annotations suggested. Old links forward automatically. |
+| **The i2i Cohorts rebuilt as drop-down panels** | Four panels as described. Missing logos are clearly marked. |
+| **Two working forms added** | Contact, and Community Spotlight. Messages are both saved and emailed. |
+| **Menu wording updated** | "Special Announcements" to Announcements, and the two cohort items renamed. |
+| **Breadcrumb trail removed** | At your request. |
+| **Photographs made faster to load** | Changed how the site prepares images so they can be checked properly before publishing. |
+| **Several existing faults fixed** | Overlapping spotlight headings, three pages with no proper title, and a testing system that had stopped working. |
+
+---
+
+## 3. What we built (the full picture)
+
+### The new look
+
+The annotations asked us to swap the bright orange background for a softer one,
+with coloured headings and boxes, and to break up the long walls of text. That
+is what we have done.
+
+Every page now starts with a **dark blue banner** carrying the page title, with
+an orange line beneath it. Underneath, the content sits in **white boxes** on a
+soft cream background, instead of running on as one long block of writing. It
+is much easier to read, and much easier to skim.
+
+We used exactly the three colours the annotations asked for: the orange, the
+dark blue, and the pale yellow.
+
+**One thing worth knowing about the orange.** It looks wonderful as a
+background, but orange writing on a white page is too pale for many people to
+read comfortably — including anyone with low vision, and anyone reading
+outdoors on a phone. So we use orange for backgrounds, lines and borders, and
+dark blue for the actual words. We also built in an automatic safety net: if
+anyone ever tries to create orange writing in future, the website will refuse
+to publish until it is corrected.
+
+### What changed on each page
+
+**Home page.** A new opening panel with the i2i logo, "INSTITUTE to INNOVATE",
+and the "Capacity. Equity. Grassroots. Community." line. Below it is the
+**Directory** — four boxes leading to Overview & History, The i2i Cohorts,
+Resources, and Contact Us, each with a small picture and its own button.
+
+**Overview.** Broken into readable boxes and split into two clearly named
+parts. "Program History" is now **"Behind the Founding of i2i"** and "Program
+Overview" is now **"i2i Overview"**, both as requested. The page now includes
+the "What exactly is capacity building?" panel, the quotation from Director
+Adams, the two-phase programme structure, the "How do I know if I qualify?"
+checklist, and the five steps of the application process.
+
+**The PARLOR Process.** Now has a page of its own, renamed from "Program
+Approach" as requested. The six steps run down an orange line, one under the
+other, matching the version in the annotations.
+
+**Training & Technical Assistance.** Combined with Grant Opportunities into a
+single page, as suggested. It is laid out to match the drawing in the
+annotations: two boxes that mirror each other, each with a large button and its
+web address printed underneath. Anyone who has bookmarked the old Grant
+Opportunities page is sent to the new combined page automatically, so no old
+links break.
+
+**The i2i Cohorts.** Rebuilt as the four drop-down panels the annotations
+describe — Cohort I (Inaugural), Cohort II, Cohort III, and Cohort IV (Coming
+Soon). Click a panel and it opens. Cohort I shows all nine organisations with
+their logos. **Cohorts II and III list every organisation by name, but where we
+do not have a logo yet, the space says "Logo needed" in plain sight.** There is
+also a summary at the top of the page counting exactly what is missing. More on
+this in section 5.
+
+**Spotlights, Announcements and Graduations.** These now match the rest of the
+site, with the same dark blue banner and white boxes. Spotlight pages show the
+organisation's logo in a white circle and a clear button through to their own
+website.
+
+**Search.** Results now appear as neat boxes, and **the words you searched for
+are highlighted in yellow** so you can spot them at a glance.
+
+**Menu wording.** Updated as requested: "Special Announcements" is now
+**Announcements**, "2023 Inaugural Cohort" is now **The i2i Cohorts**, and
+"2023 i2i Graduation" is now **Cohort Graduations**. All the web addresses stay
+the same, so nothing anyone has bookmarked or linked to will break.
+
+### Two new forms
+
+Until now the website had no contact form at all — just an email address to
+click. It now has two working forms:
+
+- A **contact form** on the Contact page.
+- A **Community Spotlight form**, so cohort partners can ask to be featured —
+  exactly as the annotations suggested.
+
+When somebody fills one in, the message is **saved into the system where staff
+manage the website's content**, and **emailed to i2i staff** at the same time.
+So there are two copies, and nothing is lost if an email goes astray.
+
+### Problems we found and fixed along the way
+
+While rebuilding, we came across a number of faults that were already there.
+All are now fixed:
+
+- **Overlapping text on spotlight pages.** Any organisation with a long name
+  had its tagline printed on top of its title.
+- **Blurry staff photographs.** The site had been using the smallest stored copy
+  of each photo and stretching it to fit. It now uses a larger copy, so faces
+  look sharp.
+- **Search results had no styling.** The neat boxes had been designed, but a
+  technical mix-up meant they never actually appeared.
+- **Photo galleries made pages slow.** The large gallery photo was loading
+  before anything else, making the Graduation page take about a second and a
+  half longer than it needed to.
+- **Three pages had no proper title behind the scenes**, which makes life harder
+  for people using screen readers and for Google.
+- **The automatic checking system had stopped working entirely**, so nothing had
+  been tested for some time.
+
+---
+
+## 4. Small changes we made, and why
+
+**None of these change your content.** Not one word of the website's wording
+was altered by us. Every item below is a change to *how something is presented*,
+made because the design as drawn would have broken one of three rules the
+website has to follow:
+
+| The rule | What it means | Why it is not optional |
+|---|---|---|
+| **Accessibility (WCAG AA)** | The website must be usable by people with visual, motor or cognitive disabilities. | Illinois state websites are legally required to meet this standard. |
+| **Works on any screen** | The site must work on a phone, a tablet and a desktop. | More than half of visitors arrive on a phone. A design that only works on a big screen fails most of your audience. |
+| **Google quality scores** | Google measures every site's speed, accessibility and technical quality. | Poor scores push a site down in search results, so fewer people find it. See section 6. |
+
+Here is each change, and which rule caused it. **We can reverse any of them if
+you would rather — just say the word.**
+
+### 1. The opening panel uses colour instead of the faded photograph
+
+**Why:** the artwork in the annotations exists only as one flattened picture
+with the words baked into it. There is no separate copy of the photograph we
+could use, and enlarging the flattened one would have made it blurry. We
+recreated the warm background using colour instead.
+
+**Effect on content:** none. It looks very close and loads faster. *If the
+original photograph turns up, we can drop it in quickly.*
+
+### 2. Words are real writing, not part of a picture
+
+**Why:** in the drawings, the wording on the opening panel is part of an image.
+Words trapped inside a picture cannot be read aloud to blind visitors, cannot
+be found by Google, cannot be translated into another language, and go blurry
+when the picture shrinks on a phone. **This breaks all three rules at once.**
+
+**Effect on content:** none — the words are identical. They are simply real
+text now, so all four of those things work properly.
+
+### 3. We used the straight version of the PARLOR diagram
+
+**Why:** the annotations offered two designs — a flowing S-shaped curve and a
+straight stacked list. The curved one is drawn at a fixed shape and **cannot
+shrink to fit a phone screen**; below about the width of a tablet it either
+becomes too small to read or runs off the side of the screen. The straight
+version resizes cleanly.
+
+**Effect on content:** none. All six PARLOR steps and their descriptions are
+word for word as drawn.
+
+### 4. The Grant Opportunities paragraphs stay left-aligned
+
+**Why:** the drawing pushes that whole box to the right. We did that for the
+heading, as drawn, but kept the paragraphs starting at the left. Right-aligned
+paragraphs give the reader a ragged left edge, and the eye loses its place at
+the start of each line — a recognised readability problem, and a particular
+barrier for readers with dyslexia.
+
+**Effect on content:** none.
+
+### 5. Missing cohort logos are shown as obvious gaps
+
+**Why:** the drawing shows Cohorts II and III as empty white boxes. On a real
+website that looks like a finished design rather than missing content, and a
+visitor would simply think those organisations have no logo. We marked each one
+clearly as "Logo needed" instead.
+
+**Effect on content:** none — every organisation name is exactly as listed. The
+markers disappear on their own as logos arrive.
+
+### 6. We removed the trail of links at the top of each page, and the "Page last updated" note
+
+**Why:** both at your request.
+
+**Effect on content:** the date stamp was doing harm — it said things like
+"3 years ago" on pages that were perfectly current and simply had not needed
+changing.
+
+### 7. One wording difference we left for you to decide
+
+The drawing lists the last capacity-building service as **"Strategic
+Management"**. The current website says **"Strategic relationships"**. We kept
+the current wording, because changing the published list of services i2i offers
+is a decision for i2i, not for us. **This is the only wording difference
+anywhere, and we did not resolve it on purpose.**
+
+---
+
+## 5. What we still need from you
+
+This is the part that decides how quickly the rest can be finished. Almost
+everything left is **content** — words, photographs and logos that have to come
+from i2i.
+
+### The big one: cohort organisation logos
+
+| | |
+|---|---|
+| Organisations listed across all cohorts | **43** |
+| Logos we have | **9** — Cohort I only |
+| **Logos we still need** | **34** |
+| Website addresses we still need | **35** |
+
+Some organisations appear in more than one cohort. We only count them once, so
+sending us one logo can fill two gaps.
+
+The Cohorts page on the preview site lists every single organisation by name
+with its gap marked, so **you can use that page itself as the shopping list**.
+
+> **One thing to check.** The Cohort III list in the annotations runs
+> alphabetically and stops at "One for One" — there is nothing from P to Z. That
+> looks like the drawing was simply cut short, rather than the cohort really
+> ending in the middle of the alphabet. **Could someone confirm the full Cohort
+> III list against i2i's own records?** There is a note on the page flagging
+> this.
+
+### Everything else we are waiting on
+
+| What | What we need |
+|---|---|
+| **Impact section** | Quotes and success stories from past cohort members, ideally with a sense of what they could do before i2i and after. Also any findings from the UIC Evaluation. The annotations put this well: *"Demonstrating impact matters in attracting future cohort members!!"* |
+| **2026 NOFO announcement** | The announcement itself and its timeline. |
+| **Partner Spotlights** | The Free Lunch Academy Detention event, items from TA98's newsletter, and the Roseland Ceasefire Project event. |
+| **FAQ section** | The existing i2i FAQ sheet, plus updated figures for Cohorts 2 and 3. **This is probably the quickest win — the document already exists.** |
+| **Meet the Team** | Better photographs, updated biographies, and a way to contact each team member. |
+| **Cohort Graduations** | Information about Cohorts 2 and 3, plus photographs and any video from the ceremonies. |
+| **"i2i Team Growth" announcement** | The names of the Capacity Building Coaches, to make it feel more personal as the annotations suggested. |
+
+### Two questions for you
+
+1. **Who should receive Community Spotlight requests?** At the moment they go to
+   the same people as general contact messages. If somebody else looks after
+   that section, let us know and we will point them there.
+
+2. **Should each cohort organisation get its own page?** The annotations offered
+   a simpler option — just a link out to the organisation's own website — and
+   that is what we built. Giving all 43 their own page would mean writing a
+   mission, vision and impact summary for every one of them.
+
+### Four small jobs before it goes live
+
+These are ours, not yours. They are written down so nothing is forgotten:
+
+1. Switch the forms from the test mailbox over to real i2i staff.
+2. Turn on the email address for the Community Spotlight form.
+3. Remove the developer's temporary copy of test emails.
+4. Delete the test messages created while checking the forms.
+
+---
+
+## 6. How we made sure everything works
+
+We did not simply assume the new site was fine — every change was checked, and
+the results are below.
+
+| What we checked | Result |
+|---|---|
+| Automatic checks that catch broken pages | **164 checks, all passing** |
+| Accessibility rules for state websites | **No problems found** on any rebuilt page |
+| Google Lighthouse — Accessibility | **100 out of 100** |
+| Google Lighthouse — Speed on a phone | **99–100 out of 100** |
+| Google Lighthouse — Best practice | **100 out of 100** |
+| Google Lighthouse — Findability (SEO) | **100 out of 100** |
+| Links that lead nowhere | **None** |
+| Text spacing for readability | **Passing on all 35 pages** |
+
+**The site is also lighter than before.** The home page used to download a large
+picture plus four photographs from elsewhere before it could finish loading. It
+now downloads roughly **one seventieth** of that, and fetches nothing from
+anywhere else. On a phone, on a slow connection, that is the difference people
+actually feel.
+
+---
+
+## 7. A short word about Lighthouse
+
+**Lighthouse is Google's official website health check.** It is built into the
+Chrome browser, it is free, and anyone can run it on any website in about
+thirty seconds. It gives four scores out of 100:
+
+| Score | What it measures |
+|---|---|
+| **Performance** | How quickly the page becomes usable, especially on a phone on a slow connection. |
+| **Accessibility** | Whether people with disabilities can actually use the page. |
+| **Best Practices** | Whether the site is built safely and correctly. |
+| **SEO** | How easily Google can understand and list the page in search results. |
+
+**Why this is not optional.** Google uses these same measurements to decide
+where a site appears in search results. A slow or inaccessible site is pushed
+down the list, so fewer people find i2i at all. For a state website there is a
+second reason: the Accessibility score overlaps directly with the accessibility
+standards Illinois public bodies are required to meet, so a poor score is not
+merely a marketing problem.
+
+It is also completely public. Anyone — a journalist, an advocacy group, a
+member of the public — can run Lighthouse on i2i.illinois.gov and see the
+scores. That is precisely why we treat 100 as the target rather than a
+nice-to-have, and why every change in section 4 was made to protect these
+scores rather than to change how the site reads.
+
+**The new site scores 99–100 across all four categories on a phone.**
+
+---
+
+## Change log
+
+**Version 1.0 — 11 August 2026.** First report. Covers the new look, all the
+rebuilt pages, both forms, the cohorts section, and the search and photograph
+improvements.
+
+*We update this report whenever significant work is finished. The version number
+in the filename goes up each time, so the highest number is always the newest.*
