@@ -173,11 +173,16 @@ print('ok' if m and m.group(1).startswith('https://v3--i2i.netlify.app') else 'w
 # reason not to read something, so a sentence that has to be read twice is a
 # sentence that does not get read once.
 #
-# GATE AT 6.0, the site owner's call: 5.0 was judged too strict to write
-# against, and the difference between grade 5 and grade 6 is roughly one word
-# per sentence. The document currently sits at 5.2, so this is headroom rather
-# than permission to slide — it exists to stop a drift back toward the 7.0 it
-# started at, not to police every sentence.
+# GATE AT 7.0, raised twice on the site owner's call. The instruction that
+# matters: "I don't want to keep data from people — so if it needs a bump to 7
+# or 8, so be it." A reading score is a means, not the goal. Never delete a fact
+# or a figure to make this number smaller; a manager who keeps reading a slightly
+# harder sentence is better served than one given a simpler report with less in
+# it.
+#
+# The document sits around 5, so 7.0 is deliberate slack for adding evidence.
+# It exists only to catch a drift back toward the dense original, not to police
+# sentences.
 #
 # ./readability.py on its own prints the number and ranks the worst sentences.
 check "html: every table is wrapped for narrow screens" "0" \
@@ -198,8 +203,8 @@ check "publish.sh ships the annotations" "ok" \
   "$(grep -q 'i2i-v3-website-annotations.docx' publish.sh && echo ok || echo missing)"
 check "report links to the annotations download" "ok" \
   "$(grep -q 'i2i-v3-website-annotations.docx' "$BASE.html" && echo ok || echo missing)"
-check "reading level (Flesch-Kincaid <= 6.0)" "ok" \
-  "$(./readability.py --max 6.0 >/dev/null 2>&1 && echo ok || echo too-hard)"
+check "reading level (Flesch-Kincaid <= 7.0)" "ok" \
+  "$(./readability.py --max 7.0 >/dev/null 2>&1 && echo ok || echo too-hard)"
 check "html: carries its own noindex" "1" \
   "$(grep -c '<meta name="robots" content="noindex, nofollow">' "$BASE.html" || true)"
 check "docx: every picture is clickable" "0" \
