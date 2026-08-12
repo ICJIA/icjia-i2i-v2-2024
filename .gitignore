@@ -1,6 +1,11 @@
 node_modules/
 .cache/
+# `.env` alone matched only that exact name, so .env.local, .env.production or
+# an ad-hoc .env.bak were all committable — and .env now holds a full-access
+# Strapi API token. The negation keeps the checked-in template tracked.
 .env
+.env.*
+!.env.sample
 *.log*
 .DS_Store
 
