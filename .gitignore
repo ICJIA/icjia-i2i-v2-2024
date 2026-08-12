@@ -23,6 +23,14 @@ playwright-report/
 __pycache__/
 *.pyc
 
+# Draft emails that accompany the reports. Kept OUT of git on purpose: they
+# carry the docs-site password so recipients can open the report, and a
+# password in a tracked file is in the history permanently — rotating it
+# afterwards does not remove it. docs/i2i-website-health-check-email.md
+# already claimed "Not tracked in git" while being tracked; now it is true.
+docs/*-email.md
+docs/**/*-email.md
+
 # Editor
 .vscode/
 .idea/
