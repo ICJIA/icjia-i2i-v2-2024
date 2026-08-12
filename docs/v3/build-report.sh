@@ -79,8 +79,13 @@ check "docx: preview URL intact" "v3--i2i.netlify.app" \
   "$(unzip -p "$BASE.docx" word/document.xml | grep -o 'v3--i2i.netlify.app' | head -1 || true)"
 check "html: preview URL intact" "v3--i2i.netlify.app" \
   "$(grep -o 'v3--i2i.netlify.app' "$BASE.html" | head -1 || true)"
-check "html: no day-level dates" "0" \
+# Two patterns, because the weekday check alone let "on 11 August" through.
+# The diary is deliberately week-level: a manager reading day-level dates reads
+# the gaps between them as days not worked. See the report's section 2.
+check "html: no weekday names" "0" \
   "$(grep -cE 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday' "$BASE.html" || true)"
+check "html: no day-level dates" "0" \
+  "$(grep -coE '[0-9]{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)|(January|February|March|April|May|June|July|August|September|October|November|December) [0-9]{1,2}[^0-9]|[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{1,2}/[0-9]{1,2}/[0-9]{2,4}' "$BASE.html" || true)"
 
 untargeted=$(grep -oE '<a href="https?://[^"]+"[^>]*>' "$BASE.html" | grep -cv 'target="_blank"' || true)
 check "html: every external link opens a new tab" "0" "$untargeted"

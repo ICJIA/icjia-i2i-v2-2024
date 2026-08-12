@@ -59,35 +59,46 @@ grep -o "mail.icjia.cloud/[a-z/-]*" dist/_astro/*.js | sort -u   # must show /in
 
 ---
 
-## 2. The `internet/i2i-spotlight` route is not deployed yet
+## 2. ✅ RESOLVED — the `internet/i2i-spotlight` route is live
 
-`/spotlight-submission/` has no live mail route. The change is **prepared but
-unpushed** in `/Volumes/satechi/webdev/icjia-nodemailer` on `master`.
+**This is no longer a blocker.** The route was pushed and deployed; verified
+live 2026-08-11:
 
-Pushing that repo to `master` auto-deploys to `mail.icjia.cloud` via Laravel
-Forge (PM2 process `mail.icjia.cloud-v2`) — and that service is shared by
-every ICJIA site, so review before pushing:
-
-```bash
-cd /Volumes/satechi/webdev/icjia-nodemailer
-git log -1 && git diff HEAD~1
-git push origin master
-curl -sS https://mail.icjia.cloud/status | head    # expect "status":"ok"
+```
+$ curl -X POST https://mail.icjia.cloud/internet/i2i-spotlight -d '{...}'
+HTTP 200  {"status":"200","msg":"Thanks! The form was successfully submitted."}
 ```
 
-Then smoke the live route:
+Deployed configuration (`icjia-nodemailer/app.js`):
 
-```bash
-curl -sS -X POST https://mail.icjia.cloud/internet/i2i-spotlight \
-  -H 'Content-Type: application/json' \
-  -d '{"Organization Name":"Deploy check","Contact Email":"test@example.org","Details":"ignore"}' \
-  -w '\nHTTP %{http_code}\n'
-```
+| Field | Value |
+|---|---|
+| `to` | `admin@icjia.cloud` |
+| `cc` | `andrea.gatewood@illinois.gov`, `webster.vital@illinois.gov` |
+| `subject` | `i2i Community Spotlight Submission` |
 
-Do **not** flip §1 to live before this route exists, or the spotlight form
-will 404 and report failure to submitters.
+So §1 can be flipped to live routes without waiting on anything here. The
+recipient list is still worth confirming — see §4.
 
----
+> ### ⚠ Every POST to this route sends a real email
+>
+> There is no dry-run mode. A `curl` against `/internet/i2i-spotlight` — or any
+> `/internet/*` route — delivers to the real recipients above, immediately.
+>
+> **This already happened once.** On 2026-08-11 at 7:57 PM CDT a route-existence
+> probe was POSTed to this endpoint on the assumption it would validate without
+> sending. It sent. Andrea Gatewood and Webster Vital received a message titled
+> "i2i Community Spotlight Submission" whose entire body was:
+>
+> ```
+> __probe: route-existence check, no send intended
+> ```
+>
+> No Strapi row exists for it — the probe went straight to the mailer and
+> bypassed the site, so it will not appear alongside the test rows in §4.
+>
+> To check whether a route *exists* without sending, read `app.js` or use
+> `/status`. Do not POST to `/internet/*` to find out.
 
 ## 3. Remove the developer cc from the mailer's `/test` route
 
@@ -141,7 +152,7 @@ git push origin master
 
 ---
 
-## 4. Content decisions still open (not blockers)
+## 5. Content decisions still open (not blockers)
 
 - `program-overview.astro` keeps the live site's "Strategic relationships" as
   the last capacity-building service; the docs/v3 comp says "Strategic

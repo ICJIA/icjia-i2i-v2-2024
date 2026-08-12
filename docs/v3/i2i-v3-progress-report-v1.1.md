@@ -82,6 +82,17 @@ page on the preview site.
 | **Every page name in Google results now ends in "i2i"** | So a result is recognisably yours without the reader having to study the web address. |
 | **Names in site search now match the pages they open** | Searching the site returned a result called "Special Announcements" that opened a page titled "Announcements". Five entries had drifted out of step like this. |
 
+#### One thing worth flagging
+
+While checking whether the Community Spotlight email address had been switched
+on, we sent a test message to the address itself rather than to the test
+mailbox. **Andrea Gatewood and Webster Vital each received one stray email**
+this week, titled "i2i Community Spotlight Submission" and containing a single
+line of technical text. It is not a real submission and
+needs no reply — our apologies for the confusion if it caused any. The check
+did confirm the address is working correctly, which was the one remaining
+unknown before the site can go live.
+
 #### Fixed
 
 | What was wrong | How we fixed it | Where that leaves it |
@@ -464,14 +475,16 @@ with its gap marked, so **you can use that page itself as the shopping list**.
    that is what we built. Giving all 43 their own page would mean writing a
    mission, vision and impact summary for every one of them.
 
-### Four small jobs before it goes live
+### Three small jobs before it goes live
 
 These are ours, not yours. They are written down so nothing is forgotten:
 
 1. Switch the forms from the test mailbox over to real i2i staff.
-2. Turn on the email address for the Community Spotlight form.
-3. Remove the developer's temporary copy of test emails.
-4. Delete the test messages created while checking the forms.
+2. Remove the developer's temporary copy of test emails.
+3. Delete the test messages created while checking the forms.
+
+*(A fourth job — switching on the email address behind the Community Spotlight
+form — is now **done**. It is live and working.)*
 
 ---
 
@@ -537,7 +550,8 @@ record of each message sent; corrected the home page's name in search results,
 rewrote six page descriptions, and repaired the guide published for AI
 assistants. Repaired the accessibility checker, which had been reporting a
 clean result without actually checking anything. Automatic checks grew from
-164 to 306.
+164 to 306. Confirmed the Community Spotlight email address is live, which
+removes one of the four jobs outstanding before launch.
 
 **Version 1.0 — August 2026, Week 1.** First report. Covers the new look, all the
 rebuilt pages, both forms, the cohorts section, and the search and photograph
