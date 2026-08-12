@@ -154,13 +154,17 @@ print('ok' if m and m.group(1).startswith('https://v3--i2i.netlify.app') else 'w
 ")"
 # Reading level. The audience is non-technical managers who use "no time" as a
 # reason not to read something, so a sentence that has to be read twice is a
-# sentence that does not get read once. Target is 4th-5th grade; the gate sits
-# at 5.5 to allow a little drift without letting it creep back toward the 7.0
-# this document started at.
+# sentence that does not get read once.
+#
+# GATE AT 6.0, the site owner's call: 5.0 was judged too strict to write
+# against, and the difference between grade 5 and grade 6 is roughly one word
+# per sentence. The document currently sits at 5.2, so this is headroom rather
+# than permission to slide — it exists to stop a drift back toward the 7.0 it
+# started at, not to police every sentence.
 #
 # ./readability.py on its own prints the number and ranks the worst sentences.
-check "reading level (Flesch-Kincaid <= 5.5)" "ok" \
-  "$(./readability.py --max 5.5 >/dev/null 2>&1 && echo ok || echo too-hard)"
+check "reading level (Flesch-Kincaid <= 6.0)" "ok" \
+  "$(./readability.py --max 6.0 >/dev/null 2>&1 && echo ok || echo too-hard)"
 check "html: carries its own noindex" "1" \
   "$(grep -c '<meta name="robots" content="noindex, nofollow">' "$BASE.html" || true)"
 check "docx: every picture is clickable" "0" \
