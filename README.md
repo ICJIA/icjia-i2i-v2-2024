@@ -359,7 +359,9 @@ constraint.
 ## The `v3` branch
 
 Active work lives on **`v3`**, a rebuild of the site's presentation layer
-against the design annotations in [`docs/v3/`](./docs/v3/). It is deployed
+against the design annotations in [`docs/v3/`](./docs/v3/) — the source document
+is [`i2i v3 Website Annotations.docx`](./docs/v3/i2i%20v3%20Website%20Annotations.docx),
+committed here deliberately so it cannot be lost. It is deployed
 for review at **<https://v3--i2i.netlify.app>** and has not been merged.
 
 - [`docs/v3/i2i-v3-progress-report-v1.1.md`](./docs/v3/i2i-v3-progress-report-v1.1.md)

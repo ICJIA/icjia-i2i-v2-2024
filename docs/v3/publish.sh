@@ -40,6 +40,19 @@ cp "${reports[@]}" "$OUT/"
 docx=(i2i-v3-progress-report-v*.docx)
 [ ${#docx[@]} -gt 0 ] && cp "${docx[@]}" "$OUT/"
 
+# The annotations document the whole rebuild was built from. On the allowlist
+# because the report cites it constantly and managers lose their copy — and the
+# repo is PRIVATE, so a GitHub link would 404 for every one of them. This is
+# i2i's own document, going back to i2i, behind the site password.
+#
+# Renamed on the way out: the source filename has spaces, which become %20 in a
+# URL and get mangled by mail clients that break long links.
+if [ -f "i2i v3 Website Annotations.docx" ]; then
+  cp "i2i v3 Website Annotations.docx" "$OUT/i2i-v3-website-annotations.docx"
+else
+  echo "warning: annotations .docx missing — the report links to it" >&2
+fi
+
 # In practice there is one report: the version is frozen at v1.1 and it is
 # updated in place, because the site address is what identifies it now, not the
 # filename. The glob and the sort stay anyway — if a second file ever does

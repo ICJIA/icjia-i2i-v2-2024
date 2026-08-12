@@ -188,6 +188,16 @@ tables=len(re.findall(r'<table[\s>]', h))
 wrapped=len(re.findall(r'<div class=.table-scroll.><table[\s>]', h))
 print(tables - wrapped)
 ")"
+# The annotations download. The report cites that document throughout and the
+# repo is private, so this link is the only way a manager gets it back. A link
+# to a file publish.sh does not ship is a dead end on the one page that promises
+# it — so check the source file is here and that publish.sh still carries it.
+check "annotations source present" "ok" \
+  "$([ -f "i2i v3 Website Annotations.docx" ] && echo ok || echo missing)"
+check "publish.sh ships the annotations" "ok" \
+  "$(grep -q 'i2i-v3-website-annotations.docx' publish.sh && echo ok || echo missing)"
+check "report links to the annotations download" "ok" \
+  "$(grep -q 'i2i-v3-website-annotations.docx' "$BASE.html" && echo ok || echo missing)"
 check "reading level (Flesch-Kincaid <= 6.0)" "ok" \
   "$(./readability.py --max 6.0 >/dev/null 2>&1 && echo ok || echo too-hard)"
 check "html: carries its own noindex" "1" \

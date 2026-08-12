@@ -5,8 +5,9 @@ subtitle: "Version 1.1 · August 2026"
 
 > ## If you read one thing, read this
 >
-> **We rebuilt the i2i website.** We used your notes in the **i2i Website
-> Annotations** document.
+> **We rebuilt the i2i website.** We used your notes in the
+> **[i2i Website Annotations](https://i2i-docs.netlify.app/i2i-v3-website-annotations.docx)** document — click that to open your copy
+> again.
 >
 > **The website people use today has not changed.** The new one sits at its own
 > address. Only people we send the link to can see it.
@@ -68,6 +69,11 @@ step, at the end, and only when you say the word.
 > a phone, or Google's quality standards. Section 4 explains each one.
 
 [![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov is untouched and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+
+> **Lost your copy of the annotations?**
+> [Download the i2i Website Annotations document](https://i2i-docs.netlify.app/i2i-v3-website-annotations.docx).
+> It is the document this whole rebuild was built from, and every "the
+> annotations asked for…" in this report points back to it.
 
 **Or type it in yourself:** `https://v3--i2i.netlify.app` — note the **two**
 dashes between "v3" and "i2i". This same box appears throughout the report, so
@@ -357,7 +363,7 @@ you would rather — just say the word.**
 
 ### 1. The opening panel uses colour instead of the faded photograph
 
-**Why:** the artwork in the annotations exists only as one flattened picture
+**Why:** the artwork in the [annotations](https://i2i-docs.netlify.app/i2i-v3-website-annotations.docx) exists only as one flattened picture
 with the words baked into it. There is no separate copy of the photograph we
 could use, and enlarging the flattened one would have made it blurry. We
 recreated the warm background using colour instead.
@@ -377,7 +383,7 @@ text now, so all four of those things work properly.
 
 ### 3. We used the straight version of the PARLOR diagram
 
-**Why:** the annotations offered two designs — a flowing S-shaped curve and a
+**Why:** the [annotations](https://i2i-docs.netlify.app/i2i-v3-website-annotations.docx) offered two designs — a flowing S-shaped curve and a
 straight stacked list. The curved one is drawn at a fixed shape. It **cannot shrink to fit a phone
 screen**. Below about tablet width it either gets too small to read, or runs
 off the side. The straight
@@ -530,7 +536,7 @@ sending us one logo can fill two gaps.
 The Cohorts page on the draft lists every single organisation by name
 with its gap marked, so **you can use that page itself as the shopping list**.
 
-> **One thing to check.** The Cohort III list in the annotations runs
+> **One thing to check.** The Cohort III list in the [annotations](https://i2i-docs.netlify.app/i2i-v3-website-annotations.docx) runs
 > alphabetically and stops at "One for One" — there is nothing from P to Z. That
 > looks like the drawing was simply cut short, rather than the cohort really
 > ending in the middle of the alphabet. **Could someone confirm the full Cohort
