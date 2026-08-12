@@ -137,9 +137,12 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
 `https://mail.icjia.cloud/status` returned `mailgun.ok: true` and
 `last_failure: null`.
 
-> **Still open, and not i2i's to decide:** `intranet/web` cc's the same personal
-> address. That predates this work (`18ca268`) and is the web-support route,
-> where it is plausibly deliberate. Flagged, not touched.
+> **`intranet/web` cc's the same address, and that is correct. Leave it.**
+> Confirmed by the site owner. It is the ICJIA web-support route, so the web
+> developer is a genuine recipient there — unlike `/test`, where the address was
+> a temporary debugging aid on a route the whole fleet shares. Noted here
+> because the two look identical in a grep for that address, and the next person
+> to find them should not "finish the job" by removing this one too.
 
 ---
 
