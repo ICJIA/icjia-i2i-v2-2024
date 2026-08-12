@@ -256,6 +256,21 @@ thing on a long page, and someone who never scrolls that far is exactly
 the person who needs to know messages are not reaching staff yet.</td>
 </tr>
 <tr>
+<td><strong>The search engine was updated, and two ways a password could
+have leaked were closed</strong></td>
+<td>The component that powers site search was four versions out of date;
+it is now on the current release, which includes fixes to how matches
+are highlighted. We deliberately did <strong>not</strong> take the
+newest release available, because it is a test version and its one new
+feature is something this site does not use — a test version is not
+worth the risk on a state website. Separately, the file holding the
+site&#39;s private keys was protected by a rule that only covered one exact
+filename, so an ordinary backup copy of it could have been published to
+the public code repository by accident. The rule now covers every
+variation. Nothing was ever exposed — we checked the entire history of
+the project to be sure.</td>
+</tr>
+<tr>
 <td><strong>The &quot;content still needed&quot; notices are now red, and sit at
 the very top of the section they refer to</strong></td>
 <td>On the <a href="https://v3--i2i.netlify.app/cohorts/" target="_blank" rel="noopener">Cohorts</a>
@@ -354,6 +369,27 @@ once, rather than for this one entry, since the same thing would happen
 to any future summary written with any formatting in it. A check now
 fails the build if formatting code ever reaches one of those
 descriptions again.</td>
+</tr>
+<tr>
+<td><strong>Search was returning pages that did not contain the word you
+searched for.</strong> You spotted this one as well — two of the three
+results for &quot;Delrice&quot; showed no sign of her name.</td>
+<td>Two different things, and only one was a fault. One result really
+did contain her name, deep in the page — the result card just never
+showed that part, because cards always displayed a fixed one-line
+description of the page rather than the passage that matched. It was a
+correct result that looked like a mistake. The third result was a
+genuine fault: the search tool had been set to accept very loose
+approximate matches, which was harmless when it only searched short
+descriptions and far too loose now that it reads whole pages. Searching
+&quot;graduation&quot; was returning 31 of the site&#39;s 35 pages.</td>
+<td>Result cards now show the sentence the word was found in, with the
+word highlighted, so you can always see why a result is there. And the
+matching was tightened: &quot;graduation&quot; now returns 5 pages, all of which
+genuinely mention it. Allowance for typing mistakes is deliberately kept
+— &quot;graduaton&quot; and &quot;parlour&quot; still find the right page — and there are
+now tests for each of those, so tightening it further can never quietly
+remove that.</td>
 </tr>
 <tr>
 <td><strong>Even where the words were in the search index, search could
@@ -1227,11 +1263,14 @@ quotation with her own photograph, and made that block a quarter of its
 former height. Gave this report its own self-updating web address, and
 added the preview address as a picture you can click, repeated
 throughout. Rebuilt site search so it reads the pages themselves rather
-than a hand-typed keyword list, and made results show the sentence that
-matched. Removed a stray piece of formatting code that was being shown
-to Google in place of a biography&#39;s description. Automatic checks grew
-from 164 to 349. Confirmed the Community Spotlight email address is
-live, which removes one of the four jobs outstanding before launch.</p>
+than a hand-typed keyword list, made results show the sentence that
+matched, and stopped it returning pages that do not contain the search
+term. Removed a stray piece of formatting code that was being shown to
+Google in place of a biography&#39;s description. Updated the search
+component and closed a gap that could have published a private key by
+accident. Automatic checks grew from 164 to 349. Confirmed the Community
+Spotlight email address is live, which removes one of the four jobs
+outstanding before launch.</p>
 <p><strong>Week 1 · August 2026.</strong> First report. Covers the new
 look, all the rebuilt pages, both forms, the cohorts section, and the
 search and photograph improvements.</p>
