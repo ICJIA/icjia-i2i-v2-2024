@@ -19,9 +19,14 @@ subtitle: "Version 1.1 · August 2026"
 > **We need three things from you.** Logos for 34 groups. A check of one cohort
 > list. A few small answers. Section 6 lists them.
 >
-> **Google now scores the site 100 out of 100 for search.** That means the
-> technical side is finished. From here, only **new content** moves i2i up in
-> search results — no redesign will. Section 8 explains why.
+> **Everything in this report is presentation — and presentation is now done.**
+> Google scores the site 100 out of 100 for search. There is nothing left to
+> win there.
+>
+> **Only new writing will move the numbers now.** Over the last year more
+> people arrived at i2i.illinois.gov, read no more pages than before, and left
+> sooner. That is a content problem, and no redesign fixes it. Section 8 shows
+> the figures.
 >
 > **That is the whole report in 30 seconds.** The rest is detail, if you want it.
 
@@ -71,7 +76,7 @@ you never have to hunt back for the address.
 5. Why the design drawings had to be rebuilt rather than used
 6. What we still need from you
 7. How we made sure everything works
-8. A short word about Lighthouse — and why only content moves search results
+8. **Why only new content will move the numbers** — with your visitor figures
 
 ---
 
@@ -583,7 +588,7 @@ actually feel.
 
 ---
 
-## 8. A short word about Lighthouse — and why only content moves search results
+## 8. **Why only new content will move the numbers** — with your visitor figures
 
 **Lighthouse is Google's official website health check.** It is built into the
 Chrome browser, it is free, and anyone can run it on any website in about
@@ -609,6 +614,58 @@ scores. That is why we treat 100 as the target, not a nice-to-have. Every change
 section 4 was made to protect these scores, not to change how the site reads.
 
 **The new site scores 99–100 across all four categories on a phone.**
+
+### What your own visitor numbers say
+
+This is not a theory. Here is what i2i.illinois.gov did over the last twelve
+months, from the site's own visitor counter:
+
+| | Last 12 months |
+|---|---|
+| People who visited | **1,500** — up 10% |
+| Pages they looked at | **4,900** — **no change at all** |
+| Visits that ended after one page | **58%** — up 4 points |
+| How long a visit lasted | **2m 11s** — **down 18%** |
+
+Read those four lines together. **More people are arriving, and fewer of them
+are staying.** They look at the same number of pages as last year despite there
+being more of them, they leave sooner, and more of them leave without clicking
+anything at all.
+
+That is what a content problem looks like in numbers. Nothing about the old
+site's speed or code changed in that period. What did not change is that there
+was nothing new to read.
+
+**Some pages are worse than others.** "Leave rate" below means the share of
+people who looked at that one page and then left the site entirely:
+
+| Page | Leave rate | Visit length |
+|---|---|---|
+| Training & Technical Assistance | **92%** | 6 seconds |
+| Grant Opportunities | **81%** | 1m 27s |
+| Contact | **81%** | 27 seconds |
+| Meet the Team | **73%** | 33 seconds |
+| Program Overview | **66%** | 43 seconds |
+| Resources | 45% | **5 seconds** |
+
+Training & Technical Assistance loses **nine visitors in ten**, after six
+seconds. They arrive, see how little is there, and go. Resources holds people
+for five seconds. These are not design faults. Those pages look fine. They are
+thin.
+
+### The one page that proves the point
+
+Now the number that matters most.
+
+**Announcements — one post, from 2023 — holds visitors longer than any other
+page on the site.** Visits that include it run about **4 minutes 27 seconds**.
+The home page manages 3 minutes 7 seconds. Everything else is under two.
+
+People want news from i2i. They read it when it is there. There is simply
+almost none of it — one post, nearly three years old.
+
+That is the whole argument in one line. **The single most engaging thing on this
+website is the thing that stopped being written.**
 
 ### What the SEO score does not measure — and why that matters most
 
@@ -638,6 +695,25 @@ This is worth saying plainly because it is easy to believe the opposite. A
 redesign feels like progress, and it looks like progress. But **no amount of
 design work will move i2i up in search results.** A single new announcement will
 do more for findability than any visual change in this entire report.
+
+### Who is going to write it
+
+Everything in this report so far is presentation work — layout, colour, type,
+code. It was necessary: the site had to meet accessibility law, work on a phone,
+and stop losing marks with Google. It is done, and it is worth having.
+
+**But it will not bring one extra visitor.** We have now taken the technical
+side to 100 out of 100. There is nothing left to win there.
+
+Writing is the harder half of this job, and the half nobody is assigned to. It
+is slower than code, it cannot be automated, and it is the only work left that
+changes the numbers above. A new colour on the home page costs a day and moves
+nothing. Four short announcements a year would move all four of those measures.
+
+So the real question is not what the site should look like. It is **who owns
+the writing, and when do they start.** That is not a decision we can make for
+i2i, and it is the one decision that determines whether any of this work pays
+off.
 
 That is why the red notices ask for content and not for approval of a layout.
 The [Announcements](https://v3--i2i.netlify.app/announcements/) page has one
