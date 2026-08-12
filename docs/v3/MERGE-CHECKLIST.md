@@ -113,19 +113,33 @@ recipient list is still worth confirming — see §4.
 
 ## 3. Remove the developer cc from the mailer's `/test` route
 
-While v3 is under test, `icjia-nodemailer`'s `test` route cc's
-`cschweda@gmail.com` so v3 form submissions are visible directly rather than
-only in `admin@icjia.cloud`.
+**✅ DONE — nothing to do at merge.** Removed and deployed ahead of the merge,
+in `icjia-nodemailer` commit `1d12fa0`. `/test` is shared by the whole ICJIA
+fleet, so the temporary cc was receiving every developer's test send, not just
+i2i's; there was no reason to leave it in place until merge day.
 
-`/test` is shared by the whole ICJIA fleet, so this cc receives **every**
-developer's test send, not just i2i's. Remove it when v3 merges:
+That commit also stopped the mailer sending `cc: null`. `obj.cc =
+config[entity].cc || null` was harmless while every route had a cc — `test` is
+now the only one that does not, so that branch had never actually run, and a
+live shared mailer is a poor place to discover how the transport serializes a
+null recipient. It now omits the field entirely.
 
-```bash
-cd /Volumes/satechi/webdev/icjia-nodemailer
-# delete the cc line and its TEMPORARY comment from the `test` config (app.js:35)
-git commit -am "chore: remove i2i developer cc from /test after v3 merge"
-git push origin master
+Verified by running the app locally against deliberately invalid Mailgun
+credentials and reading `logs/mail.log`, so nothing was sent:
+
 ```
+FAILURE route=/test          to=admin@icjia.cloud   replyTo=… error="Unauthorized"
+FAILURE route=/internet/i2i  to=admin@icjia.cloud   cc=andrea.gatewood@illinois.gov,
+                             webster.vital@illinois.gov … error="Unauthorized"
+```
+
+No `cc=` on `/test`; the control route kept its own. After deploying,
+`https://mail.icjia.cloud/status` returned `mailgun.ok: true` and
+`last_failure: null`.
+
+> **Still open, and not i2i's to decide:** `intranet/web` cc's the same personal
+> address. That predates this work (`18ca268`) and is the web-support route,
+> where it is plausibly deliberate. Flagged, not touched.
 
 ---
 
