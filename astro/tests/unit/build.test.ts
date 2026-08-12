@@ -437,6 +437,18 @@ describe.skipIf(!distExists)('build output', () => {
       expect(notice).toBeLessThan(roster);
     });
 
+    it.each(['contact', 'spotlight-submission'])(
+      '/%s/ warns about test mode before the form, not after it',
+      (route) => {
+        const html = readFileSync(path.join(distPath, route, 'index.html'), 'utf8');
+        const notice = html.indexOf('Test mode');
+        const form = html.indexOf('<form');
+        expect(notice).toBeGreaterThan(-1);
+        expect(form).toBeGreaterThan(-1);
+        expect(notice).toBeLessThan(form);
+      },
+    );
+
     it('every notice is a named landmark', () => {
       const html = cohortsHtml();
       const asides = html.match(/<aside class="cn[^"]*"[^>]*>/g) ?? [];

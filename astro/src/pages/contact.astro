@@ -5,6 +5,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import CmsImage from '~/components/CmsImage.astro';
 import SiteForm from '~/components/SiteForm.astro';
+import TestModeNotice from '~/components/TestModeNotice.astro';
 
 // Field names match the previous Nuxt form
 // (reference/nuxt-app/app/pages/email.vue:154-159) so archived Strapi rows
@@ -43,6 +44,15 @@ const contactFields = [
 
     <div class="container mx-auto px-4 mt-8 text-center">
       <h1 class="h2-home">Contact Us</h1>
+    </div>
+
+    {/* Top of the page, not next to the form. The form is the last thing on a
+        long page, and a reviewer who never scrolls that far is exactly the
+        person who needs to know submissions are not reaching staff yet. The
+        wording says "submissions", so it does not read as a claim about the
+        phone number and address below. */}
+    <div class="container mx-auto px-4 mt-6">
+      <TestModeNotice id="contact-test-mode" />
     </div>
 
     <div class="container mx-auto mt-0 px-4 text-center">

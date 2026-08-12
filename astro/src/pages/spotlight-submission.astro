@@ -14,6 +14,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import Section from '~/components/Section.astro';
 import Card from '~/components/Card.astro';
 import SiteForm from '~/components/SiteForm.astro';
+import TestModeNotice from '~/components/TestModeNotice.astro';
 
 const spotlightFields = [
   { name: 'Organization Name', label: 'Organization Name', type: 'text' as const, autocomplete: 'organization' },
@@ -29,6 +30,10 @@ const spotlightFields = [
   description="Cohort partners can request to be featured in the i2i Community Spotlight."
 >
   <Section title="Community Spotlight" as="h1">
+    {/* First on the page: a warning that this form does not reach staff yet is
+        no use to someone who has already filled it in and pressed Send. */}
+    <TestModeNotice id="spotlight-test-mode" />
+
     <div class="spotlight-intro">
       <Card rail="orange">
         <p>

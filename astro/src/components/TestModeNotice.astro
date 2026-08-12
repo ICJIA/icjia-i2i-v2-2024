@@ -1,0 +1,47 @@
+---
+// "This form is not wired to real staff yet" — shown on the two form pages
+// whenever submitForm.ts is routing mail to the mailer's test endpoint.
+//
+// Lives in its own component so the wording exists once, while the notice can
+// still be placed at the TOP of each page's section rather than wherever the
+// form happens to sit. It used to render inside SiteForm as an amber strip,
+// which put it below the page heading and made it look like part of the form's
+// own design — the same mistake the cohorts content-status panel made.
+//
+// It disappears on its own: IS_TEST_MODE is false the moment TEST_MODE_ROUTE
+// in submitForm.ts is set back to null, which is the first item on
+// docs/v3/MERGE-CHECKLIST.md. Nothing here needs deleting at merge time.
+import { IS_TEST_MODE } from '~/lib/submitForm';
+import ContentNotice from '~/components/ContentNotice.astro';
+
+interface Props {
+  /**
+   * Heading level for the notice title, one below the enclosing band. Both
+   * current callers sit under an h1, so h2 is right for each.
+   */
+  titleAs?: 'h2' | 'h3' | 'h4';
+  /** Distinct id per page — two notices on one page would otherwise collide. */
+  id: string;
+}
+
+const { titleAs = 'h2', id } = Astro.props;
+---
+
+{IS_TEST_MODE && (
+  <div class="tmn">
+    <ContentNotice title="Test mode" titleAs={titleAs} id={id}>
+      <p>
+        Submissions from this branch deploy go to the mailer&rsquo;s test inbox
+        (admin@icjia.cloud) instead of i2i staff. See
+        docs/v3/MERGE-CHECKLIST.md before merging.
+      </p>
+    </ContentNotice>
+  </div>
+)}
+
+<style>
+  .tmn {
+    max-width: 45rem;
+    margin: 0 auto 2rem;
+  }
+</style>
