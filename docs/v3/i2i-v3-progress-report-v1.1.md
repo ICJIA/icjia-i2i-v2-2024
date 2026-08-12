@@ -571,7 +571,7 @@ easier to change now than after the site goes live.
 
 ## Change log
 
-**Version 1.1 — August 2026, Week 2.** Added the PARLOR page to the menu and
+**Week 2 · August 2026.** Added the PARLOR page to the menu and
 to site search; made every form field visibly required and added a written
 record of each message sent; corrected the home page's name in search results,
 rewrote six page descriptions, and repaired the guide published for AI
@@ -586,10 +586,11 @@ click, repeated throughout. Automatic checks grew from 164 to 314. Confirmed
 the Community Spotlight email address is live, which removes one of the four
 jobs outstanding before launch.
 
-**Version 1.0 — August 2026, Week 1.** First report. Covers the new look, all the
+**Week 1 · August 2026.** First report. Covers the new look, all the
 rebuilt pages, both forms, the cohorts section, and the search and photograph
 improvements.
 
-*We update this report whenever significant work is finished, adding a new week
-to the top of the work diary. The version number in the filename goes up each
-time, so the highest number is always the newest.*
+*This report is updated in place as work is finished, with a new week added to
+the top of the work diary. **There is no newer copy to go and find** — the
+address above always shows the current one, so a link to it never goes stale
+and there is never a question of which version you are holding.*

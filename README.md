@@ -331,7 +331,18 @@ for review at **<https://v3--i2i.netlify.app>** and has not been merged.
   as `.docx` and single-file `.html` via
   [`docs/v3/build-report.sh`](./docs/v3/build-report.sh), which verifies the
   outputs (no Word field codes, preview URL intact, external links open in a
-  new tab). Run it after **any** edit to the `.md`; the three must stay in sync.
+  new tab, every preview picture clickable in both formats). Run it after
+  **any** edit to the `.md`; the three must stay in sync.
+
+  **The `v1.1` in the filename is frozen and does not increment.** The report is
+  updated in place. It is published as a second Netlify site off this same repo
+  — base directory `docs/v3`, config in
+  [`docs/v3/netlify.toml`](./docs/v3/netlify.toml), staged by
+  [`docs/v3/publish.sh`](./docs/v3/publish.sh) — so one URL always serves the
+  current copy and the filename is not how anyone tells revisions apart. The
+  week heading at the top of the work diary is. `publish.sh` stages an
+  **allowlist**, not the directory: `docs/v3` also holds `MERGE-CHECKLIST.md`
+  with staff email addresses, and that site is public.
 - [`docs/v3/MERGE-CHECKLIST.md`](./docs/v3/MERGE-CHECKLIST.md) — **read before
   merging.** Things deliberately wrong on the branch so it can be tested
   safely, chiefly that every form posts to the mailer's `/test` route instead

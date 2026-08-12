@@ -5,7 +5,12 @@
 #
 # Run this after ANY edit to the .md — the three files must stay in sync.
 #
-#   ./build-report.sh i2i-v3-progress-report-v1.0
+#   ./build-report.sh i2i-v3-progress-report-v1.1
+#
+# THE VERSION NUMBER IS FROZEN AT v1.1 AND DOES NOT INCREMENT. The report is
+# updated in place, and https://i2i-docs.netlify.app serves whatever is current,
+# so the filename is no longer how anyone tells copies apart — the week at the
+# top of the work diary is. Do not create a v1.2; update v1.1 and rebuild.
 #
 # Two flags here are load-bearing; do not drop them:
 #
@@ -26,7 +31,7 @@
 
 set -euo pipefail
 
-BASE="${1:-i2i-v3-progress-report-v1.0}"
+BASE="${1:-i2i-v3-progress-report-v1.1}"
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 

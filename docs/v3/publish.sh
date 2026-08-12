@@ -34,15 +34,17 @@ if [ ${#reports[@]} -eq 0 ]; then
   exit 1
 fi
 
-# Every version ships, so a link mailed to a manager weeks ago still resolves.
 cp "${reports[@]}" "$OUT/"
 
 # Word copies alongside, for anyone who would rather forward a document.
 docx=(i2i-v3-progress-report-v*.docx)
 [ ${#docx[@]} -gt 0 ] && cp "${docx[@]}" "$OUT/"
 
-# Highest version becomes the landing page. sort -V, so v1.10 beats v1.9 —
-# plain sort would not, and the site would quietly serve a stale report.
+# In practice there is one report: the version is frozen at v1.1 and it is
+# updated in place, because the site address is what identifies it now, not the
+# filename. The glob and the sort stay anyway — if a second file ever does
+# appear, the site must not quietly serve whichever one the shell listed first.
+# sort -V, not plain sort: plain sort puts v1.9 above v1.10.
 latest=$(printf '%s\n' "${reports[@]}" | sort -V | tail -1)
 cp "$latest" "$OUT/index.html"
 
