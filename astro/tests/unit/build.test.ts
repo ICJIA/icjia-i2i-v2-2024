@@ -335,6 +335,43 @@ describe.skipIf(!distExists)('build output', () => {
         searchMeta: string;
       }>;
 
+    // CMS `summary` is authored as markdown and consumed as plain text — card
+    // copy, search results, and the meta/og description Google and social
+    // previews render. One biography's summary begins `**Dr. Tasha Williams**`
+    // and shipped those asterisks to all three.
+    it('no unrendered markdown reaches a meta description', () => {
+      // Scoped to the description tags and the index's own summary field, not
+      // to the page source: `&laquo;&nbsp;Back to Home` in a template is
+      // correct HTML, and an earlier version of this test flagged all 14
+      // biography pages for it.
+      const offenders: string[] = [];
+
+      for (const { route, html } of builtPages()) {
+        const metas = [
+          metaOf(html, /<meta name="description" content="([^"]*)"/),
+          metaOf(html, /<meta property="og:description" content="([^"]*)"/),
+        ];
+        if (metas.some((m) => m && /\*\*|^#{1,6}\s|\[[^\]]+\]\(/.test(m))) {
+          offenders.push(route);
+        }
+      }
+      for (const e of index()) {
+        if (/\*\*|\[[^\]]+\]\(/.test(e.summary ?? '')) offenders.push(`index:${e.path}`);
+      }
+
+      expect(offenders).toEqual([]);
+    });
+
+    it('no entity name survives in the index as a searchable word', () => {
+      // `&nbsp;` was being reduced to the bare word "nbsp" — a real, matchable
+      // token appearing nowhere on the page.
+      const names = /\b(nbsp|amp|quot|rsquo|lsquo|ldquo|rdquo|mdash|ndash|hellip|apos)\b/i;
+      const offenders = index()
+        .filter((e) => names.test(`${e.rawText} ${e.summary} ${e.title}`))
+        .map((e) => e.path);
+      expect(offenders).toEqual([]);
+    });
+
     it('every entry carries the body text of its page', () => {
       const empty = index()
         .filter((e) => !e.rawText?.trim())

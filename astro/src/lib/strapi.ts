@@ -11,8 +11,15 @@
 // Single endpoint, single helper, used by every content collection in
 // src/content.config.ts. No filesystem fixtures, no two-stage pipeline.
 
+import MarkdownIt from 'markdown-it';
+
 const API =
   process.env.PUBLIC_API_BASE_URL || 'https://i2i.icjia-api.cloud';
+
+/** Parser for rawText() only — see the note there for why it is not the one
+ *  in lib/markdown.ts. `html: true` so inline HTML in a CMS body becomes tags
+ *  to strip rather than literal angle brackets in the index. */
+const md = new MarkdownIt({ html: true });
 
 export interface StrapiResponse<T> {
   data?: { [key: string]: { data?: T[] } };
@@ -65,15 +72,76 @@ export function absoluteMediaURL(relativeUrl: string | undefined): string {
   return `${API}${relativeUrl}`;
 }
 
-/** Strip HTML tags + non-alphanumerics + collapse whitespace.
- *  Mirrors the rawText logic in creators/createMarkdown*.js so the search
- *  index keeps the same shape. */
+/**
+ * Readable plain text of a CMS body field, for the search index.
+ *
+ * Consumed only by search — Fuse's `rawText` key and the excerpt shown on a
+ * result card (src/pages/search.astro). Both are case-insensitive, so this
+ * keeps the text readable rather than normalizing it away.
+ *
+ * It used to strip tags and then replace every non-alphanumeric with a space,
+ * lowercasing the result. That was ported from creators/createMarkdown*.js,
+ * where the output was only ever matched against and never shown. Two
+ * consequences, both now visible on a result card:
+ *
+ *   - `&nbsp;` became the bare word "nbsp" — the ampersand and semicolon were
+ *     stripped as non-alphanumeric, leaving the entity NAME behind as an
+ *     indexed, matchable token. Same for `&amp;` -> "amp", and so on.
+ *   - Excerpts read as lowercase, punctuation-free mush next to the properly
+ *     cased excerpts from hand-coded pages, which look like different systems.
+ *
+ * So: decode entities BEFORE any stripping (order is the whole fix), keep case
+ * and sentence punctuation, and collapse whitespace. Matching is unaffected —
+ * Fuse runs with isCaseSensitive: false and matches substrings, not tokens.
+ */
 export function rawText(body: string | null | undefined): string {
   if (!body) return '';
-  return body
-    .replace(/<[^>]*>?/gm, '')
-    .replace(/[^a-z0-9]/gi, ' ')
-    .replace(/\s\s+/g, ' ')
-    .trim()
-    .toLowerCase();
+
+  // Render the markdown properly rather than pattern-matching it away. The
+  // parser already knows what a heading, a link and an entity are, and it is
+  // the same markdown-it the site renders with — so the index cannot disagree
+  // with the page about what the words are.
+  //
+  // A bare instance on purpose: renderMarkdown() in lib/markdown.ts is async
+  // and resolves CMS images over the network, neither of which belongs in a
+  // synchronous text extraction that runs once per CMS entry per build.
+  return (
+    md
+      .render(body)
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]*>?/gm, ' ')
+      // markdown-it decodes entities it recognizes in the source, but re-encodes
+      // the five HTML-significant ones on output, so `R&D` arrives here as
+      // `R&amp;D`. Left alone they would index as the word "amp".
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#0*39;|&apos;/gi, "'")
+      .replace(/&nbsp;/gi, ' ')
+      // Anything still in entity form is not worth guessing at; a space beats
+      // leaving "trade" or "8482" behind as a searchable word.
+      .replace(/&[a-z]+[0-9]*;|&#x?[0-9a-f]+;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
+}
+
+/**
+ * The same normalization, named for the other field that needs it.
+ *
+ * `summary` is authored in Strapi as markdown but consumed everywhere as plain
+ * text: card copy, search result text, and — the one that matters — the page's
+ * meta description and og:description. One biography's summary begins
+ * `**Dr. Tasha Williams**`, and those asterisks were being served to Google and
+ * to social previews verbatim, as well as printed on the card.
+ *
+ * Nullish in, nullish out: several callers distinguish "no summary" from an
+ * empty one, and BaseLayout falls back to a site default on absence.
+ */
+export function plainText<T extends string | null | undefined>(
+  value: T,
+): T extends string ? string : T {
+  return (value ? rawText(value) : value) as T extends string ? string : T;
 }

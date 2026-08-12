@@ -112,6 +112,7 @@ unknown before the site can go live.
 |---|---|---|
 | **The home page's name in a Google result was the single word "Home."** The most valuable line of text on the whole site named neither the organisation nor what it does. | Replaced with "Institute 2 Innovate (i2i) — Illinois Capacity Building", which is short enough that Google will not cut it off. | Anyone finding i2i through a search now sees what the site is before they click. |
 | **Site search was only reading a hand-typed list of keywords for eleven pages, not the pages themselves.** You spotted this: searching for "Delrice" did not find the Executive Director's quotation on the [Overview](https://v3--i2i.netlify.app/program-overview/) page. | Search worked from a short description and a few keywords typed in by hand for each of those pages — so it could only find a page by words somebody had remembered to add. **None of the 43 cohort organisations were findable by name.** Neither was the list of capacity-building services. The site now reads the finished pages themselves and indexes every word on them, automatically, each time it is built. | Searching "Bella Ease", "Kidz Express", "Delrice" or anything else written on any page now finds it, and nobody has to maintain a keyword list again. The red "content needed" notices are deliberately left out, so they cannot turn up as search results and cannot skew what a page appears to be about. |
+| **A stray piece of formatting code was being shown to Google.** | Found while cleaning up the search index. Dr. Tasha Williams's biography begins with her name marked up for bold — written as `**Dr. Tasha Williams**`. That marking is meant to be turned into bold text before anyone sees it, but in three places it was not: on the [Meet the Team](https://v3--i2i.netlify.app/biographies/) card, on her own page, and — the one that matters — in the short description Google and Facebook show when her page is shared or found. Anyone searching for her saw the asterisks. | Fixed for every biography, announcement, cohort and spotlight at once, rather than for this one entry, since the same thing would happen to any future summary written with any formatting in it. A check now fails the build if formatting code ever reaches one of those descriptions again. |
 | **Even where the words were in the search index, search could not reach them.** | The search tool had been set up to look mainly at the beginning of a page and to give up roughly 500 characters in, so anything further down was effectively invisible however exactly it matched. This came across from the previous version of the site. | Corrected, so where a word sits on a page no longer decides whether the page can be found. A hit in a page's title still ranks above one buried in the text, which is the behaviour that setting was meant to give. |
 | **The PARLOR page could not be found by searching the site.** Typing "PARLOR" into the site's own search returned nothing at all — on a website with a page entirely about PARLOR. | Site search works from a list of pages that has to be kept up to date by hand. When the PARLOR content was moved onto its own page, nobody added it to that list. We added it, along with two other pages in the same position. | Searching "PARLOR" now finds it. An automatic check now fails if any page is left off that list again. |
 | **"Grant Opportunities" still turned up in site search**, even though that page was merged into Training & Technical Assistance and no longer exists. | Anyone clicking it was quietly redirected somewhere else, which is a confusing thing to happen after clicking a result you chose deliberately. We removed it from the search list. | The old page still forwards correctly for anyone with a bookmark; it just no longer advertises itself as a destination. |
@@ -516,7 +517,7 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **339 checks, all passing** |
+| Automatic checks that catch broken pages | **349 checks, all passing** |
 | Accessibility rules for state websites | **No problems found** — all 35 pages checked |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **99–100 out of 100** |
@@ -588,8 +589,10 @@ photograph beside the Executive Director's quotation with her own photograph,
 and made that block a quarter of its former height. Gave this report its own
 self-updating web address, and added the preview address as a picture you can
 click, repeated throughout. Rebuilt site search so it reads the pages
-themselves rather than a hand-typed keyword list. Automatic checks grew from
-164 to 339. Confirmed
+themselves rather than a hand-typed keyword list, and made results show the
+sentence that matched. Removed a stray piece of formatting code that was
+being shown to Google in place of a biography's description. Automatic checks
+grew from 164 to 349. Confirmed
 the Community Spotlight email address is live, which removes one of the four
 jobs outstanding before launch.
 

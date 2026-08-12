@@ -19,7 +19,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import type { Loader } from 'astro/loaders';
-import { strapiQuery, absoluteMediaURL, rawText } from './lib/strapi';
+import { strapiQuery, absoluteMediaURL, rawText, plainText } from './lib/strapi';
 
 // ─── Shared zod helpers ─────────────────────────────────────────────────
 
@@ -137,6 +137,11 @@ const biographies = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      // `summary` is markdown in Strapi but plain text everywhere it is used —
+      // card copy, search results, and the meta/og description Google and social
+      // previews display. One bio starts `**Dr. Tasha Williams**` and shipped
+      // those asterisks to all three. See plainText() in lib/strapi.ts.
+      summary: plainText(data.summary),
       // Prefer a LARGER Strapi format than `thumbnail`. Headshots render at
       // 120 CSS px with srcset variants up to 360w, but Strapi's thumbnail is
       // only ~104x156. Sharp will not upscale, so the 240w and 360w candidates
@@ -197,6 +202,7 @@ const pages = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      summary: plainText(data.summary),
       rawText: rawText(data.body),
       // Strip the section prefix when computing path; mirrors createMarkdownPages.js.
       path:
@@ -253,6 +259,7 @@ const announcements = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      summary: plainText(data.summary),
       postDate: data.dateOverride
         ? new Date(data.dateOverride).toISOString()
         : data.publishedAt
@@ -315,6 +322,7 @@ const spotlights = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      summary: plainText(data.summary),
       rawText: rawText(data.body),
       path: `/spotlights/${data.slug}`,
     })),
@@ -364,6 +372,7 @@ const graduations = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      summary: plainText(data.summary),
       postDate: data.dateOverride
         ? new Date(data.dateOverride).toISOString()
         : data.publishedAt
@@ -412,6 +421,7 @@ const cohorts = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      summary: plainText(data.summary),
       path: `/cohorts/${data.slug}`,
     })),
 });
