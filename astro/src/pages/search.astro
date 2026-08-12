@@ -94,8 +94,25 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 
   let fuse: Fuse<SearchEntry> | null = null;
 
-  // Same options as the Nuxt search page (app/pages/search.vue) so result
-  // ordering and matching feel identical to users.
+  // Ported from the Nuxt search page (app/pages/search.vue), with one change.
+  //
+  // ignoreLocation was false, paired with location: 0 and distance: 500. Fuse
+  // then penalizes a match by how far it sits from the START of the field, and
+  // past roughly `distance` characters the penalty alone exceeds `threshold`,
+  // so the match is dropped however exact it is. Every field longer than a
+  // couple of paragraphs was therefore searchable only in its opening lines:
+  // "Delrice" is 2,000 characters into /program-overview/ and returned nothing,
+  // "Bella Ease" likewise on /cohorts/.
+  //
+  // That was already true on the Nuxt site — it just mattered less there,
+  // because only the CMS entries carried body text at all. Now that every page
+  // does (see src/integrations/searchFullText.ts), position-blind matching is
+  // the only setting that makes sense: where a word appears in a page says
+  // nothing about how relevant the page is to it.
+  //
+  // ignoreFieldNorm stays false on purpose, and does the ranking work that
+  // `location` was mistakenly doing: a hit in a short title still outranks one
+  // buried in a long body.
   const fuseOptions: IFuseOptions<SearchEntry> = {
     isCaseSensitive: false,
     includeScore: true,
@@ -103,11 +120,9 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     includeMatches: true,
     findAllMatches: true,
     minMatchCharLength: 2,
-    location: 0,
     threshold: 0.4,
-    distance: 500,
     useExtendedSearch: false,
-    ignoreLocation: false,
+    ignoreLocation: true,
     ignoreFieldNorm: false,
     keys: ['title', 'slug', 'summary', 'searchMeta', 'rawText'],
   };

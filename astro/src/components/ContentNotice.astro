@@ -62,7 +62,14 @@ const {
 const headingId = id ?? `content-notice-${toSlug(title)}`;
 ---
 
-<aside class:list={['cn', compact && 'cn--compact']} aria-labelledby={headingId}>
+{/* data-search-skip: this panel is scaffolding and disappears with the content
+    it asks for, so it must not be what makes the page findable. Honoured by
+    src/integrations/searchFullText.ts. */}
+<aside
+  class:list={['cn', compact && 'cn--compact']}
+  aria-labelledby={headingId}
+  data-search-skip
+>
   <div class="cn__head">
     <p class="cn__label">{label}</p>
     <Heading class="cn__title" id={headingId}>{title}</Heading>

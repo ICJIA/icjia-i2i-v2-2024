@@ -319,6 +319,79 @@ describe.skipIf(!distExists)('build output', () => {
     expect(mismatched).toEqual([]);
   });
 
+  // Site search covers the words on the pages, not a hand-typed keyword list.
+  // It did not until the searchFullText integration: the eleven hand-coded
+  // .astro routes shipped with rawText: '' and a few keywords apiece, so
+  // searching for anything actually written on them found nothing. Hand-typed
+  // keywords also rot silently on every edit, which is why these assert
+  // coverage rather than the presence of any particular keyword.
+  describe('search index full text', () => {
+    const index = () =>
+      JSON.parse(readFileSync(path.join(distPath, 'searchIndex.json'), 'utf8')) as Array<{
+        title: string;
+        path: string;
+        rawText: string;
+        summary: string;
+        searchMeta: string;
+      }>;
+
+    it('every entry carries the body text of its page', () => {
+      const empty = index()
+        .filter((e) => !e.rawText?.trim())
+        .map((e) => e.path);
+      expect(empty).toEqual([]);
+    });
+
+    it.each([
+      ['Delrice', '/program-overview/'],
+      ['Bella Ease', '/cohorts/'],
+      ['Kidz Express', '/cohorts/'],
+      ['Strategic relationships', '/program-overview/'],
+    ])('%s is findable, and leads to %s', (term, route) => {
+      const hits = index()
+        .filter((e) =>
+          [e.title, e.summary, e.searchMeta, e.rawText]
+            .join(' ')
+            .toLowerCase()
+            .includes(term.toLowerCase()),
+        )
+        .map((e) => e.path);
+      expect(hits).toContain(route);
+    });
+
+    // The notices are temporary. If they were indexed, they would make their
+    // pages hits for words that vanish the moment the content arrives — and on
+    // /cohorts/, 34 copies of "Logo needed" would swamp the 43 organization
+    // names that are the reason anyone searches that page.
+    it('excludes the scaffolding marked data-search-skip', () => {
+      const cohorts = index().find((e) => e.path === '/cohorts/');
+      expect(cohorts).toBeDefined();
+      expect(cohorts!.rawText).not.toMatch(/logo needed/i);
+      expect(cohorts!.rawText).not.toMatch(/content needed/i);
+      // ...while still carrying what the page is actually about.
+      expect(cohorts!.rawText).toMatch(/Bella Ease/);
+    });
+
+    it('excludes header and footer chrome from every entry', () => {
+      // Chrome repeats on all 36 pages. Indexed, it would match everything and
+      // therefore rank nothing.
+      const marker = 'Skip to main';
+
+      // First prove the marker is really in the built page, outside <main>.
+      // Without this the test passes just as happily on a typo, which is the
+      // failure mode that let the original gap survive.
+      const html = readFileSync(path.join(distPath, 'cohorts', 'index.html'), 'utf8');
+      const at = html.indexOf(marker);
+      expect(at).toBeGreaterThan(-1);
+      expect(at).toBeLessThan(html.search(/<main\b/));
+
+      const leaked = index()
+        .filter((e) => e.rawText.includes(marker))
+        .map((e) => e.path);
+      expect(leaked).toEqual([]);
+    });
+  });
+
   // -------------------------------------------------------------------
   //  Content-Security-Policy script hashes
   // -------------------------------------------------------------------

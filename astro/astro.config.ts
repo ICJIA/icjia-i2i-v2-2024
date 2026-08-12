@@ -1,6 +1,7 @@
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import searchFullText from './src/integrations/searchFullText';
 
 // Static-first, zero-JS build for i2i.illinois.gov — Astro 6.3.x.
 //
@@ -62,6 +63,10 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.5,
     }),
+    // Must run after sitemap only in the sense that both are build:done hooks;
+    // they touch different files. See the integration for why site search
+    // needs a post-build pass at all.
+    searchFullText(),
   ],
   env: {
     schema: {

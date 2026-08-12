@@ -94,7 +94,11 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
       </Card>
     </div>
 
-    {/* ---- The accordion ------------------------------------------------ */}
+    {/* ---- The accordion ------------------------------------------------
+         The "Logo needed" placeholder below carries data-search-skip: 34 copies
+         of that phrase would otherwise dominate what site search thinks this
+         page is about, and every one of them is temporary. See
+         src/integrations/searchFullText.ts. */}
     <div class="co-accordion">
       {cohorts.map((cohort, i) => (
         <details class="co-panel" open={i === 0}>
@@ -143,7 +147,7 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
                           loading="lazy"
                         />
                       ) : (
-                        <span class="co-org__placeholder">Logo needed</span>
+                        <span class="co-org__placeholder" data-search-skip>Logo needed</span>
                       )}
                     </div>
                     <p class="co-org__name">

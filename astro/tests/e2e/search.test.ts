@@ -46,3 +46,53 @@ test.describe('Search', () => {
     await expect(status).toHaveAttribute('role', 'status');
   });
 });
+
+// Words written on a page make that page findable — the property site search
+// exists to have, and the one it did not have.
+//
+// These run in a real browser against real Fuse because the failure lived
+// there, not in the data: searchIndex.json already contained "Delrice" while
+// the page stayed unfindable, because Fuse's default location scoring drops a
+// match more than `distance` characters into a field regardless of how exact
+// it is. A test that only inspected the index would have passed throughout.
+test.describe('search covers page body text', () => {
+  const ready = async (page: import('@playwright/test').Page) => {
+    await page.goto('/search/');
+    await expect(page.locator('#search-status')).toContainText(/Index ready/i, {
+      timeout: 10_000,
+    });
+  };
+
+  const hrefsFor = async (page: import('@playwright/test').Page, term: string) => {
+    await page.locator('#search-input').fill(term);
+    await page.waitForTimeout(400);
+    return page.locator('#search-results a').evaluateAll((links) =>
+      links.map((a) => a.getAttribute('href') ?? ''),
+    );
+  };
+
+  // Each term appears only in the body copy of a hand-coded .astro page —
+  // never in its title, summary or hand-typed keywords.
+  const cases: Array<[string, string]> = [
+    ['Delrice', '/program-overview/'],
+    ['Bella Ease', '/cohorts/'],
+    ['Kidz Express', '/cohorts/'],
+    ['Moran Center', '/cohorts/'],
+  ];
+
+  for (const [term, route] of cases) {
+    test(`"${term}" finds ${route}`, async ({ page }) => {
+      await ready(page);
+      expect(await hrefsFor(page, term)).toContain(route);
+    });
+  }
+
+  test('temporary "content needed" panels do not make a page findable', async ({ page }) => {
+    // These panels are scaffolding and delete themselves as content arrives.
+    // If they were indexed, /cohorts/ would rank for a phrase that is about to
+    // stop existing — and 34 copies of "Logo needed" would outweigh the 43
+    // organization names that are the reason to search that page at all.
+    await ready(page);
+    expect(await hrefsFor(page, 'Logo needed')).not.toContain('/cohorts/');
+  });
+});
