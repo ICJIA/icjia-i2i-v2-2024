@@ -106,16 +106,17 @@ script, both forms stop working, and the page still renders perfectly.
 ```bash
 cd astro
 pnpm test         # vitest unit tests (185 tests, ~300 ms)
-pnpm test:e2e     # playwright e2e (168 tests; builds + serves first)
+pnpm test:e2e     # playwright e2e (184 tests; builds + serves first)
 pnpm test:docs    # live checks against i2i-docs.netlify.app (9; needs a password)
 ```
 
 ### Gherkin scenarios
 
-Two behaviours are specified as `.feature` files in
-[`astro/tests/features/`](./astro/tests/features/) — site search, and publishing
-the progress report. There is no Cucumber runner: each scenario is implemented
-as a Playwright test whose **title is the scenario name verbatim**, and
+Three behaviours are specified as `.feature` files in
+[`astro/tests/features/`](./astro/tests/features/) — site search, the two email
+forms, and publishing the progress report. There is no Cucumber runner: each
+scenario is implemented as a Playwright test whose **title is the scenario name
+verbatim**, and
 [`tests/unit/features.test.ts`](./astro/tests/unit/features.test.ts) fails if a
 scenario has no matching test, if an outline stops expanding, or if two
 scenarios share a name. Without that check a `.feature` file is prose — it can
@@ -130,6 +131,14 @@ skips unless a password is supplied, so ordinary runs are unaffected:
 ```bash
 DOCS_SITE_PASSWORD='…' pnpm test:docs
 ```
+
+`forms.feature` carries one scenario that is **expected to fail at merge**:
+*"Submissions go to the test mailbox while the site is in preview"*. While
+`TEST_MODE_ROUTE` is set in `src/lib/submitForm.ts`, both forms post to the
+mailer's `/test` endpoint instead of to i2i staff. That failure is the point —
+it is item 1 on [`docs/v3/MERGE-CHECKLIST.md`](./docs/v3/MERGE-CHECKLIST.md),
+and it makes shipping the branch with form mail still pointed at a test inbox
+impossible to do quietly.
 
 The scenario worth keeping is *"Internal working documents are never
 published"*. `docs/v3` holds `MERGE-CHECKLIST.md`, which names two state

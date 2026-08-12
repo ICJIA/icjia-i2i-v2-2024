@@ -258,13 +258,25 @@ the person who needs to know messages are not reaching staff yet.</td>
 <tr>
 <td><strong>The most important behaviours are now written down in plain
 English, and checked automatically</strong></td>
-<td>Two things the site must always do are now described as short,
-readable statements — one set for site search (&quot;searching for a person&#39;s
-name finds the page their name is on&quot;), one for how this report is
-published. Each statement has an automatic check behind it, and a
-further check fails the build if anybody adds a statement without a
-test, so the descriptions cannot quietly drift out of date and become
-fiction.</td>
+<td>Three things the site must always do are now described as short,
+readable statements: one set for site search (&quot;searching for a person&#39;s
+name finds the page their name is on&quot;), one for the two email forms (&quot;a
+message that reached staff is never reported as failed&quot;), and one for
+how this report is published. Each statement has an automatic check
+behind it, and a further check fails the build if anybody adds a
+statement without a test, so the descriptions cannot quietly drift out
+of date and become fiction.</td>
+</tr>
+<tr>
+<td><strong>The email forms in particular are now described in the same
+plain English, and one of those descriptions is designed to
+fail</strong></td>
+<td>Sixteen statements cover both the <a href="https://v3--i2i.netlify.app/contact/" target="_blank" rel="noopener">Contact</a> and <a href="https://v3--i2i.netlify.app/spotlight-submission/" target="_blank" rel="noopener">Community
+Spotlight</a> forms: that a completed message reaches staff and is
+filed, that an incomplete one is never sent and says which answers are
+missing, that a message which reached staff is never reported as a
+failure merely because filing it failed, and that a failed send leaves
+your answers on the screen rather than losing them.</td>
 </tr>
 <tr>
 <td><strong>The search engine was updated, and two ways a password could
@@ -1161,7 +1173,7 @@ checked, and the results are below.</p>
 <tbody>
 <tr>
 <td>Automatic checks that catch broken pages</td>
-<td><strong>362 checks, all passing</strong></td>
+<td><strong>378 checks, all passing</strong></td>
 </tr>
 <tr>
 <td>Accessibility rules for state websites</td>
@@ -1280,9 +1292,10 @@ term. Removed a stray piece of formatting code that was being shown to
 Google in place of a biography&#39;s description. Updated the search
 component and closed a gap that could have published a private key by
 accident. Wrote the site&#39;s key behaviours as plain-English statements,
-each backed by an automatic check. Automatic checks grew from 164 to
-362. Confirmed the Community Spotlight email address is live, which
-removes one of the four jobs outstanding before launch.</p>
+each backed by an automatic check, including sixteen covering the two
+email forms. Automatic checks grew from 164 to 378. Confirmed the
+Community Spotlight email address is live, which removes one of the four
+jobs outstanding before launch.</p>
 <p><strong>Week 1 · August 2026.</strong> First report. Covers the new
 look, all the rebuilt pages, both forms, the cohorts section, and the
 search and photograph improvements.</p>

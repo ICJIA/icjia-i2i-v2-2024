@@ -42,12 +42,23 @@ deliberate — it makes a silent flip impossible in either direction.
 - `astro/tests/e2e/v3-forms.test.ts` — change `MAIL` back to
   `'**/internet/i2i'`, and the spotlight route expectation from `['/test']`
   to `['/internet/i2i-spotlight']`.
+- `astro/tests/e2e/forms-scenarios.test.ts` — the scenario **"Submissions go
+  to the test mailbox while the site is in preview"** exists to fail here.
+  Rewrite it as *"Submissions go to i2i staff"*, asserting `state.paths`
+  equals `['/internet/i2i']`, and drop the assertion that the red "Test mode"
+  notice is on the page. Change `MAIL_TEST` to `'**/internet/**'`.
+- `astro/tests/features/forms.feature` — rename the matching scenario to the
+  same new wording. `astro/tests/unit/features.test.ts` fails if the feature
+  file and the test drift apart, so this cannot be skipped; that check is
+  why renaming one without the other is caught immediately.
 
 ### The on-page notice disappears by itself
 
-`SiteForm.astro` renders a visible "Test mode" banner while
-`TEST_MODE_ROUTE` is set, driven by the exported `IS_TEST_MODE`. It vanishes
-when the constant goes to `null` — nothing to remember to remove.
+`TestModeNotice.astro` renders a red "Test mode" panel at the top of both form
+pages while `TEST_MODE_ROUTE` is set, driven by the exported `IS_TEST_MODE`.
+It vanishes when the constant goes to `null` — nothing to remember to remove.
+(It used to live inside `SiteForm.astro` as an amber strip; it moved out so it
+could sit at the top of the page rather than wherever the form happens to be.)
 
 ### Verify after switching
 
