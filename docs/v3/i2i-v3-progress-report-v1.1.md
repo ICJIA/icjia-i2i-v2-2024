@@ -18,6 +18,12 @@ today has not changed at all.
 > meet a rule the website has to meet — accessibility law, working properly on
 > a phone, or Google's quality standards. Section 4 explains each one.
 
+[![Look at the new website at https://v3--i2i.netlify.app — click to open it. Nothing you do there can change the website the public sees.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+
+**Or type it in yourself:** `https://v3--i2i.netlify.app` — note the **two**
+dashes between "v3" and "i2i". This same box appears throughout the report, so
+you never have to hunt back for the address.
+
 ---
 
 ## Contents
@@ -35,12 +41,12 @@ today has not changed at all.
 
 ## 1. Where to look at the new site
 
-Open this address in your web browser:
+[![Look at the new website at https://v3--i2i.netlify.app — click to open it. Nothing you do there can change the website the public sees.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
 
 > ### [https://v3--i2i.netlify.app](https://v3--i2i.netlify.app)
 >
-> Click the address above to open it. (If you are typing it by hand instead,
-> note the **two** dashes between "v3" and "i2i".)
+> Click either the picture or the address above to open it. (If you are typing
+> it by hand instead, note the **two** dashes between "v3" and "i2i".)
 
 Click around it exactly as you would the real site. Nothing you do there can
 affect the public website.
@@ -59,6 +65,8 @@ of work, most recent at the top, so you can see what has changed since you last
 looked. Nothing below changed any of your wording — see section 4.
 **Page names throughout this report are clickable** — they open the relevant
 page on the preview site.
+
+[![The preview site is at https://v3--i2i.netlify.app — click to open it.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
 
 ### Week 2 · August 2026
 
@@ -82,6 +90,7 @@ page on the preview site.
 | **Six pages given proper descriptions** | The short grey line under a page's name in a Google result is called the description. Six of ours simply repeated the page's name — the [Resources](https://v3--i2i.netlify.app/resources/) page was described as "i2i Resources", which tells a searcher nothing. All six now describe what is actually on the page. |
 | **Every page name in Google results now ends in "i2i"** | So a result is recognisably yours without the reader having to study the web address. |
 | **Names in site search now match the pages they open** | Searching the site returned a result called "Special Announcements" that opened a page titled "Announcements". Five entries had drifted out of step like this. |
+| **The Executive Director's quotation now carries her photograph, and takes up a quarter of the space** | The quotation sat beside a stock photograph of an office building with flags outside it, which said nothing about i2i and nothing about her. It is now her own photograph, taken from the ICJIA Violence Prevention site so it is consistent with how she appears elsewhere. The old arrangement also stretched a tall picture down one side, which forced two lines of quotation to occupy the height of a full page of text. The photograph now sits within the quotation and the words wrap around it, as they do on that other ICJIA site. |
 | **The "content still needed" notices are now red, and sit at the very top of the section they refer to** | On the [Cohorts](https://v3--i2i.netlify.app/cohorts/) page we show a panel listing what is still missing — logos, website links, an unconfirmed roster. It was styled like the rest of the site, in the same navy and orange, sitting below the introduction. That made it look like a permanent part of the page rather than a note about work still to do, and it was easy to scroll straight past. Both notices are now in a red that appears nowhere else on the site, and each one comes **before** the thing it is warning you about — a caution that a list may be wrong is worth nothing once you have already read the list. They are only ever visible while the content is missing, and each disappears by itself the moment it arrives. |
 
 #### One thing worth flagging
@@ -433,6 +442,10 @@ This is the part that decides how quickly the rest can be finished. Almost
 everything left is **content** — words, photographs and logos that have to come
 from i2i.
 
+Most of what follows is easier to judge with the preview open beside you:
+
+[![The preview site is at https://v3--i2i.netlify.app — click to open it.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
+
 ### The big one: cohort organisation logos
 
 | | |
@@ -466,6 +479,7 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 | **Meet the Team** | Better photographs, updated biographies, and a way to contact each team member. |
 | **Cohort Graduations** | Information about Cohorts 2 and 3, plus photographs and any video from the ceremonies. |
 | **"i2i Team Growth" announcement** | The names of the Capacity Building Coaches, to make it feel more personal as the annotations suggested. |
+| **A larger photograph of the Executive Director** | We have put her photograph beside her quotation on the [Overview](https://v3--i2i.netlify.app/program-overview/) page. The only copy published anywhere is a small one — about the size of a postage stamp on screen — so it is shown at that size. It looks perfectly sharp, but it cannot be made bigger without going blurry. If the original photograph exists somewhere, we can show it larger. |
 
 ### Two questions for you
 
@@ -545,6 +559,16 @@ scores rather than to change how the site reads.
 
 ---
 
+## Have a look for yourself
+
+That is the end of the report. The best thing you can do next is open the
+preview and click around it — and if anything looks wrong to you, it is far
+easier to change now than after the site goes live.
+
+[![Look at the new website at https://v3--i2i.netlify.app — click to open it. Nothing you do there can change the website the public sees.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+
+---
+
 ## Change log
 
 **Version 1.1 — August 2026, Week 2.** Added the PARLOR page to the menu and
@@ -554,8 +578,11 @@ rewrote six page descriptions, and repaired the guide published for AI
 assistants. Repaired the accessibility checker, which had been reporting a
 clean result without actually checking anything, then found and repaired a
 second check with the same fault. Made the "content still needed" notices red
-and moved them to the top of their sections. Gave this report its own
-self-updating web address. Automatic checks grew from 164 to 314. Confirmed
+and moved them to the top of their sections. Replaced the stock building
+photograph beside the Executive Director's quotation with her own photograph,
+and made that block a quarter of its former height. Gave this report its own
+self-updating web address, and added the preview address as a picture you can
+click, repeated throughout. Automatic checks grew from 164 to 314. Confirmed
 the Community Spotlight email address is live, which removes one of the four
 jobs outstanding before launch.
 

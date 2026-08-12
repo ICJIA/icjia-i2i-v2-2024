@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="488" viewBox="0 0 1600 488" role="img">
+  <!-- Big call-to-action banner for the preview site, used in the manager-facing
+       progress report. Drawn as a browser window on purpose: for a reader who
+       does not think in URLs, a picture of an address bar says "this is a
+       website you can open" far faster than a line of blue underlined text.
+
+       Rendered to PNG by build-assets.sh (rsvg-convert), because the report
+       ships as .docx as well as .html and Word will not take an SVG.
+
+       Text is drawn as <text>, not outlines, so this file stays editable and
+       greppable — the mistake the design comps in ../ made. -->
+
+  <defs>
+    <clipPath id="card">
+      <rect x="0" y="0" width="1600" height="488" rx="22" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1600" height="488" fill="#041f60" />
+    <!-- Orange keyline, matching the section rules in report.css -->
+    <rect x="0" y="472" width="1600" height="16" fill="#fea517" />
+
+    <!-- Browser window -->
+    <rect x="72" y="58" width="1456" height="216" rx="16" fill="#ffffff" />
+    <rect x="72" y="58" width="1456" height="58" fill="#e8eaf0" />
+    <path d="M72 74a16 16 0 0 1 16-16h1424a16 16 0 0 1 16 16v42H72z" fill="#e8eaf0" />
+    <circle cx="108" cy="87" r="10" fill="#ff5f57" />
+    <circle cx="144" cy="87" r="10" fill="#febc2e" />
+    <circle cx="180" cy="87" r="10" fill="#28c840" />
+
+    <!-- Address bar -->
+    <rect x="108" y="150" width="1384" height="92" rx="46" fill="#f2f4f8" stroke="#c9d0de" stroke-width="2" />
+    <!-- Padlock, so the address reads as a real one -->
+    <g transform="translate(150 176)" fill="#3d7a4a">
+      <rect x="0" y="17" width="30" height="24" rx="5" />
+      <path d="M6 17v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#3d7a4a" stroke-width="5" />
+    </g>
+    <text x="208" y="211" font-family="Helvetica,Arial,sans-serif" font-size="52" font-weight="700" fill="#041f60"
+      >https://v3--i2i.netlify.app</text>
+
+    <!-- Message -->
+    <text x="72" y="360" font-family="Helvetica,Arial,sans-serif" font-size="60" font-weight="700" fill="#ffffff"
+      >Look at the new website</text>
+    <text x="72" y="420" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#ffde88"
+      >Click this picture to open it. Nothing you do there can change the website the public sees.</text>
+  </g>
+</svg>

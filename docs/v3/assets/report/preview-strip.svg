@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="180" viewBox="0 0 1600 180" role="img">
+  <!-- Compact version of preview-banner.svg, for repeat placements further down
+       the report. Same address bar so it is recognisably the same thing, but
+       short enough not to interrupt the reading. See preview-banner.svg for why
+       this is a picture at all. -->
+
+  <defs>
+    <clipPath id="strip">
+      <rect x="0" y="0" width="1600" height="180" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#strip)">
+    <rect width="1600" height="180" fill="#041f60" />
+    <rect x="0" y="0" width="14" height="180" fill="#fea517" />
+
+    <!-- Address bar -->
+    <rect x="56" y="44" width="912" height="92" rx="46" fill="#ffffff" />
+    <g transform="translate(96 70)" fill="#3d7a4a">
+      <rect x="0" y="17" width="30" height="24" rx="5" />
+      <path d="M6 17v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#3d7a4a" stroke-width="5" />
+    </g>
+    <text x="152" y="105" font-family="Helvetica,Arial,sans-serif" font-size="48" font-weight="700" fill="#041f60"
+      >https://v3--i2i.netlify.app</text>
+
+    <text x="1016" y="106" font-family="Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#ffde88"
+      >&#8592; Click to open the preview</text>
+  </g>
+</svg>

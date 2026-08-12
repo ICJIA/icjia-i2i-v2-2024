@@ -90,6 +90,30 @@ check "html: no day-level dates" "0" \
 untargeted=$(grep -oE '<a href="https?://[^"]+"[^>]*>' "$BASE.html" | grep -cv 'target="_blank"' || true)
 check "html: every external link opens a new tab" "0" "$untargeted"
 
+# The preview-address pictures. The brief was that a non-technical reader must
+# not be able to lose the address, so their presence is a requirement of the
+# document, not decoration — and an image that is not wrapped in a link is a
+# picture of a URL that does nothing when clicked, which is worse than no
+# picture at all. Both formats are checked because they are handed out
+# separately and Word handles linked images through a different mechanism.
+check "html: preview pictures present (>=5)" "ok" \
+  "$([ "$(grep -c '<img' "$BASE.html" || true)" -ge 5 ] && echo ok || echo no)"
+check "html: every picture is clickable" "0" \
+  "$(python3 -c "
+import re,sys
+h=open('$BASE.html',encoding='utf-8').read()
+# an <img> not immediately preceded by an <a ...> open tag
+print(len([m for m in re.finditer(r'<img[^>]*>', h)
+           if not re.search(r'<a\b[^>]*>\s*$', h[:m.start()])]))
+")"
+check "docx: every picture is clickable" "0" \
+  "$(unzip -p "$BASE.docx" word/document.xml | python3 -c "
+import re,sys
+x=sys.stdin.read()
+inside=sum('<w:drawing' in m for m in re.findall(r'<w:hyperlink.*?</w:hyperlink>', x, re.S))
+print(x.count('<w:drawing') - inside)
+")"
+
 echo
 if [ "$fail" -ne 0 ]; then echo "One or more checks FAILED — do not hand this out."; exit 1; fi
 echo "All checks passed. $BASE.docx and $BASE.html are ready."

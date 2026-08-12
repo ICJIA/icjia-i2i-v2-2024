@@ -18,10 +18,21 @@
 // strength of a mockup transcription is a content decision for i2i staff, not
 // a build decision. Flagged for review.
 
+import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Section from '~/components/Section.astro';
 import Card from '~/components/Card.astro';
-import CmsImage from '~/components/CmsImage.astro';
+// The Executive Director's portrait, alongside her quote. Sourced from
+// vpp.icjia.illinois.gov and committed here rather than hot-linked: that host
+// is not in astro.config.ts's `image.domains`, and a local asset gets the same
+// build-time optimization as everything else with no runtime dependency on
+// another ICJIA site staying up.
+//
+// NOTE: the only copy published anywhere on that site is 150x150, which is why
+// this renders as a portrait medallion rather than filling the column the way
+// the stock photograph it replaced did. A larger original would allow a bigger
+// treatment; nothing here upscales, because upscaling a face is very visible.
+import directorPortrait from '~/assets/director-delrice-adams.webp';
 
 const cbExamples = [
   'Leadership development',
@@ -131,27 +142,27 @@ const applicationSteps = [
         </p>
       </Card>
 
-      <div class="ov-quote-row">
-        <CmsImage
-          url="https://i2i.icjia-api.cloud/uploads/medium_i_Stock_480089578_c15ee58b1b.jpg"
-          alt=""
-          widths={[400, 800]}
-          sizes="(min-width: 960px) 33vw, 100vw"
-          width={600}
-          height={600}
-          class="ov-quote-img"
-          loading="lazy"
-        />
-        <Card tone="navy">
-          <blockquote class="ov-quote">
-            <p>
-              "Our commitment to public safety starts with an ongoing investment
-              in you, ensuring lasting impact."
-            </p>
-            <footer>&ndash; Delrice Adams, ICJIA Executive Director</footer>
-          </blockquote>
-        </Card>
-      </div>
+      {/* Portrait floated inside the quote so the text wraps around it, per the
+          treatment on vpp.icjia.illinois.gov. The two-column version this
+          replaced forced the card to the height of a 600px image column for
+          two lines of quotation. */}
+      <Card tone="navy">
+        <blockquote class="ov-quote">
+          <Image
+            src={directorPortrait}
+            alt="Delrice Adams"
+            widths={[150]}
+            sizes="150px"
+            class="ov-quote-img"
+            loading="lazy"
+          />
+          <p>
+            "Our commitment to public safety starts with an ongoing investment
+            in you, ensuring lasting impact."
+          </p>
+          <footer>&ndash; Delrice Adams, ICJIA Executive Director</footer>
+        </blockquote>
+      </Card>
 
       <Card rail="pastel">
         <div class="ov-lists">
@@ -278,28 +289,35 @@ const applicationSteps = [
     gap: 1.5rem;
   }
 
-  .ov-quote-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    align-items: stretch;
-  }
-
   @media (min-width: 960px) {
     .ov-lists,
     .ov-phases { grid-template-columns: repeat(2, 1fr); }
-    .ov-quote-row { grid-template-columns: 1fr 2fr; }
   }
 
-  /* :global() so the rule reaches the <img> rendered by <CmsImage> — Astro's
-   * scoped CSS otherwise stops at the component boundary. */
+  /* :global() so the rule reaches the <img> rendered by <Image> — Astro's
+   * scoped CSS otherwise stops at the component boundary.
+   *
+   * Fixed at the source's own 150px. Sizing it in any unit that could scale up
+   * on a wide screen would soften a face, which the eye notices far sooner
+   * than it notices a soft building. */
   :global(.ov-quote-img) {
-    width: 100%;
-    height: 100%;
-    min-height: 14rem;
+    float: left;
+    width: 150px;
+    height: 150px;
     object-fit: cover;
     border-radius: 14px;
-    box-shadow: var(--i2i-shadow-card);
+    margin: 0.2rem 1.5rem 0.9rem 0;
+  }
+
+  /* Below the two-column breakpoint there is not enough line left beside a
+   * 150px portrait to wrap around it — the quote would set two or three words
+   * to a line. Stack instead. */
+  @media (max-width: 600px) {
+    :global(.ov-quote-img) {
+      float: none;
+      display: block;
+      margin: 0 auto 1.25rem;
+    }
   }
 
   .ov-list-head,
@@ -310,7 +328,9 @@ const applicationSteps = [
     margin: 0 0 0.5rem;
   }
 
-  .ov-quote { margin: 0; }
+  /* Contains the floated portrait, so the card's padding is not collapsed
+   * through by a float taller than the two lines of quotation beside it. */
+  .ov-quote { margin: 0; overflow: hidden; }
   .ov-quote p {
     font-size: 1.15rem;
     font-weight: 700;

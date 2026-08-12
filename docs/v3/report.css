@@ -20,6 +20,11 @@ blockquote h3{margin:.3rem 0;font-size:clamp(1rem,2.4vw,1.35rem);word-break:brea
 blockquote h3 a{color:#fff;background:var(--navy);display:inline-block;
   padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:900}
 blockquote h3 a:hover{background:#072a80;text-decoration:none}
+/* The preview-address pictures. Block-level so the whole picture is the click
+   target, not just the few pixels a browser gives an inline image. */
+p a img{display:block;width:100%;height:auto;border-radius:12px;margin:1.75rem 0}
+p a:hover img{filter:brightness(1.12)}
+a:focus-visible img{outline:4px solid #0e4474;outline-offset:4px}
 table{width:100%;border-collapse:collapse;margin:1.25rem 0;background:#fff;
   box-shadow:0 1px 3px rgba(0,0,0,.08);display:block;overflow-x:auto;border-radius:8px}
 th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid #e6dcd2;vertical-align:top}
