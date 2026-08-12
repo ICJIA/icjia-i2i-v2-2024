@@ -173,6 +173,12 @@ describe.skipIf(!distExists)('build output', () => {
     return out;
   };
 
+  /** Concatenated contents of a page's inline <style> blocks. */
+  const inlineCss = (html: string) =>
+    (html.match(/<style>([\s\S]*?)<\/style>/g) ?? [])
+      .map((block) => block.slice(7, -8))
+      .join('');
+
   const metaOf = (html: string, re: RegExp) => (html.match(re) ?? [])[1] ?? null;
   const titleOf = (html: string) => metaOf(html, /<title[^>]*>([\s\S]*?)<\/title>/);
   const descOf = (html: string) => metaOf(html, /<meta name="description" content="([^"]*)"/);
@@ -401,20 +407,78 @@ describe.skipIf(!distExists)('build output', () => {
     expect(orphaned).toEqual([]);
   });
 
+  // Content-gap notices. Their whole job is to be seen before the content
+  // they warn about, so "is it above X" is the behaviour worth pinning —
+  // a notice that drifts below its roster still renders and still passes
+  // every other check while being useless.
+  describe('content-gap notices', () => {
+    const cohortsHtml = () =>
+      readFileSync(path.join(distPath, 'cohorts', 'index.html'), 'utf8');
+
+    it('the page-level notice comes before the intro card', () => {
+      const html = cohortsHtml();
+      const notice = html.indexOf('this section is not finished');
+      const intro = html.indexOf('i2i community partners');
+      expect(notice).toBeGreaterThan(-1);
+      expect(intro).toBeGreaterThan(-1);
+      expect(notice).toBeLessThan(intro);
+    });
+
+    it('the roster notice comes before the roster it doubts', () => {
+      // Scoped to the Cohort III panel on purpose. Six organizations sit in
+      // both Cohort II and Cohort III, so a document-wide indexOf finds the
+      // Cohort II copy and compares against the wrong panel entirely.
+      const panel = cohortsHtml().split('>Cohort III<')[1] ?? '';
+      expect(panel).not.toBe('');
+      const notice = panel.indexOf('Roster may be incomplete');
+      const roster = panel.indexOf('A&amp;L Youth and Family Services');
+      expect(notice).toBeGreaterThan(-1);
+      expect(roster).toBeGreaterThan(-1);
+      expect(notice).toBeLessThan(roster);
+    });
+
+    it('every notice is a named landmark', () => {
+      const html = cohortsHtml();
+      const asides = html.match(/<aside class="cn[^"]*"[^>]*>/g) ?? [];
+      expect(asides.length).toBeGreaterThanOrEqual(2);
+      for (const aside of asides) expect(aside).toMatch(/aria-labelledby="/);
+    });
+
+    it('notices are red, not brand orange', () => {
+      // The point of these panels is that they do not look like the site, so
+      // the alert token reaching the page is the thing worth pinning.
+      const css = inlineCss(cohortsHtml());
+      expect(css).toContain('--color-i2i-alert:');
+      expect(css).toMatch(/\.cn__head\[[^\]]*\]\{[^}]*var\(--color-i2i-alert\)/);
+    });
+  });
+
   it('CSS bundle stays under the regression cap (<80 KB)', () => {
     // Baseline ≈ 50 KB Tailwind output. v0.2.0 self-hosted Roboto via
     // @fontsource/roboto (weights 400/700/900) which adds ~10 KB of
     // unicode-range @font-face rules to the bundle, taking the working
-    // size to ~58 KB. Cap bumped to 80 KB so a real regression (e.g. a
-    // forgotten Tailwind v3 -> v4 migration, an accidental new font
-    // weight) still trips the alarm.
-    const cssDir = path.join(distPath, '_astro');
-    const fs = require('node:fs') as typeof import('node:fs');
-    const files = fs.readdirSync(cssDir).filter((f) => f.endsWith('.css'));
-    const totalCss = files.reduce(
-      (sum: number, f: string) => sum + statSync(path.join(cssDir, f)).size,
+    // size to ~58 KB. Cap is 80 KB so a real regression (e.g. a forgotten
+    // Tailwind v3 -> v4 migration, an accidental new font weight) still
+    // trips the alarm.
+    //
+    // This measures the heaviest single page. astro.config.ts sets
+    // inlineStylesheets: 'always', so CSS ships inside each page's <head>
+    // and dist/_astro/ holds no .css at all. Reading that directory — which
+    // this test did until it was caught — summed zero bytes and cleared the
+    // cap for free, on every run, for free. Hence the non-empty assertion:
+    // a measurement of nothing must fail, not pass.
+    const external = existsSync(path.join(distPath, '_astro'))
+      ? readdirSync(path.join(distPath, '_astro'))
+          .filter((f) => f.endsWith('.css'))
+          .reduce((sum, f) => sum + statSync(path.join(distPath, '_astro', f)).size, 0)
+      : 0;
+
+    const heaviestInline = builtPages().reduce(
+      (max, { html }) => Math.max(max, inlineCss(html).length),
       0,
     );
-    expect(totalCss).toBeLessThan(80_000);
+
+    expect(external + heaviestInline).toBeGreaterThan(10_000);
+    expect(external + heaviestInline).toBeLessThan(80_000);
   });
 });

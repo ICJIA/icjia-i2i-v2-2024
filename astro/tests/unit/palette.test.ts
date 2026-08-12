@@ -51,3 +51,38 @@ describe('v3 palette tokens', () => {
     expect(contrastRatio(orange, token('color-i2i-cream'))).toBeLessThan(3);
   });
 });
+
+// ContentNotice.astro's palette. These panels flag unfinished content, so they
+// are the ones most likely to be restyled in a hurry by whoever is tired of
+// looking at them — which is exactly when contrast gets lost.
+describe('alert tokens (content-gap notices)', () => {
+  it('defines all three alert tokens', () => {
+    for (const name of ['color-i2i-alert', 'color-i2i-alert-deep', 'color-i2i-alert-wash']) {
+      expect(() => token(name)).not.toThrow();
+    }
+  });
+
+  it('the header bar clears AA for both its text colors', () => {
+    const alert = token('color-i2i-alert');
+    // .cn__title
+    expect(contrastRatio('#ffffff', alert)).toBeGreaterThanOrEqual(4.5);
+    // .cn__label — small and bold, so it needs the full 4.5:1 too.
+    expect(contrastRatio(token('color-i2i-pastel'), alert)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('body copy clears AA on the wash', () => {
+    const wash = token('color-i2i-alert-wash');
+    expect(contrastRatio(token('color-i2i-ink'), wash)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(token('color-i2i-alert-deep'), wash)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // The whole point of the red is that it is nothing like the brand. If a
+  // later "harmonization" pulls it toward orange, these notices stop being
+  // noticeable and this fails first.
+  it('stays visibly distinct from the brand palette it sits on', () => {
+    const alert = token('color-i2i-alert');
+    expect(contrastRatio(alert, token('color-i2i-cream'))).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(alert, '#ffffff')).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(alert, token('color-i2i-orange'))).toBeGreaterThanOrEqual(3);
+  });
+});

@@ -48,6 +48,22 @@
   /* Body copy. Not pure black; matches the mockups' near-black body text. */
   --color-i2i-ink: #1a1a1a;
 
+  /* ---- Alert red — content-gap notices only ---------------------------
+   * Deliberately OUTSIDE the v3 palette above. ContentNotice.astro uses
+   * these to flag unfinished content to i2i staff, and the whole point is
+   * that such a panel must NOT read as site furniture. Nothing else on the
+   * site is red, so red means "this is scaffolding, not the design".
+   *
+   *   white  on alert = 6.54:1   pastel on alert = 5.00:1
+   *   ink    on wash  = 16.26:1  deep   on wash  = 8.52:1
+   *   deep   on wash  clears AA for the progress meter's fill/track too.
+   *
+   * Every notice using these disappears with the content it flags, so these
+   * tokens should end up unreferenced. Do not adopt them for brand UI. */
+  --color-i2i-alert: #b3261e;
+  --color-i2i-alert-deep: #8c1d18;
+  --color-i2i-alert-wash: #fff5f4;
+
   /* Match the existing Vuetify md/lg breakpoints (used for hidden-md-and-up etc) */
   --breakpoint-md: 960px;
   --breakpoint-lg: 1264px;

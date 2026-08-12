@@ -17,10 +17,15 @@
 // what is outstanding — so anyone looking at the branch deploy can see exactly
 // what has to be collected. All of it disappears on its own as logos are added
 // to src/lib/cohorts.ts.
+//
+// Both notices use ContentNotice, which is red and is meant to look foreign to
+// the site, and both sit FIRST in what they describe — above the intro card for
+// the page-level one, above the roster for the per-cohort one.
 import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Section from '~/components/Section.astro';
 import Card from '~/components/Card.astro';
+import ContentNotice from '~/components/ContentNotice.astro';
 import { cohorts, cohortGaps } from '~/lib/cohorts';
 
 const gaps = cohortGaps();
@@ -33,6 +38,44 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
   pageBackground="#f5e7de"
 >
   <Section title="The i2i Cohorts" as="h1">
+    {/* ---- Content status ------------------------------------------------
+         Not decoration: this is the ask. It tells i2i staff precisely what is
+         outstanding, and it empties itself as content lands. First on the page
+         so it is read before the rosters it is warning about. */}
+    {gaps.missingLogo > 0 && (
+      <div class="co-status">
+        <ContentNotice title="Content status — this section is not finished">
+          <div class="co-status__bar" role="img"
+               aria-label={`${gaps.withLogo} of ${gaps.totalOrgs} organization logos supplied`}>
+            <div class="co-status__fill" style={`width: ${pct}%;`} />
+          </div>
+          <p class="co-status__count">
+            <strong>{gaps.withLogo} of {gaps.totalOrgs}</strong> organization logos supplied
+            ({pct}%).
+          </p>
+
+          <ul class="co-status__list">
+            <li>
+              <strong>{gaps.missingLogo} logos needed</strong> — every organization
+              marked “Logo needed” below.
+            </li>
+            <li>
+              <strong>{gaps.missingUrl} website links needed</strong> — organizations with
+              neither a website link nor a spotlight profile.
+            </li>
+            {gaps.incompleteRosters.map((title) => (
+              <li><strong>{title}: the roster itself may be incomplete</strong> — see the note in that panel.</li>
+            ))}
+          </ul>
+
+          <p class="co-status__note">
+            Organizations appearing in more than one cohort are counted once, so a
+            logo supplied for Cohort II also completes its Cohort III entry.
+          </p>
+        </ContentNotice>
+      </div>
+    )}
+
     <div class="co-intro">
       <Card rail="orange">
         <p>
@@ -44,45 +87,6 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
         </p>
       </Card>
     </div>
-
-    {/* ---- Content status ------------------------------------------------
-         Not decoration: this is the ask. It tells i2i staff precisely what is
-         outstanding, and it empties itself as content lands. */}
-    {gaps.missingLogo > 0 && (
-      <aside class="co-status" aria-labelledby="co-status-heading">
-        <h2 class="co-status__title" id="co-status-heading">
-          Content status — this section is not finished
-        </h2>
-
-        <div class="co-status__bar" role="img"
-             aria-label={`${gaps.withLogo} of ${gaps.totalOrgs} organization logos supplied`}>
-          <div class="co-status__fill" style={`width: ${pct}%;`} />
-        </div>
-        <p class="co-status__count">
-          <strong>{gaps.withLogo} of {gaps.totalOrgs}</strong> organization logos supplied
-          ({pct}%).
-        </p>
-
-        <ul class="co-status__list">
-          <li>
-            <strong>{gaps.missingLogo} logos needed</strong> — every organization
-            marked “Logo needed” below.
-          </li>
-          <li>
-            <strong>{gaps.missingUrl} website links needed</strong> — organizations with
-            neither a website link nor a spotlight profile.
-          </li>
-          {gaps.incompleteRosters.map((title) => (
-            <li><strong>{title}: the roster itself may be incomplete</strong> — see the note in that panel.</li>
-          ))}
-        </ul>
-
-        <p class="co-status__note">
-          Organizations appearing in more than one cohort are counted once, so a
-          logo supplied for Cohort II also completes its Cohort III entry.
-        </p>
-      </aside>
-    )}
 
     {/* ---- The accordion ------------------------------------------------ */}
     <div class="co-accordion">
@@ -99,13 +103,22 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
           </summary>
 
           <div class="co-panel__body">
-            {cohort.note && <p class="co-panel__note">{cohort.note}</p>}
-
+            {/* Ahead of the note and the roster both: a warning that the list
+                below may be wrong is worth nothing once the list has been read. */}
             {cohort.rosterIncomplete && (
-              <p class="co-panel__warn" role="note">
-                <strong>Roster may be incomplete.</strong> {cohort.rosterIncomplete}
-              </p>
+              <div class="co-panel__warn">
+                <ContentNotice
+                  title="Roster may be incomplete"
+                  label={`Site build notice · ${cohort.title}`}
+                  id={`roster-notice-${cohort.id}`}
+                  compact
+                >
+                  <p>{cohort.rosterIncomplete}</p>
+                </ContentNotice>
+              </div>
             )}
+
+            {cohort.note && <p class="co-panel__note">{cohort.note}</p>}
 
             {cohort.comingSoon ? (
               <p class="co-panel__soon">Details will be published when this cohort is announced.</p>
@@ -150,35 +163,27 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
 <style>
   .co-intro { max-width: 62rem; margin: 0 auto 2rem; }
 
-  /* ---- Content status panel ---- */
+  /* ---- Content status panel ----
+   * The panel itself is ContentNotice; this only places it. It leads the
+   * section, so its margin is below it, not above. */
   .co-status {
     max-width: 62rem;
     margin: 0 auto 2.5rem;
-    background: #fff;
-    border-left: 10px solid var(--color-i2i-orange);
-    border-radius: 14px;
-    padding: 1.5rem;
-    box-shadow: var(--i2i-shadow-card);
   }
 
-  .co-status__title {
-    color: var(--color-i2i-navy);
-    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-    font-weight: 900;
-    line-height: 1.3;
-    margin: 0 0 1rem;
-  }
-
+  /* Fill against track = 6.88:1, well past the 3:1 that WCAG 1.4.11 asks of a
+   * non-text indicator. Both stay inside the notice's red so the meter reads
+   * as part of the warning rather than as a site component. */
   .co-status__bar {
     height: 14px;
     border-radius: 7px;
-    background: var(--color-i2i-pastel);
+    background: #f7d9d7;
     overflow: hidden;
   }
 
   .co-status__fill {
     height: 100%;
-    background: var(--color-i2i-navy);
+    background: var(--color-i2i-alert-deep);
   }
 
   .co-status__count {
@@ -277,16 +282,9 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
     margin: 0 0 1.25rem;
   }
 
-  /* #7a4a00 on #fff4d6 = 7.4:1. */
-  .co-panel__warn {
-    background: #fff4d6;
-    border-left: 5px solid var(--color-i2i-orange);
-    color: #7a4a00;
-    line-height: 1.6;
-    padding: 0.85rem 1rem;
-    border-radius: 6px;
-    margin: 0 0 1.5rem;
-  }
+  /* Placement only — the panel is ContentNotice. It used to be an amber strip,
+   * which sat close enough to the site's orange to read as furniture. */
+  .co-panel__warn { margin: 0 0 1.5rem; }
 
   /* ---- Organization grid ---- */
   .co-grid {
