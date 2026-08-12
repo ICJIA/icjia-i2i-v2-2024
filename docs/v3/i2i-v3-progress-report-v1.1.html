@@ -158,6 +158,16 @@ log saying whether it went, where it went, and how long it took. It is
 invisible to visitors and appears on both the preview and the finished
 site.</td>
 </tr>
+<tr>
+<td><strong>This report now has its own web address</strong>, updated
+automatically</td>
+<td>Rather than us emailing you a new file each time, the report will
+live at a fixed address that refreshes itself whenever we finish a piece
+of work. The link you are given will always show the newest version, and
+every older version stays available at its own address. It is kept
+separate from the i2i site itself, so nothing internal can ever appear
+on the public website by accident.</td>
+</tr>
 </tbody>
 </table>
 <h4 id="refined">Refined</h4>
@@ -206,6 +216,21 @@ open</strong></td>
 <td>Searching the site returned a result called &quot;Special Announcements&quot;
 that opened a page titled &quot;Announcements&quot;. Five entries had drifted out
 of step like this.</td>
+</tr>
+<tr>
+<td><strong>The &quot;content still needed&quot; notices are now red, and sit at
+the very top of the section they refer to</strong></td>
+<td>On the <a href="https://v3--i2i.netlify.app/cohorts/" target="_blank" rel="noopener">Cohorts</a>
+page we show a panel listing what is still missing — logos, website
+links, an unconfirmed roster. It was styled like the rest of the site,
+in the same navy and orange, sitting below the introduction. That made
+it look like a permanent part of the page rather than a note about work
+still to do, and it was easy to scroll straight past. Both notices are
+now in a red that appears nowhere else on the site, and each one comes
+<strong>before</strong> the thing it is warning you about — a caution
+that a list may be wrong is worth nothing once you have already read the
+list. They are only ever visible while the content is missing, and each
+disappears by itself the moment it arrives.</td>
 </tr>
 </tbody>
 </table>
@@ -307,6 +332,20 @@ displays and got it cut off mid-word.</td>
 <td>Extra spaces at the end of a name are invisible to whoever typed
 them. The site now trims them automatically.</td>
 <td>Nobody has to notice them again.</td>
+</tr>
+<tr>
+<td><strong>A second check turned out to be measuring nothing</strong> —
+the same fault as the accessibility checker above, found by looking for
+it.</td>
+<td>A check guards against the site&#39;s styling file growing bloated over
+time. Months ago we changed where that file is kept, for speed. The
+check was still looking in the old place, finding an empty folder, and
+reporting a size of zero — which is comfortably under the limit, so it
+passed every single time.</td>
+<td>Now measures the real figure, which is 66 KB against an 80 KB limit
+— healthy, but a good deal closer than the &quot;58 KB&quot; the check had been
+claiming. It has also been changed so that measuring nothing counts as a
+failure, not a pass.</td>
 </tr>
 </tbody>
 </table>
@@ -965,7 +1004,7 @@ checked, and the results are below.</p>
 <tbody>
 <tr>
 <td>Automatic checks that catch broken pages</td>
-<td><strong>306 checks, all passing</strong></td>
+<td><strong>314 checks, all passing</strong></td>
 </tr>
 <tr>
 <td>Accessibility rules for state websites</td>
@@ -1064,7 +1103,10 @@ required and added a written record of each message sent; corrected the
 home page&#39;s name in search results, rewrote six page descriptions, and
 repaired the guide published for AI assistants. Repaired the
 accessibility checker, which had been reporting a clean result without
-actually checking anything. Automatic checks grew from 164 to 306.
+actually checking anything, then found and repaired a second check with
+the same fault. Made the &quot;content still needed&quot; notices red and moved
+them to the top of their sections. Gave this report its own
+self-updating web address. Automatic checks grew from 164 to 314.
 Confirmed the Community Spotlight email address is live, which removes
 one of the four jobs outstanding before launch.</p>
 <p><strong>Version 1.0 — August 2026, Week 1.</strong> First report.

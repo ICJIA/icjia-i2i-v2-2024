@@ -71,6 +71,7 @@ page on the preview site.
 | **[The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) added to the Resources menu** | The page was finished, but nothing anywhere on the site linked to it. The only way to reach it was to already know its web address. It now appears in the Resources menu on a computer and in the menu on a phone. |
 | **Every form field now shows a red star, and a line at the top says "All fields are required."** | Both forms already refused to send until everything was filled in, but nothing on screen said so. Now it does. |
 | **A written record of every message sent** | When someone tells us "I filled in the form and never heard back", we previously had no way to check whether the message ever left their computer. Every submission now writes a short note in the browser's own log saying whether it went, where it went, and how long it took. It is invisible to visitors and appears on both the preview and the finished site. |
+| **This report now has its own web address**, updated automatically | Rather than us emailing you a new file each time, the report will live at a fixed address that refreshes itself whenever we finish a piece of work. The link you are given will always show the newest version, and every older version stays available at its own address. It is kept separate from the i2i site itself, so nothing internal can ever appear on the public website by accident. |
 
 #### Refined
 
@@ -81,6 +82,7 @@ page on the preview site.
 | **Six pages given proper descriptions** | The short grey line under a page's name in a Google result is called the description. Six of ours simply repeated the page's name — the [Resources](https://v3--i2i.netlify.app/resources/) page was described as "i2i Resources", which tells a searcher nothing. All six now describe what is actually on the page. |
 | **Every page name in Google results now ends in "i2i"** | So a result is recognisably yours without the reader having to study the web address. |
 | **Names in site search now match the pages they open** | Searching the site returned a result called "Special Announcements" that opened a page titled "Announcements". Five entries had drifted out of step like this. |
+| **The "content still needed" notices are now red, and sit at the very top of the section they refer to** | On the [Cohorts](https://v3--i2i.netlify.app/cohorts/) page we show a panel listing what is still missing — logos, website links, an unconfirmed roster. It was styled like the rest of the site, in the same navy and orange, sitting below the introduction. That made it look like a permanent part of the page rather than a note about work still to do, and it was easy to scroll straight past. Both notices are now in a red that appears nowhere else on the site, and each one comes **before** the thing it is warning you about — a caution that a list may be wrong is worth nothing once you have already read the list. They are only ever visible while the content is missing, and each disappears by itself the moment it arrives. |
 
 #### One thing worth flagging
 
@@ -104,6 +106,7 @@ unknown before the site can go live.
 | **A security setting would have silently switched both forms off** the moment anyone edited the code behind them. | The site tells the browser exactly which pieces of code it is allowed to run, identified by a kind of fingerprint. Editing that code changes the fingerprint, the browser refuses to run it, and both forms stop working — while the page still looks perfectly normal. It happened during this week's work. | Fingerprint updated, and a check now compares it against the real code on every run, so this can never reach the public site unnoticed. |
 | **The accessibility checker was reporting a clean bill of health without checking anything.** | This is the worrying one. The tool that scans every page for accessibility problems was failing to run at all — but instead of saying so, it finished by printing "0 total violations", which reads exactly like a perfect result. It had been broken by a single wrong setting in how it saves its findings. | Repaired, and it now audits all 35 pages for real: **0 problems found**. It has also been changed so that a page it could not check counts as a failure rather than a pass, which is what let this hide in the first place. |
 | **Photographs of one organisation had extra blank spaces in its name**, which pushed its Google result past the length Google displays and got it cut off mid-word. | Extra spaces at the end of a name are invisible to whoever typed them. The site now trims them automatically. | Nobody has to notice them again. |
+| **A second check turned out to be measuring nothing** — the same fault as the accessibility checker above, found by looking for it. | A check guards against the site's styling file growing bloated over time. Months ago we changed where that file is kept, for speed. The check was still looking in the old place, finding an empty folder, and reporting a size of zero — which is comfortably under the limit, so it passed every single time. | Now measures the real figure, which is 66 KB against an 80 KB limit — healthy, but a good deal closer than the "58 KB" the check had been claiming. It has also been changed so that measuring nothing counts as a failure, not a pass. |
 
 ---
 
@@ -495,7 +498,7 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **306 checks, all passing** |
+| Automatic checks that catch broken pages | **314 checks, all passing** |
 | Accessibility rules for state websites | **No problems found** — all 35 pages checked |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **99–100 out of 100** |
@@ -549,9 +552,12 @@ to site search; made every form field visibly required and added a written
 record of each message sent; corrected the home page's name in search results,
 rewrote six page descriptions, and repaired the guide published for AI
 assistants. Repaired the accessibility checker, which had been reporting a
-clean result without actually checking anything. Automatic checks grew from
-164 to 306. Confirmed the Community Spotlight email address is live, which
-removes one of the four jobs outstanding before launch.
+clean result without actually checking anything, then found and repaired a
+second check with the same fault. Made the "content still needed" notices red
+and moved them to the top of their sections. Gave this report its own
+self-updating web address. Automatic checks grew from 164 to 314. Confirmed
+the Community Spotlight email address is live, which removes one of the four
+jobs outstanding before launch.
 
 **Version 1.0 — August 2026, Week 1.** First report. Covers the new look, all the
 rebuilt pages, both forms, the cohorts section, and the search and photograph

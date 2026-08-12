@@ -20,6 +20,10 @@ playwright-report/
 # Netlify CLI
 .netlify/
 
+# Staging directory for the progress-report docs site. Built from the
+# committed reports by docs/v3/publish.sh on every Netlify deploy.
+docs/v3/_site/
+
 # Design comps: the source SVGs in docs/v3/assets are 15 MB of outlined text
 # and embedded base64 rasters (0 <text> elements — nothing is selectable).
 # The committed PNG renders next to them are smaller and just as readable for

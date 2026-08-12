@@ -1,0 +1,38 @@
+# Netlify config for the SECOND site built out of this repo: the progress-report
+# docs site. The repo-root netlify.toml builds the i2i site itself from astro/
+# and is not affected by anything here.
+#
+# HOW NETLIFY FINDS THIS FILE. It does not scan for it. The docs site must have
+# its base directory set to `docs/v3` in the Netlify UI (Site configuration →
+# Build & deploy → Build settings); Netlify then reads netlify.toml from that
+# directory. If the base directory is ever cleared, Netlify falls back to the
+# ROOT netlify.toml and this site starts building the Astro app instead. The
+# tell is a deploy log that runs `astro build` — if you see that, the base
+# directory is the thing to check.
+#
+# `command` and `publish` below are relative to that base, i.e. to docs/v3.
+
+[build]
+  base = "docs/v3"
+  command = "bash publish.sh"
+  publish = "_site"
+
+# The reports are internal working documents — not secret, but they should not
+# turn up in a search for "i2i" next to the real site. The header covers the
+# .docx files too, which a robots.txt line cannot do as reliably.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The reports are pandoc `--embed-resources` output: inline <style>, no images,
+# no scripts at all (verified: zero <script> tags). So the policy can deny
+# everything and add back only inline CSS. img-src is there for a future report
+# that embeds a chart as a data: URI.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
