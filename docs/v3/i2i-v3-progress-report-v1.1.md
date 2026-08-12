@@ -36,7 +36,7 @@ subtitle: "Version 1.1 · August 2026"
 
 ## What actually brings people to the site
 
-[![What actually brings people to the site. Logos, colours, layout and code now score 100 out of 100 — Google's own score, and the top of the scale. That work is finished and nothing is left to win there; a new logo or a new colour will not bring one extra visitor. It was worth doing because it is the law and it works on a phone, but it does not bring visitors. Words on the pages: one news post, from 2023, and 34 logos and 35 website links still missing. That work is not started and nobody is assigned to it. It is the only thing left that moves search results, and it is the hard half — slower than code, it cannot be automated, and only i2i can write it. The question is not what the site should look like. It is who writes the words, and when they start.](assets/report/what-moves-the-numbers.png){width=100%}](#why-only-new-content-will-move-the-numbers-with-your-visitor-figures)
+[![What actually brings people to the site. Logos, colours, layout and code now score 100 out of 100 — Google's own score, and the top of the scale. That work is finished and nothing is left to win there; a new logo or a new colour will not bring one extra visitor. It was worth doing because it is the law and it works on a phone, but it does not bring visitors. What the site says: one news post from 2023, and not a single write-up of who any of the 43 cohort partners are. That work is not started and nobody is assigned to it. It is the only thing left that moves search results, and it is the hard half — slower than code, it cannot be automated, and only i2i can write it. The question is not what the site should look like. It is who writes the words, and when they start.](assets/report/what-moves-the-numbers.png){width=100%}](#why-only-new-content-will-move-the-numbers-with-your-visitor-figures)
 
 **Click the picture** for the visitor numbers behind it, in section 8.
 
@@ -86,16 +86,22 @@ you never have to hunt back for the address.
 
 ## Contents
 
-0. [**What actually brings people to the site**](#what-actually-brings-people-to-the-site) ← *the short version of section 8*
+**You do not have to read all of this.** Here is what each part is for.
 
-1. [Where to look at the draft](#where-to-look-at-the-draft)
-2. [**Work diary — newest first**](#work-diary-newest-first) ← *start here if you have read this before*
-3. [What we built (the full picture)](#what-we-built-the-full-picture)
-4. [Small changes we made, and why](#small-changes-we-made-and-why)
-5. [Why the design drawings had to be rebuilt rather than used](#why-the-design-drawings-had-to-be-rebuilt-rather-than-used)
-6. [What we still need from you](#what-we-still-need-from-you)
-7. [How we made sure everything works](#how-we-made-sure-everything-works)
-8. [**Why only new content will move the numbers**](#why-only-new-content-will-move-the-numbers-with-your-visitor-figures) — with your visitor figures
+| | Section | What it is | How long |
+|---|---|---|---|
+| ⭐ | [**What actually brings people to the site**](#what-actually-brings-people-to-the-site) | The one thing to take away. | **30 seconds** |
+| ⭐ | [**Why only new content will move the numbers**](#why-only-new-content-will-move-the-numbers-with-your-visitor-figures) | The same thing, with your visitor figures behind it. | **5 minutes** |
+| ⭐ | [**What we still need from you**](#what-we-still-need-from-you) | The list of things only i2i can supply. | **3 minutes** |
+| | [Where to look at the draft](#where-to-look-at-the-draft) | The address, and what is safe to click. | 1 minute |
+| | [Work diary](#work-diary-newest-first) | Everything we did, week by week. **The record — skim it or skip it.** | long |
+| | [What we built](#what-we-built-the-full-picture) | Page by page, what is on each one. | reference |
+| | [Small changes, and why](#small-changes-we-made-and-why) | Where we did not follow the drawings exactly, and why. | reference |
+| | [Why the drawings had to be rebuilt](#why-the-design-drawings-had-to-be-rebuilt-rather-than-used) | One technical story worth knowing for next time. | reference |
+| | [How we checked everything](#how-we-made-sure-everything-works) | The test results. | 1 minute |
+
+**The three starred sections are the whole report.** Under ten minutes. Everything
+else is there so nothing is hidden, not because you have to read it.
 
 ---
 
@@ -708,6 +714,28 @@ They exist, so Google can send people to them.
 built. Nobody can search "Bella Ease i2i" and arrive, because there is nothing
 to arrive at.
 
+### One thing about logos
+
+Logos are frosting. A logo is a picture, and **a picture contains no words**.
+Google cannot read it, cannot search it, and will not send anybody to a page
+because of it. A page of 43 logos and nothing else ranks for nothing.
+
+We ask for the logos because the page looks unfinished without them, and that
+matters to a human visitor. **It does no work for search at all.**
+
+What does work is a **paragraph about each organisation** — who they are, where
+they are, what they do, why they joined i2i. Three or four sentences each. That
+is a page Google can send somebody to when they search that organisation's name,
+and it is 43 new doors instead of 43 pictures.
+
+So the ask has two halves, and they are not the same size:
+
+| | What it does |
+|---|---|
+| **34 logos** | Makes the page look finished. **No effect on search.** |
+| **43 short write-ups** | 43 new ways for people to find i2i. **This is the SEO.** |
+
+
 Facebook, by comparison, sent **17 visitors in a year**, and 78% of them left
 straight away. Social posts are not the lever. Pages are.
 
@@ -808,8 +836,8 @@ off.
 That is why the red notices ask for content and not for approval of a layout.
 The [Announcements](https://v3--i2i.netlify.app/announcements/) page has one
 post, and it is nearly three years old. The
-[Cohorts](https://v3--i2i.netlify.app/cohorts/) page is missing 34 logos and 35
-website links. Each of those is a real, measurable loss of search traffic, and
+[Cohorts](https://v3--i2i.netlify.app/cohorts/) page names 43 partner
+organisations and says nothing about any of them. Each of those is a real, measurable loss of search traffic, and
 each is fixed only by i2i supplying the material.
 
 

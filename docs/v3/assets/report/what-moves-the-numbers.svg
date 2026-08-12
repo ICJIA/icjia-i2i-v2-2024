@@ -44,12 +44,12 @@
     <text x="64" y="438" font-family="Helvetica,Arial,sans-serif" font-size="38" font-weight="700"
       fill="#ffffff">2. What the site SAYS</text>
     <text x="64" y="478" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#ffde88"
-      >news, logos, words on the pages</text>
+      >news posts, and who each cohort partner is</text>
 
     <rect x="64" y="508" width="1024" height="66" rx="33" fill="#0d2f7a" />
     <rect x="64" y="508" width="112" height="66" rx="33" fill="#b3261e" />
     <text x="212" y="551" font-family="Helvetica,Arial,sans-serif"
-      font-size="30" font-weight="700" fill="#ffffff">BARELY STARTED — 1 news post since 2023</text>
+      font-size="30" font-weight="700" fill="#ffffff">BARELY STARTED — 1 news post since 2023, 0 partner write-ups</text>
 
     <text x="1140" y="534" font-family="Helvetica,Arial,sans-serif" font-size="26"
       fill="#ffde88">Visitors it brings</text>
