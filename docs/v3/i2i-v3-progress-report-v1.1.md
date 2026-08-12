@@ -21,8 +21,11 @@ subtitle: "Version 1.1 · August 2026"
 > list. A few small answers. Section 6 lists them.
 >
 > **Everything in this report is presentation — and presentation is now done.**
-> Google scores the site 100 out of 100 for search. There is nothing left to
-> win there.
+> Google's tool scores the site 100 out of 100 for search. **Careful with that
+> number:** it only checks that nothing is blocking Google — a title, a
+> description, working links. It never looks at whether there is anything on
+> the page worth finding. Perfect sign over the door; the shelves are a
+> separate question.
 >
 > **Only new writing will move the numbers now.** Over the last year more
 > people arrived at i2i.illinois.gov, read no more pages than before, and left
@@ -669,6 +672,45 @@ seconds. They arrive, see how little is there, and go. Resources holds people
 for five seconds. These are not design faults. Those pages look fine. They are
 thin.
 
+### Where the visitors actually come from
+
+If content did not matter, this next number would not look like this.
+
+| How people found i2i last year | Visitors |
+|---|---|
+| **Google** | **532** |
+| **Bing, Yahoo, DuckDuckGo** | **165** |
+| Typed the address, or a saved link | 825 |
+| Facebook | **17** |
+| ChatGPT | 12 |
+
+**Nearly half of all visitors arrived through a search engine** — about 700 of
+1,500. That is the front door.
+
+And here is the part that matters: **a search engine can only send somebody to a
+page that exists.** It cannot send them to a page i2i has not written.
+
+**Every page is a door.** Look at where people land:
+
+| Page they arrived on | Visitors |
+|---|---|
+| Home page | 830 |
+| Meet the Team | 149 |
+| **Cornelius Davis's own page** | **41** |
+| **Jim Blissitt III's own page** | **33** |
+| **Dr Tasha Williams's own page** | **31** |
+
+People search a person's name and land straight on that person's page. Those
+three pages alone brought in 105 visitors who never went near the home page.
+They exist, so Google can send people to them.
+
+**The 43 cohort organisations have no pages.** That is 43 doors that were never
+built. Nobody can search "Bella Ease i2i" and arrive, because there is nothing
+to arrive at.
+
+Facebook, by comparison, sent **17 visitors in a year**, and 78% of them left
+straight away. Social posts are not the lever. Pages are.
+
 ### The one page that proves the point
 
 Now the number that matters most.
@@ -682,6 +724,38 @@ almost none of it — one post, nearly three years old.
 
 That is the whole argument in one line. **The single most engaging thing on this
 website is the thing that stopped being written almost 3 years ago.**
+
+### "We score 100 for SEO. Doesn't that mean we are fine?"
+
+No. And this is the single easiest thing to get wrong in this whole report, so
+it is worth one minute.
+
+**Think of a shop.** Lighthouse checks the shop's *sign*. Is there a name over
+the door? Is the address listed correctly? Do the doors open? Are the lights on?
+We scored 100, so yes — the sign is perfect. Anyone looking for the shop can
+find it.
+
+**Lighthouse never looks at the shelves.** It does not check whether there is
+anything inside to buy. It cannot tell the difference between a full shop and an
+empty one, as long as the sign is right.
+
+Google's search ranking is almost entirely about the shelves.
+
+| What Lighthouse SEO checks | What it never checks |
+|---|---|
+| Does the page have a title? | Is there much on the page? |
+| Does it have a description? | Is any of it recent? |
+| Can Google read the text? | Does it answer what people typed? |
+| Do the links work? | Does anyone else link to it? |
+| Is there a sitemap? | Is there a reason to come back? |
+
+Everything in the left column is a **yes or no** that we can fix in code, and we
+have fixed all of it. Everything in the right column is **words**, and no code
+fixes any of it.
+
+So the score means exactly this: **nothing is standing in Google's way any
+more.** That is worth having. It is not the same as having something for Google
+to send people to.
 
 ### What the SEO score does not measure — and why that matters most
 
