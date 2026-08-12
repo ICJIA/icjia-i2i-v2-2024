@@ -30,6 +30,14 @@ subtitle: "Version 1.1 · August 2026"
 >
 > **That is the whole report in 30 seconds.** The rest is detail, if you want it.
 
+## What actually brings people to the site
+
+[![What actually brings people to the site. Logos, colours, layout and code now score 100 out of 100 — Google's own score, and the top of the scale. That work is finished and nothing is left to win there; a new logo or a new colour will not bring one extra visitor. It was worth doing because it is the law and it works on a phone, but it does not bring visitors. Words on the pages: one news post, from 2023, and 34 logos and 35 website links still missing. That work is not started and nobody is assigned to it. It is the only thing left that moves search results, and it is the hard half — slower than code, it cannot be automated, and only i2i can write it. The question is not what the site should look like. It is who writes the words, and when they start.](assets/report/what-moves-the-numbers.png){width=100%}](#why-only-new-content-will-move-the-numbers-with-your-visitor-figures)
+
+**Click the picture** for the visitor numbers behind it, in section 8.
+
+---
+
 ## Before anything else: there are two websites
 
 Right now there are **two** i2i websites. **Click either one to open it.**
@@ -69,14 +77,16 @@ you never have to hunt back for the address.
 
 ## Contents
 
-1. Where to look at the draft
-2. **Work diary — newest first** ← *start here if you have read this before*
-3. What we built (the full picture)
-4. Small changes we made, and why
-5. Why the design drawings had to be rebuilt rather than used
-6. What we still need from you
-7. How we made sure everything works
-8. **Why only new content will move the numbers** — with your visitor figures
+0. [**What actually brings people to the site**](#what-actually-brings-people-to-the-site) ← *the short version of section 8*
+
+1. [Where to look at the draft](#where-to-look-at-the-draft)
+2. [**Work diary — newest first**](#work-diary-newest-first) ← *start here if you have read this before*
+3. [What we built (the full picture)](#what-we-built-the-full-picture)
+4. [Small changes we made, and why](#small-changes-we-made-and-why)
+5. [Why the design drawings had to be rebuilt rather than used](#why-the-design-drawings-had-to-be-rebuilt-rather-than-used)
+6. [What we still need from you](#what-we-still-need-from-you)
+7. [How we made sure everything works](#how-we-made-sure-everything-works)
+8. [**Why only new content will move the numbers**](#why-only-new-content-will-move-the-numbers-with-your-visitor-figures) — with your visitor figures
 
 ---
 
@@ -665,7 +675,7 @@ People want news from i2i. They read it when it is there. There is simply
 almost none of it — one post, nearly three years old.
 
 That is the whole argument in one line. **The single most engaging thing on this
-website is the thing that stopped being written.**
+website is the thing that stopped being written almost 3 years ago.**
 
 ### What the SEO score does not measure — and why that matters most
 

@@ -1,5 +1,8 @@
 :root{--navy:#041f60;--orange:#fea517;--pastel:#ffde88;--cream:#f5e7de;--ink:#1a1a1a}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{scroll-margin-top:1.5rem}
 html{background:var(--cream)}
 body{max-width:52rem;margin:0 auto;padding:2.5rem 1.5rem 5rem;background:var(--cream);color:var(--ink);
   font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -50,10 +53,18 @@ a[href^="https://v3--i2i.netlify.app"]:not(:has(img))::after {
 p a img{display:block;width:100%;height:auto;border-radius:12px;margin:1.75rem 0}
 p a:hover img{filter:brightness(1.12)}
 a:focus-visible img{outline:4px solid #0e4474;outline-offset:4px}
-table{width:100%;border-collapse:collapse;margin:1.25rem 0;background:#fff;
-  box-shadow:0 1px 3px rgba(0,0,0,.08);display:block;overflow-x:auto;border-radius:8px}
+/* `display:block` used to be here so a wide table could scroll on a phone. It
+   also stopped the table stretching its columns to the full width, so the navy
+   header bar ended where the text ended and left white space beside it. The
+   scrolling now lives on a wrapper div (added by build-report.sh) and the table
+   is a table again. */
+.table-scroll{overflow-x:auto;margin:1.25rem 0;background:#fff;border-radius:8px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse;margin:0;background:#fff;
+  border-radius:8px;overflow:hidden}
 th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid #e6dcd2;vertical-align:top}
 th{background:var(--navy);color:#fff;font-weight:700}
+thead tr{background:var(--navy)}   /* fills the row when a header cell is blank */
 tr:last-child td{border-bottom:0}
 blockquote{background:#fff;border-left:8px solid var(--orange);margin:1.5rem 0;
   padding:1rem 1.25rem;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}

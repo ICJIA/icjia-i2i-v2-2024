@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="726" viewBox="0 0 1600 726" role="img">
+  <!-- The report's central argument, near the top, as a picture.
+       Two columns: what has been done (and is finished), and what has not been
+       started. The point is the asymmetry — one side is at 100 and closed, the
+       other is empty and open, and only the empty side moves any number.
+
+       A picture rather than a callout box because it has to survive into the
+       .docx, where CSS does not follow. Every word here is also in section 8 as
+       real text, so nothing lives only inside an image. -->
+
+  <defs>
+    <clipPath id="wmtn"><rect x="0" y="0" width="1600" height="726" rx="20" /></clipPath>
+  </defs>
+
+  <g clip-path="url(#wmtn)">
+    <rect width="1600" height="726" fill="#041f60" />
+    <rect x="0" y="710" width="1600" height="16" fill="#fea517" />
+
+    <text x="800" y="76" text-anchor="middle" font-family="Helvetica,Arial,sans-serif"
+      font-size="44" font-weight="700" fill="#ffffff">What actually brings people to the site</text>
+
+    <!-- LEFT: done -->
+    <rect x="64" y="122" width="712" height="446" rx="16" fill="#ffffff" />
+    <rect x="64" y="122" width="712" height="72" rx="16" fill="#e8eaf0" />
+    <rect x="64" y="170" width="712" height="24" fill="#e8eaf0" />
+    <text x="96" y="170" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="700"
+      fill="#041f60">Logos, colours, layout, code</text>
+
+    <text x="96" y="264" font-family="Helvetica,Arial,sans-serif" font-size="90" font-weight="700"
+      fill="#3d7a4a">100</text>
+    <text x="272" y="264" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#1a1a1a"
+      >out of 100</text>
+    <text x="96" y="308" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#1a1a1a"
+      >Google's own score. This is the top.</text>
+
+    <text x="96" y="374" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="700"
+      fill="#041f60">Finished. Nothing left to win.</text>
+    <text x="96" y="424" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#1a1a1a"
+      >A new logo or a new colour will not</text>
+    <text x="96" y="460" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#1a1a1a"
+      >bring one extra visitor. Not one.</text>
+    <text x="96" y="508" font-family="Helvetica,Arial,sans-serif" font-size="26" font-style="italic"
+      fill="#555">Worth having — it is the law, and it</text>
+    <text x="96" y="536" font-family="Helvetica,Arial,sans-serif" font-size="26" font-style="italic"
+      fill="#555">works on a phone. Just not a visitor.</text>
+
+    <!-- RIGHT: not started -->
+    <rect x="824" y="122" width="712" height="446" rx="16" fill="#ffffff" stroke="#b3261e" stroke-width="6" />
+    <rect x="824" y="122" width="712" height="72" rx="16" fill="#fdecea" />
+    <rect x="824" y="170" width="712" height="24" fill="#fdecea" />
+    <text x="856" y="170" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="700"
+      fill="#b3261e">Words on the pages</text>
+
+    <text x="856" y="264" font-family="Helvetica,Arial,sans-serif" font-size="90" font-weight="700"
+      fill="#b3261e">1</text>
+    <text x="924" y="264" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#1a1a1a"
+      >news post, from 2023</text>
+    <text x="856" y="308" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#1a1a1a"
+      >34 logos and 35 links still missing.</text>
+
+    <text x="856" y="374" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="700"
+      fill="#b3261e">Not started. Nobody assigned.</text>
+    <text x="856" y="424" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#1a1a1a"
+      >This is the only thing left that moves</text>
+    <text x="856" y="460" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#1a1a1a"
+      >search results. And it is the hard half.</text>
+    <text x="856" y="508" font-family="Helvetica,Arial,sans-serif" font-size="26" font-style="italic"
+      fill="#555">Slower than code. Cannot be automated.</text>
+    <text x="856" y="536" font-family="Helvetica,Arial,sans-serif" font-size="26" font-style="italic"
+      fill="#555">Only i2i can write it.</text>
+
+    <text x="800" y="634" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34"
+      font-weight="700" fill="#ffde88">The question is not what the site should look like.</text>
+    <text x="800" y="682" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34"
+      font-weight="700" fill="#ffde88">It is who writes the words, and when they start.</text>
+  </g>
+</svg>

@@ -65,6 +65,23 @@ pandoc "$BASE.md" -o "$BASE.html" \
   --metadata title="$TITLE" \
   --variable header-includes='<meta name="robots" content="noindex, nofollow">'
 
+# Wrap tables so a wide one can still scroll sideways on a phone.
+#
+# report.css used to do this with `display:block` on the table itself, which
+# also stopped the table stretching to full width — so the navy header bar
+# ended where the widest cell ended and left bare white beside it. The table is
+# a table again; the scrolling moved out here. pandoc emits no wrapper of its
+# own, which is why this is done after the fact.
+python3 - "$BASE.html" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+html = open(path, encoding='utf-8').read()
+html, n = re.subn(r'(<table[\s>])', r'<div class="table-scroll">\1', html)
+html = html.replace('</table>', '</table></div>')
+open(path, 'w', encoding='utf-8').write(html)
+print(f"  tables wrapped for sideways scrolling: {n}")
+PYEOF
+
 # Open external links in a new tab so the reader keeps the report open behind
 # them. rel="noopener" is the standard safety pairing for target="_blank".
 python3 - "$BASE.html" <<'PYEOF'
@@ -163,6 +180,14 @@ print('ok' if m and m.group(1).startswith('https://v3--i2i.netlify.app') else 'w
 # started at, not to police every sentence.
 #
 # ./readability.py on its own prints the number and ranks the worst sentences.
+check "html: every table is wrapped for narrow screens" "0" \
+  "$(python3 -c "
+import re
+h=open('$BASE.html',encoding='utf-8').read()
+tables=len(re.findall(r'<table[\s>]', h))
+wrapped=len(re.findall(r'<div class=.table-scroll.><table[\s>]', h))
+print(tables - wrapped)
+")"
 check "reading level (Flesch-Kincaid <= 6.0)" "ok" \
   "$(./readability.py --max 6.0 >/dev/null 2>&1 && echo ok || echo too-hard)"
 check "html: carries its own noindex" "1" \
