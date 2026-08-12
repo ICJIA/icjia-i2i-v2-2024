@@ -76,3 +76,9 @@ ul,ol{padding-left:1.5rem}
 @media print{html,body{background:#fff}
   h1.title,p.subtitle{background:#041f60 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   th{background:#041f60 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* The "does it move search?" column in section 6. The whole point of that
+   column is that the eye sorts the table without reading it, so the two values
+   have to look different at a glance, not merely say different words. */
+td:has(> strong) strong { color: var(--navy); }
+table td { line-height: 1.6; }

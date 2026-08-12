@@ -17,8 +17,10 @@ subtitle: "Version 1.1 · August 2026"
 >
 > **The new site is ready for you to look at.** Click the red picture below.
 >
-> **We need three things from you.** Logos for 34 groups. A check of one cohort
-> list. A few small answers. Section 6 lists them.
+> **We need writing from you — that is the whole ask.** New announcements (the
+> last one is nearly 3 years old). Graduation photos and write-ups from past
+> cohorts. A few sentences about each of the 43 partner organisations. Section
+> 6 marks which items move Google and which are only cosmetic.
 >
 > **Everything in this report is presentation — and presentation is now done.**
 > Google's tool scores the site 100 out of 100 for search. **Careful with that
@@ -522,22 +524,40 @@ rebuilding rather than dropping the files straight in.
 
 ## 6. What we still need from you
 
-This is the part that decides how quickly the rest can be finished. Almost
-everything left is **content** — words, photographs and logos that have to come
-from i2i.
+This is the part that decides how quickly the rest can be finished. Everything
+left is **content** — words and photographs that only i2i has.
+
+**The graphical redesign is done.** It will not bring one more visitor. What is
+below is the work that will. Each row is marked:
+
+| Mark | Meaning |
+|---|---|
+| 🔍 **MOVES GOOGLE** | New words on the site. This is what search engines find and rank. |
+| 🖼️ *looks only* | Makes a page look finished. **No effect on search whatsoever.** |
 
 Most of what follows is easier to judge with the draft open beside you:
 
 [![The draft website is at https://v3--i2i.netlify.app — click to open it. This is the draft, not the live i2i site.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
 
-### The big one: cohort organisation logos
+### The big one: who the 43 cohort partners actually are
 
-| | |
-|---|---|
-| Organisations listed across all cohorts | **43** |
-| Logos we have | **9** — Cohort I only |
-| **Logos we still need** | **34** |
-| Website addresses we still need | **35** |
+**🔍 MOVES GOOGLE.** This is the single biggest opportunity on the site.
+
+| | | |
+|---|---|---|
+| Organisations listed across all cohorts | **43** | |
+| **Short write-ups we have** | **0** | 🔍 **MOVES GOOGLE** |
+| Logos we have | **9** — Cohort I only | 🖼️ *looks only* |
+| Logos we still need | **34** | 🖼️ *looks only* |
+| Website addresses we still need | **35** | 🖼️ *looks only* |
+
+**Three or four sentences about each organisation** is what search engines can
+use: who they are, where they work, what they do, why they joined i2i. That is
+43 new ways for somebody to find i2i by searching an organisation's name.
+
+The logos matter too — a page of blank squares looks unfinished to a human. But
+a logo is a picture, and **a picture contains no words**. Google cannot read it
+and will not send anybody to the page because of it.
 
 Some organisations appear in more than one cohort. We only count them once, so
 sending us one logo can fill two gaps.
@@ -554,16 +574,19 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 
 ### Everything else we are waiting on
 
-| What | What we need |
-|---|---|
-| **Impact section** | Quotes and success stories from past cohort members, ideally with a sense of what they could do before i2i and after. Also any findings from the UIC Evaluation. The annotations put this well: *"Demonstrating impact matters in attracting future cohort members!!"* |
-| **2026 NOFO announcement** | The announcement itself and its timeline. |
-| **Partner Spotlights** | The Free Lunch Academy Detention event, items from TA98's newsletter, and the Roseland Ceasefire Project event. |
-| **FAQ section** | The existing i2i FAQ sheet, plus updated figures for Cohorts 2 and 3. **This is probably the quickest win — the document already exists.** |
-| **Meet the Team** | Better photographs, updated biographies, and a way to contact each team member. |
-| **Cohort Graduations** | Information about Cohorts 2 and 3, plus photographs and any video from the ceremonies. |
-| **"i2i Team Growth" announcement** | The names of the Capacity Building Coaches, to make it feel more personal as the annotations suggested. |
-| **A larger photograph of the Executive Director** | **The only copy anywhere is postage-stamp sized.** We have put her photograph beside her quotation on the [Overview](https://v3--i2i.netlify.app/program-overview/) page. The only copy published anywhere is small. About the size of a postage stamp on screen. So that is the size we show it at. It looks perfectly sharp, but it cannot be made bigger without going blurry. If the original photograph exists somewhere, we can show it larger. |
+| What | Does it move search? | What we need |
+|---|---|---|
+| **New announcements — the big one** | 🔍 **MOVES GOOGLE** | **The newest post is nearly 3 years old, and it is the only one.** A news page that has not changed in years tells search engines nobody is looking after the site, and they mark **every** page down for it — not just that one. Short posts count. A cohort milestone, a training date, a graduation, a partner's good news. **Four a year would be enough to change this.** |
+| **Graduation photographs and write-ups** | 🔍 **MOVES GOOGLE** | Cohorts 2 and 3: who graduated, what they did, what changed for them. Photographs and any video from the ceremonies. Each graduation is a page people can find by searching a cohort or an organisation's name. Right now there is one graduation page, from 2023. |
+| **Who the 43 cohort partners are** | 🔍 **MOVES GOOGLE** | Three or four sentences each. See above. |
+| **Impact section** | 🔍 **MOVES GOOGLE** | Quotes and success stories from past cohort members, ideally with a sense of what they could do before i2i and after. Also any findings from the UIC Evaluation. The annotations put this well: *"Demonstrating impact matters in attracting future cohort members!!"* |
+| **FAQ section** | 🔍 **MOVES GOOGLE** | The existing i2i FAQ sheet, plus updated figures for Cohorts 2 and 3. **Probably the quickest win — the document already exists.** Questions and answers are exactly what people type into a search box. |
+| **2026 NOFO announcement** | 🔍 **MOVES GOOGLE** | The announcement itself and its timeline. |
+| **Partner Spotlights** | 🔍 **MOVES GOOGLE** | The Free Lunch Academy Detention event, items from TA98's newsletter, and the Roseland Ceasefire Project event. |
+| **"i2i Team Growth" announcement** | 🔍 **MOVES GOOGLE** | The names of the Capacity Building Coaches, to make it feel more personal as the annotations suggested. |
+| **Meet the Team** | 🔍 **MOVES GOOGLE** | Updated biographies, and a way to contact each team member. Individual staff pages already bring people to the site — three of them brought 105 visitors last year — so a fuller biography is a bigger door. Better photographs are 🖼️ *looks only*. |
+| **A larger photograph of the Executive Director** | 🖼️ *looks only* | **The only copy anywhere is postage-stamp sized.** It sits beside her quotation on the [Overview](https://v3--i2i.netlify.app/program-overview/) page and looks perfectly sharp at that size, but cannot be made bigger without going blurry. If the original exists somewhere, we can show it larger. |
+| **34 cohort logos** | 🖼️ *looks only* | Makes the Cohorts page look finished. No effect on search. |
 
 ### Two questions for you
 
