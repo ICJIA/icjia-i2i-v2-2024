@@ -45,6 +45,16 @@ interface Props {
   /** Tighter padding, for a notice nested inside a panel rather than a page. */
   compact?: boolean;
   /**
+   * Span the full viewport width, breaking out of whatever padded container
+   * the page put it in. On by default: these panels are easy to skim past when
+   * they sit in the text column looking like any other card, and the whole
+   * point of one is that it cannot be missed.
+   *
+   * Turn it OFF for a notice nested inside a panel or card — a band bursting
+   * out of its container reads as a layout fault, not as emphasis.
+   */
+  bleed?: boolean;
+  /**
    * Heading id, used to name the landmark. Defaults to a slug of the title,
    * so two notices sharing a title on one page need an explicit id.
    */
@@ -56,6 +66,7 @@ const {
   label = 'Content needed',
   titleAs: Heading = 'h2',
   compact = false,
+  bleed = true,
   id,
 } = Astro.props;
 
@@ -66,16 +77,24 @@ const headingId = id ?? `content-notice-${toSlug(title)}`;
     it asks for, so it must not be what makes the page findable. Honoured by
     src/integrations/searchFullText.ts. */}
 <aside
-  class:list={['cn', compact && 'cn--compact']}
+  class:list={['cn', compact && 'cn--compact', bleed && 'cn--bleed']}
   aria-labelledby={headingId}
   data-search-skip
 >
+  {/* The colour goes edge to edge; the words do not. A line of text running the
+      full width of a wide monitor is unreadable, so cn__inner keeps the content
+      on the same measure as the rest of the page while the band behind it
+      spans the viewport. */}
   <div class="cn__head">
-    <p class="cn__label">{label}</p>
-    <Heading class="cn__title" id={headingId}>{title}</Heading>
+    <div class="cn__inner">
+      <p class="cn__label">{label}</p>
+      <Heading class="cn__title" id={headingId}>{title}</Heading>
+    </div>
   </div>
   <div class="cn__body">
-    <slot />
+    <div class="cn__inner">
+      <slot />
+    </div>
   </div>
 </aside>
 
@@ -88,6 +107,37 @@ const headingId = id ?? `content-notice-${toSlug(title)}`;
     overflow: hidden;
     /* Spacing belongs to the page that places it. */
     margin: 0;
+  }
+
+  /* Full-bleed: escape every padded ancestor out to the viewport edges.
+   *
+   * `calc(50% - 50vw)` works from any centred or full-width container — the
+   * container's own offset cancels out of the arithmetic — so this is correct
+   * inside `.container.mx-auto.px-4` on /contact/ and inside a Section's
+   * padded body on /spotlight-submission/ alike, with no per-page numbers.
+   *
+   * 100vw includes the scrollbar, which would push the document wider than the
+   * viewport and produce a horizontal scrollbar on desktop. BaseLayout's
+   * `.page-main` carries `overflow-x: clip` to absorb that. `clip`, not
+   * `hidden`: hidden makes an ancestor a scroll container and would break any
+   * future `position: sticky` inside main. Guarded by the "no horizontal
+   * overflow at 375px" tests in tests/e2e/site-wide.test.ts.
+   *
+   * Corners and side borders go: a rounded corner at a viewport edge reads as
+   * a mistake, and a border you cannot see is just a stripe of lost width. */
+  .cn--bleed {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top-width: 5px;
+    border-bottom-width: 5px;
+  }
+
+  .cn__inner {
+    max-width: 62rem;
+    margin-inline: auto;
   }
 
   .cn__head {

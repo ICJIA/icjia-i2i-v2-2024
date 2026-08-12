@@ -29,6 +29,16 @@ const contactFields = [
     class="pt-0 pb-12"
     style="min-height: 400px; background-color: #fff;"
   >
+    {/* ABOVE the hero, which is the only place on this page it is actually
+        seen. Sitting under the h1 it began 1,009 px down — past a full screen
+        of photograph on a phone — and the form it warns about is the last
+        thing on the page, so a reviewer could read the whole thing and never
+        learn that submissions are not reaching staff.
+
+        The wording says "submissions", so at the very top it still does not
+        read as a claim about the phone number and address further down. */}
+    <TestModeNotice id="contact-test-mode" />
+
     <CmsImage
       url="https://i2i.icjia-api.cloud/uploads/istockphoto_1442306672_2048x2048_b36a1a706f.jpg"
       alt="Contact Us"
@@ -44,15 +54,6 @@ const contactFields = [
 
     <div class="container mx-auto px-4 mt-8 text-center">
       <h1 class="h2-home">Contact Us</h1>
-    </div>
-
-    {/* Top of the page, not next to the form. The form is the last thing on a
-        long page, and a reviewer who never scrolls that far is exactly the
-        person who needs to know submissions are not reaching staff yet. The
-        wording says "submissions", so it does not read as a claim about the
-        phone number and address below. */}
-    <div class="container mx-auto px-4 mt-6">
-      <TestModeNotice id="contact-test-mode" />
     </div>
 
     <div class="container mx-auto mt-0 px-4 text-center">

@@ -31,7 +31,11 @@ const { titleAs = 'h2', id } = Astro.props;
   <div class="tmn">
     {/* The one notice on the site that keeps the "site build" label: unlike the
         content gaps, this really is the developer's to clear, and saying so
-        stops it reading as another thing i2i has to supply. */}
+        stops it reading as another thing i2i has to supply.
+
+        Edge to edge (ContentNotice bleeds by default): a reviewer skimming a
+        page must not be able to take this for an ordinary card and scroll on,
+        because doing so means believing a form reaches staff when it does not. */}
     <ContentNotice title="Test mode" label="Site build notice" titleAs={titleAs} id={id}>
       <p>
         Submissions from this branch deploy go to the mailer&rsquo;s test inbox
@@ -43,8 +47,9 @@ const { titleAs = 'h2', id } = Astro.props;
 )}
 
 <style>
+  /* No max-width: the notice inside bleeds to the viewport edges, so
+   * constraining this wrapper would do nothing but shift the space below it. */
   .tmn {
-    max-width: 45rem;
-    margin: 0 auto 2rem;
+    margin: 0 0 2rem;
   }
 </style>

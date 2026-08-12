@@ -256,6 +256,15 @@ ldJSON['dateModified']  = dateModified;
       }
       .page-main {
         flex: 1 0 auto;
+        /* Absorbs the full-bleed notices in ContentNotice.astro, which use
+         * width: 100vw to reach the viewport edges. 100vw counts the scrollbar,
+         * so without this the document is a scrollbar wider than the viewport
+         * and every page gains a horizontal scrollbar on desktop.
+         *
+         * `clip`, not `hidden`: hidden turns this into a scroll container,
+         * which silently breaks `position: sticky` anywhere inside main.
+         * Nothing here is sticky today; this is about not laying the trap. */
+        overflow-x: clip;
       }
     </style>
   </body>

@@ -117,11 +117,16 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
                 below may be wrong is worth nothing once the list has been read. */}
             {cohort.rosterIncomplete && (
               <div class="co-panel__warn">
+                {/* bleed={false}: this one sits inside an accordion panel, and
+                    a band bursting out of its own container reads as a layout
+                    fault rather than as emphasis. The page-level notice above
+                    is the one that goes edge to edge. */}
                 <ContentNotice
                   title="This roster needs confirming by i2i"
                   label={`Content needed · ${cohort.title}`}
                   id={`roster-notice-${cohort.id}`}
                   compact
+                  bleed={false}
                 >
                   <p>{cohort.rosterIncomplete}</p>
                 </ContentNotice>

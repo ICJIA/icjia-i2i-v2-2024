@@ -66,7 +66,12 @@ const tagline = ['Capacity', 'Equity', 'Grassroots', 'Community'];
   .splash {
     position: relative;
     isolation: isolate;
-    border-bottom: 2px solid var(--color-i2i-navy);
+    /* A hairline of thinned navy, not a 2px bar of it. At full strength and
+     * 2px this read as a black rule cutting the page in two, which is more
+     * emphasis than a change of background needs — the two sections are
+     * already different colours. color-mix keeps the brand navy as the single
+     * source of truth rather than pasting a second, lighter hex next to it. */
+    border-bottom: 1px solid color-mix(in srgb, var(--color-i2i-navy) 30%, transparent);
     display: grid;
     place-items: center;
     min-height: clamp(300px, 56.25vw, 950px);
