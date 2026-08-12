@@ -30,7 +30,8 @@
     "audit:lh": "node scripts/audit-lh.mjs",
     "audit:axe": "node scripts/audit-axe.mjs",
     "audit:lineheight": "node scripts/audit-line-height.mjs",
-    "build:og": "node scripts/build-og-image.mjs"
+    "build:og": "node scripts/build-og-image.mjs",
+    "test:docs": "playwright test tests/e2e/docs-site.test.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
