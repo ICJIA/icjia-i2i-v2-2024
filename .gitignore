@@ -18,6 +18,11 @@ astro/node_modules/
 test-results/
 playwright-report/
 
+# Python bytecode, from docs/v3/readability.py being imported by ad-hoc
+# scripts. Never wanted in the repo.
+__pycache__/
+*.pyc
+
 # Editor
 .vscode/
 .idea/
