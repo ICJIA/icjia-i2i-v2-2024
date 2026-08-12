@@ -178,11 +178,47 @@ test.describe('Publishing the progress report', () => {
     const body = await (await ctx.get('/')).text();
     const imgs = body.match(/<img\b[^>]*>/g) ?? [];
     expect(imgs.length).toBeGreaterThanOrEqual(5);
+
     // A picture of a URL that does not click is worse than no picture: it
     // looks like a button and does nothing.
-    for (const img of imgs) {
-      const at = body.indexOf(img);
-      expect(body.slice(0, at)).toMatch(/<a\b[^>]*>\s*$/);
-    }
+    const unlinked = imgs.filter(
+      (img) => !/<a\b[^>]*>\s*$/.test(body.slice(0, body.indexOf(img))),
+    );
+    expect(unlinked, 'a picture lost its link in publishing').toEqual([]);
+  });
+
+  test('The two site pictures each open their own site', async () => {
+    // Left opens i2i.illinois.gov, right opens the draft. Swapped, the page
+    // looks entirely correct while teaching the exact confusion the pair
+    // exists to remove — clicking "the live website" would open the draft.
+    const body = await (await ctx.get('/')).text();
+
+    const hrefFor = (altFragment: string) => {
+      const rx = new RegExp(`<a[^>]*href="([^"]+)"[^>]*>\\s*<img[^>]*${altFragment}[^>]*>`);
+      return body.match(rx)?.[1];
+    };
+
+    expect(hrefFor('The live website'), 'live picture').toMatch(
+      /^https:\/\/i2i\.illinois\.gov/,
+    );
+    expect(hrefFor('The draft, v3'), 'draft picture').toMatch(
+      /^https:\/\/v3--i2i\.netlify\.app/,
+    );
+  });
+
+  test('Links to the draft are visibly marked as the draft', async () => {
+    // The draft looks finished. A reader who clicks through has nothing on the
+    // page telling them it is not i2i.illinois.gov, so the marking has to
+    // survive publishing — it comes from CSS, which is embedded at build time
+    // and is therefore exactly the sort of thing that can go missing quietly.
+    const body = await (await ctx.get('/')).text();
+    expect(body).toMatch(/a\[href\^="https:\/\/v3--i2i\.netlify\.app"\]/);
+    expect(body).toMatch(/content:\s*"draft"/);
+    // The column headings over the two pictures. If these go, the reader has
+    // two browser screenshots and no statement of which is which.
+    expect(body, 'the report never labels which site is which').toContain(
+      'The one people see now',
+    );
+    expect(body).toContain('The one we are working on');
   });
 });

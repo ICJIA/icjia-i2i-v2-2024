@@ -73,5 +73,19 @@ Feature: Publishing the progress report
 
   Scenario: The report's pictures survive publishing
     When I open "/"
-    Then the preview-address pictures are present
-    And each one is a link to the preview site
+    Then the draft-address pictures are present
+    And every one of them is a link
+
+  Scenario: The two site pictures each open their own site
+    Given the report shows the live site and the draft side by side
+    When I open "/"
+    Then the left picture opens "https://i2i.illinois.gov"
+    And the right picture opens "https://v3--i2i.netlify.app"
+    # Swapped, the page looks entirely correct while teaching the exact
+    # confusion the pair exists to remove.
+
+  Scenario: Links to the draft are visibly marked as the draft
+    Given every link in the report opens the draft, which looks finished
+    When I open "/"
+    Then each link carries a "draft" marker
+    And the report explains which of the two websites is which

@@ -19,7 +19,7 @@ command -v rsvg-convert >/dev/null || {
   exit 1
 }
 
-for svg in preview-banner.svg preview-strip.svg preview-vs-live.svg; do
+for svg in preview-banner.svg preview-strip.svg site-live.svg site-draft.svg; do
   png="${svg%.svg}.png"
   rsvg-convert "$svg" -o "$png"
   echo "  $png  $(du -h "$png" | cut -f1)"

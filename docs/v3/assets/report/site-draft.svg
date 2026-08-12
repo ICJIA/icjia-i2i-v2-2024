@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img">
+  <!-- Right half of the two-websites pair; links to the draft. See site-live.svg
+       for why these are two files rather than one picture.
+
+       Red border and DRAFT tab, matching the notices on the site itself, so the
+       same colour means the same thing wherever the reader meets it. -->
+
+  <defs>
+    <clipPath id="draftCard"><rect x="0" y="0" width="760" height="470" rx="18" /></clipPath>
+  </defs>
+
+  <g clip-path="url(#draftCard)">
+    <rect width="760" height="470" fill="#041f60" />
+    <rect x="0" y="454" width="760" height="16" fill="#b3261e" />
+
+    <!-- Browser -->
+    <rect x="40" y="40" width="680" height="290" rx="14" fill="#ffffff" stroke="#b3261e" stroke-width="5" />
+    <path d="M40 54a14 14 0 0 1 14-14h652a14 14 0 0 1 14 14v38H40z" fill="#e8eaf0" />
+    <circle cx="72" cy="66" r="8" fill="#ff5f57" />
+    <circle cx="100" cy="66" r="8" fill="#febc2e" />
+    <circle cx="128" cy="66" r="8" fill="#28c840" />
+
+    <rect x="516" y="50" width="188" height="32" rx="16" fill="#b3261e" />
+    <text x="610" y="72" text-anchor="middle" font-family="Helvetica,Arial,sans-serif"
+      font-size="20" font-weight="700" letter-spacing="1.2" fill="#ffffff">DRAFT</text>
+
+    <rect x="64" y="116" width="632" height="56" rx="28" fill="#f2f4f8" stroke="#c9d0de" stroke-width="2" />
+    <g transform="translate(92 130)" fill="#3d7a4a">
+      <rect x="0" y="12" width="20" height="16" rx="4" />
+      <path d="M4 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#3d7a4a" stroke-width="4" />
+    </g>
+    <text x="128" y="153" font-family="Helvetica,Arial,sans-serif" font-size="28" font-weight="700"
+      fill="#041f60">v3--i2i.netlify.app</text>
+
+    <text x="64" y="228" font-family="Helvetica,Arial,sans-serif" font-size="38" font-weight="700"
+      fill="#b3261e">The draft</text>
+    <text x="64" y="268" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#1a1a1a"
+      >The one this report is about.</text>
+    <text x="64" y="302" font-family="Helvetica,Arial,sans-serif" font-size="25" font-weight="700"
+      fill="#b3261e">Only people with the link can see it.</text>
+
+    <text x="40" y="386" font-family="Helvetica,Arial,sans-serif" font-size="27" font-weight="700"
+      fill="#ffde88">Click to open the draft</text>
+    <text x="40" y="422" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#ffffff"
+      >Opens in a new tab. Every link in this report goes here.</text>
+  </g>
+</svg>

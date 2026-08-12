@@ -15,10 +15,12 @@
 # Two flags here are load-bearing; do not drop them:
 #
 #   -implicit_figures   Stops a lone image becoming a <figure> whose CAPTION is
-#                       its own alt text, printed under it. The two-websites
-#                       explainer is the only unlinked image and it hit this:
-#                       the whole alt paragraph appeared as visible body copy,
-#                       duplicating the prose beside it.
+#                       its own alt text, printed under it. Linked images never
+#                       trigger it, so this only bit once an unlinked one
+#                       existed — the whole alt paragraph appeared as visible
+#                       body copy, duplicating the prose beside it. Every image
+#                       is linked again now, but leave this off: the next
+#                       unlinked image would hit exactly the same thing.
 #
 #   -f markdown-smart   Turns OFF pandoc's "smart punctuation". Left on, it
 #                       rewrites the '--' in https://v3--i2i.netlify.app as an
@@ -124,40 +126,44 @@ check "html: every external link opens a new tab" "0" "$untargeted"
 # separately and Word handles linked images through a different mechanism.
 check "html: preview pictures present (>=5)" "ok" \
   "$([ "$(grep -c '<img' "$BASE.html" || true)" -ge 5 ] && echo ok || echo no)"
-# One picture is deliberately NOT a link: the two-websites explainer. It shows
-# the live site beside the draft, so making the whole thing open the draft would
-# mean clicking "the live website" lands you on the draft — teaching the exact
-# confusion the picture exists to remove. Exempted by alt text, and the next
-# check asserts it is really there, so the exemption cannot quietly become a
-# licence for any unlinked image.
-check "html: every picture that invites a click is clickable" "0" \
+check "html: every picture is clickable" "0" \
   "$(python3 -c "
 import re
 h=open('$BASE.html',encoding='utf-8').read()
-bad=0
-for m in re.finditer(r'<img[^>]*>', h):
-    tag=m.group(0)
-    if 'There are two websites' in tag:      # the explainer; not a link by design
-        continue
-    if not re.search(r'<a\b[^>]*>\s*\$', h[:m.start()]):
-        bad+=1
-print(bad)
+print(len([m for m in re.finditer(r'<img[^>]*>', h)
+           if not re.search(r'<a\b[^>]*>\s*\$', h[:m.start()])]))
 ")"
-check "html: the two-websites explainer is present and not a link" "ok" \
+# The two side-by-side pictures must each open THEIR OWN site — left to
+# i2i.illinois.gov, right to the draft. Swapped, they would teach the exact
+# confusion the pair exists to remove, and the page would look entirely correct
+# while doing it. Matched on alt text, so this survives the images being
+# re-rendered or re-ordered.
+check "html: the live picture opens the live site" "ok" \
   "$(python3 -c "
 import re
 h=open('$BASE.html',encoding='utf-8').read()
-m=re.search(r'<img[^>]*There are two websites[^>]*>', h)
-if not m: print('missing'); raise SystemExit
-linked=bool(re.search(r'<a\b[^>]*>\s*\$', h[:m.start()]))
-print('linked-but-should-not-be' if linked else 'ok')
+m=re.search(r'<a[^>]*href=.([^\"]+).[^>]*>\s*<img[^>]*The live website[^>]*>', h)
+print('ok' if m and m.group(1).startswith('https://i2i.illinois.gov') else 'wrong-or-missing')
 ")"
+check "html: the draft picture opens the draft" "ok" \
+  "$(python3 -c "
+import re
+h=open('$BASE.html',encoding='utf-8').read()
+m=re.search(r'<a[^>]*href=.([^\"]+).[^>]*>\s*<img[^>]*The draft, v3[^>]*>', h)
+print('ok' if m and m.group(1).startswith('https://v3--i2i.netlify.app') else 'wrong-or-missing')
+")"
+# Reading level. The audience is non-technical managers who use "no time" as a
+# reason not to read something, so a sentence that has to be read twice is a
+# sentence that does not get read once. Target is 4th-5th grade; the gate sits
+# at 5.5 to allow a little drift without letting it creep back toward the 7.0
+# this document started at.
+#
+# ./readability.py on its own prints the number and ranks the worst sentences.
+check "reading level (Flesch-Kincaid <= 5.5)" "ok" \
+  "$(./readability.py --max 5.5 >/dev/null 2>&1 && echo ok || echo too-hard)"
 check "html: carries its own noindex" "1" \
   "$(grep -c '<meta name="robots" content="noindex, nofollow">' "$BASE.html" || true)"
-# Word stores alt text in the drawing's descr attribute, so the same exemption
-# is identifiable here rather than being a bare "allow one unlinked image",
-# which would stop meaning anything the moment a second one appeared.
-check "docx: every picture that invites a click is clickable" "0" \
+check "docx: every picture is clickable" "0" \
   "$(unzip -p "$BASE.docx" word/document.xml | python3 -c "
 import re,sys
 x=sys.stdin.read()
@@ -167,8 +173,6 @@ for m in re.findall(r'<w:hyperlink.*?</w:hyperlink>', x, re.S):
         linked.add(d)
 bad=0
 for d in re.findall(r'<w:drawing.*?</w:drawing>', x, re.S):
-    if 'There are two websites' in d:
-        continue
     if d not in linked:
         bad+=1
 print(bad)
