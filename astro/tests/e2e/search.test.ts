@@ -96,3 +96,62 @@ test.describe('search covers page body text', () => {
     expect(await hrefsFor(page, 'Logo needed')).not.toContain('/cohorts/');
   });
 });
+
+// Precision. Fuzzy matching earns its keep on typos and loses it the moment a
+// result has nothing to do with the query — at threshold 0.4 "graduation"
+// returned 31 of 35 pages and "delrice" returned a page not containing the
+// string at all, which is indistinguishable from a broken search.
+test.describe('search precision', () => {
+  const ready = async (page: import('@playwright/test').Page) => {
+    await page.goto('/search/');
+    await expect(page.locator('#search-status')).toContainText(/Index ready/i, {
+      timeout: 10_000,
+    });
+  };
+
+  const search = async (page: import('@playwright/test').Page, term: string) => {
+    await page.locator('#search-input').fill(term);
+    await page.waitForTimeout(400);
+    return page.locator('#search-results a.search-result-card').evaluateAll((cards) =>
+      cards.map((c) => c.getAttribute('href') ?? ''),
+    );
+  };
+
+  test('a term absent from a page does not return that page', async ({ page }) => {
+    await ready(page);
+    // /training-and-technical-assistance/ contains no form of "delrice".
+    expect(await search(page, 'delrice')).not.toContain('/training-and-technical-assistance/');
+  });
+
+  test('a common word does not return nearly every page', async ({ page }) => {
+    await ready(page);
+    const hits = await search(page, 'graduation');
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits.length).toBeLessThanOrEqual(10);
+  });
+
+  // The point of fuzzy search. If tightening the threshold ever kills these,
+  // it has been tightened too far.
+  for (const [typo, route] of [
+    ['delrise', '/program-overview/'],
+    ['graduaton', '/graduations/'],
+    ['parlour', '/program-approach/'],
+  ] as Array<[string, string]>) {
+    test(`the typo "${typo}" still finds ${route}`, async ({ page }) => {
+      await ready(page);
+      expect(await search(page, typo)).toContain(route);
+    });
+  }
+
+  test('a result shows the text that matched, not just a fixed summary', async ({ page }) => {
+    // The homepage matches "Delrice" deep in its body. Its summary does not
+    // mention her, so a card showing only the summary reads as a result with
+    // no business being there — which is exactly how this was reported.
+    await ready(page);
+    await page.locator('#search-input').fill('Delrice');
+    await page.waitForTimeout(400);
+    const home = page.locator('#search-results a.search-result-card[href="/"]');
+    await expect(home).toBeVisible();
+    await expect(home.locator('mark')).toContainText(/delrice/i);
+  });
+});

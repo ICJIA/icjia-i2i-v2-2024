@@ -120,7 +120,18 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     includeMatches: true,
     findAllMatches: true,
     minMatchCharLength: 2,
-    threshold: 0.4,
+    // 0.4 was far too loose once every page carried its full text. Fuse's
+    // threshold is the worst match score it will still return, so on a long
+    // field it admitted pages containing nothing like the query: "delrice"
+    // returned /training-and-technical-assistance/, which does not contain the
+    // string at all; "parlor" returned 9 pages of which 2 were real; and
+    // "graduation" returned 31 of 35 pages, i.e. very nearly everything.
+    //
+    // 0.2 was chosen by sweeping 0.4/0.3/0.25/0.2 over a dozen real queries.
+    // It removes every one of those false positives while keeping the typo
+    // tolerance that is the reason to use fuzzy search at all — "delrise",
+    // "graduaton" and "parlour" all still find the right page.
+    threshold: 0.2,
     useExtendedSearch: false,
     ignoreLocation: true,
     ignoreFieldNorm: false,
@@ -170,6 +181,59 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
       .join('');
   }
 
+  /** Does `text` contain any term of the query outright? */
+  function hasTerm(text: string, query: string): boolean {
+    if (!text) return false;
+    const lower = text.toLowerCase();
+    return query
+      .trim()
+      .split(/\s+/)
+      .filter((t) => t.length >= 2)
+      .some((t) => lower.includes(t.toLowerCase()));
+  }
+
+  /**
+   * A window of the page's own text around the first hit.
+   *
+   * Cards used to show only `summary`, which is a fixed one-line description
+   * of the page. So a result matched deep in the body — the homepage for
+   * "Delrice", say — displayed a summary with no sign of the search term in
+   * it, and read as a result that had no business being there. The page really
+   * did contain the word; the card just never showed it.
+   */
+  function contextSnippet(text: string, query: string, radius = 90): string {
+    const terms = query
+      .trim()
+      .split(/\s+/)
+      .filter((t) => t.length >= 2);
+    if (!text || terms.length === 0) return '';
+
+    const lower = text.toLowerCase();
+    let at = -1;
+    for (const t of terms) {
+      const i = lower.indexOf(t.toLowerCase());
+      if (i >= 0 && (at === -1 || i < at)) at = i;
+    }
+    if (at < 0) return '';
+
+    let start = Math.max(0, at - radius);
+    let end = Math.min(text.length, at + radius);
+    // Snap outwards to whitespace so the snippet never begins or ends
+    // mid-word, which reads as a rendering fault rather than an excerpt.
+    if (start > 0) {
+      const s = text.indexOf(' ', start);
+      if (s > -1 && s < at) start = s + 1;
+    }
+    if (end < text.length) {
+      const e = text.lastIndexOf(' ', end);
+      if (e > at) end = e;
+    }
+
+    const lead = start > 0 ? '…' : '';
+    const tail = end < text.length ? '…' : '';
+    return `${lead}${text.slice(start, end).trim()}${tail}`;
+  }
+
   function renderResults(query: string) {
     if (!fuse || !query) {
       resultsEl.innerHTML = '';
@@ -190,8 +254,15 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     resultsEl.innerHTML = results
       .map((r) => {
         const item = r.item;
-        const summary = item.summary
-          ? `<p class="search-result-summary">${highlight(item.summary, query)}</p>`
+        // Show whichever text actually explains the result: the summary when
+        // the term is in it, otherwise an excerpt from the page around the hit.
+        // Falls back to the summary for a purely fuzzy match, where there is no
+        // literal occurrence anywhere to excerpt.
+        const body = hasTerm(item.summary, query)
+          ? item.summary
+          : contextSnippet(item.rawText, query) || item.summary;
+        const summary = body
+          ? `<p class="search-result-summary">${highlight(body, query)}</p>`
           : '';
         return `<a href="${escapeHtml(item.path)}" class="search-result-card">
           <div class="search-result-url">${escapeHtml(item.url)}</div>
