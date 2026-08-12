@@ -48,8 +48,27 @@ docx=(i2i-v3-progress-report-v*.docx)
 latest=$(printf '%s\n' "${reports[@]}" | sort -V | tail -1)
 cp "$latest" "$OUT/index.html"
 
-# Belt and braces with the X-Robots-Tag header in netlify.toml. These are
-# internal working documents; they should not surface in a search for "i2i".
-printf 'User-agent: *\nDisallow: /\n' > "$OUT/robots.txt"
+# Alongside the X-Robots-Tag header in netlify.toml and the <meta name="robots">
+# that build-report.sh writes into the document itself.
+#
+# `Disallow: /` already covers every file here, reports included. The named
+# lines below are not extra protection — they are there so anyone reading this
+# can see the reports are deliberately excluded rather than merely swept up by
+# a blanket rule.
+#
+# WORTH KNOWING: Disallow and noindex do different jobs, and Disallow is the
+# weaker of the two for keeping something out of an index. A crawler that
+# obeys Disallow never fetches the page, so it never sees the noindex — and a
+# URL linked from somewhere else can still be listed, title-less, on that
+# basis alone. Nothing links here, so the pair is right for this site. If that
+# ever changes, the fix is to REMOVE the Disallow so crawlers can fetch the
+# page and read the noindex, not to add more Disallow lines.
+{
+  printf 'User-agent: *\n'
+  printf 'Disallow: /\n'
+  for f in "$OUT"/*.html "$OUT"/*.docx; do
+    [ -e "$f" ] && printf 'Disallow: /%s\n' "$(basename "$f")"
+  done
+} > "$OUT/robots.txt"
 
 echo "staged ${#reports[@]} report(s) + ${#docx[@]} docx; / -> $latest"

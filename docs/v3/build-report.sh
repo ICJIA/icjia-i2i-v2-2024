@@ -45,12 +45,17 @@ pandoc "$BASE.md" -o "$BASE.docx" \
   --standalone \
   -f markdown-smart
 
+# The noindex is written INTO the document, not left to the host. netlify.toml
+# sends X-Robots-Tag as well, but that only covers i2i-docs.netlify.app — and
+# this file gets emailed around and could be re-hosted anywhere. A meta tag
+# travels with it.
 pandoc "$BASE.md" -o "$BASE.html" \
   --standalone \
   --embed-resources \
   -f markdown-smart \
   --css=report.css \
-  --metadata title="$TITLE"
+  --metadata title="$TITLE" \
+  --variable header-includes='<meta name="robots" content="noindex, nofollow">'
 
 # Open external links in a new tab so the reader keeps the report open behind
 # them. rel="noopener" is the standard safety pairing for target="_blank".
@@ -121,6 +126,8 @@ h=open('$BASE.html',encoding='utf-8').read()
 print(len([m for m in re.finditer(r'<img[^>]*>', h)
            if not re.search(r'<a\b[^>]*>\s*$', h[:m.start()])]))
 ")"
+check "html: carries its own noindex" "1" \
+  "$(grep -c '<meta name="robots" content="noindex, nofollow">' "$BASE.html" || true)"
 check "docx: every picture is clickable" "0" \
   "$(unzip -p "$BASE.docx" word/document.xml | python3 -c "
 import re,sys

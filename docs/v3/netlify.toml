@@ -17,22 +17,28 @@
   command = "bash publish.sh"
   publish = "_site"
 
-# The reports are internal working documents — not secret, but they should not
-# turn up in a search for "i2i" next to the real site. The header covers the
-# .docx files too, which a robots.txt line cannot do as reliably.
+# One block covering every path, NOT a `/*` block plus a `/*.html` one.
+#
+# Netlify matches these against the REQUEST path, and the request for the
+# landing page is `/`, which does not match `/*.html`. Split that way — as this
+# file was on its first deploy — the one URL everyone actually opens is the only
+# one that gets no Content-Security-Policy. Verified against the live site
+# before fixing: `/` had none, `/i2i-v3-progress-report-v1.1.html` had it.
+#
+# The reports are internal working documents. Not secret, but they should not
+# turn up in a search for "i2i" beside the real site, and X-Robots-Tag reaches
+# the .docx files, which a robots.txt Disallow does less reliably.
+#
+# The CSP is denial-by-default because it can be: the reports are pandoc
+# `--embed-resources` output — inline <style>, images as data: URIs, and zero
+# <script> tags (checked). Sending it on the .docx too is harmless; a download
+# is not a browsing context. img-src keeps 'self' for a future report whose
+# images are not inlined.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-
-# The reports are pandoc `--embed-resources` output: inline <style>, no images,
-# no scripts at all (verified: zero <script> tags). So the policy can deny
-# everything and add back only inline CSS. img-src is there for a future report
-# that embeds a chart as a data: URI.
-[[headers]]
-  for = "/*.html"
-  [headers.values]
-    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
