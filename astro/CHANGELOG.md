@@ -7,6 +7,11 @@ covers `migration/astro-full` from foundation through current.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+> **Looking for the `v3` rebuild?** It is in the root
+> [`CHANGELOG.md`](../CHANGELOG.md) under `[v3 branch]`, because it spans
+> `docs/v3/`, `netlify.toml` and `.gitignore` as well as this app. Nothing has
+> landed in this file since v0.2.5 for that reason — not because work stopped.
+
 ## [0.2.5] - 2026-05-24
 
 Perf polish + docs refresh after the v0.2.4 final audit (35/35

@@ -105,9 +105,9 @@ script, both forms stop working, and the page still renders perfectly.
 
 ```bash
 cd astro
-pnpm test         # vitest unit tests (185 tests, ~300 ms)
-pnpm test:e2e     # playwright e2e (184 tests; builds + serves first)
-pnpm test:docs    # live checks against i2i-docs.netlify.app (9; needs a password)
+pnpm test         # vitest unit tests (186 tests, ~300 ms)
+pnpm test:e2e     # playwright e2e (192 tests; builds + serves first)
+pnpm test:docs    # live checks against i2i-docs.netlify.app (11; needs a password)
 ```
 
 ### Gherkin scenarios
@@ -393,6 +393,19 @@ Design comps are committed as PNG; the source SVGs are gitignored — they are
 photography embedded as base64, so the PNG renders are both smaller and
 equally useful for reference.
 
+## Changelog
+
+Two files, split by scope — check both:
+
+- [**`CHANGELOG.md`**](./CHANGELOG.md) (root) — whole-repo history: the Nuxt
+  era, the Vuetify → Nuxt UI migration, and anything spanning more than the
+  Astro app. **The `v3` branch work is here**, under `[v3 branch]`, marked
+  unreleased until [`docs/v3/MERGE-CHECKLIST.md`](./docs/v3/MERGE-CHECKLIST.md)
+  is cleared — it touches `astro/`, `docs/v3/`, `netlify.toml` and `.gitignore`
+  alike, so it does not belong in the Astro-only file.
+- [**`astro/CHANGELOG.md`**](./astro/CHANGELOG.md) — the Astro rebuild alone,
+  versioned with `astro/package.json` (current **v0.2.5**).
+
 ## Documentation
 
 - [`docs/astro-conversion-checklist.md`](./docs/astro-conversion-checklist.md) —
@@ -408,8 +421,8 @@ equally useful for reference.
   /creators?" and the per-page mapping.
 - [`astro/CHANGELOG.md`](./astro/CHANGELOG.md) — Astro-rebuild version
   history (current: v0.2.5).
-- [`CHANGELOG.md`](./CHANGELOG.md) — root project history (Nuxt era +
-  Vuetify→Nuxt UI migration).
+- [`CHANGELOG.md`](./CHANGELOG.md) — root project history (Nuxt era,
+  Vuetify→Nuxt UI migration, and the `v3` branch rebuild).
 - [`netlify.toml`](./netlify.toml) — build config + security
   headers + CSP recipe + Image CDN allowlist; the file is heavily
   commented and serves as the canonical doc for the deploy surface.

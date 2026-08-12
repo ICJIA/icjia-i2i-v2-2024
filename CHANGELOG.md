@@ -4,6 +4,80 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v3 branch] - 2026-08-12 — unreleased
+
+Presentation rebuild against the **i2i Website Annotations** document. Not
+merged; see [`docs/v3/MERGE-CHECKLIST.md`](./docs/v3/MERGE-CHECKLIST.md) for
+what must happen first — form mail still routes to the mailer's `/test`
+endpoint, and a deliberately-failing test enforces that.
+
+### Added
+
+- **Content-gap notices** (`ContentNotice.astro`). Alert-red panels, full-bleed
+  to the viewport edges, that state what content is still outstanding and
+  delete themselves as it arrives. Used on `/cohorts/` and — as
+  `TestModeNotice.astro` — on both form pages. Colours are tokens
+  (`--color-i2i-alert*`) with contrast asserted in `palette.test.ts`.
+- **Staleness notice on `/announcements/`**, computing the newest post's age at
+  build time rather than hardcoding it, and hiding itself once anything newer
+  is published.
+- **Full-text site search.** `searchFullText.ts` (an `astro:build:done`
+  integration) reads each emitted page and fills `rawText`, so search covers
+  words actually on the page instead of a hand-typed keyword list. Scaffolding
+  is excluded via a `data-search-skip` attribute.
+- **Gherkin specifications** in `astro/tests/features/` for site search, the two
+  email forms, and progress-report publishing. No Cucumber:
+  `tests/unit/features.test.ts` fails if a scenario has no equally-named test,
+  if an outline stops expanding, or if two scenarios share a name.
+- **Progress-report docs site** — a second Netlify site off this repo
+  (`docs/v3/netlify.toml`, staged by `docs/v3/publish.sh`), password-protected,
+  serving `docs/v3/i2i-v3-progress-report-v1.1.html`. `publish.sh` is an
+  **allowlist**, because `docs/v3` also holds `MERGE-CHECKLIST.md` with staff
+  email addresses.
+- `docs/v3/readability.py` — Flesch-Kincaid scoring for the progress report,
+  gated in `build-report.sh`.
+
+### Changed
+
+- Site search: `fuse.js` 7.3.0 → 7.5.0, and `ignoreLocation: true` with
+  `threshold` 0.4 → 0.2. The old settings discarded any match more than ~500
+  characters into a field and returned 31 of 35 pages for "graduation".
+- Result cards now excerpt the page around the match instead of always showing
+  a fixed summary.
+- CMS `rawText`/`summary` render through markdown-it rather than a
+  strip-everything regex, so entities decode and case and punctuation survive.
+- `/program-overview/`: the Executive Director's portrait replaces a stock
+  photograph, floated inside the quotation.
+- `.gitignore` widened to `.env.*` (`!.env.sample`), plus `__pycache__/` and
+  `docs/*-email.md`.
+
+### Fixed
+
+- **Both forms were dead in production** whenever `submitForm.ts` changed: the
+  CSP script hash in `netlify.toml` went stale, the browser refused the script,
+  and the page still rendered perfectly. Now guarded by a build test comparing
+  every inline script against the allow-list.
+- **`pnpm audit:axe` reported "0 total violations" while auditing zero pages** —
+  an absolute path handed to `--save`. All 35 pages audit for real, and a page
+  that cannot be checked now exits non-zero.
+- **The CSS size cap measured nothing.** It read `dist/_astro/*.css`, empty
+  since `inlineStylesheets: 'always'`, and cleared its 80 KB limit on zero
+  bytes. Real figure is 66 KB.
+- `**Dr. Tasha Williams**` reached the meta description and og:description as
+  literal asterisks, on Google and social previews.
+- `/program-approach/` was unreachable — no menu link and no search entry.
+- Content notices said "this section is not finished", which reads as unfinished
+  build work; they now name what is needed and who from.
+
+### Security
+
+- CSP script hashes re-derived and pinned by test.
+- `.env` now holds a full-access Strapi API token; ignore rules widened so a
+  backup copy of it cannot be committed. Verified absent from all history.
+- Docs site: `default-src 'none'` CSP, `X-Robots-Tag: noindex`, an in-document
+  `<meta name="robots">`, and password protection on production and branch
+  deploys.
+
 ## [Astro 0.1.0] - 2026-05-08
 
 ### Fixed
