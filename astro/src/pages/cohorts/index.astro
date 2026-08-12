@@ -44,7 +44,13 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
          so it is read before the rosters it is warning about. */}
     {gaps.missingLogo > 0 && (
       <div class="co-status">
-        <ContentNotice title="Content status — this section is not finished">
+        <ContentNotice title="This section needs additional content from i2i">
+          <p class="co-status__lede">
+            The page itself is built and working. What is outstanding is
+            material only i2i can supply — the items below leave this list as
+            they arrive, and the whole notice disappears once they all have.
+          </p>
+
           <div class="co-status__bar" role="img"
                aria-label={`${gaps.withLogo} of ${gaps.totalOrgs} organization logos supplied`}>
             <div class="co-status__fill" style={`width: ${pct}%;`} />
@@ -108,8 +114,8 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
             {cohort.rosterIncomplete && (
               <div class="co-panel__warn">
                 <ContentNotice
-                  title="Roster may be incomplete"
-                  label={`Site build notice · ${cohort.title}`}
+                  title="This roster needs confirming by i2i"
+                  label={`Content needed · ${cohort.title}`}
                   id={`roster-notice-${cohort.id}`}
                   compact
                 >
@@ -190,6 +196,12 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
     color: var(--color-i2i-ink);
     line-height: 1.6;
     margin: 0.5rem 0 1rem;
+  }
+
+  .co-status__lede {
+    color: var(--color-i2i-ink);
+    line-height: 1.6;
+    margin: 0 0 1.25rem;
   }
 
   .co-status__list {

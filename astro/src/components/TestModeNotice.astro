@@ -29,7 +29,10 @@ const { titleAs = 'h2', id } = Astro.props;
 
 {IS_TEST_MODE && (
   <div class="tmn">
-    <ContentNotice title="Test mode" titleAs={titleAs} id={id}>
+    {/* The one notice on the site that keeps the "site build" label: unlike the
+        content gaps, this really is the developer's to clear, and saying so
+        stops it reading as another thing i2i has to supply. */}
+    <ContentNotice title="Test mode" label="Site build notice" titleAs={titleAs} id={id}>
       <p>
         Submissions from this branch deploy go to the mailer&rsquo;s test inbox
         (admin@icjia.cloud) instead of i2i staff. See

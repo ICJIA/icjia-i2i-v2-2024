@@ -318,7 +318,7 @@ test.describe('v3 cohorts accordion', () => {
     await page.goto('/cohorts/');
     const third = page.locator('details.co-panel').nth(2);
     await third.locator('summary').click();
-    await expect(third.locator('.co-panel__warn')).toContainText(/roster may be incomplete/i);
+    await expect(third.locator('.co-panel__warn')).toContainText(/needs confirming by i2i/i);
   });
 
   test('Cohort IV is a coming-soon placeholder', async ({ page }) => {

@@ -1,9 +1,17 @@
 ---
-// Content-gap notice — "this part of the site is not finished yet".
+// Content-gap notice — "this part of the site is waiting on material from i2i".
 //
 // These are scaffolding, not design. They exist so i2i staff can see at a
 // glance what content is still outstanding, and every one of them disappears
 // on its own once the content it names is supplied.
+//
+// WORD THEM AS A REQUEST, NEVER AS A DEFECT. A non-technical reader does not
+// separate "the site" from "the content in it", so "this section is not
+// finished" — which this used to say — reads as unfinished BUILD work and
+// lands the blame on whoever wrote the code. The build is done; what is
+// missing is logos, rosters and links that only i2i can supply. Hence the
+// default label below, and hence a title that names what is needed rather
+// than what is absent.
 //
 // So they are deliberately built to look FOREIGN to the site:
 //
@@ -21,9 +29,13 @@
 import { toSlug } from '~/lib/slug';
 
 interface Props {
-  /** The headline. Says what is wrong, not "Notice". */
+  /** The headline. Names what is needed, not what is broken. */
   title: string;
-  /** Header-bar label. Override only if "Site build notice" would mislead. */
+  /**
+   * Header-bar label — it is what tells the reader whose job the item is.
+   * Defaults to the content case. Override with "Site build notice" for the
+   * rarer item that really is the developer's to do, e.g. TestModeNotice.
+   */
   label?: string;
   /**
    * Heading level for the title, one level below the enclosing band — 'h2'
@@ -41,7 +53,7 @@ interface Props {
 
 const {
   title,
-  label = 'Site build notice',
+  label = 'Content needed',
   titleAs: Heading = 'h2',
   compact = false,
   id,

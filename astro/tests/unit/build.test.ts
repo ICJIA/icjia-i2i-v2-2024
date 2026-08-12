@@ -417,7 +417,7 @@ describe.skipIf(!distExists)('build output', () => {
 
     it('the page-level notice comes before the intro card', () => {
       const html = cohortsHtml();
-      const notice = html.indexOf('this section is not finished');
+      const notice = html.indexOf('needs additional content from i2i');
       const intro = html.indexOf('i2i community partners');
       expect(notice).toBeGreaterThan(-1);
       expect(intro).toBeGreaterThan(-1);
@@ -430,7 +430,7 @@ describe.skipIf(!distExists)('build output', () => {
       // Cohort II copy and compares against the wrong panel entirely.
       const panel = cohortsHtml().split('>Cohort III<')[1] ?? '';
       expect(panel).not.toBe('');
-      const notice = panel.indexOf('Roster may be incomplete');
+      const notice = panel.indexOf('needs confirming by i2i');
       const roster = panel.indexOf('A&amp;L Youth and Family Services');
       expect(notice).toBeGreaterThan(-1);
       expect(roster).toBeGreaterThan(-1);
@@ -448,6 +448,28 @@ describe.skipIf(!distExists)('build output', () => {
         expect(notice).toBeLessThan(form);
       },
     );
+
+    // Whose job the item is has to survive rewording. A non-technical reader
+    // does not separate "the site" from "the content in it", so a content gap
+    // labelled as build work reads as the developer having left the job half
+    // done — which is what "this section is not finished" used to say.
+    it('content gaps are labelled as content, not as build work', () => {
+      const html = cohortsHtml();
+      const labels = [...html.matchAll(/class="cn__label[^"]*"[^>]*>([^<]*)</g)].map(
+        (m) => m[1],
+      );
+      expect(labels.length).toBeGreaterThanOrEqual(2);
+      for (const label of labels) {
+        expect(label).toMatch(/content needed/i);
+        expect(label).not.toMatch(/build/i);
+      }
+      expect(html).not.toMatch(/not finished/i);
+    });
+
+    it('test mode IS labelled as build work — it is the one item we owe', () => {
+      const html = readFileSync(path.join(distPath, 'contact', 'index.html'), 'utf8');
+      expect(html).toMatch(/class="cn__label[^"]*"[^>]*>Site build notice</);
+    });
 
     it('every notice is a named landmark', () => {
       const html = cohortsHtml();
