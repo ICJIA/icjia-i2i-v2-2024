@@ -14,6 +14,12 @@
 #
 # Two flags here are load-bearing; do not drop them:
 #
+#   -implicit_figures   Stops a lone image becoming a <figure> whose CAPTION is
+#                       its own alt text, printed under it. The two-websites
+#                       explainer is the only unlinked image and it hit this:
+#                       the whole alt paragraph appeared as visible body copy,
+#                       duplicating the prose beside it.
+#
 #   -f markdown-smart   Turns OFF pandoc's "smart punctuation". Left on, it
 #                       rewrites the '--' in https://v3--i2i.netlify.app as an
 #                       en dash, silently breaking the one link the report asks
@@ -43,7 +49,7 @@ echo "Building $BASE ..."
 
 pandoc "$BASE.md" -o "$BASE.docx" \
   --standalone \
-  -f markdown-smart
+  -f markdown-smart-implicit_figures
 
 # The noindex is written INTO the document, not left to the host. netlify.toml
 # sends X-Robots-Tag as well, but that only covers i2i-docs.netlify.app — and
@@ -52,7 +58,7 @@ pandoc "$BASE.md" -o "$BASE.docx" \
 pandoc "$BASE.md" -o "$BASE.html" \
   --standalone \
   --embed-resources \
-  -f markdown-smart \
+  -f markdown-smart-implicit_figures \
   --css=report.css \
   --metadata title="$TITLE" \
   --variable header-includes='<meta name="robots" content="noindex, nofollow">'
@@ -118,22 +124,54 @@ check "html: every external link opens a new tab" "0" "$untargeted"
 # separately and Word handles linked images through a different mechanism.
 check "html: preview pictures present (>=5)" "ok" \
   "$([ "$(grep -c '<img' "$BASE.html" || true)" -ge 5 ] && echo ok || echo no)"
-check "html: every picture is clickable" "0" \
+# One picture is deliberately NOT a link: the two-websites explainer. It shows
+# the live site beside the draft, so making the whole thing open the draft would
+# mean clicking "the live website" lands you on the draft — teaching the exact
+# confusion the picture exists to remove. Exempted by alt text, and the next
+# check asserts it is really there, so the exemption cannot quietly become a
+# licence for any unlinked image.
+check "html: every picture that invites a click is clickable" "0" \
   "$(python3 -c "
-import re,sys
+import re
 h=open('$BASE.html',encoding='utf-8').read()
-# an <img> not immediately preceded by an <a ...> open tag
-print(len([m for m in re.finditer(r'<img[^>]*>', h)
-           if not re.search(r'<a\b[^>]*>\s*$', h[:m.start()])]))
+bad=0
+for m in re.finditer(r'<img[^>]*>', h):
+    tag=m.group(0)
+    if 'There are two websites' in tag:      # the explainer; not a link by design
+        continue
+    if not re.search(r'<a\b[^>]*>\s*\$', h[:m.start()]):
+        bad+=1
+print(bad)
+")"
+check "html: the two-websites explainer is present and not a link" "ok" \
+  "$(python3 -c "
+import re
+h=open('$BASE.html',encoding='utf-8').read()
+m=re.search(r'<img[^>]*There are two websites[^>]*>', h)
+if not m: print('missing'); raise SystemExit
+linked=bool(re.search(r'<a\b[^>]*>\s*\$', h[:m.start()]))
+print('linked-but-should-not-be' if linked else 'ok')
 ")"
 check "html: carries its own noindex" "1" \
   "$(grep -c '<meta name="robots" content="noindex, nofollow">' "$BASE.html" || true)"
-check "docx: every picture is clickable" "0" \
+# Word stores alt text in the drawing's descr attribute, so the same exemption
+# is identifiable here rather than being a bare "allow one unlinked image",
+# which would stop meaning anything the moment a second one appeared.
+check "docx: every picture that invites a click is clickable" "0" \
   "$(unzip -p "$BASE.docx" word/document.xml | python3 -c "
 import re,sys
 x=sys.stdin.read()
-inside=sum('<w:drawing' in m for m in re.findall(r'<w:hyperlink.*?</w:hyperlink>', x, re.S))
-print(x.count('<w:drawing') - inside)
+linked=set()
+for m in re.findall(r'<w:hyperlink.*?</w:hyperlink>', x, re.S):
+    for d in re.findall(r'<w:drawing.*?</w:drawing>', m, re.S):
+        linked.add(d)
+bad=0
+for d in re.findall(r'<w:drawing.*?</w:drawing>', x, re.S):
+    if 'There are two websites' in d:
+        continue
+    if d not in linked:
+        bad+=1
+print(bad)
 ")"
 
 echo

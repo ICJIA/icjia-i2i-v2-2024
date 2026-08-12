@@ -7,9 +7,23 @@ We have rebuilt the i2i website based on the suggestions in the **i2i Website
 Annotations** document. This report explains what has been done, what we
 adjusted along the way and why, and what we still need from you.
 
-**The new website is not public yet.** It is sitting in a private preview so
-you can look at it and tell us what you think. The website the public sees
-today has not changed at all.
+## Before anything else: there are two websites
+
+![There are two websites right now. The live website at i2i.illinois.gov is what the public sees today, and we have not touched it — it is unchanged. The draft at v3--i2i.netlify.app is the one this report is about; only people with the link can see it, and every link in this report goes there. Nothing you do in the draft can change the live website. When you tell us the draft is right, it becomes the live website.](assets/report/preview-vs-live.png){width=100%}
+
+**The live i2i website has not changed and is not going to change until you say
+so.** What we have built sits at a separate address, and only people we give the
+link to can see it. It is a **draft** in the ordinary sense of the word: you read
+it, you tell us what is wrong, we fix it, and nobody outside sees any of that
+happening.
+
+When you are happy with the draft, we make it the live website. That is a single
+step at the end, and it does not happen without your say-so.
+
+> **Every link in this report opens the draft, not the live site.** They are
+> marked **draft** so you always know which one you are looking at. If you ever
+> want to compare, the live site is at
+> [i2i.illinois.gov](https://i2i.illinois.gov) — exactly as it has always been.
 
 > **The most important thing to know about this report.**
 > We did not change any of your content. Every word, every heading, every list
@@ -18,7 +32,7 @@ today has not changed at all.
 > meet a rule the website has to meet — accessibility law, working properly on
 > a phone, or Google's quality standards. Section 4 explains each one.
 
-[![Look at the new website at https://v3--i2i.netlify.app — click to open it. Nothing you do there can change the website the public sees.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov is untouched and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
 
 **Or type it in yourself:** `https://v3--i2i.netlify.app` — note the **two**
 dashes between "v3" and "i2i". This same box appears throughout the report, so
@@ -28,7 +42,7 @@ you never have to hunt back for the address.
 
 ## Contents
 
-1. Where to look at the new site
+1. Where to look at the draft
 2. **Work diary — newest first** ← *start here if you have read this before*
 3. What we built (the full picture)
 4. Small changes we made, and why
@@ -39,19 +53,21 @@ you never have to hunt back for the address.
 
 ---
 
-## 1. Where to look at the new site
+## 1. Where to look at the draft
 
-[![Look at the new website at https://v3--i2i.netlify.app — click to open it. Nothing you do there can change the website the public sees.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov is untouched and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
 
 > ### [https://v3--i2i.netlify.app](https://v3--i2i.netlify.app)
 >
-> Click either the picture or the address above to open it. (If you are typing
-> it by hand instead, note the **two** dashes between "v3" and "i2i".)
+> Click either the picture or the address above to open the **draft**. (If you
+> are typing it by hand instead, note the **two** dashes between "v3" and
+> "i2i".) This is not i2i.illinois.gov, which is unchanged.
 
-Click around it exactly as you would the real site. Nothing you do there can
-affect the public website.
+Click around it exactly as you would the real site — follow links, try the
+search, open the menus. **Nothing you do there can affect the live website**,
+so there is nothing you can break.
 
-You are welcome to try the contact form. **While the site is in preview, form
+You are welcome to try the contact form. **While this is still a draft, form
 messages go to a test mailbox instead of to i2i staff**, so nobody gets
 bothered by test messages. There is a note above each form reminding you of
 this. We switch it over to real staff when the site goes live.
@@ -64,9 +80,9 @@ this. We switch it over to real staff when the site goes live.
 of work, most recent at the top, so you can see what has changed since you last
 looked. Nothing below changed any of your wording — see section 4.
 **Page names throughout this report are clickable** — they open the relevant
-page on the preview site.
+page on the draft site.
 
-[![The preview site is at https://v3--i2i.netlify.app — click to open it.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
+[![The draft website is at https://v3--i2i.netlify.app — click to open it. This is the draft, not the live i2i site.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
 
 ### Week 2 · August 2026
 
@@ -78,7 +94,7 @@ page on the preview site.
 |---|---|
 | **[The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) added to the Resources menu** | The page was finished, but nothing anywhere on the site linked to it. The only way to reach it was to already know its web address. It now appears in the Resources menu on a computer and in the menu on a phone. |
 | **Every form field now shows a red star, and a line at the top says "All fields are required."** | Both forms already refused to send until everything was filled in, but nothing on screen said so. Now it does. |
-| **A written record of every message sent** | When someone tells us "I filled in the form and never heard back", we previously had no way to check whether the message ever left their computer. Every submission now writes a short note in the browser's own log saying whether it went, where it went, and how long it took. It is invisible to visitors and appears on both the preview and the finished site. |
+| **A written record of every message sent** | When someone tells us "I filled in the form and never heard back", we previously had no way to check whether the message ever left their computer. Every submission now writes a short note in the browser's own log saying whether it went, where it went, and how long it took. It is invisible to visitors and appears on both the draft and the finished site. |
 | **This report now has its own web address**, updated automatically | Rather than us emailing you a new file each time, the report lives at **[i2i-docs.netlify.app](https://i2i-docs.netlify.app)** and refreshes itself whenever we finish a piece of work. There is only ever one copy and that address always shows it, so a link you save or forward cannot go out of date and there is never a question of who is looking at which version. It is kept separate from the i2i site itself, so nothing internal can appear on the public website by accident. |
 
 #### Refined
@@ -91,12 +107,13 @@ page on the preview site.
 | **Every page name in Google results now ends in "i2i"** | So a result is recognisably yours without the reader having to study the web address. |
 | **Names in site search now match the pages they open** | Searching the site returned a result called "Special Announcements" that opened a page titled "Announcements". Five entries had drifted out of step like this. |
 | **The Executive Director's quotation now carries her photograph, and takes up a quarter of the space** | The quotation sat beside a stock photograph of an office building with flags outside it, which said nothing about i2i and nothing about her. It is now her own photograph, taken from the ICJIA Violence Prevention site so it is consistent with how she appears elsewhere. The old arrangement also stretched a tall picture down one side, which forced two lines of quotation to occupy the height of a full page of text. The photograph now sits within the quotation and the words wrap around it, as they do on that other ICJIA site. |
+| **The report now says, up front and in a picture, that these links go to a draft — not the live i2i website** | Every link in this report opens the work-in-progress site, and that site looks finished. Someone clicking one had no way to tell they were not on the real i2i website, and might reasonably have concluded the live site had already been changed. | A picture at the very top now shows the two websites side by side and says which is which. Every link in the report carries a small red **draft** tag. And the pictures of the address are labelled **DRAFT — NOT LIVE**. The report also says plainly what happens next: nothing you do in the draft touches the live site, and when you say the draft is right, it becomes the live site. |
 | **All the red notices now run the full width of the screen, edge to edge** | Contained in a box the width of the text, they still looked like an ordinary panel — and anything that looks like part of the page gets skimmed past. They now stretch corner to corner in red, which nothing else on the site does. The words inside stay on the same measure as the rest of the page, so a full-width line of text never becomes unreadable on a wide monitor. | The one exception is the note tucked inside the Cohort III panel, which stays in its box — a stripe bursting out of a panel reads as a fault rather than as emphasis. |
 | **The warning on the [Contact](https://v3--i2i.netlify.app/contact/) page moved above the photograph** | It sat below the large picture at the top of that page, which put it more than a full screen down on a phone — and the form it warns about is the very last thing on the page. Someone could read the entire page and never learn that messages were not reaching staff. | It is now the first thing under the menu: 90 pixels from the top instead of 1,009. Measured, not estimated. |
 | **The dark line dividing the two halves of the [home page](https://v3--i2i.netlify.app) is now a hairline** | It was a solid two-pixel navy rule, which read as a hard black bar cutting the page in two. | Now one pixel, and a much lighter tint of the same navy. The two sections are already different colours, so the line only needs to whisper. |
-| **The "test mode" warning on both forms is now the same red notice, at the top of the page** | Both the [Contact](https://v3--i2i.netlify.app/contact/) and [Community Spotlight](https://v3--i2i.netlify.app/spotlight-submission/) forms send to a test mailbox while the site is in preview, and both said so — in a soft amber panel, in the site’s own colours, sitting just above the form. It read as part of the form’s design. It is now the same red notice as the one on the Cohorts page, so all of these warnings look alike and none of them look like the finished site. On the Contact page it has also moved to the very top: the form is the last thing on a long page, and someone who never scrolls that far is exactly the person who needs to know messages are not reaching staff yet. |
+| **The "test mode" warning on both forms is now the same red notice, at the top of the page** | Both the [Contact](https://v3--i2i.netlify.app/contact/) and [Community Spotlight](https://v3--i2i.netlify.app/spotlight-submission/) forms send to a test mailbox while this is still a draft, and both said so — in a soft amber panel, in the site’s own colours, sitting just above the form. It read as part of the form’s design. It is now the same red notice as the one on the Cohorts page, so all of these warnings look alike and none of them look like the finished site. On the Contact page it has also moved to the very top: the form is the last thing on a long page, and someone who never scrolls that far is exactly the person who needs to know messages are not reaching staff yet. |
 | **The most important behaviours are now written down in plain English, and checked automatically** | Three things the site must always do are now described as short, readable statements: one set for site search ("searching for a person's name finds the page their name is on"), one for the two email forms ("a message that reached staff is never reported as failed"), and one for how this report is published. Each statement has an automatic check behind it, and a further check fails the build if anybody adds a statement without a test, so the descriptions cannot quietly drift out of date and become fiction. | The publishing statements run against the live report site rather than a copy, because the one problem they were written after — a missing security setting on the report's front page — existed only once published and looked perfectly fine beforehand. The statement that matters most is that the internal working notes kept alongside this report, which include two staff email addresses, are n
-| **The email forms in particular are now described in the same plain English, and one of those descriptions is designed to fail** | Sixteen statements cover both the [Contact](https://v3--i2i.netlify.app/contact/) and [Community Spotlight](https://v3--i2i.netlify.app/spotlight-submission/) forms: that a completed message reaches staff and is filed, that an incomplete one is never sent and says which answers are missing, that a message which reached staff is never reported as a failure merely because filing it failed, and that a failed send leaves your answers on the screen rather than losing them. | One statement is deliberately written so that it **stops passing the moment the site goes live**: while the site is in preview, messages go to a test mailbox instead of to staff, and the check says so. When that switch is thrown for launch, the check fails and has to be updated — which means the site cannot go live with messages still quietly going to a test inbox. |ever published. That is now checked after every deployment instead of by remembering to look. |
+| **The email forms in particular are now described in the same plain English, and one of those descriptions is designed to fail** | Sixteen statements cover both the [Contact](https://v3--i2i.netlify.app/contact/) and [Community Spotlight](https://v3--i2i.netlify.app/spotlight-submission/) forms: that a completed message reaches staff and is filed, that an incomplete one is never sent and says which answers are missing, that a message which reached staff is never reported as a failure merely because filing it failed, and that a failed send leaves your answers on the screen rather than losing them. | One statement is deliberately written so that it **stops passing the moment the site goes live**: while this is still a draft, messages go to a test mailbox instead of to staff, and the check says so. When that switch is thrown for launch, the check fails and has to be updated — which means the site cannot go live with messages still quietly going to a test inbox. |ever published. That is now checked after every deployment instead of by remembering to look. |
 | **The search engine was updated, and two ways a password could have leaked were closed** | The component that powers site search was four versions out of date; it is now on the current release, which includes fixes to how matches are highlighted. We deliberately did **not** take the newest release available, because it is a test version and its one new feature is something this site does not use — a test version is not worth the risk on a state website. Separately, the file holding the site's private keys was protected by a rule that only covered one exact filename, so an ordinary backup copy of it could have been published to the public code repository by accident. The rule now covers every variation. Nothing was ever exposed — we checked the entire history of the project to be sure. |
 | **The "content still needed" notices are now red, and sit at the very top of the section they refer to** | On the [Cohorts](https://v3--i2i.netlify.app/cohorts/) page we show a panel listing what is still missing — logos, website links, an unconfirmed roster. It was styled like the rest of the site, in the same navy and orange, sitting below the introduction. That made it look like a permanent part of the page rather than a note about work still to do, and it was easy to scroll straight past. Both notices are now in a red that appears nowhere else on the site, and each one comes **before** the thing it is warning you about — a caution that a list may be wrong is worth nothing once you have already read the list. They are only ever visible while the content is missing, and each disappears by itself the moment it arrives. |
 | **Those notices now say plainly that it is content that is needed, not building work** | They used to be headed "this section is not finished", which was misleading. **The pages are built and working.** What is outstanding is material that only i2i can provide — logos, a confirmed roster, website addresses — and no amount of work on our side produces it. Each notice is now headed "Content needed" and names i2i as the source, so nobody reads a missing logo as a job we have left half done. The one notice that genuinely *is* ours to clear, the "test mode" warning on the forms, is still labelled as a site build item, so the difference is visible at a glance. |
@@ -169,7 +186,7 @@ we actually did about it, in plain terms.
 |---|---|---|
 | **Text sat on top of other text on spotlight pages.** Any organisation with a long name had its motto printed across its own title, making both unreadable. | The old design pulled the motto upwards by a fixed amount, measured for a short name. We removed that fixed nudge and let the page space things out on its own, so it works for a name of any length. | Fixed for every organisation, short name or long. We added an automatic check so it cannot come back unnoticed. |
 | **Staff photographs looked blurry.** | The website was picking the smallest saved copy of each photo — roughly the size of a postage stamp — and stretching it to fill a bigger space. We told it to pick a larger saved copy instead. | Faces are now sharp. This affected the current live website too, so it is an improvement on both. |
-| **Some staff photographs did not appear at all on the preview.** | When a staff member has no photo, the site shows a generic placeholder. That placeholder was being fetched from the live website's address, which the preview site is not allowed to do for security reasons. We pointed it at its own copy instead. | Placeholders appear correctly. A check now scans every page for this kind of mistake before anything is published. |
+| **Some staff photographs did not appear at all on the draft.** | When a staff member has no photo, the site shows a generic placeholder. That placeholder was being fetched from the live website's address, which the draft site is not allowed to do for security reasons. We pointed it at its own copy instead. | Placeholders appear correctly. A check now scans every page for this kind of mistake before anything is published. |
 | **Search results had no styling at all** — just plain text on a white page. | The neat boxes had been designed, but because results are drawn on the fly as you type, the styling was never reaching them. We changed how the styling is applied so that it does. | Results now appear as proper boxes, with your search words highlighted. |
 | **Photo galleries made pages slow.** The Graduation page took about a second and a half longer than it needed to. | The large gallery photograph was being downloaded before anything else, even though it sits near the bottom where nobody sees it straight away. We told the page to fetch it only when the reader scrolls near it. | That page now loads in the normal amount of time, and its Google speed score went from 95 to a perfect 100. |
 | **Three pages had no main heading behind the scenes.** Visitors could see a title, but the page did not declare one in the way screen readers and Google expect. | We gave each page a properly declared main heading. | Screen readers announce the page correctly and Google can index it properly. A check now confirms every page has exactly one. |
@@ -454,9 +471,9 @@ This is the part that decides how quickly the rest can be finished. Almost
 everything left is **content** — words, photographs and logos that have to come
 from i2i.
 
-Most of what follows is easier to judge with the preview open beside you:
+Most of what follows is easier to judge with the draft open beside you:
 
-[![The preview site is at https://v3--i2i.netlify.app — click to open it.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
+[![The draft website is at https://v3--i2i.netlify.app — click to open it. This is the draft, not the live i2i site.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
 
 ### The big one: cohort organisation logos
 
@@ -470,7 +487,7 @@ Most of what follows is easier to judge with the preview open beside you:
 Some organisations appear in more than one cohort. We only count them once, so
 sending us one logo can fill two gaps.
 
-The Cohorts page on the preview site lists every single organisation by name
+The Cohorts page on the draft lists every single organisation by name
 with its gap marked, so **you can use that page itself as the shopping list**.
 
 > **One thing to check.** The Cohort III list in the annotations runs
@@ -574,10 +591,10 @@ scores rather than to change how the site reads.
 ## Have a look for yourself
 
 That is the end of the report. The best thing you can do next is open the
-preview and click around it — and if anything looks wrong to you, it is far
+draft and click around it — and if anything looks wrong to you, it is far
 easier to change now than after the site goes live.
 
-[![Look at the new website at https://v3--i2i.netlify.app — click to open it. Nothing you do there can change the website the public sees.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov is untouched and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
 
 ---
 
@@ -594,7 +611,7 @@ and moved them to the top of their sections, including the "test mode" warning o
 Replaced the stock building
 photograph beside the Executive Director's quotation with her own photograph,
 and made that block a quarter of its former height. Gave this report its own
-self-updating web address, and added the preview address as a picture you can
+self-updating web address, and added the draft's address as a picture you can
 click, repeated throughout. Rebuilt site search so it reads the pages
 themselves rather than a hand-typed keyword list, made results show the
 sentence that matched, and stopped it returning pages that do not contain the
@@ -603,8 +620,9 @@ Google in place of a biography's description. Updated the search component and
 closed a gap that could have published a private key by accident. Wrote the
 site's key behaviours as plain-English statements, each backed by an automatic
 check, including sixteen covering the two email forms. Made every red notice
-run edge to edge and moved the Contact warning above the photograph. Automatic
-checks grew from 164 to 386. Confirmed
+run edge to edge and moved the Contact warning above the photograph. Made
+clear throughout that this report links to a draft, not the live i2i website.
+Automatic checks grew from 164 to 386. Confirmed
 the Community Spotlight email address is live, which removes one of the four
 jobs outstanding before launch.
 

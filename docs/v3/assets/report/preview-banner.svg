@@ -29,6 +29,13 @@
     <circle cx="144" cy="87" r="10" fill="#febc2e" />
     <circle cx="180" cy="87" r="10" fill="#28c840" />
 
+    <!-- "DRAFT" tab in the browser chrome. A reader who skips every word still
+         sees it, and it sits where a browser puts a tab title, so it reads as
+         a property of the site rather than as decoration. -->
+    <rect x="1196" y="70" width="296" height="36" rx="18" fill="#b3261e" />
+    <text x="1344" y="96" text-anchor="middle" font-family="Helvetica,Arial,sans-serif"
+      font-size="22" font-weight="700" letter-spacing="1.5" fill="#ffffff">DRAFT — NOT LIVE</text>
+
     <!-- Address bar -->
     <rect x="108" y="150" width="1384" height="92" rx="46" fill="#f2f4f8" stroke="#c9d0de" stroke-width="2" />
     <!-- Padlock, so the address reads as a real one -->
@@ -40,9 +47,11 @@
       >https://v3--i2i.netlify.app</text>
 
     <!-- Message -->
-    <text x="72" y="360" font-family="Helvetica,Arial,sans-serif" font-size="60" font-weight="700" fill="#ffffff"
-      >Look at the new website</text>
-    <text x="72" y="420" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#ffde88"
-      >Click this picture to open it. Nothing you do there can change the website the public sees.</text>
+    <text x="72" y="358" font-family="Helvetica,Arial,sans-serif" font-size="60" font-weight="700" fill="#ffffff"
+      >Open the draft website</text>
+    <text x="72" y="410" font-family="Helvetica,Arial,sans-serif" font-size="32" fill="#ffde88"
+      >Click this picture to open it. The live website, i2i.illinois.gov, is untouched —</text>
+    <text x="72" y="450" font-family="Helvetica,Arial,sans-serif" font-size="32" fill="#ffde88"
+      >the public still sees the old site.</text>
   </g>
 </svg>

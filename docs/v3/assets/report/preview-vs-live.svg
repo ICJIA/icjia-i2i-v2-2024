@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img">
+  <!-- Explains "draft site" vs "live site" to a reader who has never had reason
+       to know there is a difference.
+
+       This is the one piece of the report that is NOT a link. Every other
+       picture opens the draft; showing two websites side by side and then
+       opening one of them when you click either would teach the wrong thing.
+       It is placed once, early, and the linked banner follows it.
+
+       No jargon on purpose: not "staging", not "preview environment", not
+       "deploy". A manager needs to leave this picture knowing two websites
+       exist, which one the public sees, and that one becomes the other later. -->
+
+  <defs>
+    <clipPath id="explainer">
+      <rect x="0" y="0" width="1600" height="620" rx="22" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#explainer)">
+    <rect width="1600" height="620" fill="#041f60" />
+    <rect x="0" y="604" width="1600" height="16" fill="#fea517" />
+
+    <text x="800" y="72" text-anchor="middle" font-family="Helvetica,Arial,sans-serif"
+      font-size="42" font-weight="700" fill="#ffffff">There are two websites right now</text>
+
+    <!-- LEFT: the live site -->
+    <rect x="72" y="112" width="676" height="368" rx="16" fill="#ffffff" />
+    <path d="M72 128a16 16 0 0 1 16-16h644a16 16 0 0 1 16 16v40H72z" fill="#e8eaf0" />
+    <circle cx="104" cy="140" r="8" fill="#ff5f57" />
+    <circle cx="132" cy="140" r="8" fill="#febc2e" />
+    <circle cx="160" cy="140" r="8" fill="#28c840" />
+    <rect x="96" y="192" width="628" height="56" rx="28" fill="#f2f4f8" stroke="#c9d0de" stroke-width="2" />
+    <text x="128" y="230" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="700"
+      fill="#041f60">i2i.illinois.gov</text>
+
+    <text x="128" y="308" font-family="Helvetica,Arial,sans-serif" font-size="38" font-weight="700"
+      fill="#041f60">The live website</text>
+    <text x="128" y="352" font-family="Helvetica,Arial,sans-serif" font-size="27" fill="#1a1a1a"
+      >What the public sees today.</text>
+    <text x="128" y="390" font-family="Helvetica,Arial,sans-serif" font-size="27" fill="#1a1a1a"
+      >We have not touched it.</text>
+    <text x="128" y="440" font-family="Helvetica,Arial,sans-serif" font-size="27" font-weight="700"
+      fill="#3d7a4a">Unchanged.</text>
+
+    <!-- RIGHT: the draft -->
+    <rect x="852" y="112" width="676" height="368" rx="16" fill="#ffffff" stroke="#b3261e" stroke-width="6" />
+    <path d="M852 128a16 16 0 0 1 16-16h644a16 16 0 0 1 16 16v40H852z" fill="#e8eaf0" />
+    <circle cx="884" cy="140" r="8" fill="#ff5f57" />
+    <circle cx="912" cy="140" r="8" fill="#febc2e" />
+    <circle cx="940" cy="140" r="8" fill="#28c840" />
+    <rect x="876" y="192" width="628" height="56" rx="28" fill="#f2f4f8" stroke="#c9d0de" stroke-width="2" />
+    <text x="908" y="230" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="700"
+      fill="#041f60">v3--i2i.netlify.app</text>
+
+    <text x="908" y="308" font-family="Helvetica,Arial,sans-serif" font-size="38" font-weight="700"
+      fill="#b3261e">The draft</text>
+    <text x="908" y="352" font-family="Helvetica,Arial,sans-serif" font-size="27" fill="#1a1a1a"
+      >The one this report is about.</text>
+    <text x="908" y="390" font-family="Helvetica,Arial,sans-serif" font-size="27" fill="#1a1a1a"
+      >Only people with the link see it.</text>
+    <text x="908" y="440" font-family="Helvetica,Arial,sans-serif" font-size="27" font-weight="700"
+      fill="#b3261e">Every link in this report goes here.</text>
+
+    <!-- The bit that ties them together -->
+    <text x="800" y="536" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="30"
+      fill="#ffde88">Nothing you do in the draft can change the live website.</text>
+    <text x="800" y="578" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="30"
+      fill="#ffde88">When you tell us the draft is right, it becomes the live website.</text>
+  </g>
+</svg>
