@@ -87,6 +87,16 @@ check "html: preview URL intact" "v3--i2i.netlify.app" \
 # Two patterns, because the weekday check alone let "on 11 August" through.
 # The diary is deliberately week-level: a manager reading day-level dates reads
 # the gaps between them as days not worked. See the report's section 2.
+#
+# A DIARY WEEK RUNS SUNDAY TO SATURDAY. Work done on a Sunday belongs to the new
+# week, not the one that just ended:
+#
+#     Week 1 = 2 Aug 2026 - 8 Aug     Week 2 = 9 Aug - 15 Aug
+#     Week 3 = 16 Aug - 22 Aug        ... and so on
+#
+# That is for deciding which heading an entry goes under. The dates themselves
+# must never reach the report — which is what the two checks below enforce, and
+# is why they are written here rather than in the document.
 check "html: no weekday names" "0" \
   "$(grep -cE 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday' "$BASE.html" || true)"
 check "html: no day-level dates" "0" \
