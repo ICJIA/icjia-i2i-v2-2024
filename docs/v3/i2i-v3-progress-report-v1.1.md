@@ -19,6 +19,10 @@ subtitle: "Version 1.1 · August 2026"
 > **We need three things from you.** Logos for 34 groups. A check of one cohort
 > list. A few small answers. Section 6 lists them.
 >
+> **Google now scores the site 100 out of 100 for search.** That means the
+> technical side is finished. From here, only **new content** moves i2i up in
+> search results — no redesign will. Section 8 explains why.
+>
 > **That is the whole report in 30 seconds.** The rest is detail, if you want it.
 
 ## Before anything else: there are two websites
@@ -67,7 +71,7 @@ you never have to hunt back for the address.
 5. Why the design drawings had to be rebuilt rather than used
 6. What we still need from you
 7. How we made sure everything works
-8. A short word about Lighthouse
+8. A short word about Lighthouse — and why only content moves search results
 
 ---
 
@@ -579,7 +583,7 @@ actually feel.
 
 ---
 
-## 8. A short word about Lighthouse
+## 8. A short word about Lighthouse — and why only content moves search results
 
 **Lighthouse is Google's official website health check.** It is built into the
 Chrome browser, it is free, and anyone can run it on any website in about
@@ -605,6 +609,43 @@ scores. That is why we treat 100 as the target, not a nice-to-have. Every change
 section 4 was made to protect these scores, not to change how the site reads.
 
 **The new site scores 99–100 across all four categories on a phone.**
+
+### What the SEO score does not measure — and why that matters most
+
+Read that SEO score carefully, because it is the most useful number in this
+report and the easiest one to misread.
+
+**The site scores 100 out of 100 for SEO.** That sounds like the job is done. It
+is not. Lighthouse's SEO score only checks whether Google *can read* the page:
+does it have a title, a description, readable text, working links, a sitemap.
+It is a check on plumbing.
+
+**It says nothing about whether anyone will find the site.** Lighthouse does not
+look at how much content there is, how fresh it is, whether it answers what
+people are searching for, or whether other websites link to it. Those are the
+things that decide where i2i actually appears in search results.
+
+So the score has two meanings at once:
+
+- **The technical side is finished.** 100 is the top. There is no more ranking
+  to be gained from faster pages, cleaner code, better markup or a nicer design.
+  We have taken that as far as it goes.
+- **Everything left is content.** New pages. New posts. More words on the pages
+  that are thin. That is the only lever still to pull, and it is not one we can
+  pull for you.
+
+This is worth saying plainly because it is easy to believe the opposite. A
+redesign feels like progress, and it looks like progress. But **no amount of
+design work will move i2i up in search results.** A single new announcement will
+do more for findability than any visual change in this entire report.
+
+That is why the red notices ask for content and not for approval of a layout.
+The [Announcements](https://v3--i2i.netlify.app/announcements/) page has one
+post, and it is nearly three years old. The
+[Cohorts](https://v3--i2i.netlify.app/cohorts/) page is missing 34 logos and 35
+website links. Each of those is a real, measurable loss of search traffic, and
+each is fixed only by i2i supplying the material.
+
 
 ---
 
