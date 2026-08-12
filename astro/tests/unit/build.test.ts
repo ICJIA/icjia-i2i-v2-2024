@@ -581,6 +581,35 @@ describe.skipIf(!distExists)('build output', () => {
       expect(html).toMatch(/class="cn__label[^"]*"[^>]*>Site build notice</);
     });
 
+    // The staleness banner states an age. A typed one is wrong the day it is
+    // written and wronger every day after — and the banner's own argument is
+    // that search engines judge the site on freshness, so a provably wrong
+    // number on the page is worse than no number. This checks the figure
+    // against the date the newest announcement actually carries.
+    it('the announcements staleness notice computes its age from the newest post', () => {
+      const listing = readFileSync(path.join(distPath, 'announcements', 'index.html'), 'utf8');
+      const claimed = listing.match(
+        /newest announcement here is <strong[^>]*>(\d+) years? and (\d+) months? old/,
+      );
+      expect(claimed, 'the staleness notice is missing or reworded').toBeTruthy();
+
+      // The newest post's own published date, from its JSON-LD.
+      const dates = builtPages()
+        .filter(({ route }) => /^\/announcements\/.+\//.test(route))
+        .map(({ html }) => html.match(/"datePublished":"([^"]+)"/)?.[1])
+        .filter(Boolean) as string[];
+      expect(dates.length).toBeGreaterThan(0);
+
+      const newest = Math.max(...dates.map((d) => new Date(d).getTime()));
+      const months = Math.floor((Date.now() - newest) / (1000 * 60 * 60 * 24 * 30.44));
+      const expected = { years: Math.floor(months / 12), months: months % 12 };
+
+      expect({
+        years: Number(claimed![1]),
+        months: Number(claimed![2]),
+      }).toEqual(expected);
+    });
+
     it('every notice is a named landmark', () => {
       const html = cohortsHtml();
       const asides = html.match(/<aside class="cn[^"]*"[^>]*>/g) ?? [];

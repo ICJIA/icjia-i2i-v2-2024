@@ -126,6 +126,7 @@ Nothing below changed your words. See section 4.
 | **Every page name in Google results now ends in "i2i"** | So a result is recognisably yours without the reader having to study the web address. |
 | **Names in site search now match the pages they open** | Searching the site returned a result called "Special Announcements" that opened a page titled "Announcements". Five entries had drifted out of step like this. |
 | **The Executive Director's quotation now carries her photograph, and takes up a quarter of the space** | The quotation sat beside a stock photograph of an office building with flags outside it, which said nothing about i2i and nothing about her. It is now her own photograph, taken from the ICJIA Violence Prevention site so it is consistent with how she appears elsewhere. The old arrangement also stretched a tall picture down one side. That forced two lines of quotation to fill the height of a full page of text. The photograph now sits within the quotation and the words wrap around it, as they do on that other ICJIA site. |
+| **A red notice on the [Announcements](https://v3--i2i.netlify.app/announcements/) page asks for new posts** | This one is about search ranking, not looks. The newest post there is **2 years and 8 months old**, and it is the only post on the page. Search engines watch a news page closely. A news page that has not changed in years reads to them as a site nobody is looking after — and they lower **every** page on the site for it, not just that one. | The notice states the real age, worked out fresh each time the site is built. So it cannot go out of date, and it vanishes the moment anything new is posted. Short posts count: a cohort milestone, a training date, a graduation. **You asked for "over 3 years" — the true figure is 2 years and 8 months, so that is what it says.** A number anyone can check has to be right, on a notice whose whole point is that search engines are watching. |
 | **The two website pictures are now buttons — click either one** | The picture showing the live site next to the draft was only a picture. You still had to find the address yourself. | Click the left one to open the live i2i website. Click the right one to open the draft. Both open in a new tab, so this report stays put. |
 | **The whole report was rewritten in plainer English** | It read at about a 7th grade level. Long sentences, joined by dashes and semicolons, that had to be read twice. For a reader who says they have no time, a sentence read twice is a sentence not read at all. | It now reads at a **5th grade level**. Average sentence length went from about 15 words to about 11. Nothing was left out — the same facts are there, in shorter sentences. There is also a new **30-second summary** at the very top: six short lines covering the whole report, for anyone who reads no further. A check now measures the reading level on every build and refuses to publish if it creeps back up. |
 | **The report now says, up front and in a picture, that these links go to a draft — not the live i2i website** | Every link in this report opens the work-in-progress site, and that site looks finished. Someone clicking one had no way to tell they were not on the real i2i website. They might fairly have concluded the live site had already changed. | A picture at the very top now shows the two websites side by side and says which is which. Every link in the report carries a small red **draft** tag. And the pictures of the address are labelled **DRAFT — NOT LIVE**. The report also says plainly what happens next. Nothing you do in the draft touches the live site. When you say the draft is right, it becomes the live site. |
@@ -561,7 +562,7 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **388 checks, all passing** |
+| Automatic checks that catch broken pages | **389 checks, all passing** |
 | Accessibility rules for state websites | **No problems found** — all 35 pages checked |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **99–100 out of 100** |
@@ -639,9 +640,10 @@ site's key behaviours as plain-English statements, each backed by an automatic
 check, including sixteen covering the two email forms. Made every red notice
 run edge to edge and moved the Contact warning above the photograph. Made
 clear throughout that this report links to a draft, not the live i2i website,
-and made both website pictures clickable. Rewrote the whole report at a 5th
-grade reading level and added a 30-second summary. Automatic checks grew from
-164 to 388. Confirmed
+and made both website pictures clickable. Added a red notice to the
+Announcements page asking for new posts, because stale news costs search
+ranking. Rewrote the whole report at a 5th grade reading level and added a
+30-second summary. Automatic checks grew from 164 to 389. Confirmed
 the Community Spotlight email address is live, which removes one of the four
 jobs outstanding before launch.
 

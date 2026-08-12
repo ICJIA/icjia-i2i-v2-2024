@@ -5,12 +5,41 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatDateShort } from '~/lib/dateFormat';
+import ContentNotice from '~/components/ContentNotice.astro';
 
 const announcements = (await getCollection('announcements')).sort((a, b) => {
   const ad = new Date(a.data.postDate).getTime();
   const bd = new Date(b.data.postDate).getTime();
   return bd - ad;
 });
+
+// Staleness, measured at build time rather than written down.
+//
+// A hardcoded "over 3 years old" is wrong the day it is typed and wronger every
+// day after — and this notice argues that search engines judge the site on
+// freshness, so a demonstrably wrong claim on the page is worse than no claim.
+// Computing it means the number is right at every build, and the notice deletes
+// itself the moment something newer is published.
+//
+// Google does not read this banner and no banner improves a ranking. What
+// improves it is a new post. This exists to ask for one.
+const STALE_AFTER_MONTHS = 12;
+
+const newestPost = announcements[0]?.data.postDate;
+const monthsOld = newestPost
+  ? Math.floor((Date.now() - new Date(newestPost).getTime()) / (1000 * 60 * 60 * 24 * 30.44))
+  : null;
+
+const isStale = monthsOld !== null && monthsOld >= STALE_AFTER_MONTHS;
+
+/** "2 years and 8 months" — plain words, no decimals, no "≈". */
+const humanAge = (months: number): string => {
+  const years = Math.floor(months / 12);
+  const rem = months % 12;
+  const y = years ? `${years} year${years === 1 ? '' : 's'}` : '';
+  const m = rem ? `${rem} month${rem === 1 ? '' : 's'}` : '';
+  return [y, m].filter(Boolean).join(' and ') || 'less than a month';
+};
 ---
 
 <BaseLayout
@@ -19,6 +48,28 @@ const announcements = (await getCollection('announcements')).sort((a, b) => {
   pageBackground="#eee"
 >
   <div style="background: #eee" class="pb-12">
+    {isStale && (
+      <ContentNotice title="This news section needs new posts">
+        <p>
+          The newest announcement here is <strong>{humanAge(monthsOld!)} old</strong>,
+          and there {announcements.length === 1 ? 'is only one post' : `are only ${announcements.length} posts`} in
+          total.
+        </p>
+        <p>
+          This costs the site real search traffic. Search engines treat a news
+          section that has not been updated in years as a sign the whole site is
+          no longer maintained, and rank every page on it lower — not just this
+          one. A news page is the part of a site they check most often for signs
+          of life.
+        </p>
+        <p>
+          Nothing on our side fixes this. It needs new posts from i2i: cohort
+          milestones, training dates, graduations, partner news. Even short ones
+          count. This notice disappears as soon as something is published.
+        </p>
+      </ContentNotice>
+    )}
+
     <div class="container mx-auto px-4 pt-6">
       <h1 id="special-announcements" style="text-transform: uppercase">
         Special Announcements
