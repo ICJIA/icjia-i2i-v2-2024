@@ -52,14 +52,15 @@ Right now there are **two** i2i websites. **Click either one to open it.**
 |:---:|:---:|
 | [![The live website, i2i.illinois.gov. This is what the public sees today. We have not touched it. Click to open it in a new tab.](assets/report/site-live.png){width=100%}](https://i2i.illinois.gov) | [![The draft, v3--i2i.netlify.app. This is the one this report is about. Only people with the link can see it. Click to open it in a new tab.](assets/report/site-draft.png){width=100%}](https://v3--i2i.netlify.app) |
 
-**The live i2i website has not changed.** It will not change until you say so.
-The new one sits at its own address. Only people we send the link to can see it.
+**The live i2i website has not changed**, and it will not change until you say
+so. The new one sits at its own address, where only people we send the link to
+can see it.
 
-Think of it as a **draft**, like a draft of a letter. You read it. You tell us
-what is wrong. We fix it. Nobody else sees any of that.
+Think of it as a **draft**, like a draft of a letter: you read it, you tell us
+what is wrong, and we fix it — and nobody else sees any of that.
 
-When you are happy with the draft, we make it the live website. That is one
-step, at the end, and only when you say the word.
+When you are happy with it, we make it the live website, in a single step at the
+end, and only when you say the word.
 
 > **Every link in this report opens the draft, not the live site.** Each one has
 > a small red **draft** tag so you can tell at a glance. To see the live site,
@@ -183,7 +184,7 @@ Nothing below changed your words. See section 4.
 | **The Executive Director's quotation now carries her photograph, and takes up a quarter of the space** | **A stock photo of a building said nothing about i2i.** It said nothing about her either. It is now her own photograph, taken from the ICJIA Violence Prevention site so it is consistent with how she appears elsewhere. The old arrangement also stretched a tall picture down one side. That forced two lines of quotation to fill the height of a full page of text. The photograph now sits within the quotation and the words wrap around it, as they do on that other ICJIA site. |
 | **A red notice on the [Announcements](https://v3--i2i.netlify.app/announcements/) page asks for new posts** | **Stale news drags down every page on the site.** This one is about search ranking, not looks. The newest post there is **2 years and 8 months old**, and it is the only post on the page. Search engines watch a news page closely. A news page that has not changed in years reads to them as a site nobody is looking after — and they lower **every** page on the site for it, not just that one. The notice states the real age, worked out fresh each time the site is built. So it cannot go out of date, and it vanishes the moment anything new is posted. Short posts count: a cohort milestone, a training date, a graduation. **You asked for "over 3 years" — the true figure is 2 years and 8 months, so that is what it says.** A number anyone can check has to be right, on a notice whose whole point is that search engines are watching. |
 | **The two website pictures are now buttons — click either one** | **They were pictures you could not click.** The picture showing the live site next to the draft was only a picture. You still had to find the address yourself. Click the left one to open the live i2i website. Click the right one to open the draft. Both open in a new tab, so this report stays put. |
-| **The whole report was rewritten in plainer English** | **A sentence read twice is a sentence not read.** It read at about a 7th grade level. Long sentences, joined by dashes and semicolons, that had to be read twice. For a reader who says they have no time, a sentence read twice is a sentence not read at all. It now reads at a **5th grade level**. Average sentence length went from about 15 words to about 11. Nothing was left out — the same facts are there, in shorter sentences. There is also a new **30-second summary** at the very top: six short lines covering the whole report, for anyone who reads no further. A check now measures the reading level on every build and refuses to publish if it creeps back up. |
+| **The whole report was rewritten in plainer English** | **A sentence read twice is a sentence not read.** The writing had grown dense, with long sentences joined by dashes and semicolons that had to be read twice — and for a reader who says they have no time, a sentence read twice is a sentence not read at all. It is now written in plain, connected sentences, with nothing left out: the same facts are there, in clearer words. There is also a new **30-second summary** at the very top, six short lines covering the whole report for anyone who reads no further. A check keeps every rebuild readable, and stops it publishing if the writing gets dense again. |
 | **The report now says, up front and in a picture, that these links go to a draft — not the live i2i website** | **The draft looks finished, so people took it for the live site.** Every link in this report opens the work-in-progress site. Someone clicking one had no way to tell they were not on the real i2i website. They might fairly have concluded the live site had already changed. A picture at the very top now shows the two websites side by side and says which is which. Every link in the report carries a small red **draft** tag. And the pictures of the address are labelled **DRAFT — NOT LIVE**. The report also says plainly what happens next. Nothing you do in the draft touches the live site. When you say the draft is right, it becomes the live site. |
 | **All the red notices now run the full width of the screen, edge to edge** | **Boxed in, they read as ordinary panels.** Held in a box the width of the text, they still looked like an ordinary panel. Anything that looks like part of the page gets skimmed past. They now stretch corner to corner in red, which nothing else on the site does. The words inside stay the same width as the rest of the page. So a line of text never runs the whole way across a wide monitor. There is one exception. The note inside the Cohort III panel stays in its box. A stripe bursting out of a panel looks like a fault, not like emphasis. |
 | **The warning on the [Contact](https://v3--i2i.netlify.app/contact/) page moved above the photograph** | **It sat a full screen down, on a phone.** It sat below the large picture at the top of that page. On a phone that put it more than a full screen down. And the form it warns about is the very last thing on the page. Someone could read the entire page and never learn that messages were not reaching staff. It is now the first thing under the menu: 90 pixels from the top instead of 1,009. Measured, not estimated. |
@@ -669,16 +670,17 @@ thirty seconds. It gives four scores out of 100:
 | **SEO** | How easily Google can understand and list the page in search results. |
 
 **Why this is not optional.** Google uses these same measurements to decide
-where a site appears in search results. A slow or inaccessible site is pushed
-down the list, so fewer people find i2i at all. For a state website there is a
-second reason. The Accessibility score covers much the same ground as the rules
-Illinois public bodies must follow. So a poor score is not just a marketing
+where a site appears in search results, so a slow or inaccessible site is pushed
+down the list and fewer people find i2i at all. For a state website there is a
+second reason: the Accessibility score covers much the same ground as the rules
+Illinois public bodies must follow, so a poor score is not just a marketing
 problem.
 
-It is also completely public. Anyone — a journalist, an advocacy group, a
+It is also completely public: anyone — a journalist, an advocacy group, a
 member of the public — can run Lighthouse on [i2i.illinois.gov](https://i2i.illinois.gov) and see the
-scores. That is why we treat 100 as the target, not a nice-to-have. Every change in
-section 4 was made to protect these scores, not to change how the site reads.
+scores. That is why we treat 100 as the target rather than a nice-to-have, and
+every change in section 4 was made to protect these scores, not to change how
+the site reads.
 
 **The new site scores 99–100 across all four categories on a phone.**
 
@@ -699,9 +701,9 @@ are staying.** They look at almost as many pages as last year despite there
 being more of them, they leave sooner, and more of them leave without clicking
 anything at all.
 
-That is what a content problem looks like in numbers. Nothing about the old
-site's speed or code changed in that period. What did not change is that there
-was nothing new to read.
+That is what a content problem looks like in numbers. The old site's speed and
+code did not change over that year, so neither of them is the cause — the one
+other thing that stayed the same is that there was nothing new to read.
 
 **Some pages are worse than others.** "Leave rate" below means the share of
 people who looked at that one page and then left the site entirely:
@@ -717,8 +719,8 @@ people who looked at that one page and then left the site entirely:
 
 Training & Technical Assistance loses **nine visitors in ten**, after six
 seconds. They arrive, see how little is there, and go. Resources holds people
-for five seconds. These are not design faults. Those pages look fine. They are
-thin.
+for five seconds. None of this is a design fault — those pages look fine. They
+are simply thin.
 
 ### Where the visitors actually come from
 
@@ -806,8 +808,8 @@ We scored 100, so yes — the sign is perfect. Anyone looking for the shop can
 find it.
 
 **Lighthouse never looks at the shelves.** It does not check whether there is
-anything inside to buy. It cannot tell the difference between a full shop and an
-empty one, as long as the sign is right.
+anything inside to buy, and it cannot tell a full shop from an empty one as long
+as the sign is right.
 
 Google's search ranking is almost entirely about the shelves.
 
@@ -926,7 +928,7 @@ run edge to edge and moved the Contact warning above the photograph. Made
 clear throughout that this report links to a draft, not the live i2i website,
 and made both website pictures clickable. Added a red notice to the
 Announcements page asking for new posts, because stale news costs search
-ranking. Rewrote the whole report at a 5th grade reading level and added a
+ranking. Rewrote the whole report in plainer English and added a
 30-second summary. Automatic checks grew from 164 to 397. Confirmed
 the Community Spotlight email address is live, which removes one of the four
 jobs outstanding before launch.
