@@ -343,8 +343,8 @@ main guard, and it was working. We added a second guard behind it. The
 site&#39;s pages are built partly from writing kept in a separate store that
 staff can edit. Before that writing appears on a page, it is now cleaned
 of anything that could misbehave. So even if the first guard were ever
-weakened, this one still stands. Nothing was wrong. This is belt and
-braces.</td>
+weakened, this one still stands. Nothing was wrong. It is a backup
+layer, nothing more.</td>
 </tr>
 </tbody>
 </table></div>
@@ -495,14 +495,22 @@ one is about search ranking, not looks. The newest post there is
 the page. Search engines watch a news page closely. A news page that has
 not changed in years reads to them as a site nobody is looking after —
 and they lower <strong>every</strong> page on the site for it, not just
-that one.</td>
+that one. The notice states the real age, worked out fresh each time the
+site is built. So it cannot go out of date, and it vanishes the moment
+anything new is posted. Short posts count: a cohort milestone, a
+training date, a graduation. <strong>You asked for &quot;over 3 years&quot; — the
+true figure is 2 years and 8 months, so that is what it says.</strong> A
+number anyone can check has to be right, on a notice whose whole point
+is that search engines are watching.</td>
 </tr>
 <tr>
 <td><strong>The two website pictures are now buttons — click either
 one</strong></td>
 <td><strong>They were pictures you could not click.</strong> The picture
 showing the live site next to the draft was only a picture. You still
-had to find the address yourself.</td>
+had to find the address yourself. Click the left one to open the live
+i2i website. Click the right one to open the draft. Both open in a new
+tab, so this report stays put.</td>
 </tr>
 <tr>
 <td><strong>The whole report was rewritten in plainer
@@ -510,7 +518,14 @@ English</strong></td>
 <td><strong>A sentence read twice is a sentence not read.</strong> It
 read at about a 7th grade level. Long sentences, joined by dashes and
 semicolons, that had to be read twice. For a reader who says they have
-no time, a sentence read twice is a sentence not read at all.</td>
+no time, a sentence read twice is a sentence not read at all. It now
+reads at a <strong>5th grade level</strong>. Average sentence length
+went from about 15 words to about 11. Nothing was left out — the same
+facts are there, in shorter sentences. There is also a new
+<strong>30-second summary</strong> at the very top: six short lines
+covering the whole report, for anyone who reads no further. A check now
+measures the reading level on every build and refuses to publish if it
+creeps back up.</td>
 </tr>
 <tr>
 <td><strong>The report now says, up front and in a picture, that these
@@ -519,7 +534,12 @@ links go to a draft — not the live i2i website</strong></td>
 site.</strong> Every link in this report opens the work-in-progress
 site. Someone clicking one had no way to tell they were not on the real
 i2i website. They might fairly have concluded the live site had already
-changed.</td>
+changed. A picture at the very top now shows the two websites side by
+side and says which is which. Every link in the report carries a small
+red <strong>draft</strong> tag. And the pictures of the address are
+labelled <strong>DRAFT — NOT LIVE</strong>. The report also says plainly
+what happens next. Nothing you do in the draft touches the live site.
+When you say the draft is right, it becomes the live site.</td>
 </tr>
 <tr>
 <td><strong>All the red notices now run the full width of the screen,
@@ -529,7 +549,10 @@ box the width of the text, they still looked like an ordinary panel.
 Anything that looks like part of the page gets skimmed past. They now
 stretch corner to corner in red, which nothing else on the site does.
 The words inside stay the same width as the rest of the page. So a line
-of text never runs the whole way across a wide monitor.</td>
+of text never runs the whole way across a wide monitor. There is one
+exception. The note inside the Cohort III panel stays in its box. A
+stripe bursting out of a panel looks like a fault, not like
+emphasis.</td>
 </tr>
 <tr>
 <td><strong>The warning on the <a href="https://v3--i2i.netlify.app/contact/" target="_blank" rel="noopener">Contact</a> page moved above
@@ -538,13 +561,17 @@ the photograph</strong></td>
 the large picture at the top of that page. On a phone that put it more
 than a full screen down. And the form it warns about is the very last
 thing on the page. Someone could read the entire page and never learn
-that messages were not reaching staff.</td>
+that messages were not reaching staff. It is now the first thing under
+the menu: 90 pixels from the top instead of 1,009. Measured, not
+estimated.</td>
 </tr>
 <tr>
 <td><strong>The dark line dividing the two halves of the <a href="https://v3--i2i.netlify.app" target="_blank" rel="noopener">home page</a> is now a
 hairline</strong></td>
 <td><strong>It read as a black bar cutting the page in two.</strong> It
-was a solid two-pixel navy rule.</td>
+was a solid two-pixel navy rule. Now one pixel, and a much lighter tint
+of the same navy. The two sections are already different colours, so the
+line only needs to whisper.</td>
 </tr>
 <tr>
 <td><strong>The &quot;test mode&quot; warning on both forms is now the same red
@@ -572,7 +599,13 @@ got through is never called a failure.&quot; One is for how this report is
 published. Each statement has an automatic check behind it. One more
 check watches the rest. If somebody writes a new statement and forgets
 the test, the build stops. So the statements cannot quietly go out of
-date.</td>
+date. The publishing checks run on the real report site, not a copy.
+Here is why. The problem that prompted them was a missing safety setting
+on the front page. It only showed up once the page was live. Before
+that, it looked fine. The statement that matters most is that the
+internal working notes kept alongside this report, which include two
+staff email addresses, are never published. That is now checked after
+every deployment instead of by remembering to look.</td>
 </tr>
 <tr>
 <td><strong>The email forms in particular are now described in the same
@@ -583,7 +616,12 @@ They cover both forms — <a href="https://v3--i2i.netlify.app/contact/" target=
 Spotlight</a>. A finished message reaches staff and is filed. A
 half-filled one is never sent, and the form says which boxes are empty.
 If a message reaches staff but the filing fails, we do not call it a
-failure. And if a send does fail, your words stay on the screen.</td>
+failure. And if a send does fail, your words stay on the screen. One
+statement is built to <strong>fail the day the site goes live</strong>.
+Right now, messages go to a test mailbox, not to staff. The check says
+so. When we flip the switch for launch, that check breaks. Someone has
+to fix it. So the site cannot go live with messages still going to a
+test inbox.</td>
 </tr>
 <tr>
 <td><strong>The search engine was updated, and two ways a password could
@@ -1568,7 +1606,7 @@ checked, and the results are below.</p>
 <tbody>
 <tr>
 <td>Automatic checks that catch broken pages</td>
-<td><strong>389 checks, all passing</strong></td>
+<td><strong>397 checks, all passing</strong></td>
 </tr>
 <tr>
 <td>Accessibility rules for state websites</td>
@@ -1661,8 +1699,8 @@ site reads.</p>
 phone.</strong></p>
 <h3 id="what-your-own-visitor-numbers-say">What your own visitor numbers
 say</h3>
-<p>This is not a theory. Here is what i2i.illinois.gov did over the last
-twelve months, from the site&#39;s own visitor counter:</p>
+<p>This is not a theory. Here is what i2i.illinois.gov did over the
+twelve months to August 2026, from the site&#39;s own visitor counter:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1677,7 +1715,7 @@ twelve months, from the site&#39;s own visitor counter:</p>
 </tr>
 <tr>
 <td>Pages they looked at</td>
-<td><strong>4,900</strong> — <strong>no change at all</strong></td>
+<td><strong>4,900</strong> — <strong>almost no change</strong></td>
 </tr>
 <tr>
 <td>Visits that ended after one page</td>
@@ -1690,9 +1728,9 @@ twelve months, from the site&#39;s own visitor counter:</p>
 </tbody>
 </table></div>
 <p>Read those four lines together. <strong>More people are arriving, and
-fewer of them are staying.</strong> They look at the same number of
-pages as last year despite there being more of them, they leave sooner,
-and more of them leave without clicking anything at all.</p>
+fewer of them are staying.</strong> They look at almost as many pages as
+last year despite there being more of them, they leave sooner, and more
+of them leave without clicking anything at all.</p>
 <p>That is what a content problem looks like in numbers. Nothing about
 the old site&#39;s speed or code changed in that period. What did not change
 is that there was nothing new to read.</p>
@@ -1986,7 +2024,7 @@ far easier to change now than after the site goes live.</p>
 checked for safety problems before it goes live; none were found, and
 the guards built during the rebuild are working. Added a second layer of
 protection that cleans the writing from our content store before it
-appears on a page — belt and braces, not a fix for any problem. Every
+appears on a page — a backup layer, not a fix for any problem. Every
 week label in this report now shows the dates that week covers, so a
 reader can tell how current the report is.</p>
 <p><strong>Week 2 · August 9–15, 2026.</strong> Added the PARLOR page to
@@ -2016,7 +2054,7 @@ the live i2i website, and made both website pictures clickable. Added a
 red notice to the Announcements page asking for new posts, because stale
 news costs search ranking. Rewrote the whole report at a 5th grade
 reading level and added a 30-second summary. Automatic checks grew from
-164 to 389. Confirmed the Community Spotlight email address is live,
+164 to 397. Confirmed the Community Spotlight email address is live,
 which removes one of the four jobs outstanding before launch.</p>
 <p><strong>Week 1 · August 2–8, 2026.</strong> First report. Covers the
 new look, all the rebuilt pages, both forms, the cohorts section, and
