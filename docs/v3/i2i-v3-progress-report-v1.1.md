@@ -139,7 +139,19 @@ Nothing below changed your words. See section 4.
 
 [![The draft website is at https://v3--i2i.netlify.app — click to open it. This is the draft, not the live i2i site.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
 
-### Week 2 · August 2026
+### Week 3 · August 16–22, 2026
+
+**Clearer dating for this report.**
+
+#### Refined
+
+| What changed | Why |
+|---|---|
+| **Every week label in this report now shows its dates** | **So you can tell how fresh the report is at a glance.** Each block of the diary covers one week of work. The label now shows the dates that week covers. Work is still listed by the week, never by the day. |
+
+---
+
+### Week 2 · August 9–15, 2026
 
 **The menu, the forms, and the information search engines read.**
 
@@ -206,7 +218,7 @@ unknown before the site can go live.
 
 ---
 
-### Week 1 · August 2026
+### Week 1 · August 2–8, 2026
 
 **The new look, every page rebuilt, and both forms working.**
 
@@ -878,7 +890,10 @@ site goes live.
 
 ## Change log
 
-**Week 2 · August 2026.** Added the PARLOR page to the menu and to
+**Week 3 · August 16–22, 2026.** Every week label in this report now shows the
+dates that week covers, so a reader can tell how current the report is.
+
+**Week 2 · August 9–15, 2026.** Added the PARLOR page to the menu and to
 site search. Marked every form box as required. Added a written record of each
 message sent. Fixed the home page's name in search results. Rewrote six page
 descriptions. Repaired the guide we publish for AI assistants. Repaired the accessibility checker. It had been
@@ -905,7 +920,7 @@ ranking. Rewrote the whole report at a 5th grade reading level and added a
 the Community Spotlight email address is live, which removes one of the four
 jobs outstanding before launch.
 
-**Week 1 · August 2026.** First report. Covers the new look, all the
+**Week 1 · August 2–8, 2026.** First report. Covers the new look, all the
 rebuilt pages, both forms, the cohorts section, and the search and photograph
 improvements.
 

@@ -115,8 +115,9 @@ check "docx: preview URL intact" "v3--i2i.netlify.app" \
 check "html: preview URL intact" "v3--i2i.netlify.app" \
   "$(grep -o 'v3--i2i.netlify.app' "$BASE.html" | head -1 || true)"
 # Two patterns, because the weekday check alone let "on 11 August" through.
-# The diary is deliberately week-level: a manager reading day-level dates reads
-# the gaps between them as days not worked. See the report's section 2.
+# The diary is deliberately week-level: a manager reading day-level dates on
+# individual pieces of work reads the gaps between them as days not worked. See
+# the report's section 2.
 #
 # A DIARY WEEK RUNS SUNDAY TO SATURDAY. Work done on a Sunday belongs to the new
 # week, not the one that just ended:
@@ -124,13 +125,27 @@ check "html: preview URL intact" "v3--i2i.netlify.app" \
 #     Week 1 = 2 Aug 2026 - 8 Aug     Week 2 = 9 Aug - 15 Aug
 #     Week 3 = 16 Aug - 22 Aug        ... and so on
 #
-# That is for deciding which heading an entry goes under. The dates themselves
-# must never reach the report — which is what the two checks below enforce, and
-# is why they are written here rather than in the document.
+# Since 2026-08-17 the week labels themselves carry their range — "Week 2 ·
+# August 9–15, 2026" — so a reader can see how fresh the report is without any
+# single piece of work being dated. That exact shape (en dash range, comma,
+# year) is the ONE day-level form allowed through: the check strips it first,
+# then fails on any day-level date left anywhere else. Weekday names stay
+# banned everywhere, the labels included.
 check "html: no weekday names" "0" \
   "$(grep -cE 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday' "$BASE.html" || true)"
-check "html: no day-level dates" "0" \
-  "$(grep -coE '[0-9]{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)|(January|February|March|April|May|June|July|August|September|October|November|December) [0-9]{1,2}[^0-9]|[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{1,2}/[0-9]{1,2}/[0-9]{2,4}' "$BASE.html" || true)"
+check "html: no day-level dates outside week labels" "0" \
+  "$(python3 -c "
+import re
+h=open('$BASE.html',encoding='utf-8').read()
+mon=r'(?:January|February|March|April|May|June|July|August|September|October|November|December)'
+# The permitted week-label ranges: 'August 2–8, 2026'; a month boundary as
+# 'August 30 – September 5, 2026'; a year boundary as
+# 'December 27, 2026 – January 2, 2027'. Longest form stripped first.
+h=re.sub(mon+r' \d{1,2}, \d{4} – '+mon+r' \d{1,2}, \d{4}','',h)
+h=re.sub(mon+r' \d{1,2}(?:–\d{1,2}| – '+mon+r' \d{1,2}), \d{4}','',h)
+pats=[r'\d{1,2} '+mon, mon+r' \d{1,2}[^0-9]', r'\d{4}-\d{2}-\d{2}', r'\d{1,2}/\d{1,2}/\d{2,4}']
+print(sum(len(re.findall(p,h)) for p in pats))
+")"
 
 untargeted=$(grep -oE '<a href="https?://[^"]+"[^>]*>' "$BASE.html" | grep -cv 'target="_blank"' || true)
 check "html: every external link opens a new tab" "0" "$untargeted"
