@@ -141,14 +141,14 @@ Nothing below changed your words. See section 4.
 
 ### Week 3 · August 16–22, 2026
 
-**A safety check on the new work, and clearer dating for this report.**
+**A safety check on the new work, and an extra layer of protection added.**
 
 #### Checked
 
 | What we checked | What we found |
 |---|---|
 | **We had the new work checked for safety problems before it goes live** | **None were found.** New work should be checked for ways someone could misuse it before it reaches the live site. Every part that handles what a visitor types — the two forms and the search box — was gone over. So were the parts that keep private things private. More than one reviewer looked, each on their own. They found nothing to fix in the new work. The guards built during this rebuild are doing their job. This report's site sits behind a password. Our own internal files cannot reach the public report site. And the site will run only code it has already approved. |
-| **One older guard can be made stronger later** | **This is not a problem. It is an extra layer for the future.** The site already refuses to run any code it has not approved, which is the main guard. On top of that, we can add a second step that cleans the writing staff load into the site before it shows on a page. Nothing is wrong today. It is on the list as routine upkeep, not a fix. |
+| **We added a second layer of protection, even though nothing was wrong** | **Good safety does not rest on one guard alone.** The site already refuses to run any code it has not approved. That is the main guard, and it was working. We added a second guard behind it. The site's pages are built partly from writing kept in a separate store that staff can edit. Before that writing appears on a page, it is now cleaned of anything that could misbehave. So even if the first guard were ever weakened, this one still stands. Nothing was wrong. This is belt and braces. |
 
 #### Refined
 
@@ -899,9 +899,10 @@ site goes live.
 
 **Week 3 · August 16–22, 2026.** Had the new work checked for safety problems
 before it goes live; none were found, and the guards built during the rebuild
-are working. Noted one older guard to strengthen later as routine upkeep. Every
-week label in this report now shows the dates that week covers, so a reader can
-tell how current the report is.
+are working. Added a second layer of protection that cleans the writing from our
+content store before it appears on a page — belt and braces, not a fix for any
+problem. Every week label in this report now shows the dates that week covers,
+so a reader can tell how current the report is.
 
 **Week 2 · August 9–15, 2026.** Added the PARLOR page to the menu and to
 site search. Marked every form box as required. Added a written record of each

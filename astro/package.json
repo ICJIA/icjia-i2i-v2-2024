@@ -43,6 +43,7 @@
     "fuse.js": "^7.5.0",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.2.0",
+    "sanitize-html": "^2.17.7",
     "sharp": "^0.34.5",
     "slugify": "^1.6.6",
     "tailwindcss": "^4.2.4",
@@ -52,6 +53,7 @@
     "@axe-core/cli": "^4.12.1",
     "@playwright/test": "^1.58.2",
     "@types/markdown-it": "^14.1.2",
+    "@types/sanitize-html": "^2.16.1",
     "vitest": "^4.1.1"
   }
 }

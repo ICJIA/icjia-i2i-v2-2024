@@ -7,6 +7,7 @@
 
 import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
+import sanitizeHtml from 'sanitize-html';
 import { getCmsImage, isCmsUrl } from './cmsImage';
 import type { CmsImageAttrs, CmsImageOptions } from './cmsImage';
 
@@ -18,6 +19,50 @@ const md: MarkdownIt = new MarkdownIt({
   level: [2, 3],
   permalink: anchor.permalink.headerLink({ safariReaderFix: true }),
 });
+
+// Strapi content is semi-trusted: anyone with CMS access — or a compromised
+// CMS — controls the body, and `html: true` above lets authored HTML render.
+// So the final HTML is sanitized before it reaches the four `set:html` detail
+// pages. The hash-locked CSP in netlify.toml already blocks script execution;
+// this is the second, independent layer, so a stored payload is defeated even
+// if the CSP is ever loosened.
+//
+// The allowlist is exactly what this pipeline legitimately emits — markdown-it
+// output, the anchor plugin's heading links, and the <figure>/<img> that
+// stripMDC + rewriteImages build (srcset, sizes, the CLS aspect-ratio style,
+// intrinsic width/height, lazy/async). Anything outside it — <script>,
+// <iframe>, on* handlers, javascript: URLs — is dropped.
+const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+  allowedTags: [
+    'p', 'br', 'hr', 'blockquote', 'pre', 'code', 'span', 'small', 'div',
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'ul', 'ol', 'li', 'dl', 'dt', 'dd',
+    'strong', 'em', 'b', 'i', 'u', 's', 'del', 'ins', 'sub', 'sup', 'mark', 'abbr',
+    'a', 'img', 'figure', 'figcaption',
+    'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption', 'colgroup', 'col',
+  ],
+  allowedAttributes: {
+    '*': ['id', 'class'],
+    a: ['href', 'name', 'rel', 'target', 'aria-label', 'aria-hidden'],
+    img: ['src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'decoding', 'style'],
+    th: ['scope', 'colspan', 'rowspan', 'align', 'style'],
+    td: ['colspan', 'rowspan', 'align', 'style'],
+  },
+  // http/https/mailto only — this is what drops javascript: and data: URLs.
+  allowedSchemes: ['http', 'https', 'mailto'],
+  allowProtocolRelative: false,
+  // Only the layout properties the build actually injects survive; every other
+  // declaration is dropped, so an injected style="" cannot carry a payload.
+  allowedStyles: {
+    '*': {
+      'aspect-ratio': [/^[\d\s./]+$/],
+      'max-width': [/^[\d.]+(?:px|%|rem|em)$/],
+      'height': [/^(?:auto|[\d.]+(?:px|%|rem|em))$/],
+      'width': [/^(?:auto|[\d.]+(?:px|%|rem|em))$/],
+      'text-align': [/^(?:left|right|center|justify)$/],
+    },
+  },
+};
 
 /**
  * Strip the @nuxt/content MDC `::image-single` block and emit plain HTML.
@@ -190,5 +235,8 @@ export async function renderMarkdown(
   if (!body) return '';
   const stripped = await stripMDC(body);
   const rendered = md.render(stripped);
-  return rewriteImages(rendered);
+  const withImages = await rewriteImages(rendered);
+  // Sanitize last, so the allowlist sees the final HTML — including the
+  // optimized <img> attributes rewriteImages injects.
+  return sanitizeHtml(withImages, SANITIZE_OPTIONS);
 }

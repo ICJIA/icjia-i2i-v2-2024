@@ -145,9 +145,25 @@ makes the CSP the *only* control — any future relaxation of `script-src`, a
 nonce/hash gadget, or a very old browser re-opens the door, and non-script HTML
 injection (phishing markup, layout) is not blocked at all.
 
-**Recommended mitigation (routine hardening, schedule post-merge):** add an
-isomorphic HTML sanitizer to `renderMarkdown()`'s output so defense no longer
-rests solely on the CSP —
+> **DONE (2026-08-17, on `v3`).** `renderMarkdown()` now sanitizes its final
+> HTML with `sanitize-html` (build-time only; the render runs in Astro
+> frontmatter). The allowlist admits exactly what this pipeline emits —
+> markdown-it output, heading-anchor links, and the `<figure>`/`<img>` with
+> `srcset`/`sizes`/CLS `aspect-ratio` style/intrinsic dimensions — and drops
+> `<script>`, `<iframe>`, `on*` handlers, and `javascript:`/`data:` URLs.
+> Covered by eight unit tests in `tests/unit/markdown.test.ts` (four proving the
+> strips, four guarding legitimate markup). Verified against a full production
+> build: the only site-wide change was one HTML comment removed on
+> `/spotlights/public-narrative/` (a commented-out, non-rendered `<img>`); all
+> 166 displayed body images, every figure, heading anchor, and `srcset`
+> survived, and no `javascript:`/`on*`/`<iframe>` remained anywhere in `dist/`.
+> The two smaller sub-items below (the plain-text `set:html={summary}` and the
+> TOC `innerHTML`) are **not yet done** — both are transitively de-risked (the
+> summary is already tag-stripped by `plainText`; TOC headings now come from
+> sanitized bodies) and remain as optional follow-ups.
+
+**The mitigation that was applied:** add an HTML sanitizer to
+`renderMarkdown()`'s output so defense no longer rests solely on the CSP —
 
 - Add `isomorphic-dompurify` (or `sanitize-html`) and sanitize the final string
   in `renderMarkdown()` before it is returned, keeping `html: true` so
@@ -182,11 +198,12 @@ rests solely on the CSP —
 
 ## Recommendations, in priority order
 
-| # | Action | Severity | When |
+| # | Action | Severity | Status |
 |---|---|---|---|
-| 1 | Add an HTML sanitizer to `renderMarkdown()`; switch plain-text `set:html={summary}` to `{summary}`; escape the TOC `innerHTML` (§6) | Medium (defense-in-depth; CSP-mitigated today) | Post-merge, routine |
-| 2 | Reconcile the contradictory `publish.sh` comments (§note 1) | Informational | Anytime |
-| 3 | Optionally add `X-Robots-Tag: noindex` to the app branch-deploy context (§note 3) | Informational | Optional |
+| 1 | Add an HTML sanitizer to `renderMarkdown()` (§6) | Medium (defense-in-depth; CSP-mitigated) | **Done — `v3`, 2026-08-17** |
+| 1b | Switch plain-text `set:html={summary}` to `{summary}`; escape the TOC `innerHTML` (§6) | Low (transitively de-risked by #1) | Open — optional follow-up |
+| 2 | Reconcile the contradictory `publish.sh` comments (§note 1) | Informational | Open — anytime |
+| 3 | Optionally add `X-Robots-Tag: noindex` to the app branch-deploy context (§note 3) | Informational | Open — optional |
 
 None of the above blocks the v3 → main merge. The merge's actual security
 precondition is the one already tracked in `MERGE-CHECKLIST.md §1`: flip

@@ -71,6 +71,12 @@ endpoint, and a deliberately-failing test enforces that.
 
 ### Security
 
+- Pre-merge red/blue security review (v3 vs main): no new vulnerabilities; see
+  `docs/v3/security-review.md`.
+- CMS markdown is now sanitized (`sanitize-html`) in `renderMarkdown()` before
+  it reaches `set:html`, as a second layer behind the hash-locked CSP. Allowlist
+  matches what the pipeline emits (figures, responsive `<img>`, heading
+  anchors); drops `<script>`, `<iframe>`, `on*`, and `javascript:`/`data:` URLs.
 - CSP script hashes re-derived and pinned by test.
 - `.env` now holds a full-access Strapi API token; ignore rules widened so a
   backup copy of it cannot be committed. Verified absent from all history.
