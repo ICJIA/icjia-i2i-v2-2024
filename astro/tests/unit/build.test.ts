@@ -517,6 +517,35 @@ describe.skipIf(!distExists)('build output', () => {
     expect(orphaned).toEqual([]);
   });
 
+  it('no built page carries an inline event-handler attribute', () => {
+    // script-src has no 'unsafe-inline', so an onclick="…" / onsubmit="…"
+    // attribute is dead code on the deployed site: the browser refuses to run
+    // it and logs a CSP error nobody reads. Under `astro preview`, which sends
+    // no CSP, the very same attribute works perfectly — so the e2e suite is
+    // blind to it. /search/ shipped with exactly this: its form's inline
+    // onsubmit="event.preventDefault();" never ran in production, so pressing
+    // Enter submitted the form as a GET to /search/? and wiped the results,
+    // on the live site, while every test passed. Handlers belong in the
+    // bundled scripts, which script-src 'self' covers.
+    const rx = /<[a-z][^>]*\s(on[a-z]+)\s*=/gi;
+    const offenders: string[] = [];
+
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith('.html')) {
+          const html = readFileSync(full, 'utf8');
+          for (const m of html.matchAll(rx)) {
+            offenders.push(`${path.relative(distPath, full)}: ${m[1]}=`);
+          }
+        }
+      }
+    };
+    walk(distPath);
+    expect(offenders).toEqual([]);
+  });
+
   // Content-gap notices. Their whole job is to be seen before the content
   // they warn about, so "is it above X" is the behaviour worth pinning —
   // a notice that drifts below its roster still renders and still passes

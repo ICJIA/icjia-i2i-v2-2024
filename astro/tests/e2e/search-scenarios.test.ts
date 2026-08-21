@@ -11,6 +11,24 @@
 // JSON would have passed the whole time.
 
 import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+/**
+ * The production Content-Security-Policy, read from the repo-root netlify.toml
+ * so the test cannot drift from what the deploy actually sends. Only the first
+ * (production) block is taken; the TOML multi-line string's `\` continuations
+ * are folded back into one header value.
+ */
+const productionCsp = (): string => {
+  const toml = readFileSync(
+    fileURLToPath(new URL('../../../netlify.toml', import.meta.url)),
+    'utf8',
+  );
+  const m = toml.match(/Content-Security-Policy = """([\s\S]*?)"""/);
+  if (!m) throw new Error('netlify.toml: no Content-Security-Policy block found');
+  return m[1]!.replace(/\\\s*\n\s*/g, '').replace(/\s+/g, ' ').trim();
+};
 
 test.describe('Searching the site', () => {
   /** Background: the search index has finished loading. */
@@ -96,5 +114,34 @@ test.describe('Searching the site', () => {
     for (let i = 0; i < count; i++) {
       await expect(cards.nth(i).locator('mark').first()).toContainText(/delrice/i);
     }
+  });
+
+  test('Pressing Enter keeps the results on screen', async ({ page }) => {
+    // The one scenario that runs under the production CSP, because the fault
+    // it guards against only exists under one. `astro preview` sends no CSP,
+    // so the old inline onsubmit="event.preventDefault();" worked in every
+    // test — while on the deployed site script-src (no 'unsafe-inline')
+    // refused to run it, Enter submitted the form as a GET to /search/?, and
+    // the page reloaded with the results gone. Serving the page with the real
+    // header makes this test fail for that bug and pass for the fix.
+    const csp = productionCsp();
+    await page.route('**/search/', async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        headers: { ...response.headers(), 'content-security-policy': csp },
+      });
+    });
+
+    await searchPage(page);
+    const hits = await resultsFor(page, 'parlor');
+    expect(hits.length).toBeGreaterThan(0);
+
+    await page.locator('#search-input').press('Enter');
+    await page.waitForTimeout(500);
+
+    expect(new URL(page.url()).search).toBe('');
+    await expect(page.locator('#search-input')).toHaveValue('parlor');
+    await expect(page.locator('#search-results a.search-result-card')).toHaveCount(hits.length);
   });
 });

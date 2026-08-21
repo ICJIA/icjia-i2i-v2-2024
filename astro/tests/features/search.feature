@@ -70,3 +70,10 @@ Feature: Searching the site
   Scenario: Every result shows the text that matched
     When I search for "delrice"
     Then each result highlights the search term in its excerpt
+
+  Scenario: Pressing Enter keeps the results on screen
+    Given the page is served with the production Content-Security-Policy
+    When I search for "parlor"
+    And I press Enter
+    Then the results are still on screen
+    And the address has not changed
