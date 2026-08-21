@@ -30,6 +30,8 @@ __pycache__/
 # already claimed "Not tracked in git" while being tracked; now it is true.
 docs/*-email.md
 docs/**/*-email.md
+docs/*-email.txt
+docs/**/*-email.txt
 
 # Editor
 .vscode/
