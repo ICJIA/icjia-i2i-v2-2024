@@ -59,7 +59,14 @@ const errId = (name: string) => `${slug(name)}-err`;
   data-id-prefix={id}
   data-fields={JSON.stringify(fields.map((f) => ({ name: f.name, label: f.label })))}
 >
-  <form class="sf__form" novalidate>
+  {/* method="post" is not for the script, which intercepts submit and never
+      lets the browser send the form itself. It is for the case where the
+      script does NOT run — JavaScript off, a blocking extension, or the CSP
+      hash for this bundle going stale. Without it the browser's default is a
+      GET, which would put the visitor's name, phone number, email and message
+      into the address bar, their history and the server logs. A POST to this
+      static page goes nowhere and leaks nothing. */}
+  <form class="sf__form" method="post" novalidate>
     {/* Every field on both i2i forms is required — there is no optional one.
         Saying so once up front is clearer than repeating "(required)" eleven
         times, and the per-field asterisk below carries the same information

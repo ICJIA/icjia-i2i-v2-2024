@@ -70,8 +70,14 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
                   <div
                     class="text-center pt-8 pb-12 px-5 biography-card-text"
                     style="font-size: 15px; background: #d4a047; color: #000; font-weight: 700; flex-grow: 1;"
-                    set:html={bio.data.summary}
-                  />
+                  >
+                    {/* Plain interpolation, not set:html. `summary` has been
+                        through plainText(), which strips tags and then DECODES
+                        entities — so "&lt;img …&gt;" typed in the CMS would come
+                        back as a live tag under set:html. Rendered as text it is
+                        just words, which is all a summary ever was. */}
+                    {bio.data.summary}
+                  </div>
                 )}
               </a>
             </div>

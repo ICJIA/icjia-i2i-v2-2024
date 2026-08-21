@@ -53,6 +53,15 @@ endpoint, and a deliberately-failing test enforces that.
 
 ### Fixed
 
+- **Pressing Enter in the site search wiped the results** — on the live site
+  too. The search form's inline `onsubmit="event.preventDefault();"` is
+  refused by the hash-locked CSP (no `'unsafe-inline'`), so Enter fell through
+  to a native GET to `/search/?` and reloaded the page. Every test passed
+  because `astro preview` sends no CSP. The handler now lives in the bundled
+  module (no hash change). Guards: `build.test.ts` fails on any `on*=`
+  attribute in `dist/`, and the new Gherkin scenario *Pressing Enter keeps the
+  results on screen* runs with the production CSP injected via `page.route`
+  (confirmed to fail on the old page).
 - **Both forms were dead in production** whenever `submitForm.ts` changed: the
   CSP script hash in `netlify.toml` went stale, the browser refused the script,
   and the page still rendered perfectly. Now guarded by a build test comparing
@@ -72,7 +81,21 @@ endpoint, and a deliberately-failing test enforces that.
 ### Security
 
 - Pre-merge red/blue security review (v3 vs main): no new vulnerabilities; see
-  `docs/v3/security-review.md`.
+  `docs/v3/security-review.md`. A **second independent pass on 2026-08-21**
+  reached the same verdict (no high or medium findings), fixed two low items
+  and corrected two conclusions of the first pass — same document, "Second
+  pass".
+- Public forms now carry `method="post"`. If the SiteForm bundle ever fails to
+  run (JS off, or its CSP hash going stale), the browser's default submit was a
+  GET that put the visitor's name, phone, email and message into the URL and
+  the server logs. A POST to the static page goes nowhere and leaks nothing.
+- The three plain-text `set:html={summary}` sinks (biography cards and page,
+  announcement cards) are plain `{summary}` interpolation. `plainText()`
+  decodes entities after stripping tags, so a CMS summary containing
+  `&lt;img …&gt;` rendered as a live tag; it is now words.
+- `pnpm audit` advisories (22, none reachable on a static deploy) are
+  classified in `security-review.md`; the in-range `pnpm update` and the
+  `sharp ^0.35` bump are a merge-checklist item.
 - CMS markdown is now sanitized (`sanitize-html`) in `renderMarkdown()` before
   it reaches `set:html`, as a second layer behind the hash-locked CSP. Allowlist
   matches what the pipeline emits (figures, responsive `<img>`, heading

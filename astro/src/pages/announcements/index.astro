@@ -95,11 +95,11 @@ const humanAge = (months: number): string => {
                   {item.data.title.toUpperCase()}
                 </h2>
                 {item.data.summary && (
-                  <div
-                    class="text-sm"
-                    style="color: #000;"
-                    set:html={item.data.summary}
-                  />
+                  <div class="text-sm" style="color: #000;">
+                    {/* Text, not set:html — plainText() decodes entities, so
+                        the summary must never be treated as markup. */}
+                    {item.data.summary}
+                  </div>
                 )}
               </div>
               <div class="flex-grow" />

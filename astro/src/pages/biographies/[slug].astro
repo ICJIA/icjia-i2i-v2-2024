@@ -64,8 +64,11 @@ const data = bio.data;
           <div
             class="text-center pt-8 pb-12 px-5 bio-detail-text"
             style="font-size: 15px; background: #d4a047; color: #000; font-weight: 700;"
-            set:html={data.summary}
-          />
+          >
+            {/* Text, not set:html — plainText() decodes entities, so the
+                summary must never be treated as markup. See biographies/index. */}
+            {data.summary}
+          </div>
         )}
       </div>
     </div>

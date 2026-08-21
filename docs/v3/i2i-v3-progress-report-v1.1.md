@@ -17,6 +17,11 @@ subtitle: "Version 1.1 · August 2026"
 >
 > **The new site is ready for you to look at.** Click the red picture below.
 >
+> **This week we checked the whole draft again, end to end, and had the new
+> work safety-reviewed a second time.** One fault was found and fixed: pressing
+> Enter in the search box used to wipe the results — on the live site too.
+> Nothing else needed fixing. The details are in the work diary.
+>
 > **We need writing from you — that is the whole ask.** New announcements (the
 > last one is nearly 3 years old). Graduation photos and write-ups from past
 > cohorts. A few sentences about each of the 43 partner organisations. Section
@@ -142,21 +147,35 @@ Nothing below changed your words. See section 4.
 
 ### Week 3 · August 16–22, 2026
 
-**A safety check on the new work, and an extra layer of protection added.**
+**A full check of the draft before it goes to you, a second safety review, and one fault found and fixed.**
 
 #### Checked
 
 | What we checked | What we found |
 |---|---|
-| **We had the new work checked for safety problems before it goes live** | **None were found.** New work should be checked for ways someone could misuse it before it reaches the live site. Every part that handles what a visitor types — the two forms and the search box — was gone over. So were the parts that keep private things private. More than one reviewer looked, each on their own. They found nothing to fix in the new work. The guards built during this rebuild are doing their job. This report's site sits behind a password. Our own internal files cannot reach the public report site. And the site will run only code it has already approved. |
-| **We added a second layer of protection, even though nothing was wrong** | **Good safety does not rest on one guard alone.** The site already refuses to run any code it has not approved. That is the main guard, and it was working. We added a second guard behind it. The site's pages are built partly from writing kept in a separate store that staff can edit. Before that writing appears on a page, it is now cleaned of anything that could misbehave. So even if the first guard were ever weakened, this one still stands. Nothing was wrong. It is a backup layer, nothing more. |
+| **Everything, again, from the top** | **All passing.** Every automatic check was run again: **399** in all, covering every page, both forms, the search, and the report site itself. The accessibility scan of all 35 pages found no problems. Text spacing passes on all 35. Google's Lighthouse scores, taken on the draft itself, are 100 for accessibility, best practice and findability on every page we tried, and 99–100 for speed. |
+| **Every address on the live site, opened on the draft** | **Nothing breaks.** We took the full list of pages on i2i.illinois.gov and opened each one on the draft. All 35 open. The one retired page, Grant Opportunities, forwards to its new home as intended. So no link anyone has saved or shared will stop working when the draft goes live. |
+| **A second safety review, by a fresh pair of eyes** | **Nothing to fix in the new work.** A second reviewer went over everything again, without being told what the first one found. Every part that handles what a visitor types — both forms and the search — and every part that keeps private things private. We also checked the live systems directly. The store of form messages cannot be read by the public. The report site turns away anyone without the password. And the draft on the web is exactly what the code produces, byte for byte. One precaution was added to the forms, and two earlier notes were corrected — both under "Fixed" below. The verdict is unchanged. |
+| **The draft's two forms, under real conditions** | **Working.** On the draft itself, not a test copy: an empty form is refused with the red notice, every missing box is named, and nothing is sent. The form's code runs under the site's own safety rules. |
+| **The software building blocks the site is made from** | **22 security notices, none of which affect visitors.** Like any software, the libraries a site is built from get security notices from time to time. We read the full list. Every one concerns code that runs while the site is being built or tested — never in a visitor's browser, because the finished site is plain pages with no program running behind them. Two of the main blocks, and a few smaller ones, are still due an update before launch. That is routine, and it is now on our list of jobs. It should not wait. |
+| **Every link on the site** | **One partner's website has gone.** Every link between our own pages works. Of the links out to other websites, one no longer answers: www.chmbt.org, the website of CHM Bible Theatre Productions, reached from the button on its spotlight page. The address has lapsed; our link is not at fault. This is a content question for i2i — see section 6. |
+| **The content system's picture library** | **All public, all already on the site.** The library of pictures behind the site can be listed by anyone, which is normal for this kind of system. We checked all 98 files in it. Every one is either a picture already on the site or a public document. Worth knowing for the future: anything uploaded there is public from the moment it is uploaded, published or not. |
+
+#### Fixed
+
+| What was wrong | How we fixed it | Where that leaves it |
+|---|---|---|
+| **Pressing Enter in the search box wiped the results.** Type a word, watch the results appear, press Enter — and the page reloaded with an empty box. **This is how the live site behaves today.** The fault came across to the draft unchanged. | **A safety rule was doing its job, on the wrong target.** The site tells the browser to run only code it has approved. The one line that told the search box to ignore Enter was written in an older style that rule does not approve, so the browser ignored the line instead. Our test copy does not apply the rule, which is why every test passed while the real site was broken. The line now lives with the approved code. | Enter leaves the results where they are. Two new checks stop it coming back. One refuses to build the site if a line of that older style appears anywhere. The other presses Enter under the real safety rule. We confirmed that second check fails on the old page. |
+| **The forms had no safety net if their code ever failed to run.** If a browser had ever refused the form's code, it would have fallen back to the browser's own way of sending a form. That way would have put the typed details — name, phone number and message included — into the web address itself. Nothing had gone wrong. The gap was found by the safety review. | One word added to each form, so the fallback sends nothing anywhere. | The forms work exactly as before, and the fallback can no longer expose anything. |
+| **Three short descriptions were treated as code, not words.** The short summary on each team member's card and page, and on each announcement card, was handed to the browser as formatting rather than as plain text. Harmless with the summaries as written, and the first safety review judged it safe. The second review showed a summary *could* be written to misbehave, so that first call was wrong. | They are now shown as plain words, which is all they ever were. | One fewer place where writing from the content system is treated as anything but writing. |
 
 #### Refined
 
 | What changed | Why |
 |---|---|
+| **A second layer of protection, even though nothing was wrong** | **Good safety does not rest on one guard alone.** The site already refuses to run any code it has not approved. That is the main guard, and it was working. We added a second guard behind it. The site's pages are built partly from writing kept in a separate store that staff can edit. Before that writing appears on a page, it is now cleaned of anything that could misbehave. So even if the first guard were ever weakened, this one still stands. It is a backup layer, nothing more. |
 | **Every week label in this report now shows its dates** | **So you can tell how fresh the report is at a glance.** Each block of the diary covers one week of work. The label now shows the dates that week covers. Work is still listed by the week, never by the day. |
-
+| **The list of jobs before launch, corrected** | One job on that list — removing the developer's temporary copy of test emails — was already done, and the list still showed it. Section 6 now shows the two that remain, plus the building-block update above. |
 ---
 
 ### Week 2 · August 9–15, 2026
@@ -373,6 +392,9 @@ All are now fixed:
   for people using screen readers and for Google.
 - **The automatic checking system had stopped working entirely**, so nothing had
   been tested for some time.
+- **Pressing Enter in the search box wiped the results.** A one-line instruction
+  was written in a style the site's own safety rule refuses, so the browser
+  ignored it. Still the case on the live site today; fixed on the draft.
 
 ---
 
@@ -607,6 +629,7 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 | **Meet the Team** | 🔍 **MOVES GOOGLE** | Updated biographies, and a way to contact each team member. Individual staff pages already bring people to the site — three of them brought 105 visitors last year — so a fuller biography is a bigger door. Better photographs are 🖼️ *looks only*. |
 | **A larger photograph of the Executive Director** | 🖼️ *looks only* | **The only copy anywhere is postage-stamp sized.** It sits beside her quotation on the [Overview](https://v3--i2i.netlify.app/program-overview/) page and looks perfectly sharp at that size, but cannot be made bigger without going blurry. If the original exists somewhere, we can show it larger. |
 | **34 cohort logos** | 🖼️ *looks only* | Makes the Cohorts page look finished. No effect on search. |
+| **A working web address for CHM Bible Theatre Productions** | 🖼️ *looks only* | The button on its spotlight page goes to www.chmbt.org, and that website no longer exists. If CHMBT has a new address, we will point the button there. If not, we will remove the button. |
 
 ### Two questions for you
 
@@ -624,11 +647,14 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 These are ours, not yours. They are written down so nothing is forgotten:
 
 1. Switch the forms from the test mailbox over to real i2i staff.
-2. Remove the developer's temporary copy of test emails.
-3. Delete the test messages created while checking the forms.
+2. Delete the test messages created while checking the forms.
+3. Update the software building blocks that have security notices against
+   them (see the Week 3 diary). Routine, and none affects visitors, but a state
+   website should not launch with notices outstanding.
 
-*(A fourth job — switching on the email address behind the Community Spotlight
-form — is now **done**. It is live and working.)*
+*(Two other jobs are **done**. The email address behind the Community Spotlight
+form is live and working. The developer's temporary copy of test emails has
+been removed.)*
 
 ---
 
@@ -639,14 +665,16 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **397 checks, all passing** |
-| Accessibility rules for state websites | **No problems found** — all 35 pages checked |
+| Automatic checks that catch broken pages | **399 checks, all passing** — run again in full in Week 3 |
+| Accessibility rules for state websites | **No problems found** — all 35 pages checked, and checked again in Week 3 |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **99–100 out of 100** |
 | Google Lighthouse — Best practice | **100 out of 100** |
 | Google Lighthouse — Findability (SEO) | **100 out of 100** |
-| Links that lead nowhere | **None** |
+| Links that lead nowhere | **None between our own pages.** One link out to a partner's own website has lapsed — see section 6 |
+| Every address from the live site, opened on the draft | **All 35 open** — one forwards, as intended |
 | Text spacing for readability | **Passing on all 35 pages** |
+| Outside safety review of the new work | **Done twice, by independent reviewers. Nothing to fix in the new work.** |
 
 **The site is also lighter than before.** The home page used to download a large
 picture plus four photographs from elsewhere before it could finish loading. It
@@ -899,12 +927,19 @@ site goes live.
 
 ## Change log
 
-**Week 3 · August 16–22, 2026.** Had the new work checked for safety problems
-before it goes live; none were found, and the guards built during the rebuild
-are working. Added a second layer of protection that cleans the writing from our
-content store before it appears on a page — a backup layer, not a fix for any
-problem. Every week label in this report now shows the dates that week covers,
-so a reader can tell how current the report is.
+**Week 3 · August 16–22, 2026.** Checked the whole draft again from the top
+before it goes to you. All 399 automatic checks. The accessibility scan of all
+35 pages. Google's scores, taken on the draft. Every link. And every address
+from the live site, opened on the draft. Had the new work checked for safety problems
+a second time, by a fresh reviewer: nothing to fix in the new work, and two
+earlier notes corrected. Found and fixed one fault the live site has today:
+pressing Enter in the search box wiped the results. Added a safety net to the
+forms, and stopped three short descriptions being treated as code. Added a
+second layer of protection that cleans the writing from our content store
+before it appears on a page. Read the 22 security notices against the site's
+building blocks: none affects visitors; the updates are on our list of jobs
+before launch. Found one partner website that no longer exists. Every week
+label in this report now shows the dates that week covers.
 
 **Week 2 · August 9–15, 2026.** Added the PARLOR page to the menu and to
 site search. Marked every form box as required. Added a written record of each

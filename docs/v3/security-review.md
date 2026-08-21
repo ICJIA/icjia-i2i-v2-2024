@@ -1,8 +1,10 @@
 # v3 security review
 
 Pre-merge security review of the `v3` branch (compared against `main`), run
-2026-08-17. Pairs with `MERGE-CHECKLIST.md`: this is the security gate, that is
-the correctness gate.
+2026-08-17, with a **second, independent pass on 2026-08-21** ahead of the
+report going to the site's owner and curator (see "Second pass" below). Pairs
+with `MERGE-CHECKLIST.md`: this is the security gate, that is the correctness
+gate.
 
 > **Internal working document.** Like `MERGE-CHECKLIST.md`, this file is **not**
 > in `publish.sh`'s allowlist and is never served by the docs site. It names no
@@ -18,7 +20,86 @@ One **pre-existing** weakness (unsanitized CMS markdown, §6) is carried forward
 unchanged from `main`. It is not a v3 regression and not a merge blocker, but it
 is the site's most significant residual risk and is worth scheduling as routine
 hardening — recorded in full below so the decision is deliberate rather than
-forgotten.
+forgotten. *(Since closed — see §6 and the second pass.)*
+
+**Second pass, 2026-08-21 — verdict unchanged: no high or medium findings.**
+The new pass found one low defence-in-depth item in the forms (fixed), one
+pre-existing *functional* defect whose cause is the CSP (the search box; fixed),
+corrected two conclusions of the first pass, and recorded the dependency
+advisories that `pnpm audit` now reports. Details in the next section.
+
+## Second pass (2026-08-21)
+
+### Method
+
+- A fresh reviewer swept the whole `main...v3` diff sink-by-sink, told to read
+  the 2026-08-17 review but **not** to trust it, and to test claims empirically
+  where that needed no build (sanitizer payload probes against the installed
+  `sanitize-html`, anonymous reads against Strapi, both docs-site contexts).
+- Its one finding (S2) went through an independent false-positive filter,
+  which kept it at **Low, confidence 6/10** — deterministic, but not
+  attacker-triggered, so below the bar for a vulnerability report. It was
+  fixed anyway: one attribute, no trade-off.
+- The lead reviewer walked every `set:html` / `innerHTML` / `href` sink and
+  every inline handler attribute independently, ran the full local chain
+  (`astro check`, build, unit, e2e, link check, axe on all 35 pages, line-height
+  on all 35, `pnpm audit`), and probed the live systems below.
+- The deployed draft was compared with a local build of the same commit:
+  byte-identical after normalising the JSON-LD build timestamp, and the inline
+  script hashes on `/contact/` match `netlify.toml` exactly — so what was
+  reviewed is what is deployed.
+
+### Findings
+
+| # | Finding | Severity | Status |
+|---|---|---|---|
+| S1 | **`/search/` pressed Enter → results wiped.** The form carried an inline `onsubmit="event.preventDefault();"`. `script-src` has no `'unsafe-inline'`, so the deployed site refuses attribute handlers and Enter fell through to a native GET to `/search/?`, reloading the page. Only `astro preview` (no CSP) ever ran the attribute — which is why every e2e test passed. **Pre-existing and live on `main`/i2i.illinois.gov today** (verified: same attribute, same CSP). | Functional defect with a CSP cause; not a vulnerability | **Fixed on `v3`** — handler moved into the bundled module (covered by `script-src 'self'`, no hash change). Two guards: `build.test.ts` fails on any `on*=` attribute in `dist/`; a Gherkin scenario presses Enter with the production CSP injected via `page.route`, and was confirmed to fail on the old page. |
+| S2 | **Forms had no `method`.** If the SiteForm bundle ever fails to run (JS off, a blocking extension, or — the realistic case — its CSP hash going stale), the browser's default submit is a **GET**, putting name, phone, email and message into the URL, browser history and Netlify logs, with no confirmation shown (so people retry). New on `v3` (no form existed on `main`). | Low (Medium if the hash ever drifts) | **Fixed** — `method="post"`; a script-less submit now goes nowhere and leaks nothing. The bundle's hash is unchanged (template markup is not part of the bundled script; `build.test.ts` confirms). |
+| S3 | **`plainText()` output was a live-HTML sink.** The first pass called `set:html={summary}` "pure downside, already tag-stripped". It is worse than that: `plainText()` strips tags and then *decodes* `&lt;`/`&gt;`, so a CMS summary of `Dr. X &lt;img src=x onerror=…&gt;` rendered as a live `<img>` (verified empirically by the fresh reviewer). Pre-existing on `main`; CSP blocks the handler, not the markup. | Low, CSP-mitigated, needs CMS write access | **Fixed** — the three sinks (`biographies/index.astro`, `biographies/[slug].astro`, `announcements/index.astro`) now use plain `{summary}` interpolation. |
+| S4 | **`TableOfContents.astro` `innerHTML` is *not* transitively de-risked** by the markdown sanitizer, contrary to the 2026-08-17 note: a sanitized `<h2>&lt;img …&gt;</h2>` has a DOM `textContent` of `<img …>`, which the TOC re-injects as markup; `h.id` is also interpolated unescaped into two attributes. Unchanged on the branch. | Low, CSP-mitigated, needs CMS write access | **Open** — build the items with `createElement`/`textContent`. Deliberately not done in this pass: the TOC script is one of the four hashed inline bundles, so the fix rotates a CSP hash in all three `netlify.toml` blocks and deserves its own tested commit. |
+| S5 | **Dependency advisories.** `pnpm audit`: 22 (13 high, 7 moderate, 2 low). Classified below. None is exploitable by a visitor: the deploy is static HTML with no server runtime, and the flagged code paths run only at build time or in dev tooling. The one with a real (if narrow) path is `sharp`/libvips, which decodes CMS-uploaded images during the Netlify build. | Hygiene; pre-launch | **Open** — see the table and the commands in `MERGE-CHECKLIST.md §4`. |
+| S6 | **Strapi media library is publicly listable** (`GET /api/upload/files` → 200, 98 files with metadata). Normal for the Strapi public role; every file was checked: 96 images already on the site, one public NOFO PDF, one `.docx` that is the published CHM Bible Theatre spotlight text. Nothing sensitive, but anything uploaded to the library in future is public from the moment it is uploaded, published or not. | Informational | CMS owner awareness. |
+| S7 | **`sanitize-html` upstream archived.** The `apostrophecms/sanitize-html` repo was archived 2026-02-26 in favour of a monorepo; releases continue and 2.17.7 post-dates both 2026 CVEs (2.17.3/2.17.4 fixes). | Maintenance | Pin and watch; DOMPurify is the fallback if releases stop. |
+
+### Live probes (read-only)
+
+| Probe | Result |
+|---|---|
+| `GET /api/forms`, `GET /api/forms/26`, GraphQL `forms` — anonymous | **403 / 403 / Forbidden.** The archive of form submissions (names, emails, messages) is not publicly readable. |
+| `GET /api/users` — anonymous | 403 |
+| GraphQL with `publicationState: PREVIEW` | Same 4 `pages` as live — no drafts are being built into the site. |
+| `i2i-docs.netlify.app/`, `/robots.txt`, the annotations `.docx`; `v3--i2i-docs.netlify.app/` | **401** on all four without the password. The 11 password-gated Playwright checks in `tests/e2e/docs-site.test.ts` were run against the live docs site and pass 11/11. |
+| `v3--i2i.netlify.app` response headers | Full CSP, COOP, CORP, HSTS, nosniff, Referrer-Policy, Permissions-Policy present, matching `netlify.toml`. |
+| `mail.icjia.cloud/status` | `mailgun.ok: true`, `last_failure: null`. (No POST was made to any mail route.) |
+| Every URL in the **live** site's sitemap opened on the draft | 34 × 200, 1 × 301 (`/grant-opportunities/` → Training & Technical Assistance, intended). No bookmarked address breaks. |
+| Deployed `/contact/` script under the real CSP | Runs: an empty submit shows the red validation banner, flags all six fields and stays on the page. Nothing was sent. |
+
+### Dependency advisories, classified
+
+Run `pnpm audit` for the live list. As of 2026-08-21:
+
+| Package (installed) | Advisories | Where it runs | Exploitable on the deployed site? | Fix |
+|---|---|---|---|---|
+| `astro` 6.3.7 | H: Host-header SSRF in prerendered error-page fetch (patched 6.4.6). M: XSS via unescaped spread-attribute names (6.4.6); incomplete fix of the same (7.0.6); reflected XSS via View Transition animation props (7.1.0). L: `transition:*` on hydrated islands (7.0.4). | Build / SSR runtime | **No.** Static output, no SSR, no islands, no View Transitions, no spread attributes anywhere in `src/`. | `pnpm update` → 6.4.8 clears the two 6.x-patched ones. The three 7.x-only ones concern features this site does not use; take them with the Astro 7 upgrade when it is planned. |
+| `sharp` 0.34.5 | H: inherited libvips CVEs (patched 0.35.0) | Netlify build, decoding CMS images | Narrow: a malicious image uploaded to the CMS could target the build container. Needs CMS upload access. | Bump `sharp` to `^0.35.3` (out of the current `^0.34` range, so explicit). |
+| `js-yaml` 4.1.1 (via astro) | H/H/M: quadratic CPU on crafted YAML | Build-time frontmatter | No — no untrusted YAML | `pnpm update` (4.3.x in range) |
+| `linkify-it` 5.0.1 (via markdown-it) | H: quadratic `mailto:` scan | Build-time markdown | No (build-time DoS at most) | `pnpm update` (5.0.2 in range) |
+| `svgo` 4.0.1 (via astro) | H: `removeScripts` leaves some scripts | Build-time SVG optimisation | No — no CMS SVG is passed through `astro:assets`; CSP blocks inline script regardless | `pnpm update` (4.0.2 in range) |
+| `fast-uri`, `yaml` (via `@astrojs/check`) | H×3, M | Type-checker / language server, dev only | No | `pnpm update` |
+| `nanoid`, `postcss`, `vite`, `esbuild` (via `vitest`) | H×4, M×2, L | Test tooling, dev only | No | `pnpm update` (esbuild 0.28 may need vite's next release) |
+
+After **any** dependency update: `pnpm build && pnpm test` — the CSP-hash test
+will say whether a re-bundle moved a hash, and `MERGE-CHECKLIST.md §4` says
+what to do if it did.
+
+### Out of scope for this repo, recorded for the infrastructure owner
+
+The mailer (`mail.icjia.cloud`) and the Strapi `forms` `create` permission are
+both open, unauthenticated endpoints by design — any HTTP client can POST to
+them without going through the site. The site's honeypot runs in the browser
+and cannot protect those endpoints from a direct POST. If unsolicited mail to
+staff ever becomes a problem, rate limiting and spam scoring belong in the
+mailer, which is shared ICJIA infrastructure, not in this static site.
 
 ## Method
 
@@ -157,10 +238,11 @@ injection (phishing markup, layout) is not blocked at all.
 > `/spotlights/public-narrative/` (a commented-out, non-rendered `<img>`); all
 > 166 displayed body images, every figure, heading anchor, and `srcset`
 > survived, and no `javascript:`/`on*`/`<iframe>` remained anywhere in `dist/`.
-> The two smaller sub-items below (the plain-text `set:html={summary}` and the
-> TOC `innerHTML`) are **not yet done** — both are transitively de-risked (the
-> summary is already tag-stripped by `plainText`; TOC headings now come from
-> sanitized bodies) and remain as optional follow-ups.
+> The two smaller sub-items below were left as optional follow-ups on the
+> theory that both were transitively de-risked. **The second pass showed that
+> theory was wrong for both** (S3, S4 above): `plainText` decodes entities, so
+> its output was a live-HTML sink, and the TOC re-injects heading `textContent`
+> as markup. The summary sinks were fixed on 2026-08-21; the TOC item is open.
 
 **The mitigation that was applied:** add an HTML sanitizer to
 `renderMarkdown()`'s output so defense no longer rests solely on the CSP —
@@ -201,7 +283,12 @@ injection (phishing markup, layout) is not blocked at all.
 | # | Action | Severity | Status |
 |---|---|---|---|
 | 1 | Add an HTML sanitizer to `renderMarkdown()` (§6) | Medium (defense-in-depth; CSP-mitigated) | **Done — `v3`, 2026-08-17** |
-| 1b | Switch plain-text `set:html={summary}` to `{summary}`; escape the TOC `innerHTML` (§6) | Low (transitively de-risked by #1) | Open — optional follow-up |
+| 1b | Switch plain-text `set:html={summary}` to `{summary}` (§6, S3) | Low | **Done — `v3`, 2026-08-21** |
+| 1c | Build the TOC items with `createElement`/`textContent`; escape `h.id` (§6, S4) | Low (CSP-mitigated) | Open — own commit, rotates one CSP hash |
+| 1d | `method="post"` on the public forms (S2) | Low | **Done — `v3`, 2026-08-21** |
+| 1e | Move the `/search/` Enter handler out of an inline attribute (S1) | Functional | **Done — `v3`, 2026-08-21**, with two guards |
+| 1f | `pnpm update` + `sharp ^0.35.3` before merge (S5) | Hygiene | Open — see `MERGE-CHECKLIST.md §4` |
+| 1g | Run the build guards on Netlify — `command = "pnpm build && pnpm vitest run tests/unit/build.test.ts"` — so a stale CSP hash or a stray `on*=` attribute fails the deploy instead of silently disabling the forms (the test only runs when a developer remembers to run it today) | Process | Open — recommended; the user's call, as it changes the deploy pipeline |
 | 2 | Reconcile the contradictory `publish.sh` comments (§note 1) | Informational | Open — anytime |
 | 3 | Optionally add `X-Robots-Tag: noindex` to the app branch-deploy context (§note 3) | Informational | Open — optional |
 

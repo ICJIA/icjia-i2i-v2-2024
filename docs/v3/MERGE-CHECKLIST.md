@@ -178,6 +178,41 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
   a stale hash disables both forms in production while every page still
   renders perfectly.
 
+  Since 2026-08-21 the same test file also fails on any inline `on*=""`
+  attribute anywhere in `dist/`. Those are refused by the CSP just like an
+  unlisted script, and the search page shipped with one for months
+  (`onsubmit="event.preventDefault();"` — so Enter reloaded the page and
+  wiped the results, on the live site). Handlers go in the bundled scripts.
+
+- **Update the dependencies.** `pnpm audit` on 2026-08-21 listed 22 advisories
+  (13 high, 7 moderate, 2 low). None is reachable by a visitor — the deploy is
+  static HTML and the flagged code runs at build time or in dev tooling — but
+  a state site should not ship with a red audit, and the `sharp`/libvips one
+  is real for a malicious image uploaded to the CMS. The classification is in
+  `security-review.md` ("Dependency advisories, classified"). To clear most of
+  it without a major upgrade:
+
+  ```bash
+  cd astro
+  pnpm update                      # in-range: astro 6.4.x, js-yaml, linkify-it, svgo, vite, postcss, …
+  pnpm add sharp@^0.35.3           # out of range, so explicit
+  pnpm audit
+  pnpm build && pnpm test          # the CSP-hash test says whether a re-bundle moved a hash
+  pnpm test:e2e
+  ```
+
+  The three advisories that remain need Astro 7 and concern features this
+  site does not use (View Transitions, hydrated islands, spread attributes).
+  Take them with the Astro 7 upgrade when that is planned, not the week of
+  the merge. **Whatever moves a hash: update all three `script-src` blocks.**
+
+- **Consider running the build guards on Netlify.** Today the CSP-hash and
+  inline-handler tests in `tests/unit/build.test.ts` run only when someone runs
+  `pnpm test`; Netlify's command is `pnpm build` alone. Changing it to
+  `pnpm build && pnpm vitest run tests/unit/build.test.ts` makes a stale hash
+  fail the deploy instead of the forms. Optional, but cheap — and the flip in
+  §1 is exactly the kind of edit that moves the form bundle's hash.
+
 ---
 
 ## 5. Content decisions still open (not blockers)
