@@ -41,6 +41,15 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
         aria-label="Search query"
         autofocus
       />
+      {/* A real submit button. Results render as you type, so nothing needs
+          "submitting" — but a form with no submit control fails WCAG 3.2.2
+          (HTML_CodeSniffer H32, found by the 2026-09-22 Pa11y run): a keyboard
+          or switch user has no guaranteed way to trigger it, and a sighted
+          user has no affordance that Enter is safe. The submit handler below
+          keeps the page and re-runs the same search. */}
+      <button type="submit" id="search-submit" class="search-submit">
+        Search
+      </button>
       <button
         type="button"
         id="search-clear"
@@ -299,7 +308,12 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
   // site was broken. This bundled module is same-origin and covered by
   // script-src 'self'; tests/unit/build.test.ts now fails the build if an
   // on*="" attribute reappears anywhere in dist/.
-  form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    // The Search button (and Enter) re-run the search already rendered while
+    // typing, so the result is the same either way and the page stays put.
+    renderResults(input.value.trim());
+  });
 
   input.addEventListener('input', () => {
     renderResults(input.value.trim());
@@ -337,6 +351,18 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
   .search-input:focus {
     outline: 2px solid var(--color-brand-blue);
     outline-offset: 2px;
+  }
+  .search-submit {
+    background: var(--color-i2i-navy, #0e4474);
+    color: #fff; /* 15.3:1 */
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .search-submit:hover {
+    filter: brightness(1.15);
   }
   .search-clear {
     background: var(--color-brand-blue);

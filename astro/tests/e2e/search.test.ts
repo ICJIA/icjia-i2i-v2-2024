@@ -39,6 +39,25 @@ test.describe('Search', () => {
     await expect(page.locator('#search-empty')).toBeVisible();
   });
 
+  test('the form has a real submit button, and using it keeps the results', async ({ page }) => {
+    // WCAG 3.2.2 / HTML_CodeSniffer H32: a form needs a submit control. Found
+    // by the 2026-09-22 Pa11y run; the button re-runs the search in place.
+    await page.goto('/search/');
+    await expect(page.locator('#search-status')).toContainText(/Index ready/i, {
+      timeout: 10_000,
+    });
+    await page.locator('#search-input').fill('program');
+    await page.waitForTimeout(300);
+    await expect(page.locator('#search-status')).toContainText(/\d+\s+search\s+result/);
+    const submit = page.locator('#search-form button[type="submit"]');
+    await expect(submit).toHaveText('Search');
+    await submit.click();
+    await page.waitForTimeout(300);
+    // Still on the page (no reload, no query string) and the results are still there.
+    await expect(page).toHaveURL(/\/search\/$/);
+    await expect(page.locator('#search-status')).toContainText(/\d+\s+search\s+result/);
+  });
+
   test('status region uses aria-live', async ({ page }) => {
     await page.goto('/search/');
     const status = page.locator('#search-status');

@@ -7,7 +7,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [v3 branch] - 2026-09-22 — unreleased (Week 8)
 
 Full accessibility audit of the draft and the work that came out of it. The
-audit itself is `docs/v3/i2i-v3-accessibility-audit.md` (+ .html, .docx, .json,
+audit itself is `docs/v3/IDS-accessibility-assessment-i2i-v3draft.md` (+ .html, .docx, .json,
 a `.llm.md` plain-text edition and a screenshot gallery), built by
 `docs/v3/build-audit.sh` and published by `publish.sh`.
 
@@ -39,10 +39,18 @@ a `.llm.md` plain-text edition and a screenshot gallery), built by
   the original upload (one was 3024×4032, 2.6 MB).
 - `BaseLayout` `noindex` prop (handed to astro-seo).
 - `docs/v3/llms.txt`, `build-audit.sh`, the `.llm.md` editions of both reports,
-  and the screenshot gallery `i2i-v3-accessibility-audit-screens.html`.
+  and the screenshot gallery `IDS-accessibility-assessment-i2i-v3draft-screens.html`.
+  The assessment is named `IDS-accessibility-assessment-i2i-v3draft` (the
+  official IDS assessment, not a personal audit) and carries two independent
+  re-runs beside the MCP results: the official `lighthouse` and `axe-core`
+  packages (section 7) and Pa11y / HTML_CodeSniffer, a second rule engine with
+  no shared code (section 8), each on all 35 pages × phone/desktop × light/dark.
 
 ### Fixed
 
+- `/search/`: the search form had no submit control (HTML_CodeSniffer H32.2,
+  WCAG 3.2.2), found by the Pa11y third-engine run. A "Search" submit button
+  re-runs the search in place; a browser test asserts it.
 - `/program-overview/`: the "The PARLOR Process" link in the "Next:" line was
   distinguishable by colour alone (navy in near-black, 1.7:1, no underline —
   WCAG 1.4.1). Underlined.
