@@ -6,7 +6,7 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import CmsImage from '~/components/CmsImage.astro';
-import { mediaAltForUrl } from '~/lib/mediaAlt';
+import { mediaAltForUrl, mediaCaptionForUrl } from '~/lib/mediaAlt';
 
 interface ResourceCard {
   title: string;
@@ -15,6 +15,8 @@ interface ResourceCard {
   external?: boolean;
   img: string;
   alt: string;
+  /** Visible caption under the picture: the library's caption, else the alt text. */
+  caption?: string;
 }
 
 const baseCards: ResourceCard[] = [
@@ -62,7 +64,10 @@ const baseCards: ResourceCard[] = [
 // The picture's alt text comes from the media library; the card title above is
 // only the fallback for a file that has none.
 const cards: ResourceCard[] = await Promise.all(
-  baseCards.map(async (c) => ({ ...c, alt: (await mediaAltForUrl(c.img)) ?? c.alt })),
+  baseCards.map(async (c) => {
+    const alt = (await mediaAltForUrl(c.img)) ?? c.alt;
+    return { ...c, alt, caption: (await mediaCaptionForUrl(c.img)) ?? alt };
+  }),
 );
 ---
 
@@ -97,12 +102,14 @@ const cards: ResourceCard[] = await Promise.all(
                 <CmsImage
                   url={c.img}
                   alt={c.alt}
+                  caption={c.caption}
+                  figureClass="resource-card__figure"
                   widths={[150, 300, 450]}
                   sizes="150px"
                   width={150}
                   height={150}
                   class="rounded-xl"
-                  style="width: 150px; height: 150px; object-fit: cover; flex-shrink: 0; margin: 0.75rem;"
+                  style="width: 150px; height: 150px; object-fit: cover;"
                   loading="lazy"
                 />
               </div>
@@ -161,5 +168,12 @@ const cards: ResourceCard[] = await Promise.all(
     .resource-action {
       font-size: 0.875rem;
     }
+  }
+  /* The picture's figure takes the margin the picture itself used to carry,
+   * so the caption lines up with the picture's left edge. */
+  :global(.resource-card__figure) {
+    flex-shrink: 0;
+    width: 150px;
+    margin: 0.75rem;
   }
 </style>

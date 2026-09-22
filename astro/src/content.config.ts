@@ -182,6 +182,9 @@ const biographies = defineCollection({
       headshotAlt: data.headshot?.data
         ? cmsAlt(data.headshot.data.attributes, data.title)
         : `No photograph yet of ${data.title}`,
+      // The visible caption under the headshot: the library's caption field if
+      // an editor wrote one, otherwise the alt text (see CmsImage).
+      headshotCaption: data.headshot?.data?.attributes?.caption?.trim() || null,
       rawText: rawText(data.body),
       hideFromSearch: false,
       hideFromSitemap: false,

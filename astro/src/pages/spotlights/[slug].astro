@@ -19,7 +19,7 @@ import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
 import DetailHero from '~/components/DetailHero.astro';
 import { toSlug } from '~/lib/slug';
-import { cmsAlt } from '~/lib/mediaAlt';
+import { cmsAlt, cmsCaption } from '~/lib/mediaAlt';
 
 export async function getStaticPaths() {
   const items = await getCollection('spotlights');
@@ -78,6 +78,7 @@ const showTOC = data.showTableOfContents === true;
     tagline={data.tagline}
     logoUrl={logoURL}
     logoAlt={cmsAlt(logo, `${data.title} logo`)}
+    logoCaption={cmsCaption(logo, cmsAlt(logo, `${data.title} logo`))}
   />
 
   <div class="detail-page">

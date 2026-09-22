@@ -4,7 +4,7 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import CmsImage from '~/components/CmsImage.astro';
-import { mediaAltForUrl } from '~/lib/mediaAlt';
+import { mediaAltForUrl, mediaCaptionForUrl } from '~/lib/mediaAlt';
 import SiteForm from '~/components/SiteForm.astro';
 import TestModeNotice from '~/components/TestModeNotice.astro';
 
@@ -22,6 +22,8 @@ const contactFields = [
 
 const HERO_URL = 'https://i2i.icjia-api.cloud/uploads/istockphoto_1442306672_2048x2048_b36a1a706f.jpg';
 const heroAlt = (await mediaAltForUrl(HERO_URL)) ?? '';
+// Visible caption under the hero: the library's caption if one is written, else the alt text.
+const heroCaption = (await mediaCaptionForUrl(HERO_URL)) ?? heroAlt;
 ---
 
 <BaseLayout
@@ -52,6 +54,8 @@ const heroAlt = (await mediaAltForUrl(HERO_URL)) ?? '';
     <CmsImage
       url={HERO_URL}
       alt={heroAlt}
+      caption={heroCaption}
+      figureClass="cms-figure--full"
       widths={[640, 960, 1280, 1920]}
       sizes="100vw"
       width={1920}

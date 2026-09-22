@@ -6,7 +6,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { absoluteMediaURL } from '~/lib/strapi';
 import CmsImage from '~/components/CmsImage.astro';
-import { cmsAlt } from '~/lib/mediaAlt';
+import { cmsAlt, cmsCaption } from '~/lib/mediaAlt';
 import ArchivedCard from '~/components/ArchivedCard.astro';
 import { archiveHref } from '~/lib/archive';
 
@@ -48,6 +48,8 @@ function logoURL(logo: unknown): string | null {
         {
           spotlights.map((s) => {
             const logo = logoURL(s.data.logo);
+            const logoAttrs = (s.data.logo as LogoData)?.data?.attributes;
+            const logoAlt = cmsAlt(logoAttrs, `${s.data.title} logo`);
             return <li>{s.data.archived ? (
               <ArchivedCard title={s.data.title} kind="spotlight" href={archiveHref('spotlight', s.data.slug)} />
             ) : (
@@ -55,7 +57,9 @@ function logoURL(logo: unknown): string | null {
                 {logo && (
                   <CmsImage
                     url={logo}
-                    alt={cmsAlt((s.data.logo as LogoData)?.data?.attributes, `${s.data.title} logo`)}
+                    alt={logoAlt}
+                    caption={cmsCaption(logoAttrs, logoAlt)}
+                    figureClass="cms-figure--center"
                     widths={[200, 400, 600]}
                     sizes="200px"
                     width={200}

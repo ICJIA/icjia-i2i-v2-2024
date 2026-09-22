@@ -14,7 +14,7 @@ import MediaSlider from '~/components/MediaSlider.astro';
 import { getCollection } from 'astro:content';
 import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
-import { cmsAlt } from '~/lib/mediaAlt';
+import { cmsAlt, cmsCaption } from '~/lib/mediaAlt';
 import { formatDateShort } from '~/lib/dateFormat';
 import {
   ARCHIVE_KIND_LABEL,
@@ -46,6 +46,8 @@ interface Entry {
   /** A picture that belonged to the entry: splash, logo or headshot. */
   imageUrl?: string | null;
   imageAlt?: string;
+  /** Visible caption under the picture: the library's caption, else the alt text. */
+  imageCaption?: string;
   imageClass?: string;
   /** A tagline or summary shown before the body. */
   lead?: string | null;
@@ -88,6 +90,7 @@ for (const a of announcements.filter((x) => x.data.archived)) {
     meta: `${(a.data.category || 'News').toUpperCase()} | ${formatDateShort(a.data.postDate).toUpperCase()}`,
     imageUrl: splashUrl ? absoluteMediaURL(splashUrl) : null,
     imageAlt: cmsAlt(splash, a.data.title),
+    imageCaption: cmsCaption(splash, cmsAlt(splash, a.data.title)),
     imageClass: 'archive__splash',
     html: await renderMarkdown(a.data.body),
     media: a.data.media as MediaList | undefined,
@@ -105,6 +108,7 @@ for (const s of spotlights.filter((x) => x.data.archived)) {
     meta: 'Cohort Spotlight',
     imageUrl: logo?.url ? absoluteMediaURL(logo.url) : null,
     imageAlt: cmsAlt(logo, `${s.data.title} logo`),
+    imageCaption: cmsCaption(logo, cmsAlt(logo, `${s.data.title} logo`)),
     imageClass: 'archive__logo',
     lead: s.data.tagline,
     html: await renderMarkdown(s.data.body),
@@ -135,6 +139,7 @@ for (const b of bios.filter((x) => x.data.archived)) {
     meta: b.data.position,
     imageUrl: b.data.headshotURL,
     imageAlt: b.data.headshotAlt,
+    imageCaption: b.data.headshotCaption || b.data.headshotAlt,
     imageClass: 'archive__headshot',
     html: await renderMarkdown(b.data.body),
   });
@@ -207,6 +212,8 @@ const hasGallery = (m: MediaList | undefined) => Boolean(m?.data && m.data.lengt
                   <CmsImage
                     url={e.imageUrl}
                     alt={e.imageAlt ?? ''}
+                    caption={e.imageCaption ?? e.imageAlt}
+                    figureClass={e.imageClass === 'archive__splash' ? 'cms-figure--full' : undefined}
                     widths={[320, 640, 960]}
                     sizes="(min-width: 768px) 50vw, 100vw"
                     class={`archive__image ${e.imageClass ?? ''}`}

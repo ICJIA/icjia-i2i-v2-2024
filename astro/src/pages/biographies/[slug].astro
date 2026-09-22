@@ -44,6 +44,8 @@ const data = bio.data;
           <CmsImage
             class="rounded-xl mt-12 bio-detail-headshot"
             alt={data.headshotAlt}
+            caption={data.headshotCaption || data.headshotAlt}
+            figureClass="cms-figure--center"
             url={data.headshotURL}
             widths={[120, 240, 360]}
             sizes="120px"

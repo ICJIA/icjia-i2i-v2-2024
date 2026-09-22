@@ -1,0 +1,37 @@
+﻿Reminder (HTML_CodeSniffer code),Times raised,Pages,What it asks a person to check,Which hand check in this report covers it
+"ℹ️ 2_4_4.H77,H78,H79,H80,H81","5,032",37,Check that each link's text says where it goes (raised once per link),Every link has a name (axe-core link-name rule passed on every page); read through in the captures. No change.
+ℹ️ 1_1_1.G94.Image,676,37,"Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description (once per picture)","Sections 12 and 13: every picture, its alt text, verified in the source. No change."
+"ℹ️ 1_1_1.G73,G74",676,37,"Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description (once per picture)","Sections 12 and 13: every picture, its alt text, verified in the source. No change."
+ℹ️ 3_2_1.G107,256,10,Check that focusing a form field does not change the page (once per field),The forms and the search box were used from the keyboard; nothing changes on focus. No change.
+ℹ️ 2_4_2.H25.2,148,37,Check that the page title describes the page,The titles are listed in section 11; each names its page. No change.
+ℹ️ 1_3_2.G57,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 1_3_3.G96,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 1_3_4.,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 1_4_1.G14,G182",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 1_4_4.G142,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 1_4_5.G140,C22,C30.AALevel",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 1_4_10.C32,C31,C33,C38,SCR34,G206",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 1_4_11.G195,G207,G18,G145,G174,F78",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 1_4_12.C36,C35",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 1_4_13.F95,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 2_1_4.,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 2_2_2.SCR33,SCR22,G187,G152,G186,G191",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 2_3_1.G19,G176",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 2_4_1.G1,G123,G124,H69",148,37,Check that repeated blocks can be skipped,"Skip links on every page, tested (section 11). No change."
+ℹ️ 2_4_3.H4.2,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 2_4_5.G125,G64,G63,G161,G126,G185",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 2_4_6.G130,G131",148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+"ℹ️ 2_4_7.G149,G165,G195,C15,SCR31",148,37,Check that keyboard focus is visible,A visible focus ring was confirmed on the skip link and form controls (section 11). No change.
+ℹ️ 2_5_1.,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 2_5_2.,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 2_5_3.F96,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 2_5_4.,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 3_1_2.H58,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 3_2_3.G61,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 3_2_4.G197,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 4_1_3.,148,37,A reminder to check this success criterion by hand,Covered by the hand checks in sections 9 to 13; nothing found.
+ℹ️ 1_3_5.H98,48,3,Check that personal-data fields declare their purpose (autocomplete),"The contact fields (name, email, phone) could carry autocomplete attributes; a small improvement, noted in section 16."
+"ℹ️ 3_3_1.G83,G84,G85",12,3,"Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable","Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change."
+"ℹ️ 3_3_2.G131,G89,G184,H90",12,3,"Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable","Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change."
+ℹ️ 3_3_3.G177,12,3,"Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable","Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change."
+"ℹ️ 3_3_4.G98,G99,G155,G164,G168.LegalForms",12,3,"Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable","Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change."

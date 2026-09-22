@@ -9,7 +9,7 @@ import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
 import sanitizeHtml from 'sanitize-html';
 import { getCmsImage, isCmsUrl } from './cmsImage';
-import { mediaAltForUrl } from './mediaAlt';
+import { mediaAltForUrl, mediaCaptionForUrl } from './mediaAlt';
 import type { CmsImageAttrs, CmsImageOptions } from './cmsImage';
 
 const md: MarkdownIt = new MarkdownIt({
@@ -46,6 +46,7 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
     '*': ['id', 'class'],
     a: ['href', 'name', 'rel', 'target', 'aria-label', 'aria-hidden'],
     img: ['src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'decoding', 'style'],
+    figcaption: ['aria-hidden'],
     th: ['scope', 'colspan', 'rowspan', 'align', 'style'],
     td: ['colspan', 'rowspan', 'align', 'style'],
   },
@@ -114,6 +115,21 @@ async function resolveCmsImages(
  * that have alternative text appear in the map, so a plain `.get()` doubles as
  * the "does the library know better?" test.
  */
+/** Media-library captions for a batch of CMS URLs, keyed by URL (files with one). */
+async function resolveCmsCaptions(urls: Iterable<string>): Promise<Map<string, string>> {
+  const unique = [...new Set([...urls].filter((u) => u && isCmsUrl(u)))];
+  const entries = await Promise.all(
+    unique.map(async (url) => [url, await mediaCaptionForUrl(url)] as const),
+  );
+  return new Map(entries.filter((e): e is readonly [string, string] => Boolean(e[1])));
+}
+
+/** The visible caption for a picture in a body: editor's caption, else the alt. */
+function captionMarkup(caption: string, alt: string): string {
+  const hidden = caption === alt ? ' aria-hidden="true"' : '';
+  return `<figcaption class="cms-figure__caption"${hidden}>${caption.replace(/</g, '&lt;')}</figcaption>`;
+}
+
 async function resolveCmsAlts(urls: Iterable<string>): Promise<Map<string, string>> {
   const unique = [...new Set([...urls].filter((u) => u && isCmsUrl(u)))];
   const entries = await Promise.all(
@@ -136,6 +152,7 @@ async function stripMDC(body: string): Promise<string> {
   }
   const optimized = await resolveCmsImages(urls, MDC_IMAGE_OPTS);
   const libraryAlts = await resolveCmsAlts(urls);
+  const libraryCaptions = await resolveCmsCaptions(urls);
 
   // Pass 2 — substitute synchronously from the resolved map.
   return body.replace(MDC_IMAGE_RX, (_match, yaml) => {
@@ -143,8 +160,12 @@ async function stripMDC(body: string): Promise<string> {
     const url = props['url'] || '';
     // The media library's alt text wins over the one typed into the shortcode:
     // it is written once, per file, and reviewed in one place.
-    const alt = (libraryAlts.get(url) || props['alt'] || '').replace(/"/g, '&quot;');
-    const caption = props['caption'] || '';
+    const altText = libraryAlts.get(url) || props['alt'] || '';
+    const alt = altText.replace(/"/g, '&quot;');
+    // Every picture shows a caption: the shortcode's own, else the library's,
+    // else the alt text (hidden from assistive technology in that last case —
+    // the alt already carries it).
+    const caption = props['caption'] || libraryCaptions.get(url) || altText;
 
     const img = optimized.get(url);
     const srcAttr = img?.src || url;
@@ -159,9 +180,9 @@ async function stripMDC(body: string): Promise<string> {
     const widthAttr = w ? ` width="${w}"` : '';
     const heightAttr = h ? ` height="${h}"` : '';
 
-    return `<figure class="my-8 text-center">
-  <img src="${srcAttr}"${srcsetAttr} alt="${alt}"${widthAttr}${heightAttr} loading="lazy" decoding="async" class="mx-auto rounded-xl" />
-  ${caption ? `<figcaption class="mt-2 text-xs font-black">${caption}</figcaption>` : ''}
+    return `<figure class="cms-figure cms-figure--center my-8">
+  <img src="${srcAttr}"${srcsetAttr} alt="${alt}"${widthAttr}${heightAttr} loading="lazy" decoding="async" class="rounded-xl" />
+  ${caption ? captionMarkup(caption, altText) : ''}
 </figure>`;
   });
 }
@@ -190,9 +211,10 @@ async function rewriteImages(html: string): Promise<string> {
   }
   const optimized = await resolveCmsImages(urls, BODY_IMAGE_OPTS);
   const libraryAlts = await resolveCmsAlts(urls);
+  const libraryCaptions = await resolveCmsCaptions(urls);
 
   // Pass 2 — substitute synchronously.
-  return html.replace(IMG_RX, (_, attrs: string) => {
+  const rewritten = html.replace(IMG_RX, (_, attrs: string) => {
     let out = attrs;
 
     const srcMatch = out.match(SRC_ATTR_RX);
@@ -247,6 +269,16 @@ async function rewriteImages(html: string): Promise<string> {
     if (!/\bloading\s*=/i.test(out)) out += ' loading="lazy"';
     if (!/\bdecoding\s*=/i.test(out)) out += ' decoding="async"';
     return `<img${out}>`;
+  });
+  // A picture standing alone in a paragraph becomes a captioned figure: the
+  // library's caption if one is written, else the picture's alt text (hidden
+  // from assistive technology in that case — the alt already carries it).
+  return rewritten.replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/gi, (whole, img: string) => {
+    const alt = (img.match(/\balt\s*=\s*"([^"]*)"/i)?.[1] ?? '').replace(/&quot;/g, '"');
+    const src = img.match(SRC_ATTR_RX)?.[2] ?? '';
+    const caption = libraryCaptions.get(src) || alt;
+    if (!caption) return whole;
+    return `<figure class="cms-figure cms-figure--center my-8">${img}${captionMarkup(caption, alt)}</figure>`;
   });
 }
 

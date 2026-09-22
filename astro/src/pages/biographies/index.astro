@@ -45,6 +45,9 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
                     loading="lazy"
                     class="rounded-xl mt-12 bio-card-headshot"
                     alt={bio.data.headshotAlt}
+                    caption={bio.data.headshotCaption || bio.data.headshotAlt}
+                    figureClass="cms-figure--center"
+                    
                     url={bio.data.headshotURL}
                     widths={[175, 350, 525]}
                     sizes="175px"

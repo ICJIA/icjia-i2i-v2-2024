@@ -1,0 +1,36 @@
+﻿Page,MCP: axecap desktop · phone (violations),MCP: four-mode matrix (violations),Independent: desktop light,Independent: desktop dark,Independent: phone light,Independent: phone dark,Same result?,Errors / remediation
+Institute 2 Innovate (i2i) | Illinois Capacity Building,0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 40 pass · review color-contrast,0 v · 40 pass · review color-contrast,0 v · 40 pass · review color-contrast,0 v · 40 pass · review color-contrast,Yes,None; splash text over a gradient passes by pixel check
+Announcements,0 · 0,0 · 0 · 0 · 0,0 v · 40 pass,0 v · 40 pass,0 v · 40 pass,0 v · 40 pass,Yes,None needed
+i2i Team Growth,0 · 0,0 · 0 · 0 · 0,0 v · 40 pass,0 v · 40 pass,0 v · 40 pass,0 v · 40 pass,Yes,None needed
+Meet the Team,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Aaliyah Gaston,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Andrea Gatewood,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Dr. Michelle Martinez,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Brandon Hilton,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Chandrea Chaiyarat,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Clair Daney,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Dr. Cornelius Davis Sr.,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Courtney Wade,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Demetri Alexakos,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Dr. Tasha Williams,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Katherine L. Staten,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+The i2i Cohorts,0 · 0,0 · 0 · 0 · 0,0 v · 43 pass,0 v · 43 pass,0 v · 43 pass,0 v · 43 pass,Yes,None needed
+Contact i2i,0 · 0,0 · 0 · 0 · 0,0 v · 45 pass,0 v · 45 pass,0 v · 45 pass,0 v · 45 pass,Yes,None needed
+Cohort Graduations,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+2023 Graduation,0 · 0,0 · 0 · 0 · 0,0 v · 43 pass,0 v · 43 pass,0 v · 43 pass,0 v · 43 pass,Yes,None needed
+State of Illinois Privacy Policy,0 · 0,0 · 0 · 0 · 0,0 v · 43 pass,0 v · 43 pass,0 v · 40 pass,0 v · 40 pass,Yes,None needed
+The PARLOR Process,0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,Yes,"None; the PARLOR letters are white on navy (contrastcap false positive, section 7)"
+i2i Overview,"0 · 0 (review: color-contrast, link-in-text-block)",0 · 0 · 0 · 0,"0 v · 41 pass · review color-contrast, link-in-text-block","0 v · 41 pass · review color-contrast, link-in-text-block","0 v · 41 pass · review color-contrast, link-in-text-block","0 v · 41 pass · review color-contrast, link-in-text-block",Yes,"""The PARLOR Process"" link underlined (fixed today); the contrast note over the gradient passes by pixel check"
+Resources,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Search i2i,0 · 0,0 · 0 · 0 · 0,0 v · 45 pass,0 v · 45 pass,0 v · 45 pass,0 v · 45 pass,Yes,None needed
+Community Spotlight Submission,0 · 0,0 · 0 · 0 · 0,0 v · 45 pass,0 v · 45 pass,0 v · 45 pass,0 v · 45 pass,Yes,None needed
+Cohort Spotlights,0 · 0,0 · 0 · 0 · 0,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,0 v · 39 pass,Yes,None needed
+Spotlight on CHM Bible Theatre Productions (CHMBT),0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 44 pass · review color-contrast,0 v · 44 pass · review color-contrast,0 v · 44 pass · review color-contrast,0 v · 44 pass · review color-contrast,Yes,"None; the decorative ""→"" glyph is exempt"
+Spotlight on Equiticity,0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 42 pass · review color-contrast,0 v · 42 pass · review color-contrast,0 v · 43 pass · review color-contrast,0 v · 43 pass · review color-contrast,Yes,"None; the decorative ""→"" glyph is exempt"
+Spotlight on Metro East Organizing Coalition (MEOC),0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 42 pass · review color-contrast,0 v · 42 pass · review color-contrast,0 v · 43 pass · review color-contrast,0 v · 43 pass · review color-contrast,Yes,"None; the decorative ""→"" glyph is exempt"
+Spotlight on Public Narrative,0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,Yes,"None; the decorative ""→"" glyph is exempt"
+"Spotlight on Reassemble, Education, & Training Inc (R.E.T)",0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 40 pass · review color-contrast,0 v · 40 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,Yes,"None; the decorative ""→"" glyph is exempt"
+Spotlight on True Believers Community Connections (TBCC),0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 43 pass · review color-contrast,0 v · 43 pass · review color-contrast,0 v · 43 pass · review color-contrast,0 v · 43 pass · review color-contrast,Yes,"None; the decorative ""→"" glyph is exempt"
+Spotlight on The Urban Male Network,0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,Yes,"None; the decorative ""→"" glyph is exempt"
+Spotlight on Vision of Restoration,0 · 0 (review: color-contrast),0 · 0 · 0 · 0,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,0 v · 41 pass · review color-contrast,Yes,"None; the decorative ""→"" glyph is exempt"
+Training & Technical Assistance,0 · 0,0 · 0 · 0 · 0,0 v · 42 pass,0 v · 42 pass,0 v · 42 pass,0 v · 42 pass,Yes,None needed

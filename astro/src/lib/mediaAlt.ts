@@ -89,3 +89,23 @@ export function cmsAlt(
 ): string {
   return media?.alternativeText?.trim() || media?.caption?.trim() || fallback;
 }
+
+/**
+ * The visible caption for a picture: the media library's caption field when
+ * an editor has written one, otherwise the alt text (which the caller has
+ * already resolved). Every picture on the site shows one under it.
+ */
+export function cmsCaption(
+  media: { caption?: string | null } | null | undefined,
+  alt: string,
+): string {
+  return media?.caption?.trim() || alt;
+}
+
+/** The media library's caption for a hard-coded CMS URL, if an editor wrote one. */
+export async function mediaCaptionForUrl(url: string): Promise<string | undefined> {
+  const hash = mediaHashFromUrl(url);
+  if (!hash) return undefined;
+  const caption = (await loadMediaLibrary()).get(hash)?.caption?.trim();
+  return caption || undefined;
+}

@@ -14,7 +14,7 @@ import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
 import CmsImage from '~/components/CmsImage.astro';
 import { toSlug } from '~/lib/slug';
-import { cmsAlt } from '~/lib/mediaAlt';
+import { cmsAlt, cmsCaption } from '~/lib/mediaAlt';
 
 export async function getStaticPaths() {
   const items = await getCollection('announcements');
@@ -79,6 +79,8 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
           <CmsImage
             url={splashURL}
             alt={cmsAlt(splash, data.title)}
+            caption={cmsCaption(splash, cmsAlt(splash, data.title))}
+            figureClass="cms-figure--full"
             widths={[640, 960, 1280, 1920]}
             sizes="100vw"
             class="w-full object-cover"
@@ -86,9 +88,6 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
             loading="eager"
             fetchpriority="high"
           />
-          {splash?.caption && (
-            <div class="text-center mt-3 font-bold">{splash.caption}</div>
-          )}
         </div>
       )
     }

@@ -82,10 +82,18 @@ const slides = await Promise.all(items.map(async (m, i) => {
   const fullAlt = description
     ? `${description} (${galleryName}, full size, photo ${i + 1} of ${total})`
     : `${galleryName}: full size photo ${i + 1} of ${total}`;
+  // The visible caption under the full-size photo: the editor's caption if
+  // there is one, otherwise the description (the alt text). When it is the
+  // description it is hidden from assistive technology, which already gets it
+  // from the picture's alt.
+  const captionText = caption || description;
+  const captionFromAlt = !caption && !!description;
   return {
     fullURL,
     thumbURL,
     caption,
+    captionText,
+    captionFromAlt,
     buttonAlt,
     thumbAlt,
     fullAlt,
@@ -163,7 +171,9 @@ const first = slides[0];
       </div>
 
       <div class="media-slider-stage">
-        <div class="flex items-center justify-center">
+        {/* The photo and its caption are one figure, so the caption sits under
+            the photo and wraps at its edges (global .cms-figure rules). */}
+        <figure class="cms-figure cms-figure--center media-slider-figure">
           {/* loading="lazy", not eager: the gallery sits below the body card on
               every detail page, so this full-size image is never in the initial
               viewport. Eager made it the LCP element on
@@ -179,14 +189,15 @@ const first = slides[0];
             decoding="async"
             class="slide-fullsize"
           />
-        </div>
-        <div
-          data-caption
-          class="media-slider-fullcaption mt-5 mb-0"
-          hidden={!first.caption}
-        >
-          {first.caption}
-        </div>
+          <figcaption
+            data-caption
+            class="cms-figure__caption media-slider-fullcaption"
+            aria-hidden={first.captionFromAlt ? 'true' : undefined}
+            hidden={!first.captionText}
+          >
+            {first.captionText}
+          </figcaption>
+        </figure>
       </div>
     </div>
   )
@@ -197,6 +208,8 @@ const first = slides[0];
     fullURL: string;
     thumbURL: string;
     caption: string;
+    captionText: string;
+    captionFromAlt: boolean;
     buttonAlt: string;
     thumbAlt: string;
     fullAlt: string;
@@ -233,13 +246,10 @@ const first = slides[0];
         // constrains the image to its column.
         if (s.width) fullImg.setAttribute('width', String(s.width));
         if (s.height) fullImg.setAttribute('height', String(s.height));
-        if (s.caption) {
-          captionEl.textContent = s.caption;
-          captionEl.hidden = false;
-        } else {
-          captionEl.textContent = '';
-          captionEl.hidden = true;
-        }
+        captionEl.textContent = s.captionText || '';
+        captionEl.hidden = !s.captionText;
+        if (s.captionFromAlt) captionEl.setAttribute('aria-hidden', 'true');
+        else captionEl.removeAttribute('aria-hidden');
         counterEl.textContent = String(index + 1);
         buttons.forEach((b, i) => {
           if (i === index) {
@@ -422,8 +432,9 @@ const first = slides[0];
     height: auto;
   }
 
+  /* Looks like every other caption on the site (global .cms-figure__caption);
+   * the stage's centred text-align must not reach it. */
   .media-slider-fullcaption {
-    font-weight: 900;
-    font-size: 12px;
+    text-align: left;
   }
 </style>

@@ -39,6 +39,19 @@ a `.llm.md` plain-text edition and a screenshot gallery), built by
   used by `MediaSlider` to serve gallery stage images at ≤1280 px instead of
   the original upload (one was 3024×4032, 2.6 MB).
 - `BaseLayout` `noindex` prop (handed to astro-seo).
+- **A caption under every picture from the content system.** `CmsImage`
+  takes `caption` (+ `figureClass`) and renders a `<figure>`/`<figcaption>`,
+  left-aligned to the picture; `MediaSlider` captions the full-size photo
+  (not the thumbnails) and updates it on swap; `DetailHero` captions the
+  logo; markdown bodies caption MDC pictures and standalone `<img>`s. Text
+  comes from the library's caption field via `cmsCaption()` /
+  `mediaCaptionForUrl()`, else the alt text — and a caption identical to
+  the alt is `aria-hidden` so screen readers hear it once.
+- **The assessment's tables are spreadsheets** (`docs/v3/sheetify.py`, run by
+  `build-audit.sh`): toolbar with name, size and a CSV download per table,
+  row numbers, gridlines, a sticky header, plus `all-tables.zip`; static
+  files under `docs/v3/assets/audit/tables/` because the docs site's CSP
+  allows no scripts.
 - `docs/v3/llms.txt`, `build-audit.sh`, the `.llm.md` editions of both reports,
   and the screenshot gallery `IDS-accessibility-assessment-i2i-v3draft-screens.html`.
   The assessment is named `IDS-accessibility-assessment-i2i-v3draft` (the

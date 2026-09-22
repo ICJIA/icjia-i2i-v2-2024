@@ -29,12 +29,13 @@ python3 - "$BASE.html" <<'PYEOF'
 import re, sys
 path = sys.argv[1]
 html = open(path, encoding='utf-8').read()
-html, n = re.subn(r'(<table[\s>])', r'<div class="table-scroll">\1', html)
-html = html.replace('</table>', '</table></div>')
 html, m = re.subn(r'<a href="(https?://[^"]+)"(?![^>]*target=)', r'<a href="\1" target="_blank" rel="noopener"', html)
 open(path, 'w', encoding='utf-8').write(html)
-print(f"  tables wrapped: {n}; external links open in a new tab: {m}")
+print(f"  external links open in a new tab: {m}")
 PYEOF
+# Every table becomes a spreadsheet with a CSV download (static files: the docs
+# site's CSP allows no scripts). Runs after the link step above.
+python3 sheetify.py "$BASE.html" assets/audit/tables
 
 echo; echo "Verifying ..."
 fail=0
@@ -44,10 +45,15 @@ check "docx: updateFields" "0" "$(unzip -p "$BASE.docx" word/settings.xml | grep
 check "docx: draft address intact" "v3--i2i.netlify.app" "$(unzip -p "$BASE.docx" word/document.xml | grep -o 'v3--i2i.netlify.app' | head -1 || true)"
 check "html: draft address intact" "v3--i2i.netlify.app" "$(grep -o 'v3--i2i.netlify.app' "$BASE.html" | head -1 || true)"
 check "html: carries its own noindex" "1" "$(grep -c '<meta name="robots" content="noindex, nofollow">' "$BASE.html" || true)"
-check "html: every table is wrapped" "0" "$(python3 -c "
+check "html: every table is a spreadsheet" "0" "$(python3 -c "
 import re
 h=open('$BASE.html',encoding='utf-8').read()
-print(len(re.findall(r'<table[\s>]', h)) - len(re.findall(r'<div class=.table-scroll.><table[\s>]', h)))")"
+print(len(re.findall(r'<table[\s>]', h)) - len(re.findall(r'<div class=.sheet__scroll table-scroll.><table[\s>]', h)))")"
+check "html: a CSV per table" "0" "$(python3 -c "
+import re, glob
+h=open('$BASE.html',encoding='utf-8').read()
+print(len(re.findall(r'<table[\s>]', h)) - len(glob.glob('assets/audit/tables/*.csv')))")"
+check "html: all-tables.zip present" "ok" "$([ -s assets/audit/tables/all-tables.zip ] && echo ok || echo missing)"
 check "html: every external link opens a new tab" "0" "$(grep -oE '<a href="https?://[^"]+"[^>]*>' "$BASE.html" | grep -cv 'target="_blank"' || true)"
 check "html: both screenshots embedded" "2" "$(grep -c 'src="data:image/png;base64' "$BASE.html" || true)"
 check "no email addresses" "0" "$(grep -cE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' "$BASE.md" || true)"

@@ -21343,7 +21343,8 @@
   "Built the isArchived archive feature; the CMS field was added to all seven collection types the same day and every entry set to false",
   "Reports published in Markdown, LLM-ready and JSON editions with a screenshot gallery",
   "Removed every HTML_CodeSniffer warning (2,884 → 0) by changing ten markup patterns; no visual change",
-  "Merged three bold-only labels with their text in the Urban Male Network spotlight body"
+  "Merged three bold-only labels with their text in the Urban Male Network spotlight body",
+  "A caption under every picture from the content system (caption field, else the alt text)"
  ],
  "stillNeeded": [
   "Commit the seven schema.json changes to the CMS project source if it is deployed from git",

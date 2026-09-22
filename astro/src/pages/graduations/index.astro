@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import { absoluteMediaURL } from '~/lib/strapi';
 import CmsImage from '~/components/CmsImage.astro';
 import { formatDateMonthYear } from '~/lib/dateFormat';
-import { cmsAlt } from '~/lib/mediaAlt';
+import { cmsAlt, cmsCaption } from '~/lib/mediaAlt';
 import ArchivedCard from '~/components/ArchivedCard.astro';
 import { archiveHref } from '~/lib/archive';
 
@@ -72,6 +72,8 @@ function cohortTitle(cohort: unknown): string {
                 <CmsImage
                   url={preview}
                   alt={previewAlt(g.data.cardImage, `${g.data.title} - ${cohort} graduation ceremony`)}
+                  caption={cmsCaption((g.data.cardImage as { data?: { attributes?: { caption?: string | null } } } | undefined)?.data?.attributes, previewAlt(g.data.cardImage, `${g.data.title} - ${cohort} graduation ceremony`))}
+                  figureClass="cms-figure--full"
                   widths={[600, 1200, 1800]}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   width={600}

@@ -39,6 +39,17 @@ interface Props {
   decoding?: 'async' | 'sync' | 'auto';
   class?: string;
   style?: string;
+  /**
+   * Visible caption under the picture, left-aligned to its edge. Callers pass
+   * the media library's caption field with the alt text as the fallback, so
+   * every picture on the site carries its description for sighted readers
+   * too. When the caption is the alt text word for word it is hidden from
+   * assistive technology (the alt already carries it; hearing the same
+   * sentence twice helps no one). A caption that differs is announced.
+   */
+  caption?: string | null;
+  /** Extra classes for the <figure>: cms-figure--center, cms-figure--full. */
+  figureClass?: string;
 }
 
 const {
@@ -53,25 +64,37 @@ const {
   decoding = 'async',
   class: className,
   style,
+  caption,
+  figureClass,
 } = Astro.props;
 
 const img = await getCmsImage(url, { widths, sizes });
+const captionText = (caption ?? '').trim();
+const captionHidden = captionText !== '' && captionText === alt.trim();
+const attrs = {
+  src: img.src,
+  srcset: img.srcset || undefined,
+  sizes: img.srcset ? img.sizes : undefined,
+  alt,
+  width: width ?? img.width,
+  height: height ?? img.height,
+  loading,
+  decoding,
+  fetchpriority,
+  class: className,
+  style,
+};
 ---
 
 {
-  img.src && (
-    <img
-      src={img.src}
-      srcset={img.srcset || undefined}
-      sizes={img.srcset ? img.sizes : undefined}
-      alt={alt}
-      width={width ?? img.width}
-      height={height ?? img.height}
-      loading={loading}
-      decoding={decoding}
-      fetchpriority={fetchpriority}
-      class={className}
-      style={style}
-    />
-  )
+  img.src && captionText ? (
+    <figure class:list={['cms-figure', figureClass]}>
+      <img {...attrs} />
+      <figcaption class="cms-figure__caption" aria-hidden={captionHidden ? 'true' : undefined}>
+        {captionText}
+      </figcaption>
+    </figure>
+  ) : img.src ? (
+    <img {...attrs} />
+  ) : null
 }
