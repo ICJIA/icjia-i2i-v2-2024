@@ -44,7 +44,7 @@ docx=(i2i-v3-progress-report-v*.docx)
 # exact — every page, every run, every time — and the progress report links to
 # it. Same rules as the report: no email addresses, no internal paths that
 # matter, checked before it was written. Built locally by build-audit.sh.
-for f in i2i-v3-accessibility-audit.html i2i-v3-accessibility-audit.docx; do
+for f in IDS-accessibility-assessment-i2i-v3draft.html IDS-accessibility-assessment-i2i-v3draft.docx; do
   [ -f "$f" ] && cp "$f" "$OUT/"
 done
 
@@ -55,8 +55,8 @@ done
 # it. The screenshot gallery is a separate page so the report itself stays
 # small enough to read in one go.
 for f in i2i-v3-progress-report-v1.1.md i2i-v3-progress-report-v1.1.llm.md \
-         i2i-v3-accessibility-audit.md i2i-v3-accessibility-audit.llm.md \
-         i2i-v3-accessibility-audit.json i2i-v3-accessibility-audit-screens.html \
+         IDS-accessibility-assessment-i2i-v3draft.md IDS-accessibility-assessment-i2i-v3draft.llm.md \
+         IDS-accessibility-assessment-i2i-v3draft.json IDS-accessibility-assessment-i2i-v3draft-screens.html \
          llms.txt; do
   [ -f "$f" ] && cp "$f" "$OUT/"
 done

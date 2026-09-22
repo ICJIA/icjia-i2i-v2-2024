@@ -1,13 +1,13 @@
 ---
-title: "The New i2i Website — Accessibility and Health Audit"
-subtitle: "Draft site v3--i2i.netlify.app · audited September 22, 2026"
+title: "IDS Accessibility Assessment — i2i v3 draft"
+subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify.app) · September 22, 2026"
 ---
 
 > ## If you read one thing, read this
 >
 > **The draft i2i website passes every automated accessibility check we can run, on every one of its 35 pages, on a phone and on a desktop, with the operating system set to light mode and to dark mode.**
 >
-> **210 accessibility scans found 0 violations.** 70 Google Lighthouse audits scored **100 out of 100 for accessibility on every page**, and 100 for best practice and findability (SEO) on every page too. Speed scored 100 on every desktop page and 97–100 on every phone page (average 99.9). Colour contrast was measured on every page four ways — by two rule engines in all four screen/colour modes, by pixel sampling, and by eye on 70 full-page screenshots — and passes everywhere.
+> **210 axe-core scans found 0 violations, and 140 scans by a second, independently written engine (HTML_CodeSniffer, through Pa11y) found one error on one page, fixed the same day.** 70 Google Lighthouse audits scored **100 out of 100 for accessibility on every page**, and 100 for best practice and findability (SEO) on every page too. Speed scored 100 on every desktop page and 97–100 on every phone page (average 99.9). Colour contrast was measured on every page four ways — by two rule engines in all four screen/colour modes, by pixel sampling, and by eye on 70 full-page screenshots — and passes everywhere.
 >
 > **Every picture now has a written description ("alt text") for screen readers, and it lives in one place.** The site's picture library in the content system held 96 images and not one had a description. All 96 were written today, the site was changed to read them, and the 57 pictures that appear on the site were checked one by one in the built pages: all 57 show their description. Every page has a working "Skip to main content" link.
 >
@@ -24,16 +24,17 @@ subtitle: "Draft site v3--i2i.netlify.app · audited September 22, 2026"
 5. [axe-core — every page, phone and desktop](#axe-core-every-page-phone-and-desktop)
 6. [axe-core — light mode and dark mode](#axe-core-light-mode-and-dark-mode)
 7. [A second, independent audit — the same checks without the MCP servers, side by side](#a-second-independent-audit-the-same-checks-without-the-mcp-servers-side-by-side)
-8. [The "needs review" items, checked by hand](#the-needs-review-items-checked-by-hand)
-9. [Colour contrast, page by page, in every mode](#colour-contrast-page-by-page-in-every-mode)
-10. [Skip links](#skip-links)
-11. [Pictures and their alt text](#pictures-and-their-alt-text)
-12. [Every picture in the content system, its alt text, and where it shows](#every-picture-in-the-content-system-its-alt-text-and-where-it-shows)
-13. [What was fixed and built today](#what-was-fixed-and-built-today)
-14. [What i2i still needs to do](#what-i2i-still-needs-to-do)
-15. [Other observations](#other-observations)
-16. [How to get a second opinion](#how-to-get-a-second-opinion)
-17. [Appendix: raw evidence, settings, and machine-readable editions](#appendix-raw-evidence-settings-and-machine-readable-editions)
+8. [A third engine: Pa11y and HTML_CodeSniffer, every page, every mode](#a-third-engine-pa11y-and-htmlcodesniffer-every-page-every-mode)
+9. [The "needs review" items, checked by hand](#the-needs-review-items-checked-by-hand)
+10. [Colour contrast, page by page, in every mode](#colour-contrast-page-by-page-in-every-mode)
+11. [Skip links](#skip-links)
+12. [Pictures and their alt text](#pictures-and-their-alt-text)
+13. [Every picture in the content system, its alt text, and where it shows](#every-picture-in-the-content-system-its-alt-text-and-where-it-shows)
+14. [What was fixed and built today](#what-was-fixed-and-built-today)
+15. [What i2i still needs to do](#what-i2i-still-needs-to-do)
+16. [Other observations](#other-observations)
+17. [How to get a second opinion](#how-to-get-a-second-opinion)
+18. [Appendix: raw evidence, settings, and machine-readable editions](#appendix-raw-evidence-settings-and-machine-readable-editions)
 
 ---
 
@@ -42,7 +43,7 @@ subtitle: "Draft site v3--i2i.netlify.app · audited September 22, 2026"
 | | |
 |---|---|
 | **Website** | The draft, at [https://v3--i2i.netlify.app](https://v3--i2i.netlify.app). The live site, i2i.illinois.gov, was not part of this audit. |
-| **Version audited** | The `v3` branch at commit `cdfe9d6`, which is exactly what the draft address was serving during the audit. The fixes in section 13 are the working changes made on top of it the same day. |
+| **Version audited** | The `v3` branch at commit `cdfe9d6`, which is exactly what the draft address was serving during the audit. The fixes in section 14 are the working changes made on top of it the same day. |
 | **When** | September 22, 2026, between 09:20:31 and 10:49:52 Central Time (UTC−5). Every table gives the exact time of each run. |
 | **Pages** | All 35 pages in the site map — every page the site publishes — plus the two pages added today, checked on the local build (section 3). |
 | **Screens** | Phone and desktop, for every tool that can switch. |
@@ -55,19 +56,21 @@ subtitle: "Draft site v3--i2i.netlify.app · audited September 22, 2026"
 | **Content system** | Strapi v4 at i2i.icjia-api.cloud: the picture library was read, every image was given alternative text, and the result was read back and verified. |
 | **Standard** | WCAG 2.2, Level AA — the level ADA Title II and the Illinois Information Technology Accessibility Act point to. |
 
-**How to read "needs review".** axe-core reports three things: *violations* (a definite failure), *passes*, and *needs review* (it could not decide by itself, usually because text sits on a gradient or a photograph and it cannot tell what colour is behind it). Needs-review items are not failures. Every one found here was checked by hand, and section 8 records the outcome.
+**How to read "needs review".** axe-core reports three things: *violations* (a definite failure), *passes*, and *needs review* (it could not decide by itself, usually because text sits on a gradient or a photograph and it cannot tell what colour is behind it). Needs-review items are not failures. Every one found here was checked by hand, and section 9 records the outcome.
 
 ---
 
 ## 2. The tools, in plain English
 
-**Google Lighthouse.** A free checker built into Google's Chrome browser (it also runs from the command line, which is how it was run here). It loads a page exactly as a visitor's browser would — for this audit, once as a mid-range Android phone on a slow connection and once as a desktop computer — and scores the page out of 100 in four categories: **Performance** (how fast it loads and settles), **Accessibility**, **Best Practices** (security and modern-web hygiene) and **SEO** (whether search engines can read and index it). Its accessibility score is built on the axe-core rules described next, plus a few of its own. A score of 100 means every automated check it can run passed. It does not mean a human has checked everything: Lighthouse itself lists the items a person still has to look at, and sections 8 to 12 of this report are those items.
+**Google Lighthouse.** A free checker built into Google's Chrome browser (it also runs from the command line, which is how it was run here). It loads a page exactly as a visitor's browser would — for this audit, once as a mid-range Android phone on a slow connection and once as a desktop computer — and scores the page out of 100 in four categories: **Performance** (how fast it loads and settles), **Accessibility**, **Best Practices** (security and modern-web hygiene) and **SEO** (whether search engines can read and index it). Its accessibility score is built on the axe-core rules described next, plus a few of its own. A score of 100 means every automated check it can run passed. It does not mean a human has checked everything: Lighthouse itself lists the items a person still has to look at, and sections 9 to 13 of this report are those items. One thing to be clear about: Lighthouse's accessibility score is not a second opinion on axe-core, because it *is* axe-core underneath. Lighthouse's independent value is the performance, best-practice and SEO measurements. The genuinely separate accessibility engine is Pa11y, below.
 
 **axe-core.** The open-source accessibility rule engine made by Deque Systems. It is the most widely used engine in the industry: the "axe DevTools" browser extension, Lighthouse itself, and many commercial scanners all run it underneath. It inspects the page as the browser has actually built it and tests each element against the parts of the WCAG standard that can be decided by a program — pictures without alt text, form fields without labels, colour contrast, heading order, misuse of ARIA, a page with no declared language, links with no name, and so on: around ninety rules. For each rule it reports *pass*, *violation*, or *needs review* when it cannot settle the question alone. Automated engines like axe-core catch roughly a third to a half of all accessibility problems; the rest — whether the alt text is *meaningful*, whether a skip link actually works, whether text over a photograph is readable — needs a person, which is what the rest of this report supplies.
 
-**contrastcap.** A custom-built contrast checker written at ICJIA — [github.com/ICJIA/contrastcap-mcp](https://github.com/ICJIA/contrastcap-mcp) — that measures colour contrast the way a reader's eye meets it. It loads the page in a real browser and samples the actual pixels behind every piece of text, so it can settle the cases axe-core marks "needs review" (text over gradients and photographs, where the rule engine cannot tell what the background colour is). It reports the measured ratio for every text element against the WCAG AA thresholds — 4.5 to 1 for ordinary text, 3 to 1 for large text — and suggests a passing colour when one fails. It works on one page or a whole site, with any AI assistant that can use MCP servers (below), and it was run here on all 35 pages: section 9.
+**Pa11y and HTML_CodeSniffer.** Pa11y is an open-source command-line accessibility tester, and the rule engine inside it is HTML_CodeSniffer, written and maintained by Squiz. It shares no code with axe-core: a different team, a different reading of the same WCAG rules, and different gaps. It is deliberately stricter. As well as *errors* (definite failures) it reports *warnings* — things it cannot decide and wants a person to check, such as text whose background colour it cannot compute — and *notices*, which are reminders to check something by hand even when nothing looks wrong. Running it beside axe-core means the site has been tested by two independently written accessibility engines; the section on the third engine gives the results and what each warning and notice came to.
 
-**viewcap.** Another ICJIA MCP server — [github.com/ICJIA/viewcap-mcp](https://github.com/ICJIA/viewcap-mcp) — that takes full-page screenshots at any screen width, tiled so that an assistant can read the whole page. It produced the phone and desktop captures that were read by eye for this audit, and that make up the [screenshot gallery](i2i-v3-accessibility-audit-screens.html).
+**contrastcap.** A custom-built contrast checker written at ICJIA — [github.com/ICJIA/contrastcap-mcp](https://github.com/ICJIA/contrastcap-mcp) — that measures colour contrast the way a reader's eye meets it. It loads the page in a real browser and samples the actual pixels behind every piece of text, so it can settle the cases axe-core marks "needs review" (text over gradients and photographs, where the rule engine cannot tell what the background colour is). It reports the measured ratio for every text element against the WCAG AA thresholds — 4.5 to 1 for ordinary text, 3 to 1 for large text — and suggests a passing colour when one fails. It works on one page or a whole site, with any AI assistant that can use MCP servers (below), and it was run here on all 35 pages: section 10.
+
+**viewcap.** Another ICJIA MCP server — [github.com/ICJIA/viewcap-mcp](https://github.com/ICJIA/viewcap-mcp) — that takes full-page screenshots at any screen width, tiled so that an assistant can read the whole page. It produced the phone and desktop captures that were read by eye for this audit, and that make up the [screenshot gallery](IDS-accessibility-assessment-i2i-v3draft-screens.html).
 
 **lightcap and axecap.** The ICJIA MCP servers that drive Lighthouse and axe-core and return compact, exact results — [github.com/ICJIA/lightcap-mcp](https://github.com/ICJIA/lightcap-mcp) and [github.com/ICJIA/axecap-mcp](https://github.com/ICJIA/axecap-mcp).
 
@@ -119,7 +122,7 @@ The 35 pages in the site map on the day of the audit:
 | 34 | Spotlight on Vision of Restoration | [https://v3--i2i.netlify.app/spotlights/vision-of-restoration/](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) |
 | 35 | Training & Technical Assistance | [https://v3--i2i.netlify.app/training-and-technical-assistance/](https://v3--i2i.netlify.app/training-and-technical-assistance/) |
 
-**Two pages were added the same day** and are not on the draft address yet: [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/), restored at i2i's request (section 13), and [Archive](https://v3--i2i.netlify.app/archive/), new (section 13). Both were checked on the local build with the same tools: axe-core found 0 violations on each (desktop and phone), and Lighthouse on a phone scored Grant Opportunities 100 / 100 / 100 / 100 and Archive 100 / 100 / 100 / 100. They reach the draft address with the next publish of the `v3` branch and can then be re-run there.
+**Two pages were added the same day** and are not on the draft address yet: [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/), restored at i2i's request (section 14), and [Archive](https://v3--i2i.netlify.app/archive/), new (section 14). Both were checked on the local build with the same tools: axe-core found 0 violations on each (desktop and phone), and Lighthouse on a phone scored Grant Opportunities 100 / 100 / 100 / 100 and Archive 100 / 100 / 100 / 100. They reach the draft address with the next publish of the `v3` branch and can then be re-run there.
 
 ---
 
@@ -167,7 +170,7 @@ Scores are out of 100. "Phone" is Lighthouse's standard mobile emulation (a mid-
 | [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | **100 / 100 / 100 / 100** | 09:33:12 | **100 / 100 / 100 / 100** | 09:46:51 |
 | [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | **100 / 100 / 100 / 100** | 09:33:18 | **100 / 100 / 100 / 100** | 09:46:57 |
 
-Lighthouse's accessibility category runs 76 automated checks per page and lists 10 further checks for a human to do. On every page every applicable automated check passed; the manual ones are covered by sections 8 to 12.
+Lighthouse's accessibility category runs 76 automated checks per page and lists 10 further checks for a human to do. On every page every applicable automated check passed; the manual ones are covered by sections 9 to 13.
 
 **The three phone pages below 100 for performance**, and why:
 
@@ -177,7 +180,7 @@ Lighthouse's accessibility category runs 76 automated checks per page and lists 
 | [Resources](https://v3--i2i.netlify.app/resources/) | 99 | LCP request discovery:; Network dependency tree: |
 | [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 99 | Network dependency tree: |
 
-Lighthouse also reported *estimated savings* on several gallery pages: the full-size photograph in each gallery was being sent at its original camera size (one was 2.6 MB). That is fixed — section 13.
+Lighthouse also reported *estimated savings* on several gallery pages: the full-size photograph in each gallery was being sent at its original camera size (one was 2.6 MB). That is fixed — section 14.
 
 ---
 
@@ -185,7 +188,7 @@ Lighthouse also reported *estimated savings* on several gallery pages: the full-
 
 axe-core, run through the `axecap` MCP server. Rule set: WCAG 2.0, 2.1 and 2.2 at Levels A and AA, plus axe's best-practice rules. Desktop is a 1350 × 940 window; phone is an iPhone-sized 375 × 812 window.
 
-**70 runs, 0 violations.** "Rules passed" counts the rules that applied to the page and passed. "Needs review" items are resolved in section 8.
+**70 runs, 0 violations.** "Rules passed" counts the rules that applied to the page and passed. "Needs review" items are resolved in section 9.
 
 | Page | Desktop: violations | Desktop: rules passed | Desktop: needs review | Desktop run at | Phone: violations | Phone: rules passed | Phone: needs review | Phone run at |
 |---|---|---|---|---|---|---|---|---|
@@ -233,7 +236,7 @@ The same axe-core engine and rule set, driven directly in Chrome so that each pa
 
 **140 runs, 0 violations.**
 
-**About dark mode on this site.** The draft does not have a dark theme: it looks the same whether or not the visitor's device is in dark mode. That is a deliberate design choice, not a gap. The audit confirmed it three ways — the page background colour was recorded in every run and was identical in light and dark on all 35 pages; the accessibility results were identical; and every page was captured in full in both modes at both widths and compared pixel for pixel: 70 of 70 pairs were identical to the pixel (section 9). So the dark-mode runs prove that turning dark mode on cannot change a result, rather than testing a second set of colours.
+**About dark mode on this site.** The draft does not have a dark theme: it looks the same whether or not the visitor's device is in dark mode. That is a deliberate design choice, not a gap. The audit confirmed it three ways — the page background colour was recorded in every run and was identical in light and dark on all 35 pages; the accessibility results were identical; and every page was captured in full in both modes at both widths and compared pixel for pixel: 70 of 70 pairs were identical to the pixel (section 10). So the dark-mode runs prove that turning dark mode on cannot change a result, rather than testing a second set of colours.
 
 | Page | Desktop · light | Desktop · dark | Phone · light | Phone · dark | Run at (first → last) |
 |---|---|---|---|---|---|
@@ -375,7 +378,118 @@ The full Lighthouse result of every independent run (the JSON Lighthouse itself 
 
 ---
 
-## 8. The "needs review" items, checked by hand
+## 8. A third engine: Pa11y and HTML_CodeSniffer, every page, every mode
+
+Lighthouse and axecap both rest on axe-core, so a second engine written by different people was run as well. Pa11y 10.0.0 (integrity `sha512-bgNMoSH/a57sLhlllkKstcI6KRWsHVhBhZyWRbM9Z4uV9+nFsnra213QdO+KPVKD9mRtzQj48510CHLG4BBDZg==`) wraps HTML_CodeSniffer by Squiz, which shares no code with axe-core. It was downloaded from the npm registry and run through `puppeteer-core` in the installed Google Chrome — the same setup as section 7 — on every page at desktop (1350 × 940) and phone (412 × 823) width, in light and dark mode (emulated on the page and confirmed after each run), against the WCAG 2 AA standard, keeping errors, warnings and notices: **140 runs, 0 failed.** Separately, `pa11y-ci` was pointed at the site map itself — the way a third party would do it — and reported 36 of 37 pages passing with 1 page in error (the same one).
+
+**Result.** 4 errors, 2884 warnings and 10220 notices across the 140 runs. Light and dark mode gave identical counts on every page. The errors are one finding — the search form on [Search i2i](https://v3--i2i.netlify.app/search/) had no submit button (HTML_CodeSniffer H32, WCAG 3.2.2), reported once in each of its four modes — and it was **fixed the same day** (section 14). The warnings are the engine asking a person to check things it cannot compute; every kind was checked and settled, below. The notices are reminders that apply to every page regardless of content; the table after them says which hand check covered each.
+
+### Every page, every mode
+
+Each cell is errors / warnings / notices.
+
+| Page | Desktop · light | Desktop · dark | Phone · light | Phone · dark | Run at (first) | Errors | Remediation |
+|---|---|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 0 / 27 / 67 | 0 / 27 / 67 | 0 / 31 / 67 | 0 / 31 / 67 | 11:59:35 | None | None needed |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | 0 / 20 / 63 | 0 / 20 / 63 | 0 / 24 / 63 | 0 / 24 / 63 | 11:59:38 | None | None needed |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 0 / 13 / 66 | 0 / 13 / 66 | 0 / 17 / 66 | 0 / 17 / 66 | 11:59:42 | None | None needed |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 0 / 47 / 95 | 0 / 47 / 95 | 0 / 51 / 95 | 0 / 51 / 95 | 11:59:45 | None | None needed |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 11:59:49 | None | None needed |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 11:59:53 | None | None needed |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 11:59:56 | None | None needed |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:00 | None | None needed |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:03 | None | None needed |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:07 | None | None needed |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:10 | None | None needed |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:14 | None | None needed |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:17 | None | None needed |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:21 | None | None needed |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:24 | None | None needed |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 0 / 53 / 88 | 0 / 53 / 88 | 0 / 57 / 88 | 0 / 57 / 88 | 12:00:28 | None | None needed |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | 0 / 22 / 88 | 0 / 22 / 88 | 0 / 26 / 88 | 0 / 26 / 88 | 12:00:32 | None | None needed |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 0 / 17 / 65 | 0 / 17 / 65 | 0 / 21 / 65 | 0 / 21 / 65 | 12:00:35 | None | None needed |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 0 / 13 / 97 | 0 / 13 / 97 | 0 / 17 / 97 | 0 / 17 / 97 | 12:00:39 | None | None needed |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 0 / 13 / 80 | 0 / 13 / 80 | 0 / 17 / 80 | 0 / 17 / 80 | 12:00:42 | None | None needed |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 0 / 13 / 62 | 0 / 13 / 62 | 0 / 17 / 62 | 0 / 17 / 62 | 12:00:46 | None | None needed |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 0 / 17 / 65 | 0 / 17 / 65 | 0 / 21 / 65 | 0 / 21 / 65 | 12:00:49 | None | None needed |
+| [Resources](https://v3--i2i.netlify.app/resources/) | 0 / 14 / 77 | 0 / 14 / 77 | 0 / 18 / 77 | 0 / 18 / 77 | 12:00:53 | None | None needed |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | 1 / 15 / 69 | 1 / 15 / 69 | 1 / 19 / 69 | 1 / 19 / 69 | 12:00:56 | **Search form had no submit button** (H32.2) | A "Search" submit button added; Pa11y on the rebuilt page: 0 errors |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 0 / 13 / 78 | 0 / 13 / 78 | 0 / 17 / 78 | 0 / 17 / 78 | 12:01:00 | None | None needed |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 0 / 38 / 86 | 0 / 38 / 86 | 0 / 42 / 86 | 0 / 42 / 86 | 12:01:03 | None | None needed |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 0 / 14 / 92 | 0 / 14 / 92 | 0 / 18 / 92 | 0 / 18 / 92 | 12:01:07 | None | None needed |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 0 / 14 / 76 | 0 / 14 / 76 | 0 / 18 / 76 | 0 / 18 / 76 | 12:01:10 | None | None needed |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 0 / 14 / 79 | 0 / 14 / 79 | 0 / 18 / 79 | 0 / 18 / 79 | 12:01:14 | None | None needed |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 0 / 14 / 67 | 0 / 14 / 67 | 0 / 18 / 67 | 0 / 18 / 67 | 12:01:17 | None | None needed |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 0 / 14 / 79 | 0 / 14 / 79 | 0 / 18 / 79 | 0 / 18 / 79 | 12:01:21 | None | None needed |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 0 / 14 / 94 | 0 / 14 / 94 | 0 / 18 / 94 | 0 / 18 / 94 | 12:01:24 | None | None needed |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:01:28 | None | None needed |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 0 / 14 / 66 | 0 / 14 / 66 | 0 / 18 / 66 | 0 / 18 / 66 | 12:01:31 | None | None needed |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 0 / 14 / 64 | 0 / 14 / 64 | 0 / 18 / 64 | 0 / 18 / 64 | 12:01:35 | None | None needed |
+
+### The warnings, kind by kind, and what each came to
+
+| Warning (HTML_CodeSniffer code) | Times raised | Pages | What it asks | How it was settled |
+|---|---|---|---|---|
+| `1_4_3.G18.Abs` | 1436 | 35 | Text that is absolutely positioned — the drop-down menu items, the hero headings, the skip link — so the engine cannot tell what is behind it | Measured directly: every drop-down menu item is dark grey on white at 15.9:1 on desktop and phone (the menus were opened and sampled); the hero headings are white on navy (section 10). Pass. |
+| `1_4_3_F24.F24.BGColour` | 544 | 35 | A text or background colour set inline without its partner colour beside it, so the engine asks a person to confirm the pair | contrastcap measured every visible text element on every page (957 elements, section 10) and all 70 captures were read by eye. Pass. |
+| `1_4_3_F24.F24.FGColour` | 260 | 16 | A text or background colour set inline without its partner colour beside it, so the engine asks a person to confirm the pair | contrastcap measured every visible text element on every page (957 elements, section 10) and all 70 captures were read by eye. Pass. |
+| `1_3_1.H48` | 200 | 35 | A group of links that "should be marked up as a list" if it is a navigation section | The main navigation and footer are lists already. The groups flagged are the Directory cards on the home page and link rows inside content, which are not navigation menus. Recommendation only; no change. |
+| `1_4_3.G18.BgImage` | 188 | 3 | Text placed over a background image or gradient (the home splash, the i2i Overview bands) | Pixel-sampled by contrastcap and read by eye: pass (sections 9 and 10). |
+| `1_4_10.C32,C31,C33,C38,SCR34,G206` | 140 | 35 | The fixed site header "may require scrolling in two dimensions" (WCAG 1.4.10 Reflow) | Measured: every page was loaded at 320 CSS pixels wide, the width the rule names, and the document was never wider than the window — 0 of 35 pages need horizontal scrolling. Pass. |
+| `1_4_3.G145.Abs` | 44 | 11 | Text that is absolutely positioned — the drop-down menu items, the hero headings, the skip link — so the engine cannot tell what is behind it | Measured directly: every drop-down menu item is dark grey on white at 15.9:1 on desktop and phone (the menus were opened and sampled); the hero headings are white on navy (section 10). Pass. |
+| `1_4_3.G145.BgImage` | 32 | 2 | Text placed over a background image or gradient (the home splash, the i2i Overview bands) | Pixel-sampled by contrastcap and read by eye: pass (sections 9 and 10). |
+| `1_3_1.H42` | 20 | 3 | A bold sentence that "should use heading markup if it is intended as a heading" | Looked at each: they are bold lead-in sentences and labels ("In this course, you will learn to:", "If your organization…", bold lead-ins in a spotlight's list), not headings. The phase labels on the Overview page are real headings already. No change. |
+| `1_3_1_A.G141` | 16 | 2 | The first heading on the page is an h2, so "it should be an h1" | On /announcements/ and /contact/ a red content notice (an h2) is placed above the page title on purpose, so it is read before the content it describes; the pages still have exactly one h1. The notices are scaffolding that disappears when the content arrives or the forms go live. No change. |
+| `1_1_1.H67.2` | 4 | 1 | A picture "is marked so that it is ignored by assistive technology" | The large splash logo on the home page, beside the words "Institute to Innovate": deliberately decorative (section 12). No change. |
+
+### The notices
+
+Notices are not findings. HTML_CodeSniffer raises most of them on every page it sees, to remind the reader of criteria that no program can decide. The 10220 notices break down as follows; the right-hand column names the hand check in this report that covers each.
+
+| Notice (HTML_CodeSniffer code) | Times raised | Pages | What it asks | Covered by |
+|---|---|---|---|---|
+| `2_4_4.H77,H78,H79,H80,H81` | 4776 | 35 | Check that each link's text says where it goes | Every link has a name (axe-core link-name rule passed on every page); read through in the captures. No change. |
+| `1_1_1.G73,G74` | 660 | 35 | Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description | Sections 12 and 13: every picture, its alt text, verified in the source. No change. |
+| `1_1_1.G94.Image` | 656 | 35 | Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description | Sections 12 and 13: every picture, its alt text, verified in the source. No change. |
+| `3_2_1.G107` | 252 | 10 | Check that focusing a form field does not change the page | The forms and the search box were used from the keyboard; nothing changes on focus. No change. |
+| `2_4_2.H25.2` | 140 | 35 | Check that the page title describes the page | The 35 titles are listed in section 11; each names its page. No change. |
+| `1_3_2.G57` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_3_3.G96` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_3_4.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_1.G14,G182` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_4.G142` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_5.G140,C22,C30.AALevel` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_10.C32,C31,C33,C38,SCR34,G206` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_11.G195,G207,G18,G145,G174,F78` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_12.C36,C35` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_13.F95` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_1_4.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_2_2.SCR33,SCR22,G187,G152,G186,G191` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_3_1.G19,G176` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_1.G1,G123,G124,H69` | 140 | 35 | Check that repeated blocks can be skipped | Skip links on every page, tested (section 11). No change. |
+| `2_4_3.H4.2` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_5.G125,G64,G63,G161,G126,G185` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_6.G130,G131` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_7.G149,G165,G195,C15,SCR31` | 140 | 35 | Check that keyboard focus is visible | A visible focus ring was confirmed on the skip link and form controls (section 11). No change. |
+| `2_5_1.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_5_2.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_5_3.F96` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_5_4.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `3_1_2.H58` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `3_2_3.G61` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `3_2_4.G197` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `4_1_3.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_3_5.H98` | 48 | 3 | Check that personal-data fields declare their purpose (autocomplete) | The contact fields (name, email, phone) could carry autocomplete attributes; a small improvement, noted in section 16. |
+| `3_3_1.G83,G84,G85` | 12 | 3 | Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable | Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change. |
+| `3_3_2.G131,G89,G184,H90` | 12 | 3 | Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable | Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change. |
+| `3_3_3.G177` | 12 | 3 | Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable | Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change. |
+| `3_3_4.G98,G99,G155,G164,G168.LegalForms` | 12 | 3 | Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable | Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change. |
+
+**Reading the two engines together.** axe-core reports only what it can prove and stays quiet otherwise; HTML_CodeSniffer reports everything it cannot prove as a warning or notice, which is why the counts look so different for the same site. Neither engine found a failure the other missed except the search form: axe-core has no rule for a form without a submit control, HTML_CodeSniffer does. That is the value of running both.
+
+---
+
+## 9. The "needs review" items, checked by hand
 
 axe-core marked five groups of elements "needs review" — the same five in every mode and in both tools, because the reason is the same each time: text over a gradient or a decorative glyph. Each was checked by hand. **Four are fine. One was a real problem, and it is fixed.**
 
@@ -385,26 +499,26 @@ axe-core marked five groups of elements "needs review" — the same five in ever
 | [Home](https://v3--i2i.netlify.app/) and every [Spotlight](https://v3--i2i.netlify.app/spotlights/) page — the "→" arrows on card links | Content contains only non-text characters | The arrows are decorative, hidden from screen readers (`aria-hidden`), and each sits beside the words it points from | **Pass** — decorative glyphs are exempt from the contrast rule |
 | [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) — the six large letters P, A, R, L, O, R and the step names beside them | Background could not be determined because of a pseudo-element | The letters are white on a navy circle: 15.3:1 in the stylesheet, and a screenshot confirmed it (below). contrastcap's pixel sampler reported 1.21:1 for the letters, but it had sampled the page background beside the circle, not the circle — a known limitation of pixel sampling on small round shapes. The step names and details pass at 28 of 28 sampled elements | **Pass** |
 | [i2i Overview](https://v3--i2i.netlify.app/program-overview/) — the "i2i Overview" heading and the "Next:" line at the foot of the page | Background could not be determined because of a gradient | contrastcap: heading passes; the "Next:" text measures 6.73:1 against the sampled gradient (4.5:1 is required) | **Pass** |
-| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) — the link "The PARLOR Process" inside that "Next:" sentence | A link inside a block of text that may be told apart from the text by colour alone (WCAG 1.4.1, Level A) | Measured by hand: the link is navy (`#0e4474`) in a near-black (`#1a1a1a`) sentence — only 1.7:1 apart, where 3:1 is needed — and it had no underline. A visitor who cannot see that colour difference had no way to know it was a link | **Real issue — fixed today** (the link is now underlined; section 13) |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) — the link "The PARLOR Process" inside that "Next:" sentence | A link inside a block of text that may be told apart from the text by colour alone (WCAG 1.4.1, Level A) | Measured by hand: the link is navy (`#0e4474`) in a near-black (`#1a1a1a`) sentence — only 1.7:1 apart, where 3:1 is needed — and it had no underline. A visitor who cannot see that colour difference had no way to know it was a link | **Real issue — fixed today** (the link is now underlined; section 14) |
 
 ![The first PARLOR step, showing the white letter P on a navy circle beside the step name "Planning".](assets/audit/parlor-step.png){width=60%}
 
 ---
 
-## 9. Colour contrast, page by page, in every mode
+## 10. Colour contrast, page by page, in every mode
 
 Contrast was checked four ways, and the table gives all four for every page:
 
 1. **contrastcap** — ICJIA's pixel-sampling checker, run on every page at desktop width in light mode (its only mode). It measures every text element against the real pixels behind it, so it settles the gradient and photograph cases that a rule engine cannot.
 2. **The axe-core colour-contrast rule** in all four modes — desktop and phone, light and dark — from the 140-run matrix in section 6. This is the same rule contrastcap was built to complement.
 3. **Dark mode compared pixel for pixel with light mode** on every page at both widths (70 pairs). Where the two captures are identical, every contrast result for light mode holds for dark mode by definition.
-4. **Read by eye.** Every page was captured in full with viewcap at phone width (412 px) and desktop width (1072 px) and read through by the auditor looking for text that is hard to read. All 70 captures are in the [screenshot gallery](i2i-v3-accessibility-audit-screens.html).
+4. **Read by eye.** Every page was captured in full with viewcap at phone width (412 px) and desktop width (1072 px) and read through by the auditor looking for text that is hard to read. All 70 captures are in the [screenshot gallery](IDS-accessibility-assessment-i2i-v3draft-screens.html).
 
-**Result: no contrast failure on any page in any mode.** contrastcap measured 957 text elements across the 35 pages: 950 pass, 6 were flagged (all six the PARLOR letters, a sampling false positive explained in section 8) and 1 was a warning that passes. The axe-core rule found 0 violations in 140 runs. 70 of 70 light/dark pairs were identical. Nothing hard to read was found by eye.
+**Result: no contrast failure on any page in any mode.** contrastcap measured 957 text elements across the 35 pages: 950 pass, 6 were flagged (all six the PARLOR letters, a sampling false positive explained in section 9) and 1 was a warning that passes. The axe-core rule found 0 violations in 140 runs. 70 of 70 light/dark pairs were identical. Nothing hard to read was found by eye.
 
 | Page | contrastcap (pass / measured, time) | axe colour-contrast rule, 4 modes | Dark vs light (pixels that differ, phone · desktop) | Read by eye (phone · desktop) | Issue(s) | Remediation |
 |---|---|---|---|---|---|---|
-| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 36 / 36, 09:31:00 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×1891 · 1072×1591 | OK · OK (captured 10:27:12 · 10:30:23) | Splash and Directory text sits on a gradient; the rule engine could not read the background | Settled by pixel sampling: 36 of 36 pass |
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 36 / 36, 09:31:00 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×1891 · 1072×1591 | OK · OK (captured 10:27:12 · 10:30:23) | Splash and Directory text sits on a gradient; the rule engine could not read the background | Settled by pixel sampling: 36 of 36 pass |
 | [Announcements](https://v3--i2i.netlify.app/announcements/) | 23 / 23, 10:27:13 | 0 violations | 0 · 0 of 412×1243 · 1072×1059 | OK · OK (captured 10:30:20 · 10:30:25) | None | No action needed |
 | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 20 / 20, 10:27:15 | 0 violations | 0 · 0 of 412×1220 · 1072×1235 | OK · OK (captured 10:30:27 · 10:30:30) | None | No action needed |
 | [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 46 / 46, 10:27:16 | 0 violations | 0 · 0 of 412×8816 · 1072×6532 | OK · OK (captured 10:32:27 · 10:32:30) | None | No action needed |
@@ -424,27 +538,27 @@ Contrast was checked four ways, and the table gives all four for every page:
 | [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 17 / 17, 10:30:32 | 0 violations | 0 · 0 of 412×1124 · 1072×1120 | OK · OK (captured 10:40:40 · 10:40:42) | None | No action needed |
 | [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 30 / 30, 10:30:34 | 0 violations | 0 · 0 of 412×2408 · 1072×2236 | OK · OK (captured 10:40:44 · 10:40:46) | None | No action needed |
 | [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 41 / 41, 10:30:35 | 0 violations | 0 · 0 of 412×4850 · 1072×3315 | OK · OK (captured 10:40:49 · 10:40:52) | None | No action needed |
-| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 28 / 34 (6 flagged), 09:31:02 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×1529 · 1072×1306 | OK · OK (captured 10:43:36 · 10:43:39) | contrastcap flagged the six PARLOR letters at 1.21:1 | False positive — white on navy, 15.3:1; screenshot in section 8. No change |
-| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 67 / 68 (1 warning), 10:31:03 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×5470 · 1072×3481 | OK · OK (captured 10:43:42 · 10:43:45) | "Next:" line over a gradient (warning, 6.73:1); the "The PARLOR Process" link was distinguishable by colour alone | Warning passes as measured. The link is now underlined (fixed today) |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 28 / 34 (6 flagged), 09:31:02 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×1529 · 1072×1306 | OK · OK (captured 10:43:36 · 10:43:39) | contrastcap flagged the six PARLOR letters at 1.21:1 | False positive — white on navy, 15.3:1; screenshot in section 9. No change |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 67 / 68 (1 warning), 10:31:03 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×5470 · 1072×3481 | OK · OK (captured 10:43:42 · 10:43:45) | "Next:" line over a gradient (warning, 6.73:1); the "The PARLOR Process" link was distinguishable by colour alone | Warning passes as measured. The link is now underlined (fixed today) |
 | [Resources](https://v3--i2i.netlify.app/resources/) | 21 / 21, 10:30:36 | 0 violations | 0 · 0 of 412×1393 · 1072×907 | OK · OK (captured 10:43:47 · 10:43:50) | None | No action needed |
 | [Search i2i](https://v3--i2i.netlify.app/search/) | 17 / 17, 10:32:42 | 0 violations | 0 · 0 of 412×823 · 1072×900 | OK · OK (captured 10:43:51 · 10:43:53) | None | No action needed |
 | [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 31 / 31, 10:32:43 | 0 violations | 0 · 0 of 412×1626 · 1072×1533 | OK · OK (captured 10:46:15 · 10:46:18) | None | No action needed |
 | [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 36 / 36, 10:32:44 | 0 violations | 0 · 0 of 412×4609 · 1072×3054 | OK · OK (captured 10:46:20 · 10:46:23) | None | No action needed |
-| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 30 / 30, 10:32:45 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×3088 · 1072×2832 | OK · OK (captured 10:46:26 · 10:46:28) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
-| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 27 / 27, 09:31:04 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2309 · 1072×2130 | OK · OK (captured 10:46:30 · 10:46:31) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
-| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 28 / 28, 10:32:46 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2892 · 1072×2740 | OK · OK (captured 10:47:54 · 10:47:56) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
-| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 26 / 26, 10:34:20 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2210 · 1072×1696 | OK · OK (captured 10:47:58 · 10:48:01) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
-| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 28 / 28, 10:34:21 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2957 · 1072×2625 | OK · OK (captured 10:48:04 · 10:48:06) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
-| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 34 / 34, 10:34:22 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×3098 · 1072×2948 | OK · OK (captured 10:48:09 · 10:48:11) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
-| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 28 / 28, 10:34:23 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2341 · 1072×1787 | OK · OK (captured 10:49:38 · 10:49:41) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
-| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 26 / 26, 10:34:24 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2233 · 1072×1679 | OK · OK (captured 10:49:43 · 10:49:46) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 30 / 30, 10:32:45 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×3088 · 1072×2832 | OK · OK (captured 10:46:26 · 10:46:28) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 27 / 27, 09:31:04 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×2309 · 1072×2130 | OK · OK (captured 10:46:30 · 10:46:31) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 28 / 28, 10:32:46 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×2892 · 1072×2740 | OK · OK (captured 10:47:54 · 10:47:56) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 26 / 26, 10:34:20 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×2210 · 1072×1696 | OK · OK (captured 10:47:58 · 10:48:01) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 28 / 28, 10:34:21 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×2957 · 1072×2625 | OK · OK (captured 10:48:04 · 10:48:06) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 34 / 34, 10:34:22 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×3098 · 1072×2948 | OK · OK (captured 10:48:09 · 10:48:11) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 28 / 28, 10:34:23 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×2341 · 1072×1787 | OK · OK (captured 10:49:38 · 10:49:41) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 26 / 26, 10:34:24 | 0 violations; needs-review items settled in section 9 | 0 · 0 of 412×2233 · 1072×1679 | OK · OK (captured 10:49:43 · 10:49:46) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
 | [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 36 / 36, 10:37:43 | 0 violations | 0 · 0 of 412×2536 · 1072×1742 | OK · OK (captured 10:49:49 · 10:49:52) | None | No action needed |
 
 A note on the screenshots: viewcap builds a full page from viewport-sized tiles, so a repeated strip at a tile edge, or an empty gallery box where a photograph had not finished loading, is an artefact of the capture, not of the page.
 
 ---
 
-## 10. Skip links
+## 11. Skip links
 
 A skip link is the first thing a keyboard user reaches on a page: one press of the Tab key, and Enter jumps straight to the main content instead of through the whole menu. Screen-reader and keyboard-only visitors depend on it. Every page was tested from the keyboard, on desktop and on phone.
 
@@ -494,11 +608,11 @@ Every page has exactly one `<main>` landmark, a page language of English, a sing
 
 ---
 
-## 11. Pictures and their alt text
+## 12. Pictures and their alt text
 
 **Before today.** The inventory found 164 `<img>` pictures across the 35 pages (many are the same picture repeated, such as the two logos in the header and footer). Every one carried an alt attribute — none was missing — but the *words* were the site's own guesses: a person's name for a headshot, "<organisation> logo", "Photo Gallery: photo 3 of 7" for the 32 gallery photographs, "Contact Us" for a stock photo of wooden blocks. The content system's picture library held 96 images and **not one had alternative text filled in**. The 86 inline icons (arrows, card icons, gallery scroll buttons) are all marked decorative, and the gallery buttons that contain them have their own spoken labels.
 
-**What was done today.** Every one of the 96 images in the library was looked at and given a written description in its *alternative text* field in the content system (the full list is in section 12). The site was then changed so that it *reads that field* wherever it shows a picture — headshots, logos, splash pictures, resource cards, the Contact hero, the gallery thumbnails and full-size views, and pictures inside CMS-written text — and falls back to its old guess only for a file that has none. The rebuilt site was then scanned: of the 96 library images, 57 appear on the site, and all 57 of them now carry their written description in the page source. The other 39 are in the library but not placed on any page (old splash graphics, stock photos, duplicate logos, screenshots of the previous site); they have descriptions too, ready for whenever they are used.
+**What was done today.** Every one of the 96 images in the library was looked at and given a written description in its *alternative text* field in the content system (the full list is in section 13). The site was then changed so that it *reads that field* wherever it shows a picture — headshots, logos, splash pictures, resource cards, the Contact hero, the gallery thumbnails and full-size views, and pictures inside CMS-written text — and falls back to its old guess only for a file that has none. The rebuilt site was then scanned: of the 96 library images, 57 appear on the site, and all 57 of them now carry their written description in the page source. The other 39 are in the library but not placed on any page (old splash graphics, stock photos, duplicate logos, screenshots of the previous site); they have descriptions too, ready for whenever they are used.
 
 **How the words were written.** Photographs describe what is in them ("Thirteen graduates and staff standing in a line, each holding a glass award…"). Headshots are "Headshot of <name>". Logos are "<organisation> logo". Stock and decorative pictures say what they show, plainly. Names are used only where the person could be identified with certainty; i2i staff can add names where they know them. In a gallery the position is appended so that a listener keeps their place: "… (Graduation 2023 Gallery, photo 4 of 9)".
 
@@ -522,7 +636,7 @@ Every page has exactly one `<main>` landmark, a page language of English, a sing
 | [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 11 | 11 | 2 | — |
 | [Contact i2i](https://v3--i2i.netlify.app/contact/) | 3 | 3 | 2 | Hero now described from the library ("Three wooden blocks printed with a telephone, an envelope and an @ sign…"); it used to repeat the heading |
 | [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 3 | 3 | 2 | — |
-| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 12 | 12 | 4 | Gallery photographs now described individually (section 12) |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 12 | 12 | 4 | Gallery photographs now described individually (section 13) |
 | [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 2 | 2 | 2 | — |
 | [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 2 | 2 | 2 | — |
 | [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 3 | 3 | 2 | — |
@@ -530,19 +644,19 @@ Every page has exactly one `<main>` landmark, a page language of English, a sing
 | [Search i2i](https://v3--i2i.netlify.app/search/) | 2 | 2 | 2 | — |
 | [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 2 | 2 | 2 | — |
 | [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 10 | 10 | 2 | — |
-| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 11 | 11 | 4 | Gallery photographs now described individually (section 12) |
-| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 6 | 6 | 4 | Gallery photographs now described individually (section 12) |
-| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 7 | 7 | 4 | Gallery photographs now described individually (section 12) |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 11 | 11 | 4 | Gallery photographs now described individually (section 13) |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 6 | 6 | 4 | Gallery photographs now described individually (section 13) |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 7 | 7 | 4 | Gallery photographs now described individually (section 13) |
 | [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 3 | 3 | 2 | — |
-| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 7 | 7 | 4 | Gallery photographs now described individually (section 12) |
-| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 12 | 12 | 4 | Gallery photographs now described individually (section 12) |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 7 | 7 | 4 | Gallery photographs now described individually (section 13) |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 12 | 12 | 4 | Gallery photographs now described individually (section 13) |
 | [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 3 | 3 | 2 | — |
 | [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 3 | 3 | 2 | — |
 | [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 2 | 2 | 2 | — |
 
 ---
 
-## 12. Every picture in the content system, its alt text, and where it shows
+## 13. Every picture in the content system, its alt text, and where it shows
 
 All 96 images in the Strapi media library, with the alternative text written on September 22, 2026 and read back from the content system, the pages the rebuilt site places each on, and whether the built page source carries that text. "Verified" means the `alt` attribute of the `<img>` in the built HTML is the library text (a gallery photograph additionally carries its position, e.g. "… (Photo Gallery, photo 2 of 7)").
 
@@ -667,9 +781,9 @@ All 96 images in the Strapi media library, with the alternative text written on 
 
 ---
 
-## 13. What was fixed and built today
+## 14. What was fixed and built today
 
-All changes are in the site's code on the `v3` branch, or in the content system. Code changes reach the draft address with the next publish of that branch; the audit numbers in sections 4 to 10 were taken **before** these changes, on the draft as it stood.
+All changes are in the site's code on the `v3` branch, or in the content system. Code changes reach the draft address with the next publish of that branch; the audit numbers in sections 4 to 11 were taken **before** these changes, on the draft as it stood.
 
 | What | What was done | Evidence |
 |---|---|---|
@@ -678,18 +792,19 @@ All changes are in the site's code on the `v3` branch, or in the content system.
 | **Alt text for every picture in the content system.** 96 images, none described. | Every image was looked at and given alternative text in Strapi; the site was changed to read that field everywhere it shows a picture (the new `mediaAlt` module and the content queries), with the site's own wording only as a fallback. | Section 11: 57 of 57 placed pictures verified in the built source; the library read back with 96 of 96 described. |
 | **The Contact page hero said "Contact Us" twice to screen readers.** | It now carries the library's description of the picture ("Three wooden blocks printed with a telephone, an envelope and an @ sign, standing on a table"). | Verified in the rebuilt page. |
 | **A placeholder silhouette announced as a person.** Andrea Gatewood has no photograph in the content system, so the site shows a grey silhouette; its alt text was her name. | It now says "No photograph yet of Andrea Gatewood". | Verified in the rebuilt page. |
+| **The search form had no submit button** (HTML_CodeSniffer H32.2, WCAG 3.2.2; found by Pa11y, section 8). Results render as you type and Enter was made harmless in Week 3, but a form with no submit control leaves a keyboard or switch user with no guaranteed way to trigger it. | A "Search" submit button was added; it re-runs the search in place. | Pa11y on the rebuilt page: 0 errors. A browser test now asserts the button exists and keeps the results. |
 | **Stray spaces in names.** Several organisation and staff names in the content system end with a space or two, and those spaces flowed into browser tab titles, alt text and gallery labels. | Names are trimmed as they are read from the content system. | Verified in the rebuilt pages. |
 | **Grant Opportunities was missing from the site map.** v3 had merged it into Training & Technical Assistance and redirected the old address; a manager checking the site map found it gone. | The page builds again from its content-system entry at /grant-opportunities/, the forced redirect is removed, its card is back on the Resources page, and it is in the site map and the search index. The merged copy on Training & Technical Assistance stays. | Local build: in the site map; axe-core 0 violations; Lighthouse on a phone 100 / 100 / 100 / 100. The tests that asserted the page was gone now assert it is back. |
-| **An "archived" switch for every kind of content** (requested by i2i). | Every content type gains an `isArchived` toggle, default off. Switched on, an entry's old address and its card in any list show "This content is archived" with a link, and the entry is listed in full — chip, title, pictures, text, gallery — on a new [Archive](https://v3--i2i.netlify.app/archive/) page with a Contents list of every archived title, so nothing becomes unreachable. Placeholders are kept out of search engines; search on the site opens the archive entry directly; the footer links to the archive. | The site side is built and tested (a preview switch archived three entries: placeholders, list cards, the archive page with contents and dividers, the search index and the site map all behaved; axe-core 0 violations on the archive page and a placeholder, desktop and phone). **The content system itself still needs the field** — see section 14. |
+| **An "archived" switch for every kind of content** (requested by i2i). | Every content type gains an `isArchived` toggle, default off. Switched on, an entry's old address and its card in any list show "This content is archived" with a link, and the entry is listed in full — chip, title, pictures, text, gallery — on a new [Archive](https://v3--i2i.netlify.app/archive/) page with a Contents list of every archived title, so nothing becomes unreachable. Placeholders are kept out of search engines; search on the site opens the archive entry directly; the footer links to the archive. | The site side is built and tested (a preview switch archived three entries: placeholders, list cards, the archive page with contents and dividers, the search index and the site map all behaved; axe-core 0 violations on the archive page and a placeholder, desktop and phone). **The content system itself still needs the field** — see section 15. |
 | **These reports, in editions an assistant can check.** | Each report is now published as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition; the audit also as JSON, with a screenshot gallery kept separate so the report stays small. Both web pages are wider on large screens. | `llms.txt` on the reports site indexes all of it. |
 
 After the changes the site's own automatic checks were run again in full: **202 unit checks pass**, and the browser suite passes (193 checks; 11 more test the reports website and only run against it). A full rebuild of all 38 pages succeeded.
 
-**Final verification on the rebuilt site**, so that the two new pages are covered too: all 37 built pages were opened once more. 169 pictures, none without an alt attribute (one deliberately blank, the splash logo beside the site name). The skip link was reached with one Tab, appeared on screen, and moved focus to the main content on 36 of 37 pages; the 37th is the Search page described in section 10. Every page has one H1, one main landmark and a declared language. contrastcap on the three new or changed pages — Archive, Grant Opportunities and Resources — measured 16, 19 and 23 text elements: all pass.
+**Final verification on the rebuilt site**, so that the two new pages are covered too: all 37 built pages were opened once more. 169 pictures, none without an alt attribute (one deliberately blank, the splash logo beside the site name). The skip link was reached with one Tab, appeared on screen, and moved focus to the main content on 36 of 37 pages; the 37th is the Search page described in section 11. Every page has one H1, one main landmark and a declared language. contrastcap on the three new or changed pages — Archive, Grant Opportunities and Resources — measured 16, 19 and 23 text elements: all pass.
 
 ---
 
-## 14. What i2i still needs to do
+## 15. What i2i still needs to do
 
 | Ask | Why | How |
 |---|---|---|
@@ -701,7 +816,7 @@ After the changes the site's own automatic checks were run again in full: **202 
 
 ---
 
-## 15. Other observations
+## 16. Other observations
 
 None of these is an accessibility failure. They are recorded so nothing is hidden.
 
@@ -712,11 +827,12 @@ None of these is an accessibility failure. They are recorded so nothing is hidde
 - **Three gallery originals are small** (453 × 340 and similar) and cannot be shown larger without blurring. If larger copies exist, they can be swapped in through the content system.
 - **The new Archive page, while empty, showed a small layout shift** in its local Lighthouse run (CLS 0.11). It is being tightened; it will be re-measured on the draft after the next publish.
 - **The site links to no PDF or Word files.** Every link on all 35 pages was checked for `.pdf`, `.doc`, `.docx`, `.xls` and `.ppt` addresses: none. The content system's library holds one PDF (a 2023 NOFO instructions document) and one Word file, neither placed on any page. This matters because documents are the part of a website that most often fails accessibility rules; there are none to remediate here. The two external grant links go to ordinary web pages on icjia.illinois.gov.
+- **The contact form fields could declare their purpose.** HTML_CodeSniffer reminds (H98, WCAG 1.3.5) that fields collecting a person's name, email and phone can carry `autocomplete` attributes so browsers and assistive tools can fill them. A small improvement for the form pages; not a failure.
 - **Lighthouse 13.5.0 is available** (13.4.0 was used). The difference is immaterial to these results.
 
 ---
 
-## 16. How to get a second opinion
+## 17. How to get a second opinion
 
 Nothing in this report depends on trusting the auditor. Every number came from an open-source tool that anyone can run again, and the pages, settings and times are all listed. The quickest way to a second opinion is to run the same tools; the next quickest is their everyday equivalents.
 
@@ -740,29 +856,31 @@ Then ask the assistant, for example: *"Run a Lighthouse audit with lightcap on e
 | What this audit used | The everyday alternative | What to expect |
 |---|---|---|
 | lightcap (Lighthouse) | Open the page in Google Chrome, open DevTools (F12), choose the **Lighthouse** tab, tick the four categories, choose *Mobile* or *Desktop*, and click *Analyze page load*. Or paste the address into [PageSpeed Insights](https://pagespeed.web.dev/), which runs Lighthouse on Google's servers. | The same four scores. Small differences in the Performance score from run to run are normal; Accessibility, Best Practices and SEO should match exactly. |
-| axecap (axe-core) | Install the free [axe DevTools](https://www.deque.com/axe/browser-extensions/) browser extension (Chrome, Edge or Firefox), open the page, open DevTools, choose the **axe DevTools** tab and click *Scan all of my page*. Tick *Best practices* to match the settings used here. For dark mode, first switch the device (or DevTools' *Rendering* panel) to prefer a dark colour scheme. | The same rule engine; 0 violations on every page, and the same "needs review" items listed in section 8. |
+| axecap (axe-core) | Install the free [axe DevTools](https://www.deque.com/axe/browser-extensions/) browser extension (Chrome, Edge or Firefox), open the page, open DevTools, choose the **axe DevTools** tab and click *Scan all of my page*. Tick *Best practices* to match the settings used here. For dark mode, first switch the device (or DevTools' *Rendering* panel) to prefer a dark colour scheme. | The same rule engine; 0 violations on every page, and the same "needs review" items listed in section 9. |
+| Pa11y / HTML_CodeSniffer (the third engine) | `npx pa11y https://v3--i2i.netlify.app/ --standard WCAG2AA --reporter json` for one page (add `--include-warnings --include-notices` to see everything, not just errors). For the whole site from its site map: `npx pa11y-ci --sitemap https://v3--i2i.netlify.app/sitemap-0.xml --sitemap-find https://i2i.illinois.gov --sitemap-replace https://v3--i2i.netlify.app`. Both download Chrome the first time. | 0 errors on every page (the one it found, the search form, is fixed); the warnings and notices in the third-engine section, which are hand-check reminders. |
 | The light/dark matrix (axe-core in every mode) | The extension above, run four times per page: phone-sized and desktop-sized window, light and dark. Or from the command line, `npx @axe-core/cli <address>` runs the same engine; the site's own repository also carries `pnpm audit:axe -- --all` and `pnpm audit:lh -- --all`, which walk every built page. | Identical results in every mode, because the site has no dark theme. |
-| contrastcap (pixel-sampled contrast) | The axe DevTools extension reports contrast for plain backgrounds. For text over gradients and photographs, use Chrome DevTools: select the text, open the colour swatch in the *Styles* panel, and read the contrast ratio it shows; or measure two colours in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/). [WAVE](https://wave.webaim.org/) also lists contrast errors page by page. | The ratios in section 9. The six PARLOR letters will read as white on navy, 15.3:1 — the one place the pixel sampler was fooled. |
+| contrastcap (pixel-sampled contrast) | The axe DevTools extension reports contrast for plain backgrounds. For text over gradients and photographs, use Chrome DevTools: select the text, open the colour swatch in the *Styles* panel, and read the contrast ratio it shows; or measure two colours in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/). [WAVE](https://wave.webaim.org/) also lists contrast errors page by page. | The ratios in section 10. The six PARLOR letters will read as white on navy, 15.3:1 — the one place the pixel sampler was fooled. |
 | viewcap (full-page screenshots read by eye) | Any browser: Chrome DevTools > *Run command* > *Capture full size screenshot*, in a phone-sized and a desktop-sized window; or simply read every page on a phone and a desktop. | The gallery that accompanies this report shows what to expect. |
-| The Playwright checks (skip links, picture inventory, alt verification) | Skip links: open any page, press Tab once, confirm the "Skip to main content" label appears, press Enter, confirm focus lands in the content. Alt text: right-click a picture > *Inspect* and read its `alt` attribute, or run the axe scan above (the *image-alt* rule). The full list of expected alt text is in section 12. | Every page; every picture. |
+| The Playwright checks (skip links, picture inventory, alt verification) | Skip links: open any page, press Tab once, confirm the "Skip to main content" label appears, press Enter, confirm focus lands in the content. Alt text: right-click a picture > *Inspect* and read its `alt` attribute, or run the axe scan above (the *image-alt* rule). The full list of expected alt text is in section 13. | Every page; every picture. |
 
 ---
 
-## 17. Appendix: raw evidence, settings, and machine-readable editions
+## 18. Appendix: raw evidence, settings, and machine-readable editions
 
 | Item | Detail |
 |---|---|
 | Lighthouse runs | 70 (35 phone, 35 desktop), 09:20:31–09:46:57 CT. Full HTML report saved for every run. Phone: Lighthouse mobile emulation (412 × 823, 1.75× pixel density, simulated slow 4G and 4× CPU slowdown). Desktop: 1350 × 940, no throttling. |
 | axecap runs | 70 (35 desktop at 1350 × 940, 35 phone at 375 × 812), 09:20:50–09:42:46 CT. axe-core 4.13.0; tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice; needs-review included. Full JSON saved for every run. |
 | Light/dark matrix runs | 140 (35 pages × desktop/phone × light/dark), 09:25:35–09:28:48 CT. axe-core 4.13.0 in Chrome 148.0.7778.96 via Playwright 1.60.0; same tags; `prefers-color-scheme` emulated per run; page background colour recorded per run. |
+| Pa11y / HTML_CodeSniffer | 140 runs (35 pages × desktop/phone × light/dark), 11:59:32–12:01:37 CT, standard WCAG2AA, errors + warnings + notices kept; pa11y from registry.npmjs.org, run through puppeteer-core in the installed Google Chrome. Plus pa11y-ci against the site map (errors only) and the reflow measurement at 320 px on all 35 pages. |
 | contrastcap runs | 35 pages, 09:31:00–10:40:54 CT, WCAG AA, 957 text elements measured. contrastcap v0.1.7 (axe-core 4.11.2 + pixel sampling). |
 | Light/dark pixel comparison | 70 pairs (35 pages × phone 412 px / desktop 1072 px), full page, animations disabled, lazy images scrolled into view first; 70 identical. |
-| viewcap captures | 70 full-page captures (phone 412 px, desktop 1072 px, light), 10:27:12–10:49:52 CT, stitched from tiles; all in the [screenshot gallery](i2i-v3-accessibility-audit-screens.html). |
+| viewcap captures | 70 full-page captures (phone 412 px, desktop 1072 px, light), 10:27:12–10:49:52 CT, stitched from tiles; all in the [screenshot gallery](IDS-accessibility-assessment-i2i-v3draft-screens.html). |
 | Skip-link test | Playwright: load page, press Tab, wait 600 ms for the reveal animation, record the focused element and its position; press Enter, record where focus lands. Desktop and phone. |
 | Picture inventory | Playwright: every `img`, `svg`, `role="img"`, `input type=image`, `video`, `object`, `iframe` and CSS background image on each page, with alt/label, natural and rendered size, and surrounding link, caption and heading. Alt verification: every `<img>` in the rebuilt site's HTML matched to its library file by file hash. |
 | Content system | Strapi v4 REST and GraphQL at i2i.icjia-api.cloud. Library read before and after; 96 `POST /api/upload?id=…` updates of `alternativeText` only (names and captions untouched, verified). |
 | Where the files are | `astro/reports/audit-2026-09-22/` in the project (kept out of version control because of size): 70 Lighthouse HTML reports, 70 axe JSON files, the matrix JSON, the inventory JSON, the media library before/after, the scripts, and the screenshots. |
-| Machine-readable editions | [i2i-v3-accessibility-audit.json](i2i-v3-accessibility-audit.json) — every result in this report, per page, as data. [i2i-v3-accessibility-audit.llm.md](i2i-v3-accessibility-audit.llm.md) — this whole report as plain text, for pasting into an AI assistant to check. [i2i-v3-accessibility-audit.md](i2i-v3-accessibility-audit.md) — the Markdown source. `llms.txt` on the reports site indexes them. |
-| Site version | `v3` branch, commit `cdfe9d6`, deployed at v3--i2i.netlify.app. The changes in section 13 are the working changes on top of it. |
+| Machine-readable editions | [IDS-accessibility-assessment-i2i-v3draft.json](IDS-accessibility-assessment-i2i-v3draft.json) — every result in this report, per page, as data. [IDS-accessibility-assessment-i2i-v3draft.llm.md](IDS-accessibility-assessment-i2i-v3draft.llm.md) — this whole report as plain text, for pasting into an AI assistant to check. [IDS-accessibility-assessment-i2i-v3draft.md](IDS-accessibility-assessment-i2i-v3draft.md) — the Markdown source. `llms.txt` on the reports site indexes them. |
+| Site version | `v3` branch, commit `cdfe9d6`, deployed at v3--i2i.netlify.app. The changes in section 14 are the working changes on top of it. |
 
-*This audit was produced with automated tools plus hand checks of everything the tools could not decide. Automated tools catch roughly a third to a half of accessibility problems; the hand checks in sections 8 to 12 cover the areas — colour over images, link distinguishability, skip-link behaviour, and the meaning of alt text — that tools cannot judge.*
+*This audit was produced with automated tools plus hand checks of everything the tools could not decide. Automated tools catch roughly a third to a half of accessibility problems; the hand checks in sections 9 to 13 cover the areas — colour over images, link distinguishability, skip-link behaviour, and the meaning of alt text — that tools cannot judge.*

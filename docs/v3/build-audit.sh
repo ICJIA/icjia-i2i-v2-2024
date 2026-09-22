@@ -13,17 +13,17 @@
 # build-report.sh deliberately do not apply here.
 set -euo pipefail
 
-BASE="i2i-v3-accessibility-audit"
+BASE="IDS-accessibility-assessment-i2i-v3draft"
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 [ -f "$BASE.md" ] || { echo "error: $BASE.md not found"; exit 1; }
-TITLE="The New i2i Website — Accessibility and Health Audit"
+TITLE="IDS Accessibility Assessment — i2i v3 draft"
 
 echo "Building $BASE ..."
 pandoc "$BASE.md" -o "$BASE.docx" --standalone -f markdown-smart-implicit_figures
 pandoc "$BASE.md" -o "$BASE.html" --standalone --embed-resources \
   -f markdown-smart-implicit_figures --css=report.css --metadata title="$TITLE" \
-  --variable header-includes='<meta name="robots" content="noindex, nofollow"><link rel="alternate" type="text/markdown" href="i2i-v3-accessibility-audit.md" title="Markdown source"><link rel="alternate" type="text/markdown" href="i2i-v3-accessibility-audit.llm.md" title="LLM-ready edition">'
+  --variable header-includes='<meta name="robots" content="noindex, nofollow"><link rel="alternate" type="text/markdown" href="IDS-accessibility-assessment-i2i-v3draft.md" title="Markdown source"><link rel="alternate" type="text/markdown" href="IDS-accessibility-assessment-i2i-v3draft.llm.md" title="LLM-ready edition">'
 
 python3 - "$BASE.html" <<'PYEOF'
 import re, sys
@@ -51,7 +51,7 @@ print(len(re.findall(r'<table[\s>]', h)) - len(re.findall(r'<div class=.table-sc
 check "html: every external link opens a new tab" "0" "$(grep -oE '<a href="https?://[^"]+"[^>]*>' "$BASE.html" | grep -cv 'target="_blank"' || true)"
 check "html: both screenshots embedded" "2" "$(grep -c 'src="data:image/png;base64' "$BASE.html" || true)"
 check "no email addresses" "0" "$(grep -cE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' "$BASE.md" || true)"
-check "publish.sh ships the audit" "ok" "$(grep -q 'i2i-v3-accessibility-audit.html' publish.sh && echo ok || echo missing)"
+check "publish.sh ships the audit" "ok" "$(grep -q 'IDS-accessibility-assessment-i2i-v3draft.html' publish.sh && echo ok || echo missing)"
 echo
 if [ "$fail" -ne 0 ]; then echo "One or more checks FAILED — do not hand this out."; exit 1; fi
 echo "All checks passed. $BASE.docx and $BASE.html are ready."
