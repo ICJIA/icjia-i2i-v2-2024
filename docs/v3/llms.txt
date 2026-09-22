@@ -1,0 +1,24 @@
+# i2i v3 website — reports for ICJIA
+
+> Progress report and accessibility audit for the rebuild of i2i.illinois.gov (the "v3" draft at https://v3--i2i.netlify.app), written for non-technical managers at the Illinois Criminal Justice Information Authority. Each report exists as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition that can be pasted into an AI assistant to check.
+
+## Accessibility and Health Audit (September 22, 2026)
+
+- [LLM-ready edition](/i2i-v3-accessibility-audit.llm.md): the whole audit as plain text — every page, every mode, every score, times, findings, alt text, remediation. Paste this into an assistant.
+- [Markdown source](/i2i-v3-accessibility-audit.md)
+- [Raw results as JSON](/i2i-v3-accessibility-audit.json): Lighthouse scores, axe-core runs, contrast results, the light/dark comparison, and the alt-text verification, per page.
+- [Web page](/i2i-v3-accessibility-audit.html)
+- [Word document](/i2i-v3-accessibility-audit.docx)
+- [Screenshot gallery](/i2i-v3-accessibility-audit-screens.html): full-page captures of every page at phone and desktop width.
+
+## Progress Report (version 1.1, updated in place)
+
+- [LLM-ready edition](/i2i-v3-progress-report-v1.1.llm.md)
+- [Markdown source](/i2i-v3-progress-report-v1.1.md)
+- [Web page](/i2i-v3-progress-report-v1.1.html)
+- [Word document](/i2i-v3-progress-report-v1.1.docx)
+
+## Context
+
+- The draft site: https://v3--i2i.netlify.app (not the live site; i2i.illinois.gov is unchanged until launch).
+- Tools used, all open source: Lighthouse (Google), axe-core (Deque), and ICJIA's own MCP servers lightcap, axecap, contrastcap and viewcap (https://github.com/ICJIA).

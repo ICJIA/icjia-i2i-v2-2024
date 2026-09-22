@@ -225,3 +225,14 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
   photograph. No clean copy of that photo exists in `docs/v3` (it is composited
   into a flattened PNG). Dropping a real photo in is a one-line change
   documented at the top of `HomeSplash.astro`.
+
+---
+
+## 6. The archive switch needs a CMS field (not a blocker)
+
+Week 8 added an `isArchived` toggle to the site: every collection type can be
+switched to archived, its old address and list card show an "archived" notice,
+and the entry is listed in full on `/archive/`. **The Strapi content types do
+not have the field yet.** The site detects that at build time and behaves
+normally with nothing archived, so this does not block the merge — but until
+the field exists the feature is inert. Recipe: `docs/v3/CMS-ARCHIVE-FIELD.md`.

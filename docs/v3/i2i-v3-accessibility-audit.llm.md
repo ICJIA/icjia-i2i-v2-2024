@@ -1,0 +1,786 @@
+# The New i2i Website — Accessibility and Health Audit — LLM-ready edition
+
+Draft site v3--i2i.netlify.app · audited September 22, 2026
+
+> **What this file is.** A plain-text copy of the report at https://i2i-docs.netlify.app/i2i-v3-accessibility-audit.html, prepared so that anyone — a manager, an accessibility advocate, an auditor — can paste it into an AI assistant (Claude, ChatGPT, Gemini or any other) and ask it to check the document. Pictures are replaced with their written descriptions in square brackets; nothing else is changed. The Markdown source and, for the audit, the raw results as JSON are published beside it.
+>
+> **How to use it.** Paste the whole file into the assistant, then ask, for example: "Summarise what was checked and what was found." "List every claim in this document that could be verified against the live site, and say how." "Is anything here internally inconsistent?" "What would a screen-reader user still struggle with?" "Re-run the checks: which free tools were used, on which pages, and with what settings?"
+>
+> **A note on scale.** Numbers in the document are exact counts from the tools named beside them; times are Central Time on the date given. Where a tool could not decide something, the document says so and records the hand check that settled it.
+>
+> The raw results behind every table are at https://i2i-docs.netlify.app/i2i-v3-accessibility-audit.json; the screenshots at https://i2i-docs.netlify.app/i2i-v3-accessibility-audit-screens.html; the companion progress report at https://i2i-docs.netlify.app/i2i-v3-progress-report-v1.1.llm.md. Section 7 is an independent audit made with the official Lighthouse and axe-core packages and no MCP server, placed beside the MCP results page by page; the section "How to get a second opinion" tells you how to repeat either.
+>
+> **If you are checking this site yourself and do not have ICJIA's MCP servers — you do not need them.** The four servers named in these reports (lightcap, axecap, contrastcap, viewcap) are thin wrappers that let an AI assistant drive four ordinary, free tools. The tools themselves produced every number in this document, and all four can be run without any assistant or server:
+>
+> - **Lighthouse (Google)** is built into the Chrome browser: open the page, press F12, choose the *Lighthouse* tab, tick all four categories, choose *Mobile* or *Desktop*, and click *Analyze page load*. Or paste the address into https://pagespeed.web.dev/. Or on a command line: `npx lighthouse <address> --view` (add `--preset=desktop` for the desktop profile).
+> - **axe-core (Deque)** is the free axe DevTools browser extension for Chrome, Edge or Firefox: open the page, press F12, choose the *axe DevTools* tab and click *Scan all of my page* (tick *Best practices* to match these reports). Or on a command line: `npx @axe-core/cli <address>`. For dark mode, first set the browser's *Rendering* panel (or the device itself) to prefer a dark colour scheme.
+> - **Colour contrast**: the axe scan above measures text on plain backgrounds; for text over a gradient or a photograph, select the text in Chrome DevTools and read the contrast ratio shown on its colour swatch, or use https://webaim.org/resources/contrastchecker/ or https://wave.webaim.org/.
+> - **Screenshots**: Chrome DevTools > *Run command* > *Capture full size screenshot*, in a phone-sized and a desktop-sized window.
+>
+> Expect the same Accessibility, Best Practices and SEO scores to the point, 0 axe-core violations, and a Performance score within a few points (it is a timing measurement and moves a little between runs). The pages, the settings and the exact figures to compare against are all in this document. The accessibility audit also contains an independent audit made with exactly these official packages, with no MCP server involved, placed beside the MCP results page by page.
+---
+
+
+> ## If you read one thing, read this
+>
+> **The draft i2i website passes every automated accessibility check we can run, on every one of its 35 pages, on a phone and on a desktop, with the operating system set to light mode and to dark mode.**
+>
+> **210 accessibility scans found 0 violations.** 70 Google Lighthouse audits scored **100 out of 100 for accessibility on every page**, and 100 for best practice and findability (SEO) on every page too. Speed scored 100 on every desktop page and 97–100 on every phone page (average 99.9). Colour contrast was measured on every page four ways — by two rule engines in all four screen/colour modes, by pixel sampling, and by eye on 70 full-page screenshots — and passes everywhere.
+>
+> **Every picture now has a written description ("alt text") for screen readers, and it lives in one place.** The site's picture library in the content system held 96 images and not one had a description. All 96 were written today, the site was changed to read them, and the 57 pictures that appear on the site were checked one by one in the built pages: all 57 show their description. Every page has a working "Skip to main content" link.
+>
+> **Two things were found and fixed the same day**: a link that was told apart from its sentence by colour alone, and gallery photographs sent to phones at full camera size. **Three requests from i2i were also built today**: the Grant Opportunities page is back in the site map, an "archived" switch for every kind of content (with an Archive page that keeps retired material readable), and these reports in editions that an AI assistant can check.
+
+---
+
+## Contents
+
+1. [What was audited, when, and with what](#what-was-audited-when-and-with-what)
+2. [The tools, in plain English](#the-tools-in-plain-english)
+3. [The pages](#the-pages)
+4. [Google Lighthouse — every page, phone and desktop](#google-lighthouse-every-page-phone-and-desktop)
+5. [axe-core — every page, phone and desktop](#axe-core-every-page-phone-and-desktop)
+6. [axe-core — light mode and dark mode](#axe-core-light-mode-and-dark-mode)
+7. [A second, independent audit — the same checks without the MCP servers, side by side](#a-second-independent-audit-the-same-checks-without-the-mcp-servers-side-by-side)
+8. [The "needs review" items, checked by hand](#the-needs-review-items-checked-by-hand)
+9. [Colour contrast, page by page, in every mode](#colour-contrast-page-by-page-in-every-mode)
+10. [Skip links](#skip-links)
+11. [Pictures and their alt text](#pictures-and-their-alt-text)
+12. [Every picture in the content system, its alt text, and where it shows](#every-picture-in-the-content-system-its-alt-text-and-where-it-shows)
+13. [What was fixed and built today](#what-was-fixed-and-built-today)
+14. [What i2i still needs to do](#what-i2i-still-needs-to-do)
+15. [Other observations](#other-observations)
+16. [How to get a second opinion](#how-to-get-a-second-opinion)
+17. [Appendix: raw evidence, settings, and machine-readable editions](#appendix-raw-evidence-settings-and-machine-readable-editions)
+
+---
+
+## 1. What was audited, when, and with what
+
+| | |
+|---|---|
+| **Website** | The draft, at [https://v3--i2i.netlify.app](https://v3--i2i.netlify.app). The live site, i2i.illinois.gov, was not part of this audit. |
+| **Version audited** | The `v3` branch at commit `cdfe9d6`, which is exactly what the draft address was serving during the audit. The fixes in section 13 are the working changes made on top of it the same day. |
+| **When** | September 22, 2026, between 09:20:31 and 10:49:52 Central Time (UTC−5). Every table gives the exact time of each run. |
+| **Pages** | All 35 pages in the site map — every page the site publishes — plus the two pages added today, checked on the local build (section 3). |
+| **Screens** | Phone and desktop, for every tool that can switch. |
+| **Colour modes** | Light and dark (the operating system's "prefers dark" setting), for the accessibility scans, the contrast rule and the screenshots. |
+| **Google Lighthouse** | Version 13.4.0, run through ICJIA's `lightcap` MCP server v0.2.0. Four categories: performance, accessibility, best practices, SEO. 70 runs. |
+| **axe-core (Deque)** | Version 4.13.0. Run two ways: through ICJIA's `axecap` MCP server v0.2.0 (70 runs, WCAG 2.2 A + AA rules plus best-practice rules, "needs review" items included), and through a Playwright 1.60.0 script in Chrome 148.0.7778.96 so the browser could be switched between light and dark mode (140 runs, same rule set). |
+| **contrastcap** | ICJIA's contrast MCP server v0.1.7, run on all 35 pages: 957 text elements measured by sampling the actual pixels behind the text. |
+| **viewcap** | ICJIA's screenshot MCP server v0.1.4: 70 full-page captures (every page at phone and desktop width), read by eye for contrast and stitched into a gallery. |
+| **Playwright checks** | Scripts that opened every page and listed every picture, icon and background image with its alt text; tested the skip links from the keyboard; captured every page in light and dark mode and compared the two pixel for pixel. |
+| **Content system** | Strapi v4 at i2i.icjia-api.cloud: the picture library was read, every image was given alternative text, and the result was read back and verified. |
+| **Standard** | WCAG 2.2, Level AA — the level ADA Title II and the Illinois Information Technology Accessibility Act point to. |
+
+**How to read "needs review".** axe-core reports three things: *violations* (a definite failure), *passes*, and *needs review* (it could not decide by itself, usually because text sits on a gradient or a photograph and it cannot tell what colour is behind it). Needs-review items are not failures. Every one found here was checked by hand, and section 8 records the outcome.
+
+---
+
+## 2. The tools, in plain English
+
+**Google Lighthouse.** A free checker built into Google's Chrome browser (it also runs from the command line, which is how it was run here). It loads a page exactly as a visitor's browser would — for this audit, once as a mid-range Android phone on a slow connection and once as a desktop computer — and scores the page out of 100 in four categories: **Performance** (how fast it loads and settles), **Accessibility**, **Best Practices** (security and modern-web hygiene) and **SEO** (whether search engines can read and index it). Its accessibility score is built on the axe-core rules described next, plus a few of its own. A score of 100 means every automated check it can run passed. It does not mean a human has checked everything: Lighthouse itself lists the items a person still has to look at, and sections 8 to 12 of this report are those items.
+
+**axe-core.** The open-source accessibility rule engine made by Deque Systems. It is the most widely used engine in the industry: the "axe DevTools" browser extension, Lighthouse itself, and many commercial scanners all run it underneath. It inspects the page as the browser has actually built it and tests each element against the parts of the WCAG standard that can be decided by a program — pictures without alt text, form fields without labels, colour contrast, heading order, misuse of ARIA, a page with no declared language, links with no name, and so on: around ninety rules. For each rule it reports *pass*, *violation*, or *needs review* when it cannot settle the question alone. Automated engines like axe-core catch roughly a third to a half of all accessibility problems; the rest — whether the alt text is *meaningful*, whether a skip link actually works, whether text over a photograph is readable — needs a person, which is what the rest of this report supplies.
+
+**contrastcap.** A custom-built contrast checker written at ICJIA — [github.com/ICJIA/contrastcap-mcp](https://github.com/ICJIA/contrastcap-mcp) — that measures colour contrast the way a reader's eye meets it. It loads the page in a real browser and samples the actual pixels behind every piece of text, so it can settle the cases axe-core marks "needs review" (text over gradients and photographs, where the rule engine cannot tell what the background colour is). It reports the measured ratio for every text element against the WCAG AA thresholds — 4.5 to 1 for ordinary text, 3 to 1 for large text — and suggests a passing colour when one fails. It works on one page or a whole site, with any AI assistant that can use MCP servers (below), and it was run here on all 35 pages: section 9.
+
+**viewcap.** Another ICJIA MCP server — [github.com/ICJIA/viewcap-mcp](https://github.com/ICJIA/viewcap-mcp) — that takes full-page screenshots at any screen width, tiled so that an assistant can read the whole page. It produced the phone and desktop captures that were read by eye for this audit, and that make up the [screenshot gallery](i2i-v3-accessibility-audit-screens.html).
+
+**lightcap and axecap.** The ICJIA MCP servers that drive Lighthouse and axe-core and return compact, exact results — [github.com/ICJIA/lightcap-mcp](https://github.com/ICJIA/lightcap-mcp) and [github.com/ICJIA/axecap-mcp](https://github.com/ICJIA/axecap-mcp).
+
+**What an MCP server is, and why it works for an audit.** MCP, the Model Context Protocol, is an open standard for connecting an AI assistant to tools. An MCP server is a small program that offers the assistant a set of named actions — "run a Lighthouse audit on this address", "measure the contrast on this page", "take a full-page screenshot" — and hands back the result in a form the assistant can read. The assistant does not estimate or remember; it asks the tool, the tool runs the real browser and the real rule engine, and the exact numbers come back. That is why it works here. The checks are the same industry-standard checks a human auditor would run by hand, one page at a time, in a browser extension. Through MCP servers they can be run on every page, in every mode, in the same way, with every result recorded and time-stamped — and because the servers are open source, anyone with the same tools can run the same checks and compare. The assistant's part is the part a person still has to do: deciding what to run, reading the "needs review" cases, looking at the screenshots, writing alt text, and writing this up. The measurements are the tools'.
+
+**WCAG, AA, and the law.** The Web Content Accessibility Guidelines are the international standard for accessible websites. Level AA is the level that the ADA Title II rule for state and local government, and the Illinois Information Technology Accessibility Act, require. Everything in this report is measured against WCAG 2.2 Level AA.
+
+---
+
+## 3. The pages
+
+The 35 pages in the site map on the day of the audit:
+
+| # | Page | Address |
+|---|---|---|
+| 1 | Institute 2 Innovate (i2i) \| Illinois Capacity Building | [https://v3--i2i.netlify.app/](https://v3--i2i.netlify.app/) |
+| 2 | Announcements | [https://v3--i2i.netlify.app/announcements/](https://v3--i2i.netlify.app/announcements/) |
+| 3 | i2i Team Growth | [https://v3--i2i.netlify.app/announcements/i2i-team-growth/](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) |
+| 4 | Meet the Team | [https://v3--i2i.netlify.app/biographies/](https://v3--i2i.netlify.app/biographies/) |
+| 5 | Aaliyah Gaston | [https://v3--i2i.netlify.app/biographies/aaliyah-gaston/](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) |
+| 6 | Andrea Gatewood | [https://v3--i2i.netlify.app/biographies/andrea-gatewood/](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) |
+| 7 | Dr. Michelle Martinez | [https://v3--i2i.netlify.app/biographies/biography/](https://v3--i2i.netlify.app/biographies/biography/) |
+| 8 | Brandon Hilton | [https://v3--i2i.netlify.app/biographies/brandon-hilton/](https://v3--i2i.netlify.app/biographies/brandon-hilton/) |
+| 9 | Chandrea Chaiyarat | [https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) |
+| 10 | Clair Daney | [https://v3--i2i.netlify.app/biographies/clair-daney/](https://v3--i2i.netlify.app/biographies/clair-daney/) |
+| 11 | Dr. Cornelius Davis Sr. | [https://v3--i2i.netlify.app/biographies/cornelius-davis/](https://v3--i2i.netlify.app/biographies/cornelius-davis/) |
+| 12 | Courtney Wade | [https://v3--i2i.netlify.app/biographies/courtney-wade/](https://v3--i2i.netlify.app/biographies/courtney-wade/) |
+| 13 | Demetri Alexakos | [https://v3--i2i.netlify.app/biographies/demetri-alexakos/](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) |
+| 14 | Dr. Tasha Williams | [https://v3--i2i.netlify.app/biographies/dr-tasha-williams/](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) |
+| 15 | Katherine L. Staten | [https://v3--i2i.netlify.app/biographies/katherine-l-staten/](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) |
+| 16 | The i2i Cohorts | [https://v3--i2i.netlify.app/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| 17 | Contact i2i | [https://v3--i2i.netlify.app/contact/](https://v3--i2i.netlify.app/contact/) |
+| 18 | Cohort Graduations | [https://v3--i2i.netlify.app/graduations/](https://v3--i2i.netlify.app/graduations/) |
+| 19 | 2023 Graduation | [https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) |
+| 20 | State of Illinois Privacy Policy | [https://v3--i2i.netlify.app/privacy/](https://v3--i2i.netlify.app/privacy/) |
+| 21 | The PARLOR Process | [https://v3--i2i.netlify.app/program-approach/](https://v3--i2i.netlify.app/program-approach/) |
+| 22 | i2i Overview | [https://v3--i2i.netlify.app/program-overview/](https://v3--i2i.netlify.app/program-overview/) |
+| 23 | Resources | [https://v3--i2i.netlify.app/resources/](https://v3--i2i.netlify.app/resources/) |
+| 24 | Search i2i | [https://v3--i2i.netlify.app/search/](https://v3--i2i.netlify.app/search/) |
+| 25 | Community Spotlight Submission | [https://v3--i2i.netlify.app/spotlight-submission/](https://v3--i2i.netlify.app/spotlight-submission/) |
+| 26 | Cohort Spotlights | [https://v3--i2i.netlify.app/spotlights/](https://v3--i2i.netlify.app/spotlights/) |
+| 27 | Spotlight on CHM Bible Theatre Productions (CHMBT) | [https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) |
+| 28 | Spotlight on Equiticity | [https://v3--i2i.netlify.app/spotlights/equiticity/](https://v3--i2i.netlify.app/spotlights/equiticity/) |
+| 29 | Spotlight on Metro East Organizing Coalition (MEOC) | [https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) |
+| 30 | Spotlight on Public Narrative | [https://v3--i2i.netlify.app/spotlights/public-narrative/](https://v3--i2i.netlify.app/spotlights/public-narrative/) |
+| 31 | Spotlight on Reassemble, Education, & Training Inc (R.E.T) | [https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) |
+| 32 | Spotlight on True Believers Community Connections (TBCC) | [https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) |
+| 33 | Spotlight on The Urban Male Network | [https://v3--i2i.netlify.app/spotlights/urban-male-network/](https://v3--i2i.netlify.app/spotlights/urban-male-network/) |
+| 34 | Spotlight on Vision of Restoration | [https://v3--i2i.netlify.app/spotlights/vision-of-restoration/](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) |
+| 35 | Training & Technical Assistance | [https://v3--i2i.netlify.app/training-and-technical-assistance/](https://v3--i2i.netlify.app/training-and-technical-assistance/) |
+
+**Two pages were added the same day** and are not on the draft address yet: [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/), restored at i2i's request (section 13), and [Archive](https://v3--i2i.netlify.app/archive/), new (section 13). Both were checked on the local build with the same tools: axe-core found 0 violations on each (desktop and phone), and Lighthouse on a phone scored Grant Opportunities 100 / 100 / 100 / 100 and Archive 100 / 100 / 100 / 100. They reach the draft address with the next publish of the `v3` branch and can then be re-run there.
+
+---
+
+## 4. Google Lighthouse — every page, phone and desktop
+
+Scores are out of 100. "Phone" is Lighthouse's standard mobile emulation (a mid-range Android phone, 412 × 823 screen, slowed CPU and network). "Desktop" is its standard desktop profile (1350 × 940).
+
+**Every page scored 100 for Accessibility, Best Practices and SEO on both screens. Performance was 100 on every desktop page; on phone it averaged 99.9, with 32 of 35 pages at 100.**
+
+| Page | Phone: Perf / A11y / BP / SEO | Phone run at | Desktop: Perf / A11y / BP / SEO | Desktop run at |
+|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | **100 / 100 / 100 / 100** | 09:20:31 | **100 / 100 / 100 / 100** | 09:38:09 |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | **100 / 100 / 100 / 100** | 09:20:38 | **100 / 100 / 100 / 100** | 09:38:16 |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | **97 / 100 / 100 / 100** | 09:22:00 | **100 / 100 / 100 / 100** | 09:38:22 |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | **100 / 100 / 100 / 100** | 09:20:44 | **100 / 100 / 100 / 100** | 09:38:29 |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | **100 / 100 / 100 / 100** | 09:33:25 | **100 / 100 / 100 / 100** | 09:39:00 |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | **100 / 100 / 100 / 100** | 09:33:31 | **100 / 100 / 100 / 100** | 09:39:06 |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | **100 / 100 / 100 / 100** | 09:34:39 | **100 / 100 / 100 / 100** | 09:39:12 |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | **100 / 100 / 100 / 100** | 09:34:46 | **100 / 100 / 100 / 100** | 09:39:19 |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | **100 / 100 / 100 / 100** | 09:34:52 | **100 / 100 / 100 / 100** | 09:40:35 |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | **100 / 100 / 100 / 100** | 09:34:59 | **100 / 100 / 100 / 100** | 09:40:41 |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | **100 / 100 / 100 / 100** | 09:36:13 | **100 / 100 / 100 / 100** | 09:40:48 |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | **100 / 100 / 100 / 100** | 09:36:20 | **100 / 100 / 100 / 100** | 09:40:54 |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | **100 / 100 / 100 / 100** | 09:36:26 | **100 / 100 / 100 / 100** | 09:41:24 |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | **100 / 100 / 100 / 100** | 09:36:33 | **100 / 100 / 100 / 100** | 09:41:31 |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | **100 / 100 / 100 / 100** | 09:36:39 | **100 / 100 / 100 / 100** | 09:41:37 |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | **100 / 100 / 100 / 100** | 09:22:07 | **100 / 100 / 100 / 100** | 09:41:43 |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | **100 / 100 / 100 / 100** | 09:22:14 | **100 / 100 / 100 / 100** | 09:42:18 |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | **100 / 100 / 100 / 100** | 09:23:35 | **100 / 100 / 100 / 100** | 09:42:24 |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **100 / 100 / 100 / 100** | 09:23:41 | **100 / 100 / 100 / 100** | 09:42:30 |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | **100 / 100 / 100 / 100** | 09:23:48 | **100 / 100 / 100 / 100** | 09:42:37 |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | **100 / 100 / 100 / 100** | 09:26:01 | **100 / 100 / 100 / 100** | 09:44:05 |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | **100 / 100 / 100 / 100** | 09:26:08 | **100 / 100 / 100 / 100** | 09:44:11 |
+| [Resources](https://v3--i2i.netlify.app/resources/) | **99 / 100 / 100 / 100** | 09:26:14 | **100 / 100 / 100 / 100** | 09:44:18 |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | **100 / 100 / 100 / 100** | 09:27:49 | **100 / 100 / 100 / 100** | 09:44:25 |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | **100 / 100 / 100 / 100** | 09:27:55 | **100 / 100 / 100 / 100** | 09:45:04 |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | **100 / 100 / 100 / 100** | 09:28:02 | **100 / 100 / 100 / 100** | 09:45:11 |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **100 / 100 / 100 / 100** | 09:29:19 | **100 / 100 / 100 / 100** | 09:45:17 |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | **100 / 100 / 100 / 100** | 09:29:25 | **100 / 100 / 100 / 100** | 09:45:24 |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | **100 / 100 / 100 / 100** | 09:29:32 | **100 / 100 / 100 / 100** | 09:45:56 |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | **100 / 100 / 100 / 100** | 09:31:07 | **100 / 100 / 100 / 100** | 09:46:02 |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | **99 / 100 / 100 / 100** | 09:31:13 | **100 / 100 / 100 / 100** | 09:46:09 |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **100 / 100 / 100 / 100** | 09:31:19 | **100 / 100 / 100 / 100** | 09:46:15 |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | **100 / 100 / 100 / 100** | 09:31:26 | **100 / 100 / 100 / 100** | 09:46:45 |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | **100 / 100 / 100 / 100** | 09:33:12 | **100 / 100 / 100 / 100** | 09:46:51 |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | **100 / 100 / 100 / 100** | 09:33:18 | **100 / 100 / 100 / 100** | 09:46:57 |
+
+Lighthouse's accessibility category runs 76 automated checks per page and lists 10 further checks for a human to do. On every page every applicable automated check passed; the manual ones are covered by sections 8 to 12.
+
+**The three phone pages below 100 for performance**, and why:
+
+| Page | Score | What Lighthouse measured |
+|---|---|---|
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 97 | LCP request discovery:; Network dependency tree: |
+| [Resources](https://v3--i2i.netlify.app/resources/) | 99 | LCP request discovery:; Network dependency tree: |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 99 | Network dependency tree: |
+
+Lighthouse also reported *estimated savings* on several gallery pages: the full-size photograph in each gallery was being sent at its original camera size (one was 2.6 MB). That is fixed — section 13.
+
+---
+
+## 5. axe-core — every page, phone and desktop
+
+axe-core, run through the `axecap` MCP server. Rule set: WCAG 2.0, 2.1 and 2.2 at Levels A and AA, plus axe's best-practice rules. Desktop is a 1350 × 940 window; phone is an iPhone-sized 375 × 812 window.
+
+**70 runs, 0 violations.** "Rules passed" counts the rules that applied to the page and passed. "Needs review" items are resolved in section 8.
+
+| Page | Desktop: violations | Desktop: rules passed | Desktop: needs review | Desktop run at | Phone: violations | Phone: rules passed | Phone: needs review | Phone run at |
+|---|---|---|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | **0** | 40 | color-contrast (12) | 09:20:50 | **0** | 40 | color-contrast (12) | 09:36:44 |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | **0** | 40 | — | 09:20:51 | **0** | 40 | — | 09:36:45 |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | **0** | 40 | — | 09:22:20 | **0** | 40 | — | 09:36:46 |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | **0** | 39 | — | 09:20:51 | **0** | 39 | — | 09:36:46 |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | **0** | 39 | — | 09:31:31 | **0** | 39 | — | 09:36:47 |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | **0** | 39 | — | 09:31:32 | **0** | 39 | — | 09:38:34 |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | **0** | 39 | — | 09:31:33 | **0** | 39 | — | 09:38:35 |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | **0** | 39 | — | 09:31:33 | **0** | 39 | — | 09:38:36 |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | **0** | 39 | — | 09:33:36 | **0** | 39 | — | 09:38:36 |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | **0** | 39 | — | 09:33:37 | **0** | 39 | — | 09:38:37 |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | **0** | 39 | — | 09:33:38 | **0** | 39 | — | 09:38:38 |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | **0** | 39 | — | 09:33:38 | **0** | 39 | — | 09:39:24 |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | **0** | 39 | — | 09:35:04 | **0** | 39 | — | 09:39:25 |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | **0** | 39 | — | 09:35:05 | **0** | 39 | — | 09:39:25 |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | **0** | 39 | — | 09:35:06 | **0** | 39 | — | 09:39:26 |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | **0** | 43 | — | 09:20:52 | **0** | 43 | — | 09:39:27 |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | **0** | 45 | — | 09:22:20 | **0** | 45 | — | 09:39:27 |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | **0** | 39 | — | 09:22:21 | **0** | 39 | — | 09:40:59 |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **0** | 43 | — | 09:22:21 | **0** | 43 | — | 09:41:00 |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | **0** | 43 | — | 09:23:53 | **0** | 40 | — | 09:41:01 |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | **0** | 41 | color-contrast (18) | 09:23:54 | **0** | 41 | color-contrast (18) | 09:41:02 |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | **0** | 41 | color-contrast (3), link-in-text-block (1) | 09:23:54 | **0** | 41 | color-contrast (3), link-in-text-block (1) | 09:41:02 |
+| [Resources](https://v3--i2i.netlify.app/resources/) | **0** | 39 | — | 09:23:55 | **0** | 39 | — | 09:41:03 |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | **0** | 45 | — | 09:26:20 | **0** | 45 | — | 09:41:49 |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | **0** | 45 | — | 09:26:21 | **0** | 45 | — | 09:41:50 |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | **0** | 39 | — | 09:26:21 | **0** | 39 | — | 09:41:51 |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **0** | 44 | color-contrast (1) | 09:26:22 | **0** | 44 | color-contrast (1) | 09:41:51 |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | **0** | 42 | color-contrast (1) | 09:28:07 | **0** | 43 | color-contrast (1) | 09:41:52 |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | **0** | 42 | color-contrast (1) | 09:28:08 | **0** | 43 | color-contrast (1) | 09:41:53 |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | **0** | 41 | color-contrast (1) | 09:28:08 | **0** | 41 | color-contrast (1) | 09:42:42 |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | **0** | 40 | color-contrast (1) | 09:28:09 | **0** | 41 | color-contrast (1) | 09:42:43 |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **0** | 43 | color-contrast (1) | 09:29:37 | **0** | 43 | color-contrast (1) | 09:42:44 |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | **0** | 41 | color-contrast (1) | 09:29:38 | **0** | 41 | color-contrast (1) | 09:42:44 |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | **0** | 41 | color-contrast (1) | 09:29:38 | **0** | 41 | color-contrast (1) | 09:42:45 |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | **0** | 42 | — | 09:29:39 | **0** | 42 | — | 09:42:46 |
+
+---
+
+## 6. axe-core — light mode and dark mode
+
+The same axe-core engine and rule set, driven directly in Chrome so that each page could be loaded four ways: desktop light, desktop dark, phone light, phone dark. "Dark" means the browser was told the visitor's operating system prefers a dark colour scheme — the same signal a phone sends when dark mode is switched on. Desktop 1350 × 940; phone 412 × 823.
+
+**140 runs, 0 violations.**
+
+**About dark mode on this site.** The draft does not have a dark theme: it looks the same whether or not the visitor's device is in dark mode. That is a deliberate design choice, not a gap. The audit confirmed it three ways — the page background colour was recorded in every run and was identical in light and dark on all 35 pages; the accessibility results were identical; and every page was captured in full in both modes at both widths and compared pixel for pixel: 70 of 70 pairs were identical to the pixel (section 9). So the dark-mode runs prove that turning dark mode on cannot change a result, rather than testing a second set of colours.
+
+| Page | Desktop · light | Desktop · dark | Phone · light | Phone · dark | Run at (first → last) |
+|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 0 violations · 40 passed · review: color-contrast×12 | 0 violations · 40 passed · review: color-contrast×12 | 0 violations · 40 passed · review: color-contrast×12 | 0 violations · 40 passed · review: color-contrast×12 | 09:25:36 → 09:25:40 |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | 0 violations · 40 passed | 0 violations · 40 passed | 0 violations · 40 passed | 0 violations · 40 passed | 09:25:41 → 09:25:46 |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 0 violations · 40 passed | 0 violations · 40 passed | 0 violations · 40 passed | 0 violations · 40 passed | 09:25:47 → 09:25:51 |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:25:52 → 09:25:57 |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:25:58 → 09:26:03 |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:04 → 09:26:08 |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:09 → 09:26:14 |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:15 → 09:26:19 |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:20 → 09:26:25 |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:26 → 09:26:30 |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:31 → 09:26:36 |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:37 → 09:26:41 |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:42 → 09:26:47 |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:48 → 09:26:52 |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:26:54 → 09:26:58 |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 0 violations · 43 passed | 0 violations · 43 passed | 0 violations · 43 passed | 0 violations · 43 passed | 09:26:59 → 09:27:04 |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | 0 violations · 45 passed | 0 violations · 45 passed | 0 violations · 45 passed | 0 violations · 45 passed | 09:27:05 → 09:27:09 |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:27:11 → 09:27:15 |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 0 violations · 43 passed | 0 violations · 43 passed | 0 violations · 43 passed | 0 violations · 43 passed | 09:27:16 → 09:27:21 |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 0 violations · 43 passed | 0 violations · 43 passed | 0 violations · 40 passed | 0 violations · 40 passed | 09:27:22 → 09:27:26 |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 0 violations · 41 passed · review: color-contrast×18 | 0 violations · 41 passed · review: color-contrast×18 | 0 violations · 41 passed · review: color-contrast×18 | 0 violations · 41 passed · review: color-contrast×18 | 09:27:27 → 09:27:32 |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 0 violations · 41 passed · review: color-contrast×3, link-in-text-block×1 | 0 violations · 41 passed · review: color-contrast×3, link-in-text-block×1 | 0 violations · 41 passed · review: color-contrast×3, link-in-text-block×1 | 0 violations · 41 passed · review: color-contrast×3, link-in-text-block×1 | 09:27:33 → 09:27:37 |
+| [Resources](https://v3--i2i.netlify.app/resources/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:27:38 → 09:27:43 |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | 0 violations · 45 passed | 0 violations · 45 passed | 0 violations · 45 passed | 0 violations · 45 passed | 09:27:44 → 09:27:48 |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 0 violations · 45 passed | 0 violations · 45 passed | 0 violations · 45 passed | 0 violations · 45 passed | 09:27:49 → 09:27:53 |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 0 violations · 39 passed | 09:27:54 → 09:27:59 |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 0 violations · 44 passed · review: color-contrast×1 | 0 violations · 44 passed · review: color-contrast×1 | 0 violations · 44 passed · review: color-contrast×1 | 0 violations · 44 passed · review: color-contrast×1 | 09:28:00 → 09:28:05 |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 0 violations · 42 passed · review: color-contrast×1 | 0 violations · 42 passed · review: color-contrast×1 | 0 violations · 43 passed · review: color-contrast×1 | 0 violations · 43 passed · review: color-contrast×1 | 09:28:06 → 09:28:10 |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 0 violations · 42 passed · review: color-contrast×1 | 0 violations · 42 passed · review: color-contrast×1 | 0 violations · 43 passed · review: color-contrast×1 | 0 violations · 43 passed · review: color-contrast×1 | 09:28:11 → 09:28:16 |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 09:28:17 → 09:28:21 |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 0 violations · 40 passed · review: color-contrast×1 | 0 violations · 40 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 09:28:22 → 09:28:27 |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 0 violations · 43 passed · review: color-contrast×1 | 0 violations · 43 passed · review: color-contrast×1 | 0 violations · 43 passed · review: color-contrast×1 | 0 violations · 43 passed · review: color-contrast×1 | 09:28:28 → 09:28:32 |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 09:28:33 → 09:28:38 |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 0 violations · 41 passed · review: color-contrast×1 | 09:28:39 → 09:28:43 |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 0 violations · 42 passed | 0 violations · 42 passed | 0 violations · 42 passed | 0 violations · 42 passed | 09:28:44 → 09:28:48 |
+
+---
+
+## 7. A second, independent audit — the same checks without the MCP servers, side by side
+
+The MCP servers used in sections 4 to 6 were written at ICJIA. A reader who does not want to take them on trust can compare their results with the official tools run directly, which is what this section does. **Nothing in it touches an MCP server.** The official `lighthouse` package and the official `axe-core` package were downloaded from the npm registry (their version numbers and cryptographic integrity hashes are below, so anyone can confirm they are the published packages), and both were driven inside the copy of Google Chrome installed on the audit machine — not the browser bundled with the MCP servers.
+
+| | The MCP audit (sections 4–6) | The independent audit (this section) |
+|---|---|---|
+| Lighthouse | lightcap v0.2.0 wrapping Lighthouse 13.4.0; 70 runs (35 pages × phone/desktop, light) | `lighthouse` 13.4.0 from registry.npmjs.org (integrity `sha512-QumN5pLuQvLLGWpIeUe7+LBH7oHgd0BdD3wIIncVTXe+5wiLBiO2E7pQjNDUWu1si1r0iPKtXOPTZ0sUPXHivA==`), driven through `puppeteer-core` 24.43.1 in Chrome/153.0.0.0 (installed on the Mac); 140 runs (35 pages × phone/desktop × light/dark). The colour scheme is emulated on the page before Lighthouse navigates and confirmed afterwards: 70 of 70 dark runs confirmed dark. |
+| axe-core | axecap v0.2.0 wrapping axe-core 4.13.0 (70 runs), plus the 140-run Playwright matrix using the axe-core copy that ships with axecap | `axe-core` 4.13.0 from registry.npmjs.org (integrity `sha512-UzGt8zg7Ny8djbYMhxl2zuEevVa7r2gJjYY5Lwr1xM7+XU2nd6CkIWFTVcCIbAP63vSz71NaVyyuSk9lHKcy0A==`; `axe.min.js` SHA-256 `c24f097bd2f451d4f933e8bc7d8d539f8672a2ebcb5cc9f9f3eec8ca9470a0c1`), injected by Playwright into the installed Google Chrome 153.0.8010.53; 140 runs (35 pages × desktop/phone × light/dark), same rule tags |
+| When | 09:20:31–09:28:48 CT | axe-core 11:13:55–11:16:24 CT; Lighthouse 11:22:04–11:27:05 CT |
+
+**Result.** axe-core: 140 of 140 independent runs gave exactly the MCP result (same number of violations — 0 — and the same "needs review" items). Lighthouse: of 140 independent runs, 129 matched the MCP scores in all four categories to the point, 11 matched Accessibility, Best Practices and SEO exactly and differed only in Performance (the largest gap 2 points — Lighthouse's Performance score is a timing measurement and is expected to move a few points between runs even on the same machine; the other three scores are deterministic and matched every time). Dark mode made no difference in any independent run, which is the expected result for a site with no dark theme (section 6).
+
+### Lighthouse, side by side
+
+Scores are Performance / Accessibility / Best Practices / SEO. The MCP audit ran in light mode only (Lighthouse has no dark-mode setting of its own); the independent audit ran both.
+
+| Page | MCP: phone | Independent: phone light | Independent: phone dark | MCP: desktop | Independent: desktop light | Independent: desktop dark | Differences | Errors / remediation |
+|---|---|---|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None; splash text over a gradient passes by pixel check |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 97 / 100 / 100 / 100 | 98 / 100 / 100 / 100 | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | mobile light: performance 97 vs 98; mobile dark: performance 97 vs 98 | None needed |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | mobile dark: performance 100 vs 99 | None needed |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | 100 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | mobile light: performance 100 vs 99; mobile dark: performance 100 vs 99 | None needed |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 100 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | mobile light: performance 100 vs 99; mobile dark: performance 100 vs 99 | None needed |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None; the PARLOR letters are white on navy (contrastcap false positive, section 7) |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 100 / 100 / 100 / 100 | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | mobile light: performance 100 vs 98 | "The PARLOR Process" link underlined (fixed today); the contrast note over the gradient passes by pixel check |
+| [Resources](https://v3--i2i.netlify.app/resources/) | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None; the decorative "→" glyph is exempt |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 100 / 100 / 100 / 100 | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | mobile light: performance 100 vs 99 | None; the decorative "→" glyph is exempt |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None; the decorative "→" glyph is exempt |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None; the decorative "→" glyph is exempt |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | mobile light: performance 99 vs 100; mobile dark: performance 99 vs 100 | None; the decorative "→" glyph is exempt |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None; the decorative "→" glyph is exempt |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None; the decorative "→" glyph is exempt |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None; the decorative "→" glyph is exempt |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | None — identical | None needed |
+
+### axe-core, side by side
+
+Each cell is violations · rules passed, and any "needs review" items. The MCP column repeats sections 5 and 6 (axecap desktop/phone in light mode, and the four-mode matrix).
+
+| Page | MCP: axecap desktop · phone (violations) | MCP: four-mode matrix (violations) | Independent: desktop light | Independent: desktop dark | Independent: phone light | Independent: phone dark | Same result? | Errors / remediation |
+|---|---|---|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 40 pass · review color-contrast | 0 v · 40 pass · review color-contrast | 0 v · 40 pass · review color-contrast | 0 v · 40 pass · review color-contrast | **Yes** | None; splash text over a gradient passes by pixel check |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 40 pass | 0 v · 40 pass | 0 v · 40 pass | 0 v · 40 pass | **Yes** | None needed |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 40 pass | 0 v · 40 pass | 0 v · 40 pass | 0 v · 40 pass | **Yes** | None needed |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 43 pass | 0 v · 43 pass | 0 v · 43 pass | 0 v · 43 pass | **Yes** | None needed |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 45 pass | 0 v · 45 pass | 0 v · 45 pass | 0 v · 45 pass | **Yes** | None needed |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 43 pass | 0 v · 43 pass | 0 v · 43 pass | 0 v · 43 pass | **Yes** | None needed |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 43 pass | 0 v · 43 pass | 0 v · 40 pass | 0 v · 40 pass | **Yes** | None needed |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | **Yes** | None; the PARLOR letters are white on navy (contrastcap false positive, section 7) |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 0 · 0 (review: color-contrast, link-in-text-block) | 0 · 0 · 0 · 0 | 0 v · 41 pass · review color-contrast, link-in-text-block | 0 v · 41 pass · review color-contrast, link-in-text-block | 0 v · 41 pass · review color-contrast, link-in-text-block | 0 v · 41 pass · review color-contrast, link-in-text-block | **Yes** | "The PARLOR Process" link underlined (fixed today); the contrast note over the gradient passes by pixel check |
+| [Resources](https://v3--i2i.netlify.app/resources/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 45 pass | 0 v · 45 pass | 0 v · 45 pass | 0 v · 45 pass | **Yes** | None needed |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 45 pass | 0 v · 45 pass | 0 v · 45 pass | 0 v · 45 pass | **Yes** | None needed |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | 0 v · 39 pass | **Yes** | None needed |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 44 pass · review color-contrast | 0 v · 44 pass · review color-contrast | 0 v · 44 pass · review color-contrast | 0 v · 44 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 42 pass · review color-contrast | 0 v · 42 pass · review color-contrast | 0 v · 43 pass · review color-contrast | 0 v · 43 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 42 pass · review color-contrast | 0 v · 42 pass · review color-contrast | 0 v · 43 pass · review color-contrast | 0 v · 43 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 40 pass · review color-contrast | 0 v · 40 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 43 pass · review color-contrast | 0 v · 43 pass · review color-contrast | 0 v · 43 pass · review color-contrast | 0 v · 43 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 42 pass | 0 v · 42 pass | 0 v · 42 pass | 0 v · 42 pass | **Yes** | None needed |
+
+The full Lighthouse result of every independent run (the JSON Lighthouse itself produces) and the axe-core results file are kept with the rest of the evidence (appendix), so any single number here can be traced to its source.
+
+---
+
+## 8. The "needs review" items, checked by hand
+
+axe-core marked five groups of elements "needs review" — the same five in every mode and in both tools, because the reason is the same each time: text over a gradient or a decorative glyph. Each was checked by hand. **Four are fine. One was a real problem, and it is fixed.**
+
+| Where | What axe-core said | How it was checked | Outcome |
+|---|---|---|---|
+| [Home](https://v3--i2i.netlify.app/) — the opening panel ("Institute to Innovate", "Capacity. Equity. Grassroots. Community.", "Directory", and its lede) | Background colour could not be determined because of a gradient | contrastcap sampled the actual pixels behind each piece of text: 36 of 36 text elements on the page pass WCAG AA | **Pass** |
+| [Home](https://v3--i2i.netlify.app/) and every [Spotlight](https://v3--i2i.netlify.app/spotlights/) page — the "→" arrows on card links | Content contains only non-text characters | The arrows are decorative, hidden from screen readers (`aria-hidden`), and each sits beside the words it points from | **Pass** — decorative glyphs are exempt from the contrast rule |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) — the six large letters P, A, R, L, O, R and the step names beside them | Background could not be determined because of a pseudo-element | The letters are white on a navy circle: 15.3:1 in the stylesheet, and a screenshot confirmed it (below). contrastcap's pixel sampler reported 1.21:1 for the letters, but it had sampled the page background beside the circle, not the circle — a known limitation of pixel sampling on small round shapes. The step names and details pass at 28 of 28 sampled elements | **Pass** |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) — the "i2i Overview" heading and the "Next:" line at the foot of the page | Background could not be determined because of a gradient | contrastcap: heading passes; the "Next:" text measures 6.73:1 against the sampled gradient (4.5:1 is required) | **Pass** |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) — the link "The PARLOR Process" inside that "Next:" sentence | A link inside a block of text that may be told apart from the text by colour alone (WCAG 1.4.1, Level A) | Measured by hand: the link is navy (`#0e4474`) in a near-black (`#1a1a1a`) sentence — only 1.7:1 apart, where 3:1 is needed — and it had no underline. A visitor who cannot see that colour difference had no way to know it was a link | **Real issue — fixed today** (the link is now underlined; section 13) |
+
+[Picture: The first PARLOR step, showing the white letter P on a navy circle beside the step name "Planning".]
+
+---
+
+## 9. Colour contrast, page by page, in every mode
+
+Contrast was checked four ways, and the table gives all four for every page:
+
+1. **contrastcap** — ICJIA's pixel-sampling checker, run on every page at desktop width in light mode (its only mode). It measures every text element against the real pixels behind it, so it settles the gradient and photograph cases that a rule engine cannot.
+2. **The axe-core colour-contrast rule** in all four modes — desktop and phone, light and dark — from the 140-run matrix in section 6. This is the same rule contrastcap was built to complement.
+3. **Dark mode compared pixel for pixel with light mode** on every page at both widths (70 pairs). Where the two captures are identical, every contrast result for light mode holds for dark mode by definition.
+4. **Read by eye.** Every page was captured in full with viewcap at phone width (412 px) and desktop width (1072 px) and read through by the auditor looking for text that is hard to read. All 70 captures are in the [screenshot gallery](i2i-v3-accessibility-audit-screens.html).
+
+**Result: no contrast failure on any page in any mode.** contrastcap measured 957 text elements across the 35 pages: 950 pass, 6 were flagged (all six the PARLOR letters, a sampling false positive explained in section 8) and 1 was a warning that passes. The axe-core rule found 0 violations in 140 runs. 70 of 70 light/dark pairs were identical. Nothing hard to read was found by eye.
+
+| Page | contrastcap (pass / measured, time) | axe colour-contrast rule, 4 modes | Dark vs light (pixels that differ, phone · desktop) | Read by eye (phone · desktop) | Issue(s) | Remediation |
+|---|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 36 / 36, 09:31:00 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×1891 · 1072×1591 | OK · OK (captured 10:27:12 · 10:30:23) | Splash and Directory text sits on a gradient; the rule engine could not read the background | Settled by pixel sampling: 36 of 36 pass |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | 23 / 23, 10:27:13 | 0 violations | 0 · 0 of 412×1243 · 1072×1059 | OK · OK (captured 10:30:20 · 10:30:25) | None | No action needed |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 20 / 20, 10:27:15 | 0 violations | 0 · 0 of 412×1220 · 1072×1235 | OK · OK (captured 10:30:27 · 10:30:30) | None | No action needed |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 46 / 46, 10:27:16 | 0 violations | 0 · 0 of 412×8816 · 1072×6532 | OK · OK (captured 10:32:27 · 10:32:30) | None | No action needed |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | 17 / 17, 10:37:44 | 0 violations | 0 · 0 of 412×1116 · 1072×1011 | OK · OK (captured 10:32:33 · 10:32:35) | None | No action needed |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | 17 / 17, 10:37:45 | 0 violations | 0 · 0 of 412×1116 · 1072×966 | OK · OK (captured 10:32:38 · 10:32:41) | None | No action needed |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | 17 / 17, 10:37:46 | 0 violations | 0 · 0 of 412×1116 · 1072×1072 | OK · OK (captured 10:34:06 · 10:34:08) | None | No action needed |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | 17 / 17, 10:37:47 | 0 violations | 0 · 0 of 412×1116 · 1072×1072 | OK · OK (captured 10:34:11 · 10:34:14) | None | No action needed |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | 17 / 17, 10:39:19 | 0 violations | 0 · 0 of 412×1116 · 1072×1033 | OK · OK (captured 10:34:16 · 10:34:19) | None | No action needed |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | 17 / 17, 10:39:20 | 0 violations | 0 · 0 of 412×987 · 1072×900 | OK · OK (captured 10:37:28 · 10:37:31) | None | No action needed |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | 17 / 17, 10:39:21 | 0 violations | 0 · 0 of 412×1116 · 1072×966 | OK · OK (captured 10:37:34 · 10:37:36) | None | No action needed |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | 17 / 17, 10:39:23 | 0 violations | 0 · 0 of 412×1032 · 1072×900 | OK · OK (captured 10:37:39 · 10:37:42) | None | No action needed |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | 17 / 17, 10:39:24 | 0 violations | 0 · 0 of 412×1116 · 1072×1011 | OK · OK (captured 10:39:00 · 10:39:03) | None | No action needed |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | 17 / 17, 10:40:53 | 0 violations | 0 · 0 of 412×1116 · 1072×1072 | OK · OK (captured 10:39:06 · 10:39:08) | None | No action needed |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | 17 / 17, 10:40:54 | 0 violations | 0 · 0 of 412×987 · 1072×900 | OK · OK (captured 10:39:10 · 10:39:13) | None | No action needed |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 45 / 45, 10:27:17 | 0 violations | 0 · 0 of 412×2885 · 1072×1941 | OK · OK (captured 10:39:16 · 10:39:18) | None | No action needed |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | 42 / 42, 10:30:31 | 0 violations | 0 · 0 of 412×2936 · 1072×2633 | OK · OK (captured 10:40:36 · 10:40:38) | None | No action needed |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 17 / 17, 10:30:32 | 0 violations | 0 · 0 of 412×1124 · 1072×1120 | OK · OK (captured 10:40:40 · 10:40:42) | None | No action needed |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 30 / 30, 10:30:34 | 0 violations | 0 · 0 of 412×2408 · 1072×2236 | OK · OK (captured 10:40:44 · 10:40:46) | None | No action needed |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 41 / 41, 10:30:35 | 0 violations | 0 · 0 of 412×4850 · 1072×3315 | OK · OK (captured 10:40:49 · 10:40:52) | None | No action needed |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 28 / 34 (6 flagged), 09:31:02 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×1529 · 1072×1306 | OK · OK (captured 10:43:36 · 10:43:39) | contrastcap flagged the six PARLOR letters at 1.21:1 | False positive — white on navy, 15.3:1; screenshot in section 8. No change |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 67 / 68 (1 warning), 10:31:03 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×5470 · 1072×3481 | OK · OK (captured 10:43:42 · 10:43:45) | "Next:" line over a gradient (warning, 6.73:1); the "The PARLOR Process" link was distinguishable by colour alone | Warning passes as measured. The link is now underlined (fixed today) |
+| [Resources](https://v3--i2i.netlify.app/resources/) | 21 / 21, 10:30:36 | 0 violations | 0 · 0 of 412×1393 · 1072×907 | OK · OK (captured 10:43:47 · 10:43:50) | None | No action needed |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | 17 / 17, 10:32:42 | 0 violations | 0 · 0 of 412×823 · 1072×900 | OK · OK (captured 10:43:51 · 10:43:53) | None | No action needed |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 31 / 31, 10:32:43 | 0 violations | 0 · 0 of 412×1626 · 1072×1533 | OK · OK (captured 10:46:15 · 10:46:18) | None | No action needed |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 36 / 36, 10:32:44 | 0 violations | 0 · 0 of 412×4609 · 1072×3054 | OK · OK (captured 10:46:20 · 10:46:23) | None | No action needed |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 30 / 30, 10:32:45 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×3088 · 1072×2832 | OK · OK (captured 10:46:26 · 10:46:28) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 27 / 27, 09:31:04 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2309 · 1072×2130 | OK · OK (captured 10:46:30 · 10:46:31) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 28 / 28, 10:32:46 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2892 · 1072×2740 | OK · OK (captured 10:47:54 · 10:47:56) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 26 / 26, 10:34:20 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2210 · 1072×1696 | OK · OK (captured 10:47:58 · 10:48:01) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 28 / 28, 10:34:21 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2957 · 1072×2625 | OK · OK (captured 10:48:04 · 10:48:06) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 34 / 34, 10:34:22 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×3098 · 1072×2948 | OK · OK (captured 10:48:09 · 10:48:11) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 28 / 28, 10:34:23 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2341 · 1072×1787 | OK · OK (captured 10:49:38 · 10:49:41) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 26 / 26, 10:34:24 | 0 violations; needs-review items settled in section 8 | 0 · 0 of 412×2233 · 1072×1679 | OK · OK (captured 10:49:43 · 10:49:46) | A decorative "→" glyph beside a link | Exempt (decorative, hidden from screen readers). No change |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 36 / 36, 10:37:43 | 0 violations | 0 · 0 of 412×2536 · 1072×1742 | OK · OK (captured 10:49:49 · 10:49:52) | None | No action needed |
+
+A note on the screenshots: viewcap builds a full page from viewport-sized tiles, so a repeated strip at a tile edge, or an empty gallery box where a photograph had not finished loading, is an artefact of the capture, not of the page.
+
+---
+
+## 10. Skip links
+
+A skip link is the first thing a keyboard user reaches on a page: one press of the Tab key, and Enter jumps straight to the main content instead of through the whole menu. Screen-reader and keyboard-only visitors depend on it. Every page was tested from the keyboard, on desktop and on phone.
+
+**Found on all 35 pages:** two skip links — "Skip to main content" and "Skip to navigation" — as the very first links in the page. They are hidden until reached by keyboard, then slide into view at the top-left as a black label with white text and a visible focus ring (screenshot below). Pressing Enter moves focus to the main content area on every page. The one page that behaves differently is the [Search](https://v3--i2i.netlify.app/search/) page, where the cursor is placed in the search box on arrival by design, so the first Tab press moves to the Clear button rather than to the skip link. The skip link is still there and still works, but a keyboard user reaches it only by tabbing backwards through the menu; on this page that is acceptable, because the search box the cursor lands in *is* the main content the skip link would jump to.
+
+[Picture: The home page with the "Skip to main content" link showing at the top-left after one press of the Tab key.]
+
+| Page | Skip link text | Where it goes | First Tab stop (desktop) | First Tab stop (phone) | Enter lands on | Landmarks (main / nav / header / footer) |
+|---|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 4 / 2 / 1 |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 4 / 1 / 1 |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 2 |
+| [Resources](https://v3--i2i.netlify.app/resources/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | Skip to main content | `#main-content` (present) | Clear | Clear | n/a (cursor starts in the search box) | 1 / 3 / 1 / 1 |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 2 / 1 |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | Skip to main content | `#main-content` (present) | Skip to main content | Skip to main content | `main#main-content` | 1 / 3 / 1 / 1 |
+
+Every page has exactly one `<main>` landmark, a page language of English, a single H1, and the same header, footer and navigation landmarks. (A second `<header>` on the detail pages is the article's own title block, inside the main content, which is correct HTML.)
+
+---
+
+## 11. Pictures and their alt text
+
+**Before today.** The inventory found 164 `<img>` pictures across the 35 pages (many are the same picture repeated, such as the two logos in the header and footer). Every one carried an alt attribute — none was missing — but the *words* were the site's own guesses: a person's name for a headshot, "<organisation> logo", "Photo Gallery: photo 3 of 7" for the 32 gallery photographs, "Contact Us" for a stock photo of wooden blocks. The content system's picture library held 96 images and **not one had alternative text filled in**. The 86 inline icons (arrows, card icons, gallery scroll buttons) are all marked decorative, and the gallery buttons that contain them have their own spoken labels.
+
+**What was done today.** Every one of the 96 images in the library was looked at and given a written description in its *alternative text* field in the content system (the full list is in section 12). The site was then changed so that it *reads that field* wherever it shows a picture — headshots, logos, splash pictures, resource cards, the Contact hero, the gallery thumbnails and full-size views, and pictures inside CMS-written text — and falls back to its old guess only for a file that has none. The rebuilt site was then scanned: of the 96 library images, 57 appear on the site, and all 57 of them now carry their written description in the page source. The other 39 are in the library but not placed on any page (old splash graphics, stock photos, duplicate logos, screenshots of the previous site); they have descriptions too, ready for whenever they are used.
+
+**How the words were written.** Photographs describe what is in them ("Thirteen graduates and staff standing in a line, each holding a glass award…"). Headshots are "Headshot of <name>". Logos are "<organisation> logo". Stock and decorative pictures say what they show, plainly. Names are used only where the person could be identified with certainty; i2i staff can add names where they know them. In a gallery the position is appended so that a listener keeps their place: "… (Graduation 2023 Gallery, photo 4 of 9)".
+
+| Page | Pictures | With alt | Icons (all decorative) | Notes |
+|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 3 | 3 | 6 | The large splash logo is deliberately blank alt: it sits beside the words "Institute to Innovate" |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | 2 | 2 | 2 | — |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 3 | 3 | 2 | — |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 13 | 13 | 2 | Andrea Gatewood has no photograph in the content system; the placeholder silhouette now says so |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | 3 | 3 | 2 | — |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | 3 | 3 | 2 | Andrea Gatewood has no photograph in the content system; the placeholder silhouette now says so |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | 3 | 3 | 2 | — |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | 3 | 3 | 2 | — |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | 3 | 3 | 2 | — |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | 3 | 3 | 2 | — |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | 3 | 3 | 2 | — |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | 3 | 3 | 2 | — |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | 3 | 3 | 2 | — |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | 3 | 3 | 2 | — |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | 3 | 3 | 2 | — |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 11 | 11 | 2 | — |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | 3 | 3 | 2 | Hero now described from the library ("Three wooden blocks printed with a telephone, an envelope and an @ sign…"); it used to repeat the heading |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 3 | 3 | 2 | — |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 12 | 12 | 4 | Gallery photographs now described individually (section 12) |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 2 | 2 | 2 | — |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 2 | 2 | 2 | — |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 3 | 3 | 2 | — |
+| [Resources](https://v3--i2i.netlify.app/resources/) | 6 | 6 | 2 | — |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | 2 | 2 | 2 | — |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 2 | 2 | 2 | — |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 10 | 10 | 2 | — |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 11 | 11 | 4 | Gallery photographs now described individually (section 12) |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 6 | 6 | 4 | Gallery photographs now described individually (section 12) |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 7 | 7 | 4 | Gallery photographs now described individually (section 12) |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 3 | 3 | 2 | — |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 7 | 7 | 4 | Gallery photographs now described individually (section 12) |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 12 | 12 | 4 | Gallery photographs now described individually (section 12) |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 3 | 3 | 2 | — |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 3 | 3 | 2 | — |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 2 | 2 | 2 | — |
+
+---
+
+## 12. Every picture in the content system, its alt text, and where it shows
+
+All 96 images in the Strapi media library, with the alternative text written on September 22, 2026 and read back from the content system, the pages the rebuilt site places each on, and whether the built page source carries that text. "Verified" means the `alt` attribute of the `<img>` in the built HTML is the library text (a gallery photograph additionally carries its position, e.g. "… (Photo Gallery, photo 2 of 7)").
+
+| # | File in the library | Alternative text (in the CMS) | Placed on | Verified in source |
+|---|---|---|---|---|
+| 1 | 20230520_equticity_bike_ride_1871.jpg (id 65, 2500x1786) | A smiling young man in a red T-shirt leaning over his bicycle handlebars during a community ride, with other riders behind him | [/spotlights/equiticity/](https://v3--i2i.netlify.app/spotlights/equiticity/) | **Yes** |
+| 2 | 20230520_equticity_bike_ride_2962.jpg (id 64, 2500x1786) | A girl in a pink fleece jacket smiling from the back of a bicycle decorated with red, yellow and green balloons during a community bike ride | [/spotlights/equiticity/](https://v3--i2i.netlify.app/spotlights/equiticity/) | **Yes** |
+| 3 | Aaliyah Gaston.jpg (id 99, 2684x2303) | Headshot of Aaliyah Gaston | [/biographies/aaliyah-gaston/](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 4 | brandon.JPG (id 97, 1962x1906) | Headshot of Brandon Hilton | [/biographies/brandon-hilton/](https://v3--i2i.netlify.app/biographies/brandon-hilton/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 5 | Chandrea Chaiyarat Headshot.jpeg (id 67, 1186x2208) | Headshot of Chandrea Chaiyarat | [/biographies/chandrea-chaiyarat/](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 6 | chm-IMG_0432.jpg (id 62, 3024x4032) | Two inflatable bounce houses with slides and ball pits set up on the lawn beside a stone church | [/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Yes** |
+| 7 | chm-IMG_0440.jpg (id 61, 3024x4032) | A smiling boy in a gold paper crown and blue striped outfit holding a gold scepter, seated near a bounce house | [/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Yes** |
+| 8 | chm-IMG_0442.jpg (id 56, 3024x4032) | A child in a light blue T-shirt wearing a large plush dog mascot head, standing in front of the bounce houses | [/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Yes** |
+| 9 | chm-IMG_0450.jpg (id 58, 3024x4032) | Three children in costume on a small outdoor stage: a gold crown, a captain's hat with sunglasses, and a gold Roman helmet with a toy sword | [/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Yes** |
+| 10 | chm-IMG_0463.jpg (id 59, 4032x3024) | Adults and children standing together on the lawn in front of a small stage with shade sails | [/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Yes** |
+| 11 | chm-IMG_9263.jpg (id 57, 600x800) | Two women in navy dresses holding glass awards, with a man in a white shirt and tie between them, in front of the 'Cohort Graduation 2023' screen | [/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Yes** |
+| 12 | chm-logo-image-7.png (id 46, 720x620) | CHM Bible Theatre Productions (CHMBT) logo | [/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/), [/spotlights/](https://v3--i2i.netlify.app/spotlights/) | **Yes** |
+| 13 | chm-The Christmas Gala 2023.png (id 60, 1294x2000) | Flyer for CHM Bible Theatre's 'The Christmas Story' Christmas Gala on December 16, 2023, at the iHotel Conference Center in Urbana | [/spotlights/chm-bible-theatre-productions/](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Yes** |
+| 14 | Clair Headshot.jpg (id 11, 1697x2546) | Headshot of Clair Daney | [/biographies/clair-daney/](https://v3--i2i.netlify.app/biographies/clair-daney/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 15 | contact-cropped.jpg (id 16, 5692x2312) | Graduates and staff holding glass awards in front of the 'Cohort Graduation 2023' screen (wide crop) | Not placed on any page (library only) | n/a |
+| 16 | Cornelius Davis Updated Head Shot.jpg (id 98, 530x512) | Headshot of Dr. Cornelius Davis Sr. | [/biographies/cornelius-davis/](https://v3--i2i.netlify.app/biographies/cornelius-davis/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 17 | Cornelius Headshot.jpeg (id 13, 321x254) | Headshot of Dr. Cornelius Davis Sr. (earlier photo) | Not placed on any page (library only) | n/a |
+| 18 | Courtney's Headshot .JPG (id 12, 1290x1510) | Headshot of Courtney Wade | [/biographies/courtney-wade/](https://v3--i2i.netlify.app/biographies/courtney-wade/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 19 | Demetri_Alexakos__Headshot.jpg (id 114, 620x620) | Headshot of Demetri Alexakos | [/biographies/demetri-alexakos/](https://v3--i2i.netlify.app/biographies/demetri-alexakos/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 20 | directory-screenshot-contact-11-28-at-11-min.png (id 33, 1386x698) | Four white dice printed with contact icons: a telephone, an @ sign, an envelope and a mobile phone | Not placed on any page (library only) | n/a |
+| 21 | directory-screenshot-orgs-11-28-at-11-min.png (id 31, 1022x758) | Illustration of colored groups of figures connected in a network | Not placed on any page (library only) | n/a |
+| 22 | directory-screenshot-overview-11-28-at-11-min.png (id 32, 697x498) | The word 'Overview' handwritten in white on a chalkboard and underlined | Not placed on any page (library only) | n/a |
+| 23 | directory-screenshot-resources-11-28-at-11-min.png (id 34, 939x591) | The word 'Resource' highlighted in green in a dictionary definition | Not placed on any page (library only) | n/a |
+| 24 | Dr Tasha Bio Photo.jpg (id 115, 1920x1941) | Headshot of Dr. Tasha Williams | [/biographies/dr-tasha-williams/](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 25 | graduation-.jpeg (id 37, 1809x1357) | A presenter gesturing at the lectern beside a slide titled 'CHM Bible Theater Productions, Inc.', with the Illinois flag at right | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Yes** |
+| 26 | graduation-thumbnail5.jpeg (id 35, 453x340) | A speaker in an orange suit at the lectern beside a slide listing the Cohort 1 graduates | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Yes** |
+| 27 | graduation-thumbnail6.jpeg (id 39, 1065x1420) | Six people standing together for a photo at the 2023 i2i graduation, one holding a glass award, with the U.S. flag at right | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Yes** |
+| 28 | graduation-thumbnail9.jpeg (id 36, 453x340) | A speaker at the lectern beside a screen reading 'Welcome!!!!' and the day's program, at the 2023 i2i graduation | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Yes** |
+| 29 | graduation-Unknown.jpeg (id 43, 1809x1357) | A wide view of the seated audience at the 2023 i2i graduation, with windows along the left wall | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Yes** |
+| 30 | graduation-Unknown1.jpeg (id 45, 1809x1357) | Guests seated in rows in a bright meeting room, smiling toward the front, at the 2023 i2i graduation | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Yes** |
+| 31 | graduation-Unknown4.jpeg (id 44, 1809x1357) | The audience listening during the 2023 i2i graduation ceremony, some holding printed programs | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Yes** |
+| 32 | graduation-Unknown7.jpeg (id 41, 1809x1357) | The audience on its feet applauding at the 2023 i2i graduation, a woman with long braids in the foreground with her hands raised | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Yes** |
+| 33 | graduation-Unknown8.jpeg (id 42, 1809x1357) | Thirteen graduates and staff standing in a line, each holding a glass award, in front of a screen reading 'Cohort Graduation 2023' with the ICJIA and i2i logos | [/graduations/2023-i2i-graduation/](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/), [/graduations/](https://v3--i2i.netlify.app/graduations/) | **Yes** |
+| 34 | headshot.png (id 68, 664x830) | Placeholder silhouette shown when no photograph has been supplied | Not placed on any page (library only) | n/a |
+| 35 | home-splash-01-min.jpg (id 7, 2915x1943) | Cardboard jigsaw puzzle pieces scattered on a gray surface | Not placed on any page (library only) | n/a |
+| 36 | i2i Team Growth.jpg (id 94, 3021x2228) | Twelve members of the i2i team, standing and seated together in front of wood-panelled office doors | [/announcements/i2i-team-growth/](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | **Yes** |
+| 37 | i2i-logo-notext-full.png (id 4, 1308x1344) | i2i logo: a blue circle with 'i2i' in white and orange | Not placed on any page (library only) | n/a |
+| 38 | i2i-logo-text-small.png (id 3, 857x938) | Institute 2 Innovate (i2i) logo with the words 'Institute 2 Innovate' | Not placed on any page (library only) | n/a |
+| 39 | i2i-small-transparent-removebg-preview.png (id 1, 391x400) | i2i logo (small) | Not placed on any page (library only) | n/a |
+| 40 | i2i-small-transparent.png (id 2, 391x400) | i2i logo (small) | Not placed on any page (library only) | n/a |
+| 41 | i2iSmall.png (id 6, 1352x1380) | i2i logo | Not placed on any page (library only) | n/a |
+| 42 | icjia-logo.png (id 5, 250x175) | Illinois Criminal Justice Information Authority (ICJIA) logo | Not placed on any page (library only) | n/a |
+| 43 | image-6.png (id 69, 235x214) | True Believers Community Connections (TBCC) logo on a black background | Not placed on any page (library only) | n/a |
+| 44 | image.jpg (id 63, 700x170) | Equiticity logo | [/spotlights/equiticity/](https://v3--i2i.netlify.app/spotlights/equiticity/), [/spotlights/](https://v3--i2i.netlify.app/spotlights/) | **Yes** |
+| 45 | IMG_7822.jpeg (id 116, 480x640) | Headshot of Dr. Michelle Martinez | [/biographies/biography/](https://v3--i2i.netlify.app/biographies/biography/), [/biographies/](https://v3--i2i.netlify.app/biographies/) | **Yes** |
+| 46 | iStock-1048839226.jpg (id 101, 1030x808) | Four wooden blocks stacked vertically, printed with a telephone, an envelope, a tablet and an @ sign | Not placed on any page (library only) | n/a |
+| 47 | iStock-1403897238.jpg (id 104, 894x1173) | Colleagues reviewing documents and a tablet around a wooden meeting table | Not placed on any page (library only) | n/a |
+| 48 | iStock-1403897238.jpg (id 108, 894x1173) | Colleagues reviewing documents and a tablet around a wooden meeting table | Not placed on any page (library only) | n/a |
+| 49 | iStock-1447429801.jpg (id 103, 777x1037) | A pair of glasses resting on a tablet on top of a stack of books | Not placed on any page (library only) | n/a |
+| 50 | iStock-1503273500.jpg (id 102, 836x1254) | Two people shaking hands across a meeting table | Not placed on any page (library only) | n/a |
+| 51 | iStock-480089578.jpg (id 106, 838x1251) | The U.S., Illinois and Chicago flags flying from a stone building | Not placed on any page (library only) | n/a |
+| 52 | iStock-547428764.jpg (id 105, 683x822) | The Illinois State Capitol dome behind an orange autumn tree | Not placed on any page (library only) | n/a |
+| 53 | istockphoto-1442306672-2048x2048.jpg (id 109, 1202x432) | Three wooden blocks printed with a telephone, an envelope and an @ sign, standing on a table | [/contact/](https://v3--i2i.netlify.app/contact/) | **Yes** |
+| 54 | Jim Blissitt .jpg (id 113, 500x500) | Headshot of Jim Blissitt | Not placed on any page (library only) | n/a |
+| 55 | julian-hochgesang-psGV5KhidlY-unsplash.jpg (id 107, 5740x3827) | An open laptop on an office desk beside a desk phone | Not placed on any page (library only) | n/a |
+| 56 | Katherine Headshot.jpg (id 14, 1363x2048) | Headshot of Katherine L. Staten | [/biographies/](https://v3--i2i.netlify.app/biographies/), [/biographies/katherine-l-staten/](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | **Yes** |
+| 57 | Kennedy Headshot.jpg (id 15, 1200x1492) | Headshot of Kennedy | Not placed on any page (library only) | n/a |
+| 58 | logo-image-2-centered.jpg (id 96, 314x226) | Metro East Organizing Coalition (MEOC) logo | [/spotlights/](https://v3--i2i.netlify.app/spotlights/), [/spotlights/metro-east-organizing-coalition/](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | **Yes** |
+| 59 | logo-image-2.png (id 80, 225x225) | Public Narrative logo | [/spotlights/](https://v3--i2i.netlify.app/spotlights/), [/spotlights/public-narrative/](https://v3--i2i.netlify.app/spotlights/public-narrative/) | **Yes** |
+| 60 | logo-image-3.jpg (id 79, 200x200) | National Youth Art Movement Against Gun Violence logo | Not placed on any page (library only) | n/a |
+| 61 | logo-image-3.png (id 85, 560x178) | Reassemble Education & Training Inc. (RET Inc) logo | [/spotlights/](https://v3--i2i.netlify.app/spotlights/), [/spotlights/reassemble-education-and-training/](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | **Yes** |
+| 62 | logo-image-5.png (id 82, 355x142) | The Urban Male Network logo | [/spotlights/](https://v3--i2i.netlify.app/spotlights/), [/spotlights/urban-male-network/](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | **Yes** |
+| 63 | logo-image-6.png (id 83, 1765x1540) | True Believers Community Connections (TBCC) logo | Not placed on any page (library only) | n/a |
+| 64 | logo-image-7.png (id 86, 720x620) | CHM Bible Theatre Productions (CHMBT) logo | Not placed on any page (library only) | n/a |
+| 65 | logo-image.jpg (id 78, 700x170) | Equiticity logo | Not placed on any page (library only) | n/a |
+| 66 | logo-image.png (id 81, 350x68) | Vision of Restoration, Inc. logo | [/spotlights/](https://v3--i2i.netlify.app/spotlights/), [/spotlights/vision-of-restoration/](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | **Yes** |
+| 67 | max-bender-pMWK9FxVriE-unsplash.jpeg (id 110, 3268x4896) | A crowd of demonstrators filling a city street at dusk, with a person at the front holding up a phone | Not placed on any page (library only) | n/a |
+| 68 | MEOC1.jpeg (id 92, 2048x1365) | Black-and-white photo of marchers on a downtown street holding hand-lettered signs demanding economic justice and justice in health and wellness | [/spotlights/metro-east-organizing-coalition/](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | **Yes** |
+| 69 | MEOC2.jpeg (id 93, 2048x1365) | Marchers on a sunny street holding signs reading 'Everybody's got a right to live' and 'Systemic racism is immoral', led by a woman in an orange MEOC shirt | [/spotlights/metro-east-organizing-coalition/](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | **Yes** |
+| 70 | MEOC3.jpg (id 91, 1440x1920) | Two smiling women in matching gray MEOC T-shirts, photographed close up indoors | [/spotlights/metro-east-organizing-coalition/](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | **Yes** |
+| 71 | overview-Screenshot 2023-11-01 at 10.18.36 PM.png (id 24, 882x588) | Four people talking in a bright office lounge, two seated on stools | Not placed on any page (library only) | n/a |
+| 72 | overview-Screenshot 2023-11-01 at 10.18.36 PM.png (id 26, 845x554) | Four people talking in a bright office lounge, two seated on stools | Not placed on any page (library only) | n/a |
+| 73 | overview-Screenshot 2023-11-01 at 10.18.59 PM.png (id 25, 789x549) | Five women sitting together on an orange sofa, talking and smiling | Not placed on any page (library only) | n/a |
+| 74 | resources-Grants.png (id 28, 496x510) | A binder labelled 'Grants' on a desk with a chart and a cup of coffee | [/resources/](https://v3--i2i.netlify.app/resources/) | **Yes** |
+| 75 | resources-i2i Graduation.png (id 19, 516x516) | A graduation cap with a tassel beside a rolled diploma | [/resources/](https://v3--i2i.netlify.app/resources/) | **Yes** |
+| 76 | resources-Meet the Team .jpg (id 17, 1000x600) | Cartoon figures holding up colorful blocks that spell 'TEAM' | [/resources/](https://v3--i2i.netlify.app/resources/) | **Yes** |
+| 77 | resources-Special Announcements.png (id 20, 512x510) | A smiling man in a denim shirt shouting into a megaphone | [/resources/](https://v3--i2i.netlify.app/resources/) | **Yes** |
+| 78 | resources-Spotlight.png (id 18, 530x526) | Three stage spotlights shining on wooden floorboards | Not placed on any page (library only) | n/a |
+| 79 | resources-Spotlight.png (id 27, 496x500) | Three stage spotlights shining on wooden floorboards | Not placed on any page (library only) | n/a |
+| 80 | resources-Training Opportunities.png (id 22, 514x516) | Hands typing on a laptop keyboard beside a potted plant | [/resources/](https://v3--i2i.netlify.app/resources/) | **Yes** |
+| 81 | REST1.webp (id 87, 971x649) | Two men talking across a round table in a meeting room, with a Recovery Month Celebration poster on the wall | [/spotlights/reassemble-education-and-training/](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | **Yes** |
+| 82 | REST2.webp (id 89, 971x649) | A man and a woman in matching white RET Inc T-shirts seated outdoors in front of a banner advertising free employment training | [/spotlights/reassemble-education-and-training/](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | **Yes** |
+| 83 | REST4.webp (id 88, 884x591) | Adults in face masks seated at folding tables in a classroom, listening to an instructor in a white 'REST' T-shirt | [/spotlights/reassemble-education-and-training/](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | **Yes** |
+| 84 | splash-min.png (id 9, 1366x768) | i2i splash graphic: the i2i logo with the words Capacity, Equity, Grassroots and Community in orange and blue circles | Not placed on any page (library only) | n/a |
+| 85 | splash-revised_compressed.svg (id 112, 1366x768) | i2i splash graphic: the i2i logo with the words Capacity, Equity, Grassroots and Community in orange and blue circles over a faded photograph | Not placed on any page (library only) | n/a |
+| 86 | splash-revised.svg (id 111, 1366x768) | i2i splash graphic: the i2i logo with the words Capacity, Equity, Grassroots and Community in orange and blue circles over a faded photograph | Not placed on any page (library only) | n/a |
+| 87 | splash.png (id 10, 1366x768) | i2i splash graphic: the i2i logo with the words Capacity, Equity, Grassroots and Community in orange and blue circles | Not placed on any page (library only) | n/a |
+| 88 | TBCC LOGO  white 2.jpg (id 100, 1765x1540) | True Believers Community Connections (TBCC) logo | [/spotlights/](https://v3--i2i.netlify.app/spotlights/), [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+| 89 | TBCC1.jpg (id 70, 828x1026) | Photo collage: two women in black blazers stacking boxes of Cuties diapers in a warehouse | [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+| 90 | TBCC2.jpg (id 72, 828x1029) | Photo collage from a Network 11 Schools event, including a 'SY23 Community Partner Award' slide and a group receiving the award | [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+| 91 | TBCC3.jpg (id 73, 828x1033) | Photo collage from an outdoor community event: people posing with police officers, tents on a lawn, and volunteers at tables | [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+| 92 | TBCC4.jpg (id 71, 760x1024) | A woman in a sparkling orange dress and a man in a blue suit smiling together at a formal event | [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+| 93 | TBCCIMG_1751.jpg (id 77, 3024x4032) | A folded white napkin on a gold charger plate holding a '10 Year Anniversary — True Believers Community Connections' card | [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+| 94 | TBCCIMG_1752.jpg (id 76, 4032x3024) | Guests seated at gold-sequin tables in a banquet room, with the 'STAY LIT' stage and a table of awards and gift bags | [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+| 95 | TBCCIMG_1753.jpg (id 74, 4032x3024) | A woman in a light green gown speaking at the microphone on a stage decorated with balloons and gold stars in front of large 'STAY LIT' letters | [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+| 96 | TBCCIMG_1772.jpg (id 75, 3024x4032) | A woman in a pale green gown and a man in a gray suit posing together on the decorated stage beneath a gold star balloon | [/spotlights/true-believers-community-connections/](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Yes** |
+
+**Summary: 96 library images, 96 with alternative text; 57 placed on the site; 57 of 57 verified in the built source.**
+
+**Pictures that are not in the content system** (they are part of the site's own code) and their alt text as built:
+
+| Picture | Alt text | Where |
+|---|---|---|
+| i2i-logo | i2i Logo / (blank — decorative) | 37 pages |
+| icjia-logo | Illinois Criminal Justice Information Authority logo | 37 pages |
+| headshot | No photograph yet of Andrea Gatewood | 2 pages: [/biographies/andrea-gatewood/](https://v3--i2i.netlify.app/biographies/andrea-gatewood/), [/biographies/](https://v3--i2i.netlify.app/biographies/) |
+| image-chmbt | CHM Bible Theatre Productions, Inc. logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| image-equiticity | Equiticity logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| image-meoc2 | Metro East Organizing Coalition (MEOC) logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| image-nation-youth-art-movement | National Youth Art Movement logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| image-public-narrative | Public Narrative logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| image-ret-in-k | Reassemble Education & Training Inc (RETINC) logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| image-TBCC2 | True Believers logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| image-urban-male-network | Urban Male Network logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| image-vision-of-restoration | Vision of Restoration logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
+| director-delrice-adams | Delrice Adams | 1 page: [/program-overview/](https://v3--i2i.netlify.app/program-overview/) |
+
+---
+
+## 13. What was fixed and built today
+
+All changes are in the site's code on the `v3` branch, or in the content system. Code changes reach the draft address with the next publish of that branch; the audit numbers in sections 4 to 10 were taken **before** these changes, on the draft as it stood.
+
+| What | What was done | Evidence |
+|---|---|---|
+| **A link told apart by colour alone.** On the [i2i Overview](https://v3--i2i.netlify.app/program-overview/) page the "Next: The PARLOR Process" link was navy in a near-black sentence, 1.7:1 apart, with no underline (WCAG 1.4.1, Level A). | The link is now underlined. | Re-checked with axe-core on the rebuilt site, desktop and phone: the link-in-text-block flag is gone and there are still 0 violations. |
+| **Gallery photographs sent at full camera size.** The large photograph shown in each gallery was the original upload — one on the [CHM Bible Theatre Productions](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) spotlight was 3024 × 4032 pixels and 2.6 MB, on a phone screen 412 pixels wide. | Every gallery photograph is now capped at 1,280 pixels wide, and the browser is told the true size so nothing shifts while it loads. | Lighthouse on the rebuilt site: that page's avoidable download fell from 2,581 KiB to 545 KiB, and the page's total download from 2,790 KiB to 759 KiB. |
+| **Alt text for every picture in the content system.** 96 images, none described. | Every image was looked at and given alternative text in Strapi; the site was changed to read that field everywhere it shows a picture (the new `mediaAlt` module and the content queries), with the site's own wording only as a fallback. | Section 11: 57 of 57 placed pictures verified in the built source; the library read back with 96 of 96 described. |
+| **The Contact page hero said "Contact Us" twice to screen readers.** | It now carries the library's description of the picture ("Three wooden blocks printed with a telephone, an envelope and an @ sign, standing on a table"). | Verified in the rebuilt page. |
+| **A placeholder silhouette announced as a person.** Andrea Gatewood has no photograph in the content system, so the site shows a grey silhouette; its alt text was her name. | It now says "No photograph yet of Andrea Gatewood". | Verified in the rebuilt page. |
+| **Stray spaces in names.** Several organisation and staff names in the content system end with a space or two, and those spaces flowed into browser tab titles, alt text and gallery labels. | Names are trimmed as they are read from the content system. | Verified in the rebuilt pages. |
+| **Grant Opportunities was missing from the site map.** v3 had merged it into Training & Technical Assistance and redirected the old address; a manager checking the site map found it gone. | The page builds again from its content-system entry at /grant-opportunities/, the forced redirect is removed, its card is back on the Resources page, and it is in the site map and the search index. The merged copy on Training & Technical Assistance stays. | Local build: in the site map; axe-core 0 violations; Lighthouse on a phone 100 / 100 / 100 / 100. The tests that asserted the page was gone now assert it is back. |
+| **An "archived" switch for every kind of content** (requested by i2i). | Every content type gains an `isArchived` toggle, default off. Switched on, an entry's old address and its card in any list show "This content is archived" with a link, and the entry is listed in full — chip, title, pictures, text, gallery — on a new [Archive](https://v3--i2i.netlify.app/archive/) page with a Contents list of every archived title, so nothing becomes unreachable. Placeholders are kept out of search engines; search on the site opens the archive entry directly; the footer links to the archive. | The site side is built and tested (a preview switch archived three entries: placeholders, list cards, the archive page with contents and dividers, the search index and the site map all behaved; axe-core 0 violations on the archive page and a placeholder, desktop and phone). **The content system itself still needs the field** — see section 14. |
+| **These reports, in editions an assistant can check.** | Each report is now published as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition; the audit also as JSON, with a screenshot gallery kept separate so the report stays small. Both web pages are wider on large screens. | `llms.txt` on the reports site indexes all of it. |
+
+After the changes the site's own automatic checks were run again in full: **202 unit checks pass**, and the browser suite passes (193 checks; 11 more test the reports website and only run against it). A full rebuild of all 38 pages succeeded.
+
+**Final verification on the rebuilt site**, so that the two new pages are covered too: all 37 built pages were opened once more. 169 pictures, none without an alt attribute (one deliberately blank, the splash logo beside the site name). The skip link was reached with one Tab, appeared on screen, and moved focus to the main content on 36 of 37 pages; the 37th is the Search page described in section 10. Every page has one H1, one main landmark and a declared language. contrastcap on the three new or changed pages — Archive, Grant Opportunities and Resources — measured 16, 19 and 23 text elements: all pass.
+
+---
+
+## 14. What i2i still needs to do
+
+| Ask | Why | How |
+|---|---|---|
+| **Add the `isArchived` field to the content system.** | The archive built today is inert until the field exists; nothing can be archived and the Archive page says so. | Add a Boolean field named `isArchived`, default false, to each of the six content types (Page, Announcement, Spotlight, Graduation, Biography, Cohort) and restart the CMS. The recipe is in `docs/v3/CMS-ARCHIVE-FIELD.md`. The site needs no further change. |
+| **A photograph of Andrea Gatewood.** | Her page shows a grey placeholder silhouette. | Upload one to the content system and attach it to her entry; the alt text can be written there at the same time. |
+| **A proper address for Dr. Michelle Martinez's page.** | It lives at `/biographies/biography/` because the address was never set in the content system. | Change the slug to `dr-michelle-martinez` in Strapi and say so, so the old address can be forwarded. |
+| **Review the alt text, and add names.** | The descriptions were written from the pictures alone; staff will recognise people the auditor could not name. | Edit the *alternative text* field of any image in the media library; the site picks up the change on its next build. Section 11 lists every one. |
+| **Optional: captions for the gallery photographs.** | Alt text is heard by screen readers; a *caption* is also shown under the photograph for everyone. | Fill the *caption* field of a gallery photograph in the media library. |
+
+---
+
+## 15. Other observations
+
+None of these is an accessibility failure. They are recorded so nothing is hidden.
+
+- **39 library images are not placed on any page** (old splash graphics, stock photographs, duplicate logos, screenshots of the previous site). They are harmless and now described; they could be deleted from the library for tidiness.
+- **Gallery photographs could be sent smaller still.** They are now capped at 1,280 pixels wide. Sending a 640-pixel version to phones as well would remove most of the remaining 545 KiB Lighthouse notes on the CHM Bible Theatre page.
+- **A trace of unused dark-mode styling.** The stylesheet contains two dark-mode rules that no element on any page uses (they come from archived reference code that the styling tool scans). Harmless, roughly 100 bytes.
+- **Two "Test mode" notices are expected.** The Contact and Community Spotlight forms show a red notice that submissions go to a test mailbox. That is correct for the draft and disappears when the forms are switched to live routes before launch.
+- **Three gallery originals are small** (453 × 340 and similar) and cannot be shown larger without blurring. If larger copies exist, they can be swapped in through the content system.
+- **The new Archive page, while empty, showed a small layout shift** in its local Lighthouse run (CLS 0.11). It is being tightened; it will be re-measured on the draft after the next publish.
+- **The site links to no PDF or Word files.** Every link on all 35 pages was checked for `.pdf`, `.doc`, `.docx`, `.xls` and `.ppt` addresses: none. The content system's library holds one PDF (a 2023 NOFO instructions document) and one Word file, neither placed on any page. This matters because documents are the part of a website that most often fails accessibility rules; there are none to remediate here. The two external grant links go to ordinary web pages on icjia.illinois.gov.
+- **Lighthouse 13.5.0 is available** (13.4.0 was used). The difference is immaterial to these results.
+
+---
+
+## 16. How to get a second opinion
+
+Nothing in this report depends on trusting the auditor. Every number came from an open-source tool that anyone can run again, and the pages, settings and times are all listed. The quickest way to a second opinion is to run the same tools; the next quickest is their everyday equivalents.
+
+**With the same MCP servers (recommended).** Any AI assistant that can use MCP servers — Claude Code, Claude Desktop, and most other MCP-capable assistants — can be given the four ICJIA servers used here and asked to repeat the audit, page by page, in the same modes. They are published on npm under `@icjia/`, and each repository README has the one-line setup. A typical MCP configuration entry looks like this, one per server:
+
+```json
+{
+  "mcpServers": {
+    "lightcap":    { "command": "npx", "args": ["-y", "@icjia/lightcap"] },
+    "axecap":      { "command": "npx", "args": ["-y", "@icjia/axecap"] },
+    "contrastcap": { "command": "npx", "args": ["-y", "@icjia/contrastcap"] },
+    "viewcap":     { "command": "npx", "args": ["-y", "@icjia/viewcap"] }
+  }
+}
+```
+
+Then ask the assistant, for example: *"Run a Lighthouse audit with lightcap on every page listed in section 3 of this report, phone and desktop, and compare the scores with the report's."* The servers need only Node.js; they download a copy of Chrome the first time they run. Repositories: [lightcap-mcp](https://github.com/ICJIA/lightcap-mcp), [axecap-mcp](https://github.com/ICJIA/axecap-mcp), [contrastcap-mcp](https://github.com/ICJIA/contrastcap-mcp), [viewcap-mcp](https://github.com/ICJIA/viewcap-mcp).
+
+**Without them.** Every check has an ordinary, free equivalent that needs no AI assistant at all:
+
+| What this audit used | The everyday alternative | What to expect |
+|---|---|---|
+| lightcap (Lighthouse) | Open the page in Google Chrome, open DevTools (F12), choose the **Lighthouse** tab, tick the four categories, choose *Mobile* or *Desktop*, and click *Analyze page load*. Or paste the address into [PageSpeed Insights](https://pagespeed.web.dev/), which runs Lighthouse on Google's servers. | The same four scores. Small differences in the Performance score from run to run are normal; Accessibility, Best Practices and SEO should match exactly. |
+| axecap (axe-core) | Install the free [axe DevTools](https://www.deque.com/axe/browser-extensions/) browser extension (Chrome, Edge or Firefox), open the page, open DevTools, choose the **axe DevTools** tab and click *Scan all of my page*. Tick *Best practices* to match the settings used here. For dark mode, first switch the device (or DevTools' *Rendering* panel) to prefer a dark colour scheme. | The same rule engine; 0 violations on every page, and the same "needs review" items listed in section 8. |
+| The light/dark matrix (axe-core in every mode) | The extension above, run four times per page: phone-sized and desktop-sized window, light and dark. Or from the command line, `npx @axe-core/cli <address>` runs the same engine; the site's own repository also carries `pnpm audit:axe -- --all` and `pnpm audit:lh -- --all`, which walk every built page. | Identical results in every mode, because the site has no dark theme. |
+| contrastcap (pixel-sampled contrast) | The axe DevTools extension reports contrast for plain backgrounds. For text over gradients and photographs, use Chrome DevTools: select the text, open the colour swatch in the *Styles* panel, and read the contrast ratio it shows; or measure two colours in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/). [WAVE](https://wave.webaim.org/) also lists contrast errors page by page. | The ratios in section 9. The six PARLOR letters will read as white on navy, 15.3:1 — the one place the pixel sampler was fooled. |
+| viewcap (full-page screenshots read by eye) | Any browser: Chrome DevTools > *Run command* > *Capture full size screenshot*, in a phone-sized and a desktop-sized window; or simply read every page on a phone and a desktop. | The gallery that accompanies this report shows what to expect. |
+| The Playwright checks (skip links, picture inventory, alt verification) | Skip links: open any page, press Tab once, confirm the "Skip to main content" label appears, press Enter, confirm focus lands in the content. Alt text: right-click a picture > *Inspect* and read its `alt` attribute, or run the axe scan above (the *image-alt* rule). The full list of expected alt text is in section 12. | Every page; every picture. |
+
+---
+
+## 17. Appendix: raw evidence, settings, and machine-readable editions
+
+| Item | Detail |
+|---|---|
+| Lighthouse runs | 70 (35 phone, 35 desktop), 09:20:31–09:46:57 CT. Full HTML report saved for every run. Phone: Lighthouse mobile emulation (412 × 823, 1.75× pixel density, simulated slow 4G and 4× CPU slowdown). Desktop: 1350 × 940, no throttling. |
+| axecap runs | 70 (35 desktop at 1350 × 940, 35 phone at 375 × 812), 09:20:50–09:42:46 CT. axe-core 4.13.0; tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice; needs-review included. Full JSON saved for every run. |
+| Light/dark matrix runs | 140 (35 pages × desktop/phone × light/dark), 09:25:35–09:28:48 CT. axe-core 4.13.0 in Chrome 148.0.7778.96 via Playwright 1.60.0; same tags; `prefers-color-scheme` emulated per run; page background colour recorded per run. |
+| contrastcap runs | 35 pages, 09:31:00–10:40:54 CT, WCAG AA, 957 text elements measured. contrastcap v0.1.7 (axe-core 4.11.2 + pixel sampling). |
+| Light/dark pixel comparison | 70 pairs (35 pages × phone 412 px / desktop 1072 px), full page, animations disabled, lazy images scrolled into view first; 70 identical. |
+| viewcap captures | 70 full-page captures (phone 412 px, desktop 1072 px, light), 10:27:12–10:49:52 CT, stitched from tiles; all in the [screenshot gallery](i2i-v3-accessibility-audit-screens.html). |
+| Skip-link test | Playwright: load page, press Tab, wait 600 ms for the reveal animation, record the focused element and its position; press Enter, record where focus lands. Desktop and phone. |
+| Picture inventory | Playwright: every `img`, `svg`, `role="img"`, `input type=image`, `video`, `object`, `iframe` and CSS background image on each page, with alt/label, natural and rendered size, and surrounding link, caption and heading. Alt verification: every `<img>` in the rebuilt site's HTML matched to its library file by file hash. |
+| Content system | Strapi v4 REST and GraphQL at i2i.icjia-api.cloud. Library read before and after; 96 `POST /api/upload?id=…` updates of `alternativeText` only (names and captions untouched, verified). |
+| Where the files are | `astro/reports/audit-2026-09-22/` in the project (kept out of version control because of size): 70 Lighthouse HTML reports, 70 axe JSON files, the matrix JSON, the inventory JSON, the media library before/after, the scripts, and the screenshots. |
+| Machine-readable editions | [i2i-v3-accessibility-audit.json](i2i-v3-accessibility-audit.json) — every result in this report, per page, as data. [i2i-v3-accessibility-audit.llm.md](i2i-v3-accessibility-audit.llm.md) — this whole report as plain text, for pasting into an AI assistant to check. [i2i-v3-accessibility-audit.md](i2i-v3-accessibility-audit.md) — the Markdown source. `llms.txt` on the reports site indexes them. |
+| Site version | `v3` branch, commit `cdfe9d6`, deployed at v3--i2i.netlify.app. The changes in section 13 are the working changes on top of it. |
+
+*This audit was produced with automated tools plus hand checks of everything the tools could not decide. Automated tools catch roughly a third to a half of accessibility problems; the hand checks in sections 8 to 12 cover the areas — colour over images, link distinguishability, skip-link behaviour, and the meaning of alt text — that tools cannot judge.*

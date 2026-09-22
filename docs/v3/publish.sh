@@ -40,6 +40,35 @@ cp "${reports[@]}" "$OUT/"
 docx=(i2i-v3-progress-report-v*.docx)
 [ ${#docx[@]} -gt 0 ] && cp "${docx[@]}" "$OUT/"
 
+# The accessibility audit (Week 8). Its own document because it is long and
+# exact — every page, every run, every time — and the progress report links to
+# it. Same rules as the report: no email addresses, no internal paths that
+# matter, checked before it was written. Built locally by build-audit.sh.
+for f in i2i-v3-accessibility-audit.html i2i-v3-accessibility-audit.docx; do
+  [ -f "$f" ] && cp "$f" "$OUT/"
+done
+
+# Machine-readable and LLM-ready companions (Week 8). Each HTML report links to
+# its own Markdown source and to a plain-text "LLM-ready" edition that an
+# advocate can paste into Claude, ChatGPT or any other model to check the
+# claims, plus the audit's raw results as JSON. llms.txt is the index of all of
+# it. The screenshot gallery is a separate page so the report itself stays
+# small enough to read in one go.
+for f in i2i-v3-progress-report-v1.1.md i2i-v3-progress-report-v1.1.llm.md \
+         i2i-v3-accessibility-audit.md i2i-v3-accessibility-audit.llm.md \
+         i2i-v3-accessibility-audit.json i2i-v3-accessibility-audit-screens.html \
+         llms.txt; do
+  [ -f "$f" ] && cp "$f" "$OUT/"
+done
+if [ -d assets/audit ]; then
+  mkdir -p "$OUT/assets/audit"
+  cp -R assets/audit/. "$OUT/assets/audit/"
+fi
+if [ -d assets/report ]; then
+  mkdir -p "$OUT/assets/report"
+  cp assets/report/*.png "$OUT/assets/report/" 2>/dev/null || true
+fi
+
 # The annotations document the whole rebuild was built from. On the allowlist
 # because the report cites it constantly and managers lose their copy — and the
 # repo is PRIVATE, so a GitHub link would 404 for every one of them. This is

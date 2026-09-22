@@ -63,7 +63,7 @@ pandoc "$BASE.md" -o "$BASE.html" \
   -f markdown-smart-implicit_figures \
   --css=report.css \
   --metadata title="$TITLE" \
-  --variable header-includes='<meta name="robots" content="noindex, nofollow">'
+  --variable header-includes='<meta name="robots" content="noindex, nofollow"><link rel="alternate" type="text/markdown" href="i2i-v3-progress-report-v1.1.md" title="Markdown source"><link rel="alternate" type="text/markdown" href="i2i-v3-progress-report-v1.1.llm.md" title="LLM-ready edition">'
 
 # Wrap tables so a wide one can still scroll sideways on a phone.
 #

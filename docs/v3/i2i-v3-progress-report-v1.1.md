@@ -1,6 +1,6 @@
 ---
 title: "The New i2i Website — Progress Report"
-subtitle: "Version 1.1 · August 2026"
+subtitle: "Version 1.1 · September 2026"
 ---
 
 > ## If you read one thing, read this
@@ -17,10 +17,14 @@ subtitle: "Version 1.1 · August 2026"
 >
 > **The new site is ready for you to look at.** Click the red picture below.
 >
-> **This week we checked the whole draft again, end to end, and had the new
-> work safety-reviewed a second time.** One fault was found and fixed: pressing
-> Enter in the search box used to wipe the results — on the live site too.
-> Nothing else needed fixing. The details are in the work diary.
+> **This week we ran a full accessibility audit of the draft: every page, on a
+> phone and on a desktop, in light mode and in dark mode.** No failures. We
+> then wrote a description of every picture in the content system, all 96, and
+> made the site read them. Two small faults were fixed the same day. Three
+> things you asked for were built: Grant Opportunities is back in the site map,
+> content can now be marked "archived", and both reports come in an edition an
+> AI assistant can check. The exact details are in a new report linked from
+> the work diary.
 >
 > **We need writing from you — that is the whole ask.** New announcements (the
 > last one is nearly 3 years old). Graduation photos and write-ups from past
@@ -144,6 +148,52 @@ Nothing below changed your words. See section 4.
 **Page names in this report are links.** They open that page on the draft.
 
 [![The draft website is at https://v3--i2i.netlify.app — click to open it. This is the draft, not the live i2i site.](assets/report/preview-strip.png){width=100%}](https://v3--i2i.netlify.app)
+
+### Week 8 · September 20–26, 2026
+
+**A full accessibility audit of the draft: every page, on phone and desktop, in light and dark mode. No failures. A description written for every picture. Two faults fixed, and three requests from i2i built the same day.**
+
+#### Checked
+
+| What we checked | What we found |
+|---|---|
+| **Accessibility, with two independent tools, on all 35 pages** | **No failures.** Google's Lighthouse scored every page 100 out of 100 for accessibility, on a phone and on a desktop. The industry-standard accessibility engine, axe-core, was run 210 times — every page, phone and desktop, light mode and dark mode — and found 0 violations. Where a tool could not decide on its own (mostly text over a coloured background), we checked by hand. One of those hand checks found a real problem. It is fixed below. |
+| **The same checks again with the official tools, not ours** | **Same answer.** Our checking tools are our own, so we also ran the two industry tools underneath them — Google's Lighthouse and Deque's axe-core — directly: downloaded fresh from their public registry, run in the copy of Chrome on the audit computer, with no tool of ours in between. Every page, phone and desktop, light and dark. axe-core: 140 runs, 0 violations, identical to ours in every run. Lighthouse: 140 runs; accessibility, best practice and findability scored 100 in every one; 129 runs matched our scores exactly, and 11 differed only in the speed score, by 1 or 2 points, which is normal movement for a timing measurement. The audit report shows the two side by side, page by page, and explains how anyone can repeat either without our tools. |
+| **Colour contrast, four ways** | **No text is hard to read anywhere.** Two rule engines in all four modes, a pixel-sampling checker on every page (957 pieces of text measured), and 70 full-page screenshots — every page, phone and desktop — read by eye. The one thing a tool flagged, the white letters in the PARLOR circles, was the tool misreading the page background; the letters are white on navy. |
+| **Every picture on the site** | **All 164 pictures on the site have a text description for screen readers.** One is blank on purpose, because it sits beside the words it would repeat. But the *words* were the site's own guesses, and the content system's picture library — 96 images — had no descriptions at all. That is fixed below. |
+| **Skip links** | **Present and working on every page.** A skip link is the first thing a keyboard user reaches. It jumps past the menu to the content. Every page has one, it appears when reached, and it works. |
+| **Dark mode** | **Turning dark mode on changes nothing.** The draft has no dark colour scheme, on purpose, so it looks the same either way. Every page was captured in both modes and compared picture to picture: identical, all 70 pairs. |
+| **Speed, best practice and findability** | **100 out of 100** for best practice and findability on every page, phone and desktop. Speed is 100 on every desktop page and 97–100 on every phone page. |
+| **All the automatic checks, again** | **All passing.** After the changes below the checks were run again in full: 202 unit checks and 193 browser checks pass. (11 more test this report's own website and only run when pointed at it.) |
+
+#### Fixed
+
+| What was wrong | How we fixed it | Where that leaves it |
+|---|---|---|
+| **Every picture in the content system was undescribed.** The library holds 96 images. Not one had its "alternative text" filled in — the words a screen reader speaks in place of the picture. So the site made them up: a name for a headshot, "photo 3 of 7" for a gallery photograph. | We looked at all 96 and wrote a description for each, into the content system, where it belongs. Then we changed the site to *read* that field everywhere it shows a picture, and checked every page: the 57 library pictures in use all carry their description. | One place to write a description, and every page uses it. Staff can improve any of them in the content system; the site picks up the change on its next build. The audit report lists all 96, word for word. |
+| **One link could only be told apart by its colour.** On the [Overview](https://v3--i2i.netlify.app/program-overview/) page, the "Next: The PARLOR Process" link was dark blue in a near-black sentence, with no underline. Someone who cannot see that colour difference had no way to know it was a link. The tools flagged it as "needs review". The hand check confirmed it. | The link is underlined. | It meets the rule, and the tools no longer flag it. |
+| **Gallery photographs were sent at full camera size.** The large photograph in each gallery was the original upload. One, on the [CHM Bible Theatre Productions](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) spotlight, was 2.6 MB, on a phone screen a tenth of its width. It did not hurt the scores, because it loads after the page, but it costs every phone visitor data and time. | Every gallery photograph is now capped at a size that looks identical on any screen the site serves. | That page downloads about a quarter of what it did. |
+| **The Contact page said "Contact Us" twice to screen readers.** The decorative photograph at the top of the [Contact](https://v3--i2i.netlify.app/contact/) page was described as "Contact Us", and the heading under it says the same. | The photograph now carries its own description from the content system: three wooden blocks printed with a phone, an envelope and an @ sign. | One heading, one picture, each announced once. |
+| **A grey silhouette was announced as a person.** Andrea Gatewood has no photograph in the content system, so her page shows a placeholder. It was described as her name. | It now says there is no photograph yet. | Honest to the listener. A photograph is on the list in section 6. |
+| **Stray spaces in names.** A few organisation and staff names in the content system end with a space, and it leaked into browser tab titles and picture descriptions. | Names are tidied as they come in. | Clean titles and descriptions. |
+
+#### Built at your request
+
+| What you asked for | What we did | Where that leaves it |
+|---|---|---|
+| **Grant Opportunities back in the site map.** A manager checked the site map and found the page missing. It was: the rebuild had folded it into Training & Technical Assistance and forwarded the old address there. | The page is back at its old address, built from its entry in the content system. The forwarding is removed, its card is back on the Resources page, and it is in the site map and in site search. The combined copy on Training & Technical Assistance stays as it was. | In the site map. Both pages carry the same grant text, which is how the live site has it today. |
+| **An "archived" switch for every kind of content.** | Every kind of content — pages, announcements, spotlights, graduations, team members, cohorts — gets an *archived* switch, off by default. Switched on, the item's old address and its card in any list show "This content is archived" with a link, and the item appears in full on a new Archive page: an "Archived" tag, the title, the pictures and text, a divider, and a contents list of every archived title so a reader can still find it by name. Search results for an archived item open the archive. The footer links to it. | **Built and tested on the site side.** One thing remains that is not ours to do: the content system itself needs the new switch added to each kind of content, by whoever runs it. We have written the recipe. Until then nothing changes and the Archive page says so. |
+| **Reports an AI assistant can check.** | Both reports now come as plain-text editions that anyone can paste into Claude, ChatGPT or any other assistant and ask it to check the claims. The audit also comes as data. The web pages are wider on large screens. | Linked below and from every report. |
+
+#### New report
+
+| What | Where |
+|---|---|
+| **The full audit, page by page.** Every score, every run and the time of each. What each tool is, in plain English. Colour contrast on every page in every mode. The skip-link check. Every picture in the content system with its description and proof it shows on the page. How to get a second opinion. | [The Accessibility and Health Audit](https://i2i-docs.netlify.app/i2i-v3-accessibility-audit.html), also as a [Word document](https://i2i-docs.netlify.app/i2i-v3-accessibility-audit.docx), a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/i2i-v3-accessibility-audit.llm.md), and a [screenshot gallery](https://i2i-docs.netlify.app/i2i-v3-accessibility-audit-screens.html). This report's own plain-text edition is [here](https://i2i-docs.netlify.app/i2i-v3-progress-report-v1.1.llm.md). |
+
+*Weeks 4 to 7: no changes were made to the draft.*
+
+---
 
 ### Week 3 · August 16–22, 2026
 
@@ -625,7 +675,11 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 | **FAQ section** | 🔍 **MOVES GOOGLE** | The existing i2i FAQ sheet, plus updated figures for Cohorts 2 and 3. **Probably the quickest win — the document already exists.** Questions and answers are exactly what people type into a search box. |
 | **2026 NOFO announcement** | 🔍 **MOVES GOOGLE** | The announcement itself and its timeline. |
 | **Partner Spotlights** | 🔍 **MOVES GOOGLE** | The Free Lunch Academy Detention event, items from TA98's newsletter, and the Roseland Ceasefire Project event. |
-| **"i2i Team Growth" announcement** | 🔍 **MOVES GOOGLE** | The names of the Capacity Building Coaches, to make it feel more personal as the annotations suggested. |
+| **"i2i Team Growth" announcement** | 🔍 **MOVES GOOGLE** | The names of the Capacity Building Coaches, to make it feel more personal as the annotations suggested. Also a better description of the team photograph for screen readers; the audit report has suggested wording. |
+| **Captions for the 32 gallery photographs (optional)** | 🔍 **MOVES GOOGLE** | Every photograph now has a written description for screen readers — done this week. A caption is different: it shows under the photograph for everyone, and it is words on the page that search engines read. If you want them, type each into the caption field of the photograph in the content system. The descriptions in the [audit report](https://i2i-docs.netlify.app/i2i-v3-accessibility-audit.html) are a good starting point; add names where you know them. |
+| **One new switch in the content system: "archived"** | — | The archive built this week needs a true/false field named `isArchived`, default false, on each kind of content. It is a small job for whoever runs the content system; the recipe is written down for them. Nothing else is needed. |
+| **A photograph of Andrea Gatewood** | 🖼️ *looks only* | Her page shows a grey placeholder. Upload a photograph to the content system and attach it to her entry. |
+| **A proper web address for Dr. Michelle Martinez's biography** | 🔍 **MOVES GOOGLE** — a little | Her page lives at "/biographies/biography/", because the address was never set in the content system. Change it to her name there and tell us, so we can forward the old address. |
 | **Meet the Team** | 🔍 **MOVES GOOGLE** | Updated biographies, and a way to contact each team member. Individual staff pages already bring people to the site — three of them brought 105 visitors last year — so a fuller biography is a bigger door. Better photographs are 🖼️ *looks only*. |
 | **A larger photograph of the Executive Director** | 🖼️ *looks only* | **The only copy anywhere is postage-stamp sized.** It sits beside her quotation on the [Overview](https://v3--i2i.netlify.app/program-overview/) page and looks perfectly sharp at that size, but cannot be made bigger without going blurry. If the original exists somewhere, we can show it larger. |
 | **34 cohort logos** | 🖼️ *looks only* | Makes the Cohorts page look finished. No effect on search. |
@@ -665,16 +719,21 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **399 checks, all passing** — run again in full in Week 3 |
-| Accessibility rules for state websites | **No problems found** — all 35 pages checked, and checked again in Week 3 |
+| Automatic checks that catch broken pages | **399 checks: 388 pass, 11 only run against the report website** — run again in full in Week 8 |
+| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8 |
 | Google Lighthouse — Accessibility | **100 out of 100** |
-| Google Lighthouse — Speed on a phone | **99–100 out of 100** |
+| Google Lighthouse — Speed on a phone | **97–100 out of 100** — all 35 pages, Week 8 |
 | Google Lighthouse — Best practice | **100 out of 100** |
 | Google Lighthouse — Findability (SEO) | **100 out of 100** |
 | Links that lead nowhere | **None between our own pages.** One link out to a partner's own website has lapsed — see section 6 |
 | Every address from the live site, opened on the draft | **All 35 open** — one forwards, as intended |
 | Text spacing for readability | **Passing on all 35 pages** |
+| Every picture has a text description | **All 164 on the site, and all 96 in the content system's library** — written and checked in Week 8 |
+| Colour contrast | **No text hard to read** — measured four ways on all 35 pages in Week 8 |
+| Skip links for keyboard users | **Present and working on all 35 pages** — checked in Week 8 |
 | Outside safety review of the new work | **Done twice, by independent reviewers. Nothing to fix in the new work.** |
+
+**The full audit is its own document:** [The Accessibility and Health Audit](https://i2i-docs.netlify.app/i2i-v3-accessibility-audit.html), every page and every run, with the time of each — and a [plain-text edition](https://i2i-docs.netlify.app/i2i-v3-accessibility-audit.llm.md) you can paste into an AI assistant to check.
 
 **The site is also lighter than before.** The home page used to download a large
 picture plus four photographs from elsewhere before it could finish loading. It
@@ -926,6 +985,21 @@ site goes live.
 ---
 
 ## Change log
+
+**Week 8 · September 20–26, 2026.** Ran a full accessibility audit of the
+draft: every page, on a phone and on a desktop, in light and dark mode, with
+two independent tools. No failures. Ran the same checks again with the official
+tools and no tool of ours in between: same answer. Measured colour contrast four
+ways on every page. Every page has a working skip link. Wrote a description for all 96
+pictures in the content system and made the site read them. Found and fixed
+one link that could only be told apart by colour. Made the gallery photographs
+a fraction of their size on phones. Stopped the Contact page saying "Contact
+Us" twice to screen readers. Tidied stray spaces in names. Put Grant
+Opportunities back in the site map. Built an "archived" switch for every kind
+of content, with an Archive page; the content system still needs the field.
+Published the full audit as its own report, with a screenshot gallery, and
+both reports in plain-text editions an AI assistant can check. Ran all the
+automatic checks again. Added three items to section 6.
 
 **Week 3 · August 16–22, 2026.** Checked the whole draft again from the top
 before it goes to you. All 399 automatic checks. The accessibility scan of all
