@@ -174,9 +174,13 @@ test.describe('v3 home splash', () => {
     expect(text).toMatch(/Capacity.*Equity.*Grassroots.*Community/s);
   });
 
-  test('the logo is decorative — the adjacent heading carries the name', async ({ page }) => {
+  test('the logo is named briefly; the adjacent heading carries the full name', async ({ page }) => {
+    // Was alt="" (decorative). A blank alt is defensible here, but every
+    // checker then asks a person to confirm it was intended (HTML_CodeSniffer
+    // H67.2); a short name needs no confirmation and reads naturally before
+    // the "Institute to Innovate" heading.
     await page.goto('/');
-    await expect(page.locator('img.splash__logo')).toHaveAttribute('alt', '');
+    await expect(page.locator('img.splash__logo')).toHaveAttribute('alt', 'i2i logo');
   });
 
   test('loads the logo eagerly as the splash LCP candidate', async ({ page }) => {

@@ -69,14 +69,19 @@ const directoryCards = [
   <HomeSplash />
 
   <section class="directory">
+    {/* Decorative wash on its own element behind the content (see the CSS). */}
+    <div class="directory__wash"></div>
+    <div class="directory__content">
     <h2 class="directory__title">Directory</h2>
     <p class="directory__lede">
       Explore our resources and programs to learn, connect, and get involved.
     </p>
 
-    <div class="directory__grid">
+    {/* A list of links, not a run of them (WCAG 1.3.1, H48): "list, 6 items". */}
+    <ul class="directory__grid link-list">
       {
         directoryCards.map((c) => (
+          <li class="directory__item">
           <a href={c.link} class:list={['directory__card', `directory__card--${c.rail}`]}>
             <div class="directory__head">
               <span class="directory__disc"><DirectoryIcon name={c.icon} /></span>
@@ -86,8 +91,10 @@ const directoryCards = [
             <div class="directory__spacer" />
             <span class="directory__cta">{c.cta} <span aria-hidden="true">&rarr;</span></span>
           </a>
+          </li>
         ))
       }
+    </ul>
     </div>
   </section>
 </BaseLayout>
@@ -98,11 +105,34 @@ const directoryCards = [
    * background-image — a CSS background is discovered only after the CSSOM
    * builds, so it cannot be preloaded and would compete with the splash. */
   .directory {
+    position: relative;
+    isolation: isolate;
+    background-color: #f0dbcb;
+    padding: 3rem 1rem;
+  }
+  /* The wash is painted on its own element behind the content, not on the
+   * section: the section then carries a solid colour, so a checker that walks
+   * a text node's ancestors (HTML_CodeSniffer) reads a measurable pair instead
+   * of giving up at a background-image, and a checker that samples what is
+   * rendered under the text (axe-core) still sees the wash and asks for a
+   * human check exactly as before — which section 10 of the assessment
+   * records. Not a pseudo-element: axe-core treats an absolutely positioned
+   * ::before with a background as unknowable for every descendant. Same
+   * pixels either way. */
+  /* The content sits in its own stacking layer above the wash. CSS already
+   * paints a z-index:-1 child below in-flow content, but axe-core's model of
+   * stacking order ranks any child context above plain in-flow text, so
+   * without this it reports every word in the section as "overlapped" and
+   * declines to measure it. */
+  .directory__content { position: relative; z-index: 0; }
+
+  .directory__wash {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background:
       radial-gradient(120% 65% at 12% 0%, rgba(255, 222, 136, 0.55) 0%, transparent 55%),
-      radial-gradient(90% 55% at 95% 42%, rgba(254, 165, 23, 0.26) 0%, transparent 60%),
-      #f0dbcb;
-    padding: 3rem 1rem;
+      radial-gradient(90% 55% at 95% 42%, rgba(254, 165, 23, 0.26) 0%, transparent 60%);
   }
 
   .directory__title {
@@ -136,6 +166,11 @@ const directoryCards = [
   @media (min-width: 960px) {
     .directory__grid { grid-template-columns: repeat(2, 1fr); }
   }
+
+  /* The list item stretches to its grid row and hands that height to the
+   * card, so the two cards in a row stay equal. */
+  .directory__item { display: flex; }
+  .directory__item > .directory__card { flex: 1 1 auto; width: 100%; }
 
   /* The whole card is the link — one tab stop, a large target, and the CTA
    * text still lands in the link's accessible name. */

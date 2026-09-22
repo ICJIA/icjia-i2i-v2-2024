@@ -237,13 +237,12 @@ ldJSON['dateModified']  = dateModified;
       src="https://plausible.icjia.cloud/js/script.file-downloads.outbound-links.js"
     ></script>
   </head>
-  <body class="page-body" style={`background: ${pageBackground};`}>
+  <body class="page-body" style={`--page-bg: ${pageBackground};`}>
     <SkipLinks />
     <SiteNav />
     <main
       id="main-content"
       class="markdown-body page-main"
-      style={`padding-top: 90px; background: ${pageBackground};`}
       tabindex="-1"
       role="main"
     >
@@ -261,9 +260,18 @@ ldJSON['dateModified']  = dateModified;
         display: flex;
         flex-direction: column;
         margin: 0;
+        /* The page colour arrives as a custom property and is applied here,
+         * not as an inline `background:` on the element. HTML_CodeSniffer
+         * reads an inline background with no inline colour (or the reverse)
+         * as a possible clash with a reader's own stylesheet (F24); a rule
+         * that sets the pair in one place is what the technique asks for. */
+        background-color: var(--page-bg, #ffffff);
       }
       .page-main {
         flex: 1 0 auto;
+        background-color: var(--page-bg, #ffffff);
+        /* No padding-top: the header is sticky and in normal flow (SiteNav),
+         * so main starts below it without a compensating gap. */
         /* Absorbs the full-bleed notices in ContentNotice.astro, which use
          * width: 100vw to reach the viewport edges. 100vw counts the scrollbar,
          * so without this the document is a scrollbar wider than the viewport

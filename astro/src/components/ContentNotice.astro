@@ -40,8 +40,12 @@ interface Props {
   /**
    * Heading level for the title, one level below the enclosing band — 'h2'
    * inside an `as="h1"` Section. Skipping a level trips heading-order.
+   * 'p' for a band that sits ABOVE the page's h1 (the stale-news and test-mode
+   * notices, placed first so they cannot be missed): a heading there makes the
+   * first heading on the page an h2 (HTML_CodeSniffer G141). The aside is
+   * still named by the title through aria-labelledby, which takes any element.
    */
-  titleAs?: 'h2' | 'h3' | 'h4';
+  titleAs?: 'h2' | 'h3' | 'h4' | 'p';
   /** Tighter padding, for a notice nested inside a panel rather than a page. */
   compact?: boolean;
   /**

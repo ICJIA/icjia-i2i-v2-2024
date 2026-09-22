@@ -89,6 +89,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* The sticky site header is 90px tall; in-page jumps (skip link, table of
+   * contents, #anchors) land just below it rather than under it. */
+  scroll-padding-top: 90px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -231,6 +234,33 @@ h4 {
 .markdown-body li {
   margin-bottom: 0.25rem;
   display: list-item;
+}
+
+/* Link groups marked up as lists (WCAG 1.3.1, technique H48): a footer line,
+ * a card grid, a row of social buttons. Assistive tech can then announce
+ * "list, N items" and jump between them. No markers and no indent — the
+ * markdown-body rules above are for prose lists and must not reach these. */
+.link-list,
+.markdown-body .link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.link-list > li,
+.markdown-body .link-list > li {
+  margin: 0;
+  display: block;
+}
+/* Card grids: each <li> stretches to its row and hands the height to the card
+ * inside, so cards in a row stay equal — as they were when the cards were the
+ * grid items themselves. */
+.card-list > li,
+.markdown-body .card-list > li {
+  display: flex;
+}
+.card-list > li > * {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 

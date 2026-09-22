@@ -52,7 +52,7 @@ const FUNDING_URL = 'https://icjia.illinois.gov/grants/funding/';
           compliance with the Grant Accountability and Transparency Act (GATA)
           requirements.
         </p>
-        <p class="tta-card__cue"><strong>In this course, you will learn to:</strong></p>
+        <p class="tta-card__cue">In this course, you will learn to:</p>
         <ul class="tta-card__list">{courseObjectives.map((o) => <li>{o}</li>)}</ul>
         <p>
           <strong>Discover the steps of the grant process, meet GATA requirements,
@@ -161,7 +161,9 @@ const FUNDING_URL = 'https://icjia.illinois.gov/grants/funding/';
   }
 
   .tta-card__body p { line-height: 1.6; margin: 0 0 1rem; }
-  .tta-card__cue { margin-bottom: 0.5rem; }
+  /* Bold by rule, not by <strong>: a paragraph whose only child is <strong>
+   * reads to HTML_CodeSniffer as a heading in disguise (H42). */
+  .tta-card__cue { margin-bottom: 0.5rem; font-weight: 700; }
 
   .tta-card__list {
     list-style: disc;

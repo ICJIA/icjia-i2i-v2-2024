@@ -37,17 +37,18 @@ function logoURL(logo: unknown): string | null {
   description="Community organizations from the i2i cohorts, in their own words — what they do, who they serve, and what capacity building changed."
   pageBackground="#eee"
 >
-  <div style="background: #eee; padding-bottom: 100px">
+  <div class="spot-band">
     <div class="container mx-auto px-4 pt-6">
       <h1 style="text-transform: uppercase">Cohort Spotlights</h1>
     </div>
 
     <div class="container mx-auto px-4 mt-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* A list of links (WCAG 1.3.1, H48): one item per card. */}
+      <ul class="link-list card-list grid grid-cols-1 md:grid-cols-3 gap-6">
         {
           spotlights.map((s) => {
             const logo = logoURL(s.data.logo);
-            return s.data.archived ? (
+            return <li>{s.data.archived ? (
               <ArchivedCard title={s.data.title} kind="spotlight" href={archiveHref('spotlight', s.data.slug)} />
             ) : (
               <a href={`/spotlights/${s.data.slug}/`} class="spot-card flexcard">
@@ -64,31 +65,25 @@ function logoURL(logo: unknown): string | null {
                   />
                 )}
                 <div class="spot-card-body px-5 pb-5 pt-3">
-                  <h2
-                    class="spot-card-title"
-                    style="font-weight: 900; color: #000;"
-                  >
+                  <h2 class="spot-card-title">
                     {s.data.title}
                   </h2>
                   {s.data.tagline && (
-                    <div
-                      class="spot-card-tagline italic mt-1"
-                      style="color: #555;"
-                    >
+                    <div class="spot-card-tagline italic mt-1">
                       {s.data.tagline}
                     </div>
                   )}
                   {s.data.summary && (
-                    <div class="text-sm mt-3" style="color: #000;">
+                    <div class="text-sm mt-3 spot-card-summary">
                       {s.data.summary}
                     </div>
                   )}
                 </div>
               </a>
-            );
+            )}</li>;
           })
         }
-      </div>
+      </ul>
     </div>
   </div>
 </BaseLayout>
@@ -126,10 +121,16 @@ function logoURL(logo: unknown): string | null {
     border-radius: 50%;
     padding: 1rem;
   }
+  .spot-band { padding-bottom: 100px; }
+  /* Colours by rule, not inline (HTML_CodeSniffer F24); same values. */
   .spot-card-title {
     font-size: 1.25rem;
     line-height: 1.2;
+    font-weight: 900;
+    color: #000;
   }
+  .spot-card-tagline { color: #555; }
+  .spot-card-summary { color: #000; }
   .spot-card-body {
     width: 100%;
   }

@@ -142,6 +142,7 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
                 {cohort.orgs.map((org) => (
                   <li class:list={['co-org', !org.logo && 'co-org--gap']}>
                     <div class="co-org__frame">
+                      {!org.logo && <span class="co-org__stripes"></span>}
                       {org.logo ? (
                         <Image
                           src={org.logo}
@@ -339,6 +340,20 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
   /* The gap state. A dashed frame reads as "unfinished" at a glance, where the
    * mockup's blank white tile read as a finished design. */
   .co-org--gap .co-org__frame {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #fff;
+    border: 2px dashed var(--color-i2i-orange);
+    box-shadow: none;
+  }
+  /* The stripes sit on their own element behind the label so the frame
+   * itself carries a solid white a contrast checker can measure (#8a5200 on
+   * #fff is 6.9:1); an element, not a pseudo-element — see index.astro. */
+  .co-org__stripes {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: repeating-linear-gradient(
       45deg,
       #fff,
@@ -346,12 +361,13 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
       #fdf3e6 8px,
       #fdf3e6 16px
     );
-    border: 2px dashed var(--color-i2i-orange);
-    box-shadow: none;
   }
 
   /* #8a5200 on the near-white gap fill clears 4.5:1. */
   .co-org__placeholder {
+    /* Own stacking layer above the stripes — see index.astro .directory__content. */
+    position: relative;
+    z-index: 0;
     color: #8a5200;
     font-size: 0.8rem;
     font-weight: 700;

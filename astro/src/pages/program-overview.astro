@@ -116,6 +116,9 @@ const applicationSteps = [
   </Section>
 
   <section class="ov-second" id="program-overview">
+    {/* Decorative wash on its own element behind the content (see the CSS). */}
+    <div class="ov-second__wash"></div>
+    <div class="ov-second__content">
     <h2 class="ov-second__title">i2i Overview</h2>
     <div class="ov-grid">
       <Card title="Welcome to Institute to Innovate (i2i)" rail="orange">
@@ -213,13 +216,13 @@ const applicationSteps = [
       </Card>
 
       <Card title="How do I know if I qualify for i2i support?" rail="orange">
-        <p><strong>If your organization&hellip;</strong></p>
+        <p class="ov-cue">If your organization&hellip;</p>
         <ul class="ov-checklist">
           {qualifications.map((q) => <li>{q}</li>)}
         </ul>
-        <p>
-          <strong>&hellip;you qualify for participation in the i2i cohort training
-          process.</strong>
+        <p class="ov-cue">
+          &hellip;you qualify for participation in the i2i cohort training
+          process.
         </p>
       </Card>
 
@@ -234,6 +237,7 @@ const applicationSteps = [
         evidence-informed approach behind all i2i training.
       </p>
     </div>
+    </div>
   </section>
 </BaseLayout>
 
@@ -243,12 +247,28 @@ const applicationSteps = [
    * hairline, rather than a second navy band. One navy band per page reads as
    * the page title; two read as two pages stitched together. */
   .ov-second {
-    background:
-      radial-gradient(120% 60% at 12% 0%, rgba(255, 222, 136, 0.5) 0%, transparent 55%),
-      radial-gradient(90% 50% at 95% 40%, rgba(254, 165, 23, 0.22) 0%, transparent 60%),
-      #f0dbcb;
+    position: relative;
+    isolation: isolate;
+    background-color: #f0dbcb;
     border-top: 1px solid rgba(4, 31, 96, 0.55);
     padding: 3rem 1rem;
+  }
+  /* Wash on its own element behind the content, so the section carries a
+   * solid colour a contrast checker can measure (see index.astro). */
+  /* The content sits in its own stacking layer above the wash. CSS already
+   * paints a z-index:-1 child below in-flow content, but axe-core's model of
+   * stacking order ranks any child context above plain in-flow text, so
+   * without this it reports every word in the section as "overlapped" and
+   * declines to measure it. */
+  .ov-second__content { position: relative; z-index: 0; }
+
+  .ov-second__wash {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(120% 60% at 12% 0%, rgba(255, 222, 136, 0.5) 0%, transparent 55%),
+      radial-gradient(90% 50% at 95% 40%, rgba(254, 165, 23, 0.22) 0%, transparent 60%);
   }
 
   .ov-second__title {
@@ -281,6 +301,11 @@ const applicationSteps = [
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
+
+  /* A bold lead-in line — not a heading, and not <strong>: a paragraph whose
+   * only child is <strong> reads to HTML_CodeSniffer as a heading in disguise
+   * (H42). */
+  .ov-cue { font-weight: 700; }
 
   .ov-grid {
     display: grid;

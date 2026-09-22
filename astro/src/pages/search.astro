@@ -30,15 +30,17 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 
     {/* No inline onsubmit="…" here — see the submit listener in the script
         below for why an attribute handler is dead code on the deployed site. */}
-    <form id="search-form" class="mt-4 flex gap-2" role="search">
-      <label class="sr-only" for="search-input">Search query</label>
+    {/* A visible label. It was screen-reader-only, which serves users fine
+        but is an absolutely positioned element no contrast checker can
+        measure (HTML_CodeSniffer G18.Abs); visible is better anyway. */}
+    <label for="search-input" class="search-label">Search query</label>
+    <form id="search-form" class="mt-2 flex gap-2" role="search">
       <input
         id="search-input"
         type="search"
         placeholder="Enter search term"
         class="search-input flex-1"
         autocomplete="off"
-        aria-label="Search query"
         autofocus
       />
       {/* A real submit button. Results render as you type, so nothing needs
@@ -60,11 +62,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
       </button>
     </form>
 
-    <p
-      id="search-empty"
-      class="mt-4 text-sm leading-normal"
-      style="color: #666;"
-    >
+    <p id="search-empty" class="mt-4 text-sm leading-normal search-hint">
       Type to search across team biographies, announcements, cohort
       spotlights, graduations, and program pages.
     </p>
@@ -255,7 +253,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 
     if (results.length === 0) {
       resultsEl.innerHTML =
-        '<p class="text-base" style="color: #555;">No results — try a different term.</p>';
+        '<p class="text-base search-none">No results — try a different term.</p>';
       return;
     }
 
@@ -329,17 +327,14 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 </script>
 
 <style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  .search-label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 700;
   }
+  .search-hint { color: #666; }
+  /* Inserted by the script below, so it carries no scope attribute. */
+  :global(.search-none) { color: #555; }
   .search-input {
     border: 1px solid #ccc;
     border-radius: 0.5rem;

@@ -23,7 +23,7 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
   title="Meet the Team"
   description="Meet the i2i staff and capacity-building coaches who work directly with Illinois community-based organizations."
 >
-  <div style="background: #fff" class="pb-12">
+  <div class="pb-12">
     <div class="container mx-auto px-4">
       <div class="grid grid-cols-12 gap-4">
         <div class="col-span-12">
@@ -40,10 +40,7 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
           ) : (
             <div class="col-span-12 md:col-span-4 mb-8">
               <a href={`/biographies/${bio.data.slug}/`} class="list-card bio-card">
-                <div
-                  class="bio-card-header text-center pt-5"
-                  style="font-size: 20px; background: #ededed; min-height: 200px"
-                >
+                <div class="bio-card-header text-center pt-5">
                   <CmsImage
                     loading="lazy"
                     class="rounded-xl mt-12 bio-card-headshot"
@@ -54,27 +51,18 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
                     width={175}
                     height={175}
                   />
-                  <h2
-                    class="biography-card-title"
-                    style="font-weight: 900; color: #000000 !important"
-                  >
+                  <h2 class="biography-card-title">
                     {bio.data.title}
                   </h2>
                   {bio.data.position && (
-                    <div
-                      class="pb-10 biography-card-subtitle"
-                      style="margin-top: -5px; font-size: 16px; font-weight: 700; color: #000000 !important;"
-                    >
+                    <div class="pb-10 biography-card-subtitle">
                       {bio.data.position}
                     </div>
                   )}
                 </div>
 
                 {bio.data.summary && (
-                  <div
-                    class="text-center pt-8 pb-12 px-5 biography-card-text"
-                    style="font-size: 15px; background: #d4a047; color: #000; font-weight: 700; flex-grow: 1;"
-                  >
+                  <div class="text-center pt-8 pb-12 px-5 biography-card-text">
                     {/* Plain interpolation, not set:html. `summary` has been
                         through plainText(), which strips tags and then DECODES
                         entities — so "&lt;img …&gt;" typed in the CMS would come
@@ -119,8 +107,13 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
     outline-offset: 2px;
   }
 
+  /* Colours and sizes by rule, not inline (HTML_CodeSniffer F24); same values
+   * as the inline styles they replace. */
   .bio-card-header {
     padding-top: 1.25rem;
+    font-size: 20px;
+    background: #ededed;
+    min-height: 200px;
   }
 
   /* :global() so the rule reaches the <img> rendered by <CmsImage>. */
@@ -133,6 +126,7 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
 
   .biography-card-title {
     font-size: 1.25rem;
+    font-weight: 900;
     margin: 0.5rem 0 0;
     padding: 0 1rem;
     color: #000000 !important;
@@ -140,10 +134,17 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
 
   .biography-card-subtitle {
     padding: 0 1rem;
+    margin-top: -5px;
+    font-size: 16px;
+    font-weight: 700;
     color: #000000 !important;
   }
 
   .biography-card-text {
     flex-grow: 1;
+    font-size: 15px;
+    background: #d4a047;
+    color: #000;
+    font-weight: 700;
   }
 </style>

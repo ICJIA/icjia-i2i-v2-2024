@@ -39,36 +39,42 @@ const year = new Date().getFullYear();
       />
     </a>
 
-    <div class="footer-links" style="font-size: 12px; font-weight: 400;">
-      <strong>
-        &copy; {year}
+    {/* A list, not a run of links: a group of navigation links is a list
+        (WCAG 1.3.1, technique H48), so assistive tech can say "list, 4 items"
+        and jump between them. The pipes are drawn by CSS and carry no text. */}
+    <ul class="footer-links link-list" style="font-size: 12px; font-weight: 400;">
+      <li>
+        <strong>
+          &copy; {year}
+          <a
+            href="https://icjia.illinois.gov"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link-item"
+            aria-label="Illinois Criminal Justice Information Authority (opens in a new window)"
+          >
+            Illinois Criminal Justice Information Authority
+          </a>
+        </strong>
+      </li>
+      <li>
+        <strong>
+          <a href="/privacy/" class="footer-link-item">Privacy</a>
+        </strong>
+      </li>
+      <li><a href="/contact/" class="footer-link-item">Contact</a></li>
+      <li>
         <a
-          href="https://icjia.illinois.gov"
+          href="https://lp.constantcontactpages.com/su/XY9X6Rb"
           target="_blank"
           rel="noopener noreferrer"
           class="footer-link-item"
-          aria-label="Illinois Criminal Justice Information Authority (opens in a new window)"
+          aria-label="Newsletter (opens in a new window)"
         >
-          Illinois Criminal Justice Information Authority
+          Newsletter
         </a>
-      </strong>
-      &nbsp;|&nbsp;
-      <strong>
-        <a href="/privacy/" class="footer-link-item">Privacy</a>
-      </strong>
-      &nbsp;|&nbsp;
-      <a href="/contact/" class="footer-link-item">Contact</a>
-      &nbsp;|&nbsp;
-      <a
-        href="https://lp.constantcontactpages.com/su/XY9X6Rb"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="footer-link-item"
-        aria-label="Newsletter (opens in a new window)"
-      >
-        Newsletter
-      </a>
-    </div>
+      </li>
+    </ul>
   </div>
 </footer>
 
@@ -111,5 +117,16 @@ const year = new Date().getFullYear();
   }
   .footer-links {
     line-height: 1.8;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  /* The separator is decoration: drawn between items, empty for assistive
+   * tech where the alternative-text syntax is understood. */
+  .footer-links > li + li::before {
+    content: '|';
+    content: '|' / '';
+    padding: 0 0.25em;
   }
 </style>

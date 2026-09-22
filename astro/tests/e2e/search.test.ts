@@ -8,7 +8,9 @@ test.describe('Search', () => {
     await page.goto('/search/');
     const input = page.locator('#search-input');
     await expect(input).toBeVisible();
-    await expect(input).toHaveAttribute('aria-label', /Search query/i);
+    const label = page.locator('label[for="search-input"]');
+    await expect(label).toHaveText(/Search query/i);
+    await expect(label).toBeVisible();
   });
 
   test('typing returns at least one result', async ({ page }) => {

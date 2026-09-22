@@ -17,9 +17,14 @@ const isCurrent = (link: string | undefined) =>
   !!link && (currentPath === link || currentPath === link + '/');
 ---
 
+{/* Sticky, not fixed: the header stays in normal flow, so <main> needs no
+    compensating padding, in-page jumps land under scroll-padding-top instead
+    of under the bar, and there is no fixed-position element for a reflow
+    checker to query (HTML_CodeSniffer raises 1.4.10 on every `position:
+    fixed`). Visually identical: white bar, 90px, pinned to the top. */}
 <header
   id="main-navigation"
-  class="site-nav fixed top-0 left-0 right-0 z-50 bg-white px-5 flex items-center"
+  class="site-nav sticky top-0 z-50 shrink-0 bg-white px-5 flex items-center"
   style="height: 90px; box-shadow: var(--i2i-shadow-nav);"
 >
   <a
@@ -52,7 +57,7 @@ const isCurrent = (link: string | undefined) =>
       navMenu.map((menu) =>
         menu.children ? (
           <details class="nav-menu relative">
-            <summary class="nav-item" style="font-weight: 900; font-size: 16px;">
+            <summary class="nav-item">
               {menu.main}
               <svg
                 class="inline-block w-4 h-4 ml-1"
@@ -78,20 +83,20 @@ const isCurrent = (link: string | undefined) =>
                   <li role="none">
                     <a
                       href={child.link}
-                      class="block px-4 py-2 text-sm hover:bg-gray-100"
+                      class="block px-4 py-2 text-sm bg-white hover:bg-gray-100"
                       role="menuitem"
                       aria-current={
                         !child.external && isCurrent(child.link)
                           ? 'page'
                           : undefined
                       }
+                      aria-label={
+                        child.external ? `${child.title} (opens in new tab)` : undefined
+                      }
                       target={child.external ? '_blank' : undefined}
                       rel={child.external ? 'noopener noreferrer' : undefined}
                     >
                       {child.title}
-                      {child.external && (
-                        <span class="sr-only"> (opens in new tab)</span>
-                      )}
                     </a>
                   </li>
                 ) : null,
@@ -101,16 +106,16 @@ const isCurrent = (link: string | undefined) =>
         ) : (
           <a
             href={menu.link}
-            class="nav-item rounded-lg px-3 py-2"
-            style={`font-weight: 900; font-size: 16px;${menu.background ? ` background: ${menu.background};` : ''}`}
+            class:list={['nav-item rounded-lg px-3 py-2', menu.background && 'nav-item--tinted']}
+            style={menu.background ? `--nav-bg: ${menu.background};` : undefined}
             target={menu.external ? '_blank' : undefined}
             rel={menu.external ? 'noopener noreferrer' : undefined}
             aria-current={
               !menu.external && isCurrent(menu.link) ? 'page' : undefined
             }
+            aria-label={menu.external ? `${menu.main} (opens in new tab)` : undefined}
           >
             {menu.main}
-            {menu.external && <span class="sr-only"> (opens in new tab)</span>}
           </a>
         ),
       )
@@ -146,9 +151,10 @@ const isCurrent = (link: string | undefined) =>
             <li>
               <a
                 href={menu.link}
-                class="block px-5 py-3 text-base font-bold hover:bg-gray-100"
+                class="block px-5 py-3 text-base font-bold bg-white hover:bg-gray-100"
                 target={menu.external ? '_blank' : undefined}
                 rel={menu.external ? 'noopener noreferrer' : undefined}
+                aria-label={menu.external ? `${menu.main} (opens in new tab)` : undefined}
               >
                 {menu.main}
               </a>
@@ -159,10 +165,13 @@ const isCurrent = (link: string | undefined) =>
                       <li>
                         <a
                           href={child.link}
-                          class="block px-5 py-2 text-sm hover:bg-gray-100"
+                          class="block px-5 py-2 text-sm bg-white hover:bg-gray-100"
                           target={child.external ? '_blank' : undefined}
                           rel={
                             child.external ? 'noopener noreferrer' : undefined
+                          }
+                          aria-label={
+                            child.external ? `${child.title} (opens in new tab)` : undefined
                           }
                         >
                           {child.title}
@@ -178,14 +187,14 @@ const isCurrent = (link: string | undefined) =>
         <li>
           <a
             href="/contact/"
-            class="block px-5 py-3 text-base font-bold hover:bg-gray-100"
+            class="block px-5 py-3 text-base font-bold bg-white hover:bg-gray-100"
             >Contact</a
           >
         </li>
         <li>
           <a
             href="/search/"
-            class="block px-5 py-3 text-base font-bold hover:bg-gray-100"
+            class="block px-5 py-3 text-base font-bold bg-white hover:bg-gray-100"
             >Search</a
           >
         </li>
@@ -201,6 +210,7 @@ const isCurrent = (link: string | undefined) =>
      * AA on white and failed AAA / AA on the gold pixel-sampled background. */
     color: #000 !important;
     font-weight: 900;
+    font-size: 16px;
     min-height: 44px;
     min-width: 44px;
     display: inline-flex;
@@ -218,6 +228,18 @@ const isCurrent = (link: string | undefined) =>
   .nav-menu summary:focus-visible {
     outline: 2px solid var(--color-brand-blue);
     outline-offset: 2px;
+  }
+
+  /* The one tinted item (the gold newsletter button) takes its colour from a
+   * custom property set in navConfig, so the colour pair lives in this rule
+   * rather than in an inline style (HTML_CodeSniffer F24) and still wins on
+   * :hover, as the inline style used to by specificity. Menu items in the
+   * drop-down and phone panels carry their own white so a contrast checker
+   * reads the pair on the item itself rather than giving up at the
+   * absolutely positioned panel (HTML_CodeSniffer G18.Abs). */
+  .nav-item--tinted,
+  .nav-item--tinted:hover {
+    background: var(--nav-bg);
   }
 
   .nav-menu summary {
