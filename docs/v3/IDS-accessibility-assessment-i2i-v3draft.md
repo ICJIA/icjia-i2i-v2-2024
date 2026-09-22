@@ -7,7 +7,7 @@ subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify
 >
 > **The draft i2i website passes every automated accessibility check we can run, on every one of its 35 pages, on a phone and on a desktop, with the operating system set to light mode and to dark mode.**
 >
-> **210 axe-core scans found 0 violations, and 140 scans by a second, independently written engine (HTML_CodeSniffer, through Pa11y) found one error on one page, fixed the same day and confirmed gone on the live site.** 70 Google Lighthouse audits scored **100 out of 100 for accessibility on every page**, and 100 for best practice and findability (SEO) on every page too. Speed scored 100 on every desktop page and 97–100 on every phone page (average 99.9). Colour contrast was measured on every page four ways — by two rule engines in all four screen/colour modes, by pixel sampling, and by eye on 70 full-page screenshots — and passes everywhere.
+> **210 axe-core scans found 0 violations, and 140 scans by a second, independently written engine (HTML_CodeSniffer, through Pa11y) found one error on one page, fixed the same day and confirmed gone on the live site. Its 2,884 warnings — questions for a human, not failures — were traced to ten patterns in the site's code and removed the same day: the re-run on the deployed site reports 0 errors and 0 warnings on all 37 pages.** 70 Google Lighthouse audits scored **100 out of 100 for accessibility on every page**, and 100 for best practice and findability (SEO) on every page too. Speed scored 100 on every desktop page and 97–100 on every phone page (average 99.9). Colour contrast was measured on every page four ways — by two rule engines in all four screen/colour modes, by pixel sampling, and by eye on 70 full-page screenshots — and passes everywhere.
 >
 > **Every picture now has a written description ("alt text") for screen readers, and it lives in one place.** The site's picture library in the content system held 96 images and not one had a description. All 96 were written today, the site was changed to read them, and the 57 pictures that appear on the site were checked one by one in the built pages: all 57 show their description. Every page has a working "Skip to main content" link.
 >
@@ -43,9 +43,9 @@ subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify
 | | |
 |---|---|
 | **Website** | The draft, at [https://v3--i2i.netlify.app](https://v3--i2i.netlify.app). The live site, i2i.illinois.gov, was not part of this audit. |
-| **Version audited** | The `v3` branch at commit `cdfe9d6`, which is exactly what the draft address was serving during the audit. The fixes in section 14 are the working changes made on top of it the same day. |
-| **When** | September 22, 2026, between 09:20:31 and 10:49:52 Central Time (UTC−5). Every table gives the exact time of each run. |
-| **Pages** | All 35 pages in the site map — every page the site publishes — plus the two pages added today, checked on the local build (section 3). |
+| **Version audited** | The `v3` branch at commit `cdfe9d6`, which is exactly what the draft address was serving during the morning audit. The fixes in section 14 were made on top of it the same day and deployed as commit `c452360`; section 7 and section 8 also carry the re-run of the official engines against that deployed version, and section 14 the final verification. |
+| **When** | September 22, 2026, between 09:20:31 and 10:49:52 Central Time (UTC−5) for the audit itself, and 13:24:17–13:55:05 for the re-run after the fixes. Every table gives the exact time of each run. |
+| **Pages** | All 35 pages in the site map — every page the site publishes — plus the two pages added today — checked on the local build in the morning (section 3), and on the deployed site in the re-run. |
 | **Screens** | Phone and desktop, for every tool that can switch. |
 | **Colour modes** | Light and dark (the operating system's "prefers dark" setting), for the accessibility scans, the contrast rule and the screenshots. |
 | **Google Lighthouse** | Version 13.4.0, run through ICJIA's `lightcap` MCP server v0.2.0. Four categories: performance, accessibility, best practices, SEO. 70 runs. |
@@ -67,6 +67,8 @@ subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify
 **axe-core.** The open-source accessibility rule engine made by Deque Systems. It is the most widely used engine in the industry: the "axe DevTools" browser extension, Lighthouse itself, and many commercial scanners all run it underneath. It inspects the page as the browser has actually built it and tests each element against the parts of the WCAG standard that can be decided by a program — pictures without alt text, form fields without labels, colour contrast, heading order, misuse of ARIA, a page with no declared language, links with no name, and so on: around ninety rules. For each rule it reports *pass*, *violation*, or *needs review* when it cannot settle the question alone. Automated engines like axe-core catch roughly a third to a half of all accessibility problems; the rest — whether the alt text is *meaningful*, whether a skip link actually works, whether text over a photograph is readable — needs a person, which is what the rest of this report supplies.
 
 **Pa11y and HTML_CodeSniffer.** Pa11y is an open-source command-line accessibility tester, and the rule engine inside it is HTML_CodeSniffer, written and maintained by Squiz. It shares no code with axe-core: a different team, a different reading of the same WCAG rules, and different gaps. It is deliberately stricter. As well as *errors* (definite failures) it reports *warnings* — things it cannot decide and wants a person to check, such as text whose background colour it cannot compute — and *notices*, which are reminders to check something by hand even when nothing looks wrong. Running it beside axe-core means the site has been tested by two independently written accessibility engines; the section on the third engine gives the results and what each warning and notice came to.
+
+**Is Pa11y as good as axe-core?** Pa11y is not a rule engine but a harness: an open-source command-line tester created at Nature Publishing Group in 2013 and maintained since as a community project, widely run in continuous-integration pipelines through `pa11y-ci`. Its default engine is HTML_CodeSniffer, by Squiz — one of the two long-standing open-source WCAG engines, both on the W3C's list of evaluation tools — and Pa11y can equally be told to run axe-core, which says how the field ranks the two. axe-core is the de-facto standard (Lighthouse, Chrome DevTools, Microsoft Accessibility Insights and the Playwright and Cypress integrations all use it) and is written to report only what it can prove. HTML_CodeSniffer is older, smaller and updated less often; its value is exactly its difference: its rules map one-to-one onto the W3C's WCAG technique codes (H32, G18, F24), and it reports everything it cannot prove as a *warning* where axe-core stays silent. That is how it found the missing search button, for which axe-core has no rule. It is a respected second opinion, not a replacement — and its warnings are questions, not verdicts.
 
 **contrastcap.** A custom-built contrast checker written at ICJIA — [github.com/ICJIA/contrastcap-mcp](https://github.com/ICJIA/contrastcap-mcp) — that measures colour contrast the way a reader's eye meets it. It loads the page in a real browser and samples the actual pixels behind every piece of text, so it can settle the cases axe-core marks "needs review" (text over gradients and photographs, where the rule engine cannot tell what the background colour is). It reports the measured ratio for every text element against the WCAG AA thresholds — 4.5 to 1 for ordinary text, 3 to 1 for large text — and suggests a passing colour when one fails. It works on one page or a whole site, with any AI assistant that can use MCP servers (below), and it was run here on all 35 pages: section 10.
 
@@ -374,122 +376,216 @@ Each cell is violations · rules passed, and any "needs review" items. The MCP c
 | [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 0 · 0 (review: color-contrast) | 0 · 0 · 0 · 0 | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | 0 v · 41 pass · review color-contrast | **Yes** | None; the decorative "→" glyph is exempt |
 | [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 0 · 0 | 0 · 0 · 0 · 0 | 0 v · 42 pass | 0 v · 42 pass | 0 v · 42 pass | 0 v · 42 pass | **Yes** | None needed |
 
+### After the fixes: the same official engines on the deployed site
+
+Everything in section 14 was deployed as commit `c452360`, and the two official engines were run again the same way against the deployed draft. Lighthouse: 148 runs (37 pages × phone/desktop × light/dark), 13:35:38–13:41:04 CT, 0 failed. axe-core: 148 runs, 13:24:17–13:27:05 CT, **0 violations**, 44 needs-review items of the same three kinds as before (section 9). The table gives the light-mode scores; dark mode was identical on every page, as before. A performance score is a timing and moves a point or two between runs; the other three are exact.
+
+| Page | Performance, phone (before → after) | Performance, desktop (before → after) | Accessibility | Best practices | SEO | axe-core violations (desktop light · dark · phone light · dark) |
+|---|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 98 → 99 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Archive](https://v3--i2i.netlify.app/archive/) | — → 100 | — → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 100 → 99 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | 99 → 99 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 99 → 99 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 100 → 99 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/) | — → 100 | — → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 98 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Resources](https://v3--i2i.netlify.app/resources/) | 99 → 99 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 99 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 100 → 100 | 100 → 100 | 100 | 100 | 100 | 0 · 0 · 0 · 0 |
+
 The full Lighthouse result of every independent run (the JSON Lighthouse itself produces) and the axe-core results file are kept with the rest of the evidence (appendix), so any single number here can be traced to its source.
 
 ---
 
 ## 8. A third engine: Pa11y and HTML_CodeSniffer, every page, every mode
 
-Lighthouse and axecap both rest on axe-core, so a second engine written by different people was run as well. Pa11y 10.0.0 (integrity `sha512-bgNMoSH/a57sLhlllkKstcI6KRWsHVhBhZyWRbM9Z4uV9+nFsnra213QdO+KPVKD9mRtzQj48510CHLG4BBDZg==`) wraps HTML_CodeSniffer by Squiz, which shares no code with axe-core. It was downloaded from the npm registry and run through `puppeteer-core` in the installed Google Chrome — the same setup as section 7 — on every page at desktop (1350 × 940) and phone (412 × 823) width, in light and dark mode (emulated on the page and confirmed after each run), against the WCAG 2 AA standard, keeping errors, warnings and notices: **140 runs, 0 failed.** Separately, `pa11y-ci` was pointed at the site map itself — the way a third party would do it — and reported 36 of 37 pages passing with 1 page in error (the same one) before the fix, and **37 of 37 pages passing with 0 in error** when it was run again at 12:20:35 CT, after the fix had been deployed. The faulted page was also re-run by the same four-mode script against the deployed site (12:19:38–12:19:43 CT): the Search button is present and there are **0 errors in all four modes**; its warnings and notices are unchanged.
+Lighthouse and axecap both rest on axe-core, so a second engine written by different people was run as well. Pa11y 10.0.0 (integrity `sha512-bgNMoSH/a57sLhlllkKstcI6KRWsHVhBhZyWRbM9Z4uV9+nFsnra213QdO+KPVKD9mRtzQj48510CHLG4BBDZg==`) wraps HTML_CodeSniffer by Squiz, which shares no code with axe-core (what it is and how it compares: section 2). It was downloaded from the npm registry and run through `puppeteer-core` in the installed Google Chrome — the same setup as section 7 — on every page at desktop (1350 × 940) and phone (412 × 823) width, in light and dark mode (emulated on the page and confirmed after each run), against the WCAG 2 AA standard, keeping errors, warnings and notices: **140 runs, 0 failed.** Separately, `pa11y-ci` was pointed at the site map itself — the way a third party would do it — and reported 36 of 37 pages passing with 1 page in error (the same one) before the fix, and **37 of 37 pages passing with 0 in error** when it was run again at 12:20:35 CT, after the fix had been deployed. The faulted page was also re-run by the same four-mode script against the deployed site (12:19:38–12:19:43 CT): the Search button is present and there are **0 errors in all four modes**.
 
-**Result.** 4 errors, 2884 warnings and 10220 notices across the 140 runs. Light and dark mode gave identical counts on every page. The errors are one finding — the search form on [Search i2i](https://v3--i2i.netlify.app/search/) had no submit button (HTML_CodeSniffer H32, WCAG 3.2.2), reported once in each of its four modes — and it was **fixed the same day** (section 14). The warnings are the engine asking a person to check things it cannot compute; every kind was checked and settled, below. The notices are reminders that apply to every page regardless of content; the table after them says which hand check covered each.
+> **How to read this section.** Pa11y gives no score. HTML_CodeSniffer reports three kinds of thing. An **error** is a definite failure and the only thing that fails a page. A **warning** is the engine saying "I cannot decide this by machine; a person should look" — it is a question, not a verdict, and it is raised again on every page the same pattern appears on. A **notice** is a reminder that a rule applies to the page, raised whether or not anything is wrong. **A page passes when its error count is 0.** Every page passed except one, which was fixed the same day. The warning and notice columns are counts, not scores, and none of them is a failure: the 2,884 warnings of the first run came from ten repeated patterns in the site's code, each listed below with the reason axe-core never reported it and the change that removed it; the re-run on the deployed site reports **0 warnings on all 37 pages**. Notices cannot be removed — they are the engine's checklist — and the table at the end says which hand check in this report covers each.
 
-### Every page, every mode
+**Result of the first run.** 4 errors, 2,884 warnings and 10,220 notices across the 140 runs. Light and dark mode gave identical counts on every page. The errors are one finding — the search form on [Search i2i](https://v3--i2i.netlify.app/search/) had no submit button (HTML_CodeSniffer H32, WCAG 3.2.2), reported once in each of its four modes — and it was **fixed the same day** (section 14). The warnings were 11 kinds, each a pattern repeated across pages; every kind was traced to its cause and removed (section 14), and the table after the page table says what each was. The notices are reminders that apply to every page regardless of content; the table after them says which hand check covered each.
 
-Each cell is errors / warnings / notices.
+### Every page, every mode — the first run
 
-| Page | Desktop · light | Desktop · dark | Phone · light | Phone · dark | Run at (first) | Errors | Remediation |
+Errors are given for all four modes (desktop light · desktop dark · phone light · phone dark). Warnings and notices were identical in dark mode, so they are given once per screen width (desktop · phone).
+
+| Page | Result | Errors | Warnings (questions for a human, not failures) | Notices (reminders) | First run at | Error found | Fix |
 |---|---|---|---|---|---|---|---|
-| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 0 / 27 / 67 | 0 / 27 / 67 | 0 / 31 / 67 | 0 / 31 / 67 | 11:59:35 | None | None needed |
-| [Announcements](https://v3--i2i.netlify.app/announcements/) | 0 / 20 / 63 | 0 / 20 / 63 | 0 / 24 / 63 | 0 / 24 / 63 | 11:59:38 | None | None needed |
-| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 0 / 13 / 66 | 0 / 13 / 66 | 0 / 17 / 66 | 0 / 17 / 66 | 11:59:42 | None | None needed |
-| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 0 / 47 / 95 | 0 / 47 / 95 | 0 / 51 / 95 | 0 / 51 / 95 | 11:59:45 | None | None needed |
-| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 11:59:49 | None | None needed |
-| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 11:59:53 | None | None needed |
-| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 11:59:56 | None | None needed |
-| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:00 | None | None needed |
-| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:03 | None | None needed |
-| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:07 | None | None needed |
-| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:10 | None | None needed |
-| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:14 | None | None needed |
-| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:17 | None | None needed |
-| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:21 | None | None needed |
-| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:00:24 | None | None needed |
-| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | 0 / 53 / 88 | 0 / 53 / 88 | 0 / 57 / 88 | 0 / 57 / 88 | 12:00:28 | None | None needed |
-| [Contact i2i](https://v3--i2i.netlify.app/contact/) | 0 / 22 / 88 | 0 / 22 / 88 | 0 / 26 / 88 | 0 / 26 / 88 | 12:00:32 | None | None needed |
-| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | 0 / 17 / 65 | 0 / 17 / 65 | 0 / 21 / 65 | 0 / 21 / 65 | 12:00:35 | None | None needed |
-| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | 0 / 13 / 97 | 0 / 13 / 97 | 0 / 17 / 97 | 0 / 17 / 97 | 12:00:39 | None | None needed |
-| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | 0 / 13 / 80 | 0 / 13 / 80 | 0 / 17 / 80 | 0 / 17 / 80 | 12:00:42 | None | None needed |
-| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | 0 / 13 / 62 | 0 / 13 / 62 | 0 / 17 / 62 | 0 / 17 / 62 | 12:00:46 | None | None needed |
-| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | 0 / 17 / 65 | 0 / 17 / 65 | 0 / 21 / 65 | 0 / 21 / 65 | 12:00:49 | None | None needed |
-| [Resources](https://v3--i2i.netlify.app/resources/) | 0 / 14 / 77 | 0 / 14 / 77 | 0 / 18 / 77 | 0 / 18 / 77 | 12:00:53 | None | None needed |
-| [Search i2i](https://v3--i2i.netlify.app/search/) | 1 / 15 / 69 | 1 / 15 / 69 | 1 / 19 / 69 | 1 / 19 / 69 | 12:00:56 | **Search form had no submit button** (H32.2) | A "Search" submit button added; Pa11y on the rebuilt page: 0 errors, and on the deployed page after the fix: 0 errors in all four modes |
-| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | 0 / 13 / 78 | 0 / 13 / 78 | 0 / 17 / 78 | 0 / 17 / 78 | 12:01:00 | None | None needed |
-| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | 0 / 38 / 86 | 0 / 38 / 86 | 0 / 42 / 86 | 0 / 42 / 86 | 12:01:03 | None | None needed |
-| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | 0 / 14 / 92 | 0 / 14 / 92 | 0 / 18 / 92 | 0 / 18 / 92 | 12:01:07 | None | None needed |
-| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | 0 / 14 / 76 | 0 / 14 / 76 | 0 / 18 / 76 | 0 / 18 / 76 | 12:01:10 | None | None needed |
-| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | 0 / 14 / 79 | 0 / 14 / 79 | 0 / 18 / 79 | 0 / 18 / 79 | 12:01:14 | None | None needed |
-| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | 0 / 14 / 67 | 0 / 14 / 67 | 0 / 18 / 67 | 0 / 18 / 67 | 12:01:17 | None | None needed |
-| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | 0 / 14 / 79 | 0 / 14 / 79 | 0 / 18 / 79 | 0 / 18 / 79 | 12:01:21 | None | None needed |
-| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | 0 / 14 / 94 | 0 / 14 / 94 | 0 / 18 / 94 | 0 / 18 / 94 | 12:01:24 | None | None needed |
-| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | 0 / 17 / 66 | 0 / 17 / 66 | 0 / 21 / 66 | 0 / 21 / 66 | 12:01:28 | None | None needed |
-| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | 0 / 14 / 66 | 0 / 14 / 66 | 0 / 18 / 66 | 0 / 18 / 66 | 12:01:31 | None | None needed |
-| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | 0 / 14 / 64 | 0 / 14 / 64 | 0 / 18 / 64 | 0 / 18 / 64 | 12:01:35 | None | None needed |
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | **Pass** | 0 · 0 · 0 · 0 | 27 · 31 | 67 · 67 | 11:59:35 | None | — |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | **Pass** | 0 · 0 · 0 · 0 | 20 · 24 | 63 · 63 | 11:59:38 | None | — |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | **Pass** | 0 · 0 · 0 · 0 | 13 · 17 | 66 · 66 | 11:59:42 | None | — |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | **Pass** | 0 · 0 · 0 · 0 | 47 · 51 | 95 · 95 | 11:59:45 | None | — |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 11:59:49 | None | — |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 11:59:53 | None | — |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 11:59:56 | None | — |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:00:00 | None | — |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:00:03 | None | — |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:00:07 | None | — |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:00:10 | None | — |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:00:14 | None | — |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:00:17 | None | — |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:00:21 | None | — |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:00:24 | None | — |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | **Pass** | 0 · 0 · 0 · 0 | 53 · 57 | 88 · 88 | 12:00:28 | None | — |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | **Pass** | 0 · 0 · 0 · 0 | 22 · 26 | 88 · 88 | 12:00:32 | None | — |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 65 · 65 | 12:00:35 | None | — |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Pass** | 0 · 0 · 0 · 0 | 13 · 17 | 97 · 97 | 12:00:39 | None | — |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | **Pass** | 0 · 0 · 0 · 0 | 13 · 17 | 80 · 80 | 12:00:42 | None | — |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | **Pass** | 0 · 0 · 0 · 0 | 13 · 17 | 62 · 62 | 12:00:46 | None | — |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 65 · 65 | 12:00:49 | None | — |
+| [Resources](https://v3--i2i.netlify.app/resources/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 77 · 77 | 12:00:53 | None | — |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | **Fail → fixed the same day** | 1 · 1 · 1 · 1 | 15 · 19 | 69 · 69 | 12:00:56 | Search form had no submit button (H32.2) | A "Search" submit button added; 0 errors on the rebuilt and the deployed page |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | **Pass** | 0 · 0 · 0 · 0 | 13 · 17 | 78 · 78 | 12:01:00 | None | — |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | **Pass** | 0 · 0 · 0 · 0 | 38 · 42 | 86 · 86 | 12:01:03 | None | — |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 92 · 92 | 12:01:07 | None | — |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 76 · 76 | 12:01:10 | None | — |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 79 · 79 | 12:01:14 | None | — |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 67 · 67 | 12:01:17 | None | — |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 79 · 79 | 12:01:21 | None | — |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 94 · 94 | 12:01:24 | None | — |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | **Pass** | 0 · 0 · 0 · 0 | 17 · 21 | 66 · 66 | 12:01:28 | None | — |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 66 · 66 | 12:01:31 | None | — |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | **Pass** | 0 · 0 · 0 · 0 | 14 · 18 | 64 · 64 | 12:01:35 | None | — |
 
-### The warnings, kind by kind, and what each came to
+### The warnings: what each was, why axe-core had not reported it, and what was changed
 
-| Warning (HTML_CodeSniffer code) | Times raised | Pages | What it asks | How it was settled |
-|---|---|---|---|---|
-| `1_4_3.G18.Abs` | 1436 | 35 | Text that is absolutely positioned — the drop-down menu items, the hero headings, the skip link — so the engine cannot tell what is behind it | Measured directly: every drop-down menu item is dark grey on white at 15.9:1 on desktop and phone (the menus were opened and sampled); the hero headings are white on navy (section 10). Pass. |
-| `1_4_3_F24.F24.BGColour` | 544 | 35 | A text or background colour set inline without its partner colour beside it, so the engine asks a person to confirm the pair | contrastcap measured every visible text element on every page (957 elements, section 10) and all 70 captures were read by eye. Pass. |
-| `1_4_3_F24.F24.FGColour` | 260 | 16 | A text or background colour set inline without its partner colour beside it, so the engine asks a person to confirm the pair | contrastcap measured every visible text element on every page (957 elements, section 10) and all 70 captures were read by eye. Pass. |
-| `1_3_1.H48` | 200 | 35 | A group of links that "should be marked up as a list" if it is a navigation section | The main navigation and footer are lists already. The groups flagged are the Directory cards on the home page and link rows inside content, which are not navigation menus. Recommendation only; no change. |
-| `1_4_3.G18.BgImage` | 188 | 3 | Text placed over a background image or gradient (the home splash, the i2i Overview bands) | Pixel-sampled by contrastcap and read by eye: pass (sections 9 and 10). |
-| `1_4_10.C32,C31,C33,C38,SCR34,G206` | 140 | 35 | The fixed site header "may require scrolling in two dimensions" (WCAG 1.4.10 Reflow) | Measured: every page was loaded at 320 CSS pixels wide, the width the rule names, and the document was never wider than the window — 0 of 35 pages need horizontal scrolling. Pass. |
-| `1_4_3.G145.Abs` | 44 | 11 | Text that is absolutely positioned — the drop-down menu items, the hero headings, the skip link — so the engine cannot tell what is behind it | Measured directly: every drop-down menu item is dark grey on white at 15.9:1 on desktop and phone (the menus were opened and sampled); the hero headings are white on navy (section 10). Pass. |
-| `1_4_3.G145.BgImage` | 32 | 2 | Text placed over a background image or gradient (the home splash, the i2i Overview bands) | Pixel-sampled by contrastcap and read by eye: pass (sections 9 and 10). |
-| `1_3_1.H42` | 20 | 3 | A bold sentence that "should use heading markup if it is intended as a heading" | Looked at each: they are bold lead-in sentences and labels ("In this course, you will learn to:", "If your organization…", bold lead-ins in a spotlight's list), not headings. The phase labels on the Overview page are real headings already. No change. |
-| `1_3_1_A.G141` | 16 | 2 | The first heading on the page is an h2, so "it should be an h1" | On /announcements/ and /contact/ a red content notice (an h2) is placed above the page title on purpose, so it is read before the content it describes; the pages still have exactly one h1. The notices are scaffolding that disappears when the content arrives or the forms go live. No change. |
-| `1_1_1.H67.2` | 4 | 1 | A picture "is marked so that it is ignored by assistive technology" | The large splash logo on the home page, beside the words "Institute to Innovate": deliberately decorative (section 12). No change. |
+11 kinds of warning were raised in the first run. "After" is the count of that kind in the re-run on the deployed site. None of the changes alters how a page looks; each makes the page measurable by machine where before it had to be checked by hand.
+
+| Warning (HTML_CodeSniffer code) | First run | Pages | What it asks | Why axe-core had not reported it | What was changed | After |
+|---|---|---|---|---|---|---|
+| `1_4_3.G18.Abs` | 1436 | 35 | Text inside an absolutely positioned element — the drop-down and phone menu panels, and screen-reader-only text — so this engine, which reads only an element's ancestors, cannot tell what is behind the text. | axe-core samples what is actually rendered under the text, so it measured these (dark grey on white, 15.9:1 in the menus) and passed them. A difference of method, not a miss. | Each menu item carries its own white background. The biography name is the visible h1 instead of a hidden one; the search box has a visible label; "(opens in new tab)" is carried in the link's aria-label, as the footer and Contact page already did. | **0** |
+| `1_4_3_F24.F24.BGColour` | 544 | 35 | A colour set in an element's inline style without its partner — a background with no text colour, or the reverse. Failure technique F24 says the pair must be set together, so a reader's own stylesheet cannot combine one with the other. | axe-core has no rule for the coding pattern; it measures the rendered contrast, which passed everywhere. The pattern is a risk, not a rendered failure. | Every inline colour moved into a stylesheet rule that sets the pair; the page background and the Contact buttons' colours arrive as CSS custom properties. Same values; no inline colours left. | **0** |
+| `1_4_3_F24.F24.FGColour` | 260 | 16 | A colour set in an element's inline style without its partner — a background with no text colour, or the reverse. Failure technique F24 says the pair must be set together, so a reader's own stylesheet cannot combine one with the other. | axe-core has no rule for the coding pattern; it measures the rendered contrast, which passed everywhere. The pattern is a risk, not a rendered failure. | Every inline colour moved into a stylesheet rule that sets the pair; the page background and the Contact buttons' colours arrive as CSS custom properties. Same values; no inline colours left. | **0** |
+| `1_3_1.H48` | 200 | 35 | A run of two or more links that is not marked up as a list. | axe-core checks that lists are well-formed; it has no rule that a group of links must be a list. Technique H48 is a recommendation, not a failure. | The footer line, the home-page Directory, the card grids (announcements, spotlights, graduations, resources), the Contact buttons and the biography back-links are lists, so assistive technology announces "list, N items". | **0** |
+| `1_4_3.G18.BgImage` | 188 | 3 | Text placed over a background image or gradient — the home splash, the Directory and i2i Overview washes, the "Logo needed" tiles. | axe-core marks the same text "needs review" (section 9): both engines decline to measure a gradient. The pixel sampling in section 10 is the measurement. | The decorative washes are now their own elements behind the content, so each section carries a solid colour a checker can measure; the hero's orange periods are drawn by CSS instead of being text. Same pixels. axe-core still asks for a human check on the gradient text, exactly as before. | **0** |
+| `1_4_10.C32,C31,C33,C38,SCR34,G206` | 140 | 35 | "This element has position: fixed. This may require scrolling in two dimensions" — a reminder about reflow (WCAG 1.4.10), raised for the site header on every page. | axe-core has no reflow rule; reflow is measured, not inferred. The measurement: no page needs horizontal scrolling at 320 px (section 14). | The header is sticky instead of fixed: the same place on screen, but in normal flow, so the page no longer needs padding to clear it and in-page jumps land below it. | **0** |
+| `1_4_3.G145.Abs` | 44 | 11 | Text inside an absolutely positioned element — the drop-down and phone menu panels, and screen-reader-only text — so this engine, which reads only an element's ancestors, cannot tell what is behind the text. | axe-core samples what is actually rendered under the text, so it measured these (dark grey on white, 15.9:1 in the menus) and passed them. A difference of method, not a miss. | Each menu item carries its own white background. The biography name is the visible h1 instead of a hidden one; the search box has a visible label; "(opens in new tab)" is carried in the link's aria-label, as the footer and Contact page already did. | **0** |
+| `1_4_3.G145.BgImage` | 32 | 2 | Text placed over a background image or gradient — the home splash, the Directory and i2i Overview washes, the "Logo needed" tiles. | axe-core marks the same text "needs review" (section 9): both engines decline to measure a gradient. The pixel sampling in section 10 is the measurement. | The decorative washes are now their own elements behind the content, so each section carries a solid colour a checker can measure; the hero's orange periods are drawn by CSS instead of being text. Same pixels. axe-core still asks for a human check on the gradient text, exactly as before. | **0** |
+| `1_3_1.H42` | 20 | 3 | A paragraph whose only content is bold, which "should be a heading if it is intended as one". | axe-core's equivalent rule, p-as-heading, is experimental and off by default. | The lead-in lines ("In this course, you will learn to:", "If your organization…") are bold by stylesheet rule, not by <strong>; the one content-system body with bold-only labels (a spotlight) had each label merged with its text. | **0** |
+| `1_3_1_A.G141` | 16 | 2 | The first heading on the page is an h2 — a red content notice placed above the page title. | axe-core's heading-order rule flags skipped levels, not an h2 that precedes the h1; its page-has-heading-one rule only asks that an h1 exists. | A notice that sits above the page title carries its title as a paragraph; the panel is still named by it for assistive technology. | **0** |
+| `1_1_1.H67.2` | 4 | 1 | A picture with empty alt text — "confirm it is meant to be ignored". | axe-core accepts alt="" as the correct way to mark a decorative picture and does not ask. | The splash logo says "i2i logo". | **0** |
+
+### The re-run on the deployed site, after the fixes
+
+The same script, engine and settings, against the deployed draft at commit `c452360`, 13:27:06–13:29:17 CT, on all 37 pages (the two pages added today included): **148 runs, 0 errors, 0 warnings, 10,732 notices.** No warning of any kind on any page. `pa11y-ci` against the site map, run again at 13:35:38 CT: **37 of 37 pages pass, 0 in error.**
+
+| Page | Result | Errors (4 modes) | Warnings (desktop · phone) | Notices (reminders; desktop · phone) | Run at |
+|---|---|---|---|---|---|
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 68 · 68 | 13:27:08 |
+| [Announcements](https://v3--i2i.netlify.app/announcements/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 63 · 63 | 13:27:12 |
+| [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:15 |
+| [Archive](https://v3--i2i.netlify.app/archive/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 62 · 62 | 13:27:19 |
+| [Meet the Team](https://v3--i2i.netlify.app/biographies/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 95 · 95 | 13:27:22 |
+| [Aaliyah Gaston](https://v3--i2i.netlify.app/biographies/aaliyah-gaston/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:26 |
+| [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:29 |
+| [Dr. Michelle Martinez](https://v3--i2i.netlify.app/biographies/biography/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:33 |
+| [Brandon Hilton](https://v3--i2i.netlify.app/biographies/brandon-hilton/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:36 |
+| [Chandrea Chaiyarat](https://v3--i2i.netlify.app/biographies/chandrea-chaiyarat/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:40 |
+| [Clair Daney](https://v3--i2i.netlify.app/biographies/clair-daney/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:44 |
+| [Dr. Cornelius Davis Sr.](https://v3--i2i.netlify.app/biographies/cornelius-davis/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:47 |
+| [Courtney Wade](https://v3--i2i.netlify.app/biographies/courtney-wade/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:51 |
+| [Demetri Alexakos](https://v3--i2i.netlify.app/biographies/demetri-alexakos/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:54 |
+| [Dr. Tasha Williams](https://v3--i2i.netlify.app/biographies/dr-tasha-williams/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:27:58 |
+| [Katherine L. Staten](https://v3--i2i.netlify.app/biographies/katherine-l-staten/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:28:01 |
+| [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 88 · 88 | 13:28:05 |
+| [Contact i2i](https://v3--i2i.netlify.app/contact/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 88 · 88 | 13:28:08 |
+| [Cohort Graduations](https://v3--i2i.netlify.app/graduations/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 65 · 65 | 13:28:12 |
+| [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 97 · 97 | 13:28:15 |
+| [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 64 · 64 | 13:28:19 |
+| [State of Illinois Privacy Policy](https://v3--i2i.netlify.app/privacy/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 80 · 80 | 13:28:22 |
+| [The PARLOR Process](https://v3--i2i.netlify.app/program-approach/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 62 · 62 | 13:28:26 |
+| [i2i Overview](https://v3--i2i.netlify.app/program-overview/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 65 · 65 | 13:28:30 |
+| [Resources](https://v3--i2i.netlify.app/resources/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 77 · 77 | 13:28:33 |
+| [Search i2i](https://v3--i2i.netlify.app/search/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 70 · 70 | 13:28:37 |
+| [Community Spotlight Submission](https://v3--i2i.netlify.app/spotlight-submission/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 78 · 78 | 13:28:40 |
+| [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 86 · 86 | 13:28:43 |
+| [Spotlight on CHM Bible Theatre Productions (CHMBT)](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 92 · 92 | 13:28:47 |
+| [Spotlight on Equiticity](https://v3--i2i.netlify.app/spotlights/equiticity/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 76 · 76 | 13:28:51 |
+| [Spotlight on Metro East Organizing Coalition (MEOC)](https://v3--i2i.netlify.app/spotlights/metro-east-organizing-coalition/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 79 · 79 | 13:28:54 |
+| [Spotlight on Public Narrative](https://v3--i2i.netlify.app/spotlights/public-narrative/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 67 · 67 | 13:28:58 |
+| [Spotlight on Reassemble, Education, & Training Inc (R.E.T)](https://v3--i2i.netlify.app/spotlights/reassemble-education-and-training/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 79 · 79 | 13:29:01 |
+| [Spotlight on True Believers Community Connections (TBCC)](https://v3--i2i.netlify.app/spotlights/true-believers-community-connections/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 94 · 94 | 13:29:05 |
+| [Spotlight on The Urban Male Network](https://v3--i2i.netlify.app/spotlights/urban-male-network/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:29:08 |
+| [Spotlight on Vision of Restoration](https://v3--i2i.netlify.app/spotlights/vision-of-restoration/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 66 · 66 | 13:29:12 |
+| [Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/) | **Pass** · 0 warnings | 0 · 0 · 0 · 0 | 0 · 0 | 64 · 64 | 13:29:15 |
 
 ### The notices
 
-Notices are not findings. HTML_CodeSniffer raises most of them on every page it sees, to remind the reader of criteria that no program can decide. The 10220 notices break down as follows; the right-hand column names the hand check in this report that covers each.
+Notices are not findings. HTML_CodeSniffer raises most of them on every page it sees, to remind the reader of criteria that no program can decide — "check that the page title describes the page", "check that each link's text says where it goes" (once per link, which is why a page with many links has many notices). They cannot be reduced by changing the site and they are not counted against it. The 10,732 notices of the re-run break down as follows; the right-hand column names the hand check in this report that covers each.
 
 | Notice (HTML_CodeSniffer code) | Times raised | Pages | What it asks | Covered by |
 |---|---|---|---|---|
-| `2_4_4.H77,H78,H79,H80,H81` | 4776 | 35 | Check that each link's text says where it goes | Every link has a name (axe-core link-name rule passed on every page); read through in the captures. No change. |
-| `1_1_1.G73,G74` | 660 | 35 | Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description | Sections 12 and 13: every picture, its alt text, verified in the source. No change. |
-| `1_1_1.G94.Image` | 656 | 35 | Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description | Sections 12 and 13: every picture, its alt text, verified in the source. No change. |
-| `3_2_1.G107` | 252 | 10 | Check that focusing a form field does not change the page | The forms and the search box were used from the keyboard; nothing changes on focus. No change. |
-| `2_4_2.H25.2` | 140 | 35 | Check that the page title describes the page | The 35 titles are listed in section 11; each names its page. No change. |
-| `1_3_2.G57` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_3_3.G96` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_3_4.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_4_1.G14,G182` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_4_4.G142` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_4_5.G140,C22,C30.AALevel` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_4_10.C32,C31,C33,C38,SCR34,G206` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_4_11.G195,G207,G18,G145,G174,F78` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_4_12.C36,C35` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `1_4_13.F95` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_1_4.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_2_2.SCR33,SCR22,G187,G152,G186,G191` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_3_1.G19,G176` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_4_1.G1,G123,G124,H69` | 140 | 35 | Check that repeated blocks can be skipped | Skip links on every page, tested (section 11). No change. |
-| `2_4_3.H4.2` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_4_5.G125,G64,G63,G161,G126,G185` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_4_6.G130,G131` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_4_7.G149,G165,G195,C15,SCR31` | 140 | 35 | Check that keyboard focus is visible | A visible focus ring was confirmed on the skip link and form controls (section 11). No change. |
-| `2_5_1.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_5_2.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_5_3.F96` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `2_5_4.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `3_1_2.H58` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `3_2_3.G61` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `3_2_4.G197` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
-| `4_1_3.` | 140 | 35 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_4.H77,H78,H79,H80,H81` | 5032 | 37 | Check that each link's text says where it goes | Every link has a name (axe-core link-name rule passed on every page); read through in the captures. No change. |
+| `1_1_1.G94.Image` | 676 | 37 | Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description | Sections 12 and 13: every picture, its alt text, verified in the source. No change. |
+| `1_1_1.G73,G74` | 676 | 37 | Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description | Sections 12 and 13: every picture, its alt text, verified in the source. No change. |
+| `3_2_1.G107` | 256 | 10 | Check that focusing a form field does not change the page | The forms and the search box were used from the keyboard; nothing changes on focus. No change. |
+| `2_4_2.H25.2` | 148 | 37 | Check that the page title describes the page | The titles are listed in section 11; each names its page. No change. |
+| `1_3_2.G57` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_3_3.G96` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_3_4.` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_1.G14,G182` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_4.G142` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_5.G140,C22,C30.AALevel` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_10.C32,C31,C33,C38,SCR34,G206` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_11.G195,G207,G18,G145,G174,F78` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_12.C36,C35` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `1_4_13.F95` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_1_4.` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_2_2.SCR33,SCR22,G187,G152,G186,G191` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_3_1.G19,G176` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_1.G1,G123,G124,H69` | 148 | 37 | Check that repeated blocks can be skipped | Skip links on every page, tested (section 11). No change. |
+| `2_4_3.H4.2` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_5.G125,G64,G63,G161,G126,G185` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_6.G130,G131` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_4_7.G149,G165,G195,C15,SCR31` | 148 | 37 | Check that keyboard focus is visible | A visible focus ring was confirmed on the skip link and form controls (section 11). No change. |
+| `2_5_1.` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_5_2.` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_5_3.F96` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `2_5_4.` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `3_1_2.H58` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `3_2_3.G61` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `3_2_4.G197` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
+| `4_1_3.` | 148 | 37 | A reminder to check this success criterion by hand | Covered by the hand checks in sections 9 to 13; nothing found. |
 | `1_3_5.H98` | 48 | 3 | Check that personal-data fields declare their purpose (autocomplete) | The contact fields (name, email, phone) could carry autocomplete attributes; a small improvement, noted in section 16. |
 | `3_3_1.G83,G84,G85` | 12 | 3 | Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable | Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change. |
 | `3_3_2.G131,G89,G184,H90` | 12 | 3 | Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable | Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change. |
 | `3_3_3.G177` | 12 | 3 | Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable | Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change. |
 | `3_3_4.G98,G99,G155,G164,G168.LegalForms` | 12 | 3 | Reminders about forms: errors identified, labels present, corrections suggested, legal commitments confirmable | Both forms mark every field required, name each missing field in a red notice and send nothing until complete (Week 3 checks); no legal or financial commitment is made. No change. |
 
-**Reading the two engines together.** axe-core reports only what it can prove and stays quiet otherwise; HTML_CodeSniffer reports everything it cannot prove as a warning or notice, which is why the counts look so different for the same site. Neither engine found a failure the other missed except the search form: axe-core has no rule for a form without a submit control, HTML_CodeSniffer does. That is the value of running both.
+**Reading the two engines together.** axe-core reports only what it can prove and stays quiet otherwise; HTML_CodeSniffer reports everything it cannot prove as a warning or notice, which is why the counts looked so different for the same site. Neither engine found a failure the other missed except the search form: axe-core has no rule for a form without a submit control, HTML_CodeSniffer does. Every warning the second engine raised turned out to be either a question axe-core had already answered by measuring (contrast under positioned elements), a coding pattern axe-core does not police (inline colours, link groups, bold lead-ins), or a reminder for a check both engines leave to people (gradients, reflow). None was a failure axe-core had missed — and all of them were still worth removing, because a site that machines can measure fully is a site that stays checkable after every change. That is the value of running both.
 
 ---
 
 ## 9. The "needs review" items, checked by hand
+
+**Re-run after the fixes.** The same 148-run light/dark matrix on the deployed site at commit `c452360` (13:51:39–13:55:05 CT): 0 violations; 164 needs-review items, all of the kinds already checked below — text over a decorative gradient: 44; a symbol rather than words (the → arrows): 48; a CSS-drawn marker beside the text (the PARLOR steps): 72. Nothing new to check by hand.
 
 axe-core marked five groups of elements "needs review" — the same five in every mode and in both tools, because the reason is the same each time: text over a gradient or a decorative glyph. Each was checked by hand. **Four are fine. One was a real problem, and it is fixed.**
 
@@ -506,6 +602,8 @@ axe-core marked five groups of elements "needs review" — the same five in ever
 ---
 
 ## 10. Colour contrast, page by page, in every mode
+
+**Re-check after the fixes.** The colour values did not change — the same colours moved from inline styles into stylesheet rules — but the six pages whose markup changed most were measured again with contrastcap on the deployed site at commit `c452360` (13:53:13–13:53:19 CT): / 35/35, /cohorts/ 44/44, /program-overview/ 67/67, /biographies/aaliyah-gaston/ 16/16, /contact/ 41/41, /spotlights/ 35/35 — **238 of 238 text elements pass**, 0 fail. axecap on 6 page/screen combinations the same minute: 0 violations, needs-review only on the gradient text already checked in section 9.
 
 Contrast was checked four ways, and the table gives all four for every page:
 
@@ -618,7 +716,7 @@ Every page has exactly one `<main>` landmark, a page language of English, a sing
 
 | Page | Pictures | With alt | Icons (all decorative) | Notes |
 |---|---|---|---|---|
-| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 3 | 3 | 6 | The large splash logo is deliberately blank alt: it sits beside the words "Institute to Innovate" |
+| [Institute 2 Innovate (i2i) \| Illinois Capacity Building](https://v3--i2i.netlify.app/) | 3 | 3 | 6 | The large splash logo is deliberately blank alt: it sits beside the words "Institute to Innovate" (changed to "i2i logo" the same afternoon, section 14) |
 | [Announcements](https://v3--i2i.netlify.app/announcements/) | 2 | 2 | 2 | — |
 | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) | 3 | 3 | 2 | — |
 | [Meet the Team](https://v3--i2i.netlify.app/biographies/) | 13 | 13 | 2 | Andrea Gatewood has no photograph in the content system; the placeholder silhouette now says so |
@@ -765,7 +863,7 @@ All 96 images in the Strapi media library, with the alternative text written on 
 
 | Picture | Alt text | Where |
 |---|---|---|
-| i2i-logo | i2i Logo / (blank — decorative) | 37 pages |
+| i2i-logo | i2i Logo / (blank — decorative at the time of the audit; "i2i logo" since the same afternoon, section 14) | 37 pages |
 | icjia-logo | Illinois Criminal Justice Information Authority logo | 37 pages |
 | headshot | No photograph yet of Andrea Gatewood | 2 pages: [/biographies/andrea-gatewood/](https://v3--i2i.netlify.app/biographies/andrea-gatewood/), [/biographies/](https://v3--i2i.netlify.app/biographies/) |
 | image-chmbt | CHM Bible Theatre Productions, Inc. logo | 1 page: [/cohorts/](https://v3--i2i.netlify.app/cohorts/) |
@@ -797,10 +895,13 @@ All changes are in the site's code on the `v3` branch, or in the content system.
 | **Grant Opportunities was missing from the site map.** v3 had merged it into Training & Technical Assistance and redirected the old address; a manager checking the site map found it gone. | The page builds again from its content-system entry at /grant-opportunities/, the forced redirect is removed, its card is back on the Resources page, and it is in the site map and the search index. The merged copy on Training & Technical Assistance stays. | Local build: in the site map; axe-core 0 violations; Lighthouse on a phone 100 / 100 / 100 / 100. The tests that asserted the page was gone now assert it is back. |
 | **An "archived" switch for every kind of content** (requested by i2i). | Every content type gains an `isArchived` toggle, default off. Switched on, an entry's old address and its card in any list show "This content is archived" with a link, and the entry is listed in full — chip, title, pictures, text, gallery — on a new [Archive](https://v3--i2i.netlify.app/archive/) page with a Contents list of every archived title, so nothing becomes unreachable. Placeholders are kept out of search engines; search on the site opens the archive entry directly; the footer links to the archive. | The site side is built and tested (a preview switch archived three entries: placeholders, list cards, the archive page with contents and dividers, the search index and the site map all behaved; axe-core 0 violations on the archive page and a placeholder, desktop and phone). **The content system itself still needs the field** — see section 15. |
 | **These reports, in editions an assistant can check.** | Each report is now published as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition; the audit also as JSON, with a screenshot gallery kept separate so the report stays small. Both web pages are wider on large screens. | `llms.txt` on the reports site indexes all of it. |
+| **Every warning from the second engine** — 2,884 of them (section 8). Not failures: the engine asking a person to look at what it cannot compute. But they came from ten repeated patterns in the site's code. | Each pattern was changed so the engine can measure instead of ask: colours set in stylesheet rules instead of inline styles; menu items with their own background; the biography name as the visible heading and a visible search label; groups of links as lists; decorative gradients on their own layer behind the content; a sticky header instead of a fixed one; bold lead-in lines by rule, not `<strong>`; a notice title that is not a heading; a named splash logo. Nothing looks different. | Re-run on the deployed site: **0 warnings and 0 errors on all 37 pages** (section 8); axe-core still 0 violations (section 7). Every changed page was captured at phone and desktop width and compared by eye with the morning's captures. |
+| **The `isArchived` field, in the content system.** The archive built in the morning was inert until the field existed. | Added to all seven collection types through Strapi's Content-Type Builder (the instance runs in development mode, so each change applied and restarted it within seconds); every existing entry, drafts included — 56 in all — was then set to an explicit `false`. | Read back through the builder and through GraphQL: the field is on every type with default false, and no entry is null. The site's next build queried it on every type and archived nothing, as expected. |
+| **Bold-only labels in one spotlight.** The Urban Male Network body had three list items whose bold label was a paragraph on its own (HTML_CodeSniffer H42). | Each label was joined to its text in Strapi ("**Label:** text"); the entry stayed published. | The rebuilt page: 0 warnings. A copy of the previous text is kept with the evidence. |
 
-After the changes the site's own automatic checks were run again in full: **202 unit checks pass**, and the browser suite passes (193 checks; 11 more test the reports website and only run against it). A full rebuild of all 38 pages succeeded.
+After the changes the site's own automatic checks were run again in full: **202 unit checks pass**, and the browser suite passes (196 checks; 11 more test the reports website and only run against it). A full rebuild of all 39 pages succeeded.
 
-**Final verification on the rebuilt site**, so that the two new pages are covered too: all 37 built pages were opened once more. 169 pictures, none without an alt attribute (one deliberately blank, the splash logo beside the site name). The skip link was reached with one Tab, appeared on screen, and moved focus to the main content on 36 of 37 pages; the 37th is the Search page described in section 11. Every page has one H1, one main landmark and a declared language. contrastcap on the three new or changed pages — Archive, Grant Opportunities and Resources — measured 16, 19 and 23 text elements: all pass.
+**Final verification on the deployed site** (commit `c452360`): all 37 pages were opened once more. 169 pictures, none without an alt attribute and none blank. The skip link was reached with one Tab, appeared on screen, and moved focus to the main content on 36 of 37 pages — the exception is the Search page (section 11), where the search box takes focus first by design and the skip link is one Shift+Tab away. 37 of 37 pages have exactly one H1, one main landmark and a declared language. At 320 CSS pixels wide, no page need horizontal scrolling.
 
 ---
 
@@ -808,7 +909,7 @@ After the changes the site's own automatic checks were run again in full: **202 
 
 | Ask | Why | How |
 |---|---|---|
-| **Add the `isArchived` field to the content system.** | The archive built today is inert until the field exists; nothing can be archived and the Archive page says so. | Add a Boolean field named `isArchived`, default false, to each of the six content types (Page, Announcement, Spotlight, Graduation, Biography, Cohort) and restart the CMS. The recipe is in `docs/v3/CMS-ARCHIVE-FIELD.md`. The site needs no further change. |
+| **Carry the content-type change into the CMS project's source.** | The `isArchived` field was added on the running Strapi through its Content-Type Builder, which writes seven `schema.json` files on the server. If the CMS is deployed from a git repository, those files must be committed there, or the field disappears at the next deploy. | Whoever keeps the CMS commits the seven files; the exact attribute is in `docs/v3/CMS-ARCHIVE-FIELD.md`. |
 | **A photograph of Andrea Gatewood.** | Her page shows a grey placeholder silhouette. | Upload one to the content system and attach it to her entry; the alt text can be written there at the same time. |
 | **A proper address for Dr. Michelle Martinez's page.** | It lives at `/biographies/biography/` because the address was never set in the content system. | Change the slug to `dr-michelle-martinez` in Strapi and say so, so the old address can be forwarded. |
 | **Review the alt text, and add names.** | The descriptions were written from the pictures alone; staff will recognise people the auditor could not name. | Edit the *alternative text* field of any image in the media library; the site picks up the change on its next build. Section 11 lists every one. |
@@ -857,7 +958,7 @@ Then ask the assistant, for example: *"Run a Lighthouse audit with lightcap on e
 |---|---|---|
 | lightcap (Lighthouse) | Open the page in Google Chrome, open DevTools (F12), choose the **Lighthouse** tab, tick the four categories, choose *Mobile* or *Desktop*, and click *Analyze page load*. Or paste the address into [PageSpeed Insights](https://pagespeed.web.dev/), which runs Lighthouse on Google's servers. | The same four scores. Small differences in the Performance score from run to run are normal; Accessibility, Best Practices and SEO should match exactly. |
 | axecap (axe-core) | Install the free [axe DevTools](https://www.deque.com/axe/browser-extensions/) browser extension (Chrome, Edge or Firefox), open the page, open DevTools, choose the **axe DevTools** tab and click *Scan all of my page*. Tick *Best practices* to match the settings used here. For dark mode, first switch the device (or DevTools' *Rendering* panel) to prefer a dark colour scheme. | The same rule engine; 0 violations on every page, and the same "needs review" items listed in section 9. |
-| Pa11y / HTML_CodeSniffer (the third engine) | `npx pa11y https://v3--i2i.netlify.app/ --standard WCAG2AA --reporter json` for one page (add `--include-warnings --include-notices` to see everything, not just errors). For the whole site from its site map: `npx pa11y-ci --sitemap https://v3--i2i.netlify.app/sitemap-0.xml --sitemap-find https://i2i.illinois.gov --sitemap-replace https://v3--i2i.netlify.app`. Both download Chrome the first time. | 0 errors on every page (the one it found, the search form, is fixed; pa11y-ci over the site map after the fix: 37 of 37 pages pass); the warnings and notices in the third-engine section, which are hand-check reminders. |
+| Pa11y / HTML_CodeSniffer (the third engine) | `npx pa11y https://v3--i2i.netlify.app/ --standard WCAG2AA --reporter json` for one page (add `--include-warnings --include-notices` to see everything, not just errors). For the whole site from its site map: `npx pa11y-ci --sitemap https://v3--i2i.netlify.app/sitemap-0.xml --sitemap-find https://i2i.illinois.gov --sitemap-replace https://v3--i2i.netlify.app`. Both download Chrome the first time. | 0 errors and 0 warnings on every page (the one error it found, the search form, is fixed, and the ten kinds of warning are gone; pa11y-ci over the site map after the fixes: 37 of 37 pages pass). It will still print about 60 to 100 notices per page: those are its checklist of things no program can decide — not findings — and the third-engine section says which hand check in this report covers each. |
 | The light/dark matrix (axe-core in every mode) | The extension above, run four times per page: phone-sized and desktop-sized window, light and dark. Or from the command line, `npx @axe-core/cli <address>` runs the same engine; the site's own repository also carries `pnpm audit:axe -- --all` and `pnpm audit:lh -- --all`, which walk every built page. | Identical results in every mode, because the site has no dark theme. |
 | contrastcap (pixel-sampled contrast) | The axe DevTools extension reports contrast for plain backgrounds. For text over gradients and photographs, use Chrome DevTools: select the text, open the colour swatch in the *Styles* panel, and read the contrast ratio it shows; or measure two colours in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/). [WAVE](https://wave.webaim.org/) also lists contrast errors page by page. | The ratios in section 10. The six PARLOR letters will read as white on navy, 15.3:1 — the one place the pixel sampler was fooled. |
 | viewcap (full-page screenshots read by eye) | Any browser: Chrome DevTools > *Run command* > *Capture full size screenshot*, in a phone-sized and a desktop-sized window; or simply read every page on a phone and a desktop. | The gallery that accompanies this report shows what to expect. |

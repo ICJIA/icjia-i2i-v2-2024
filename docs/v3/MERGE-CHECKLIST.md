@@ -228,11 +228,13 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
 
 ---
 
-## 6. The archive switch needs a CMS field (not a blocker)
+## 6. The archive switch: CMS field in place (nothing to do at merge)
 
 Week 8 added an `isArchived` toggle to the site: every collection type can be
 switched to archived, its old address and list card show an "archived" notice,
-and the entry is listed in full on `/archive/`. **The Strapi content types do
-not have the field yet.** The site detects that at build time and behaves
-normally with nothing archived, so this does not block the merge — but until
-the field exists the feature is inert. Recipe: `docs/v3/CMS-ARCHIVE-FIELD.md`.
+and the entry is listed in full on `/archive/`. **The Strapi content types
+have the field** (added 2026-09-22 on all seven types, every entry set to
+`false`; see `docs/v3/CMS-ARCHIVE-FIELD.md`). Nothing is archived yet, so the
+Archive page says so. One thing to check with whoever keeps the CMS: if the
+Strapi project is deployed from git, the seven `schema.json` changes the
+Content-Type Builder wrote on the server need to be committed there.

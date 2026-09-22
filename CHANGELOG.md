@@ -29,7 +29,8 @@ a `.llm.md` plain-text edition and a screenshot gallery), built by
   sitemap omits placeholders, the footer links to the archive. The field is
   requested only where the CMS has it (`strapiTypeHasField()`), so builds
   succeed before the CMS gains it; `ARCHIVE_FORCE=kind:slug` previews the flow.
-  The CMS still needs the field — `docs/v3/CMS-ARCHIVE-FIELD.md`.
+  The field was added to the CMS the same day (all seven collection types,
+  every entry set to `false`) — `docs/v3/CMS-ARCHIVE-FIELD.md`.
 - **`/grant-opportunities/` is a page again**, at i2i's request (it was a
   forced 301 to Training & Technical Assistance). Built from its Strapi entry;
   the redirect is gone from `netlify.toml`; its card is back on `/resources/`;
@@ -48,6 +49,21 @@ a `.llm.md` plain-text edition and a screenshot gallery), built by
 
 ### Fixed
 
+- **Every HTML_CodeSniffer (Pa11y) warning, 2,884 → 0**, without changing how
+  a page looks. Warnings are not failures — the engine asking a person to
+  check what it cannot compute — but they came from ten repeated markup
+  patterns, each with a harmless fix: inline colour styles moved into
+  stylesheet rules (page and button colours as custom properties); menu items
+  carry their own white; the biography name is the visible h1 and the search
+  label is visible; "(opens in new tab)" moved into aria-labels; the footer
+  line, the home Directory, the card grids, the Contact buttons and the
+  biography back-links are lists; the decorative gradient washes are elements
+  behind the content so each section carries a solid colour; the header is
+  sticky instead of fixed (main loses its padding hack, html gains
+  scroll-padding-top); lead-in lines are bold by rule, not `<strong>`; a
+  notice above the page's h1 carries its title as a paragraph; the splash logo
+  says "i2i logo". The one CMS body with bold-only labels (Urban Male Network)
+  was merged with its text in Strapi.
 - `/search/`: the search form had no submit control (HTML_CodeSniffer H32.2,
   WCAG 3.2.2), found by the Pa11y third-engine run. A "Search" submit button
   re-runs the search in place; a browser test asserts it.

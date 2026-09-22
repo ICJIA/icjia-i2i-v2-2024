@@ -1,18 +1,47 @@
-# The `isArchived` toggle — what the CMS needs
+# The `isArchived` toggle — done in the CMS on September 22, 2026
 
-The site now understands an **`isArchived`** toggle on every collection type
-in the i2i Strapi (v4) at `i2i.icjia-api.cloud`: **Page, Announcement,
-Spotlight, Graduation, Biography, Cohort**. Default **false**. An entry switched
+**Status: the field exists.** On 2026-09-22 an `isArchived` Boolean (default
+`false`, not required) was added to **all seven** collection types of the i2i
+Strapi (v4.9.0) at `i2i.icjia-api.cloud` — Page, Announcement, Spotlight,
+Graduation, Biography, Cohort, and Form — through the Content-Type Builder API
+with an admin login (the instance runs in development mode with auto-reload
+on, so each change was applied and the server restarted itself, about 6–16 s
+per type; schema backups before and after are in
+`astro/reports/audit-2026-09-22/strapi-admin/`). Every existing entry, drafts
+included (56 rows: 4 pages, 1 announcement, 8 spotlights, 1 graduation,
+14 biographies, 1 cohort, 27 form submissions), was then written with an
+explicit `isArchived: false` and read back through GraphQL — nothing is null.
+The site's next build queried the field on every type (it detects the field by
+introspection) and archived nothing, as expected.
+
+**One caveat for whoever keeps the CMS.** The Content-Type Builder writes the
+change into the running project's `src/api/<type>/content-types/<type>/schema.json`
+files on the server. If the Strapi project is kept in git and redeployed from
+there, those seven files must be committed, or the field disappears at the
+next deploy. The attribute to carry is exactly:
+
+```json
+"isArchived": { "type": "boolean", "default": false, "required": false }
+```
+
+## How the site uses it
+
+The site understands the toggle on every collection type. An entry switched
 to **true** leaves its normal place — its old address and its card in any list
 show a "This content is archived" notice with a link — and is listed, in full,
-with an "Archived" chip and a contents list, on **/archive/**.
+with an "Archived" chip and a contents list, on **/archive/**. Code:
+`astro/src/lib/archive.ts`, `astro/src/pages/archive.astro`, the
+`ArchivedNotice` / `ArchivedCard` components, and the `ARCHIVE_FORCE` preview
+switch used to verify the flow before the field existed.
 
-The site side is complete and tested (see `astro/src/lib/archive.ts`,
-`astro/src/pages/archive.astro`, the `ArchivedNotice` / `ArchivedCard`
-components, and the `ARCHIVE_FORCE` preview switch used to verify the flow).
-It detects at build time whether the CMS has the field and behaves sensibly
-either way: **until the field exists, nothing is archived and the archive page
-shows "Nothing has been archived yet."**
+**To archive something:** open the entry in Strapi, switch `isArchived` on,
+save and publish. The site picks it up on its next build.
+
+## The recipe, kept for another environment
+
+The rest of this note is the original recipe, in case the field ever has to
+be added again (a fresh Strapi instance, or a project restored from a source
+tree that predates the change).
 
 ## What has to happen in the CMS
 
