@@ -9,6 +9,8 @@
 // No filesystem fixtures, no creators/createMarkdownBiographies.js step.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import ArchivedCard from '~/components/ArchivedCard.astro';
+import { archiveHref } from '~/lib/archive';
 import CmsImage from '~/components/CmsImage.astro';
 import { getCollection } from 'astro:content';
 
@@ -33,7 +35,9 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
     <div class="container mx-auto px-4">
       <div class="grid grid-cols-12 gap-4">
         {
-          bios.map((bio) => (
+          bios.map((bio) => bio.data.archived ? (
+            <ArchivedCard class="col-span-12 md:col-span-4 mb-8" title={bio.data.title} kind="biography" href={archiveHref('biography', bio.data.slug)} />
+          ) : (
             <div class="col-span-12 md:col-span-4 mb-8">
               <a href={`/biographies/${bio.data.slug}/`} class="list-card bio-card">
                 <div
@@ -43,7 +47,7 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
                   <CmsImage
                     loading="lazy"
                     class="rounded-xl mt-12 bio-card-headshot"
-                    alt={bio.data.title}
+                    alt={bio.data.headshotAlt}
                     url={bio.data.headshotURL}
                     widths={[175, 350, 525]}
                     sizes="175px"

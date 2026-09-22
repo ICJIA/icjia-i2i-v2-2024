@@ -6,6 +6,8 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatDateShort } from '~/lib/dateFormat';
 import ContentNotice from '~/components/ContentNotice.astro';
+import ArchivedCard from '~/components/ArchivedCard.astro';
+import { archiveHref } from '~/lib/archive';
 
 const announcements = (await getCollection('announcements')).sort((a, b) => {
   const ad = new Date(a.data.postDate).getTime();
@@ -79,7 +81,9 @@ const humanAge = (months: number): string => {
     <div class="container mx-auto px-4 mt-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {
-          announcements.map((item) => (
+          announcements.map((item) => item.data.archived ? (
+            <ArchivedCard title={item.data.title} kind="announcement" href={archiveHref('announcement', item.data.slug)} />
+          ) : (
             <a
               href={`/announcements/${item.data.slug}/`}
               class="announcement-card flexcard rounded-xl px-5 py-5 hover"

@@ -109,11 +109,10 @@ test.describe('PARLOR reachability', () => {
     expect(parlor!.title).toMatch(/parlor/i);
   });
 
-  test('the retired Grant Opportunities page is gone from the search index', async ({ page }) => {
-    // Its Strapi row still exists, so without an explicit filter it kept
-    // showing up under its old title and 301'd the visitor somewhere else.
+  test('Grant Opportunities is back in the search index', async ({ page }) => {
+    // Retired as a 301 in v3, restored as a page in Week 8 at i2i's request.
     const res = await page.goto('/searchIndex.json');
     const index = (await res!.json()) as Array<{ path: string }>;
-    expect(index.map((e) => e.path)).not.toContain('/grant-opportunities/');
+    expect(index.map((e) => e.path)).toContain('/grant-opportunities/');
   });
 });

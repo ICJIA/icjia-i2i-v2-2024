@@ -174,11 +174,11 @@ test.describe('shared furniture', () => {
     await expect(page.locator('body')).not.toBeEmpty();
   });
 
-  test('the retired Grant Opportunities page no longer builds', async ({ page }) => {
+  test('the Grant Opportunities page builds again', async ({ page }) => {
+    // Retired as a 301 in v3, restored in Week 8 so it stays in the site map.
     const res = await page.goto('/grant-opportunities/');
-    // The 301 lives in netlify.toml and cannot run under `astro preview`; what
-    // is verifiable here is that no stale page shadows the redirect.
-    expect(res?.status()).toBe(404);
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/grant opportunities/i);
   });
 
   test('the search index is published and populated', async ({ page }) => {

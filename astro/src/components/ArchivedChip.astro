@@ -1,0 +1,27 @@
+---
+// The "Archived" chip. One look, one word: this is the mark that tells a
+// reader an item has been retired to /archive/. Used in the archive itself,
+// in the placeholder notices, and on list cards.
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<span class:list={['archived-chip', cls]}>Archived</span>
+
+<style>
+  .archived-chip {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #fff;
+    background: var(--color-i2i-navy, #0e4474);
+    border-radius: 999px;
+    padding: 0.42em 0.8em 0.38em;
+    vertical-align: middle;
+  }
+</style>

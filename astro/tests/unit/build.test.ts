@@ -188,15 +188,27 @@ describe.skipIf(!distExists)('build output', () => {
     const listed = new Set([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]!));
     const built = builtPages().map((p) => SITE + p.route);
 
-    expect(built.filter((u) => !listed.has(u)), 'built but not in the sitemap').toEqual([]);
+    // Archived entries keep a noindex placeholder at their old address, which
+    // is built on purpose and left out of the sitemap on purpose.
+    const archivedPaths = new Set<string>(
+      (JSON.parse(readFileSync(path.join(distPath, 'archive', 'manifest.json'), 'utf8')) as {
+        archived: { path: string }[];
+      }).archived.map((a) => SITE + a.path),
+    );
+    expect(
+      built.filter((u) => !listed.has(u) && !archivedPaths.has(u)),
+      'built but not in the sitemap',
+    ).toEqual([]);
     expect([...listed].filter((u) => !built.includes(u)), 'in the sitemap but not built').toEqual(
       [],
     );
   });
 
-  it('the sitemap does not advertise a route v3 retired', () => {
+  it('the sitemap lists /grant-opportunities/ — i2i asked for it to stay', () => {
+    // Retired in v3 as a 301 to Training & Technical Assistance, restored in
+    // Week 8 when a manager checked the site map and found it missing.
     const xml = readFileSync(path.join(distPath, 'sitemap-0.xml'), 'utf8');
-    expect(xml).not.toContain('/grant-opportunities/');
+    expect(xml).toContain('/grant-opportunities/');
   });
 
   it('every page has a canonical matching its own URL', () => {

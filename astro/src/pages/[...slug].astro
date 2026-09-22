@@ -6,24 +6,26 @@
 // has its own file at src/pages/program-overview.astro and takes priority).
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import ArchivedNotice from '~/components/ArchivedNotice.astro';
+import { archiveHref } from '~/lib/archive';
 import TableOfContents from '~/components/TableOfContents.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { renderMarkdown } from '~/lib/markdown';
 
 export async function getStaticPaths() {
-  // Served by first-class Astro pages in v3 rather than from Strapi:
-  // training-and-technical-assistance absorbed grant-opportunities (docs/v3
-  // annotations: "Consider combining this section with Grant Opportunities"),
-  // and /grant-opportunities/ now 301s to it via netlify.toml. Leaving either
-  // slug in the dynamic route would be a duplicate-route build error.
+  // Served by a first-class Astro page in v3 rather than from Strapi; leaving
+  // the slug in the dynamic route would be a duplicate-route build error.
+  //
+  // grant-opportunities WAS on this list. v3 merged it into Training &
+  // Technical Assistance (docs/v3 annotations: "Consider combining this
+  // section with Grant Opportunities") and 301'd the old address. In Week 8
+  // i2i asked for the page to stay in the site map, so it builds again from
+  // its Strapi entry and the redirect is gone from netlify.toml.
   //
   // Declared inside getStaticPaths on purpose: Astro hoists this function into
   // its own module scope at build time, so a frontmatter-level const is not
   // in scope here and fails with "V3_STATIC_SLUGS is not defined".
-  const V3_STATIC_SLUGS = new Set([
-    'training-and-technical-assistance',
-    'grant-opportunities',
-  ]);
+  const V3_STATIC_SLUGS = new Set(['training-and-technical-assistance']);
 
   const pages = await getCollection('pages');
   return pages
@@ -53,7 +55,11 @@ const bodyHTML = await renderMarkdown(data.body);
 const showTOC = data.showTableOfContents === true;
 ---
 
-<BaseLayout title={data.title} description={data.summary || data.title}>
+<BaseLayout title={data.title} description={data.summary || data.title} noindex={data.archived}>
+  {data.archived ? (
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('page', data.slug)} />
+  ) : (
+  <Fragment>
   <div class="pb-12" style="min-height: 80vh;">
     <div class="container mx-auto px-5 mt-6" style="min-height: 60vh;">
       <div class={`grid grid-cols-1 ${showTOC ? 'lg:grid-cols-12' : ''} gap-6`}>
@@ -72,4 +78,6 @@ const showTOC = data.showTableOfContents === true;
       </div>
     </div>
   </div>
+  </Fragment>
+  )}
 </BaseLayout>

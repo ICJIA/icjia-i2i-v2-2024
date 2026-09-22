@@ -44,13 +44,6 @@ describe('navigation links', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('no link points at a page v3 retired', () => {
-    // /grant-opportunities/ merged into /training-and-technical-assistance/.
-    const retired = ['/grant-opportunities/'];
-    const offenders = internalLinks().filter((l) => retired.includes(l));
-    expect(offenders).toEqual([]);
-  });
-
   it('external links are flagged as external and absolute', () => {
     const all = [...navMenu, ...footerMenu] as NavItem[];
     for (const item of all) {
@@ -85,7 +78,6 @@ describe('navigation labels', () => {
       'special announcements',
       '2023 inaugural cohort',
       '2023 i2i graduation',
-      'grant opportunities',
     ]) {
       expect(l).not.toContain(old);
     }

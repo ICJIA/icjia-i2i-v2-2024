@@ -2,6 +2,24 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import searchFullText from './src/integrations/searchFullText';
+import { readFileSync } from 'node:fs';
+
+// The addresses archived entries vacated, from the manifest the build writes at
+// /archive/manifest.json (src/pages/archive/manifest.json.ts). The sitemap
+// filter runs at build:done, after that file exists. Read once, lazily.
+let archivedPathCache: Set<string> | null = null;
+function archivedPaths(): Set<string> {
+  if (archivedPathCache) return archivedPathCache;
+  try {
+    const manifest = JSON.parse(
+      readFileSync(new URL('./dist/archive/manifest.json', import.meta.url), 'utf8'),
+    ) as { archived: { path: string }[] };
+    archivedPathCache = new Set(manifest.archived.map((a) => a.path));
+  } catch {
+    archivedPathCache = new Set();
+  }
+  return archivedPathCache;
+}
 
 // Static-first, zero-JS build for i2i.illinois.gov — Astro 6.3.x.
 //
@@ -59,7 +77,10 @@ export default defineConfig({
         !page.includes('/sandbox') &&
         !page.includes('/email') &&
         !page.includes('/translate') &&
-        !page.includes('/404'),
+        !page.includes('/404') &&
+        // An archived entry's old address is a noindex placeholder; the words
+        // are on /archive/. Listing both would make them compete.
+        !archivedPaths().has(new URL(page).pathname),
       changefreq: 'weekly',
       priority: 0.5,
     }),

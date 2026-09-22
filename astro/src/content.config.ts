@@ -19,7 +19,9 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import type { Loader } from 'astro/loaders';
-import { strapiQuery, absoluteMediaURL, rawText, plainText } from './lib/strapi';
+import { strapiTypeHasField, strapiQuery, absoluteMediaURL, rawText, plainText } from './lib/strapi';
+import { cmsAlt } from './lib/mediaAlt';
+import { forcedArchive, isArchived } from './lib/archive';
 
 // ─── Shared zod helpers ─────────────────────────────────────────────────
 
@@ -36,6 +38,8 @@ const mediaSchema = z.object({
   width: z.number().optional(),
   height: z.number().optional(),
   caption: z.string().nullable().optional(),
+  /** The media library's alt text — the one place editors write it. */
+  alternativeText: z.string().nullable().optional(),
   formats: z
     .object({
       thumbnail: mediaFormatSchema.optional(),
@@ -46,6 +50,21 @@ const mediaSchema = z.object({
     .partial()
     .optional(),
 });
+
+// ─── isArchived (Week 8) ────────────────────────────────────────────────
+// Every collection type carries an `isArchived` toggle in the CMS (default
+// false). Rows marked true leave their normal place on the site and are listed,
+// in full, on /archive/ — see lib/archive.ts. The field is only requested where
+// the CMS actually has it, so a build against an older CMS still succeeds,
+// with nothing archived.
+const ARCHIVE_TYPES = ['Biography', 'Page', 'Announcement', 'Spotlight', 'Graduation', 'Cohort'] as const;
+type ArchiveType = (typeof ARCHIVE_TYPES)[number];
+const archiveFieldPresent: Record<ArchiveType, boolean> = Object.fromEntries(
+  await Promise.all(
+    ARCHIVE_TYPES.map(async (t) => [t, await strapiTypeHasField(t, 'isArchived')] as const),
+  ),
+) as Record<ArchiveType, boolean>;
+const archivedSel = (t: ArchiveType): string => (archiveFieldPresent[t] ? 'isArchived' : '');
 
 // ─── Loader factory ─────────────────────────────────────────────────────
 // Wraps strapiQuery() into the Loader API shape Astro 6 expects.
@@ -92,11 +111,11 @@ const biographies = defineCollection({
             title: fullName
             summary: bio
             affiliation fullName slug sortField sortModifier suffix
-            searchMeta createdAt updatedAt publishedAt
+            searchMeta createdAt updatedAt publishedAt ${archivedSel('Biography')}
             headshot {
               data {
                 attributes {
-                  name caption formats
+                  name caption alternativeText url formats
                 }
               }
             }
@@ -111,7 +130,7 @@ const biographies = defineCollection({
       firstName: z.string().nullable().optional(),
       lastName: z.string().nullable().optional(),
       email: z.string().nullable().optional(),
-      title: z.string(),
+      title: z.string().trim(),
       position: z.string().nullable().optional(),
       summary: z.string().nullable().optional(),
       body: z.string().nullable().optional(),
@@ -125,6 +144,7 @@ const biographies = defineCollection({
       createdAt: z.string().optional(),
       updatedAt: z.string().optional(),
       publishedAt: z.string().optional(),
+      isArchived: z.boolean().nullable().optional(),
       headshot: z
         .object({
           data: z
@@ -137,6 +157,7 @@ const biographies = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      archived: isArchived(data.isArchived) || forcedArchive('biography', data.slug),
       // `summary` is markdown in Strapi but plain text everywhere it is used —
       // card copy, search results, and the meta/og description Google and social
       // previews display. One bio starts `**Dr. Tasha Williams**` and shipped
@@ -156,6 +177,11 @@ const biographies = defineCollection({
           data.headshot?.data?.attributes?.formats?.large?.url ??
           data.headshot?.data?.attributes?.formats?.thumbnail?.url,
       ),
+      // Alt text comes from the media library (see lib/mediaAlt.ts); the
+      // person's name is only the fallback for a headshot with none.
+      headshotAlt: data.headshot?.data
+        ? cmsAlt(data.headshot.data.attributes, data.title)
+        : `No photograph yet of ${data.title}`,
       rawText: rawText(data.body),
       hideFromSearch: false,
       hideFromSitemap: false,
@@ -175,8 +201,8 @@ const pages = defineCollection({
           attributes {
             title slug section summary body
             hideFromSearch hideFromSitemap showTableOfContents searchMeta mediaTitle
-            createdAt updatedAt publishedAt
-            media { data { id attributes { caption url formats } } }
+            createdAt updatedAt publishedAt ${archivedSel('Page')}
+            media { data { id attributes { caption alternativeText url formats } } }
           }
         }
       }
@@ -185,7 +211,7 @@ const pages = defineCollection({
   schema: z
     .object({
       id: z.string(),
-      title: z.string(),
+      title: z.string().trim(),
       slug: z.string(),
       section: z.string().nullable().optional(),
       summary: z.string().nullable().optional(),
@@ -198,10 +224,12 @@ const pages = defineCollection({
       createdAt: z.string().optional(),
       updatedAt: z.string().optional(),
       publishedAt: z.string().optional(),
+      isArchived: z.boolean().nullable().optional(),
       media: z.unknown().optional(),
     })
     .transform((data) => ({
       ...data,
+      archived: isArchived(data.isArchived) || forcedArchive('page', data.slug),
       summary: plainText(data.summary),
       rawText: rawText(data.body),
       // Strip the section prefix when computing path; mirrors createMarkdownPages.js.
@@ -227,9 +255,9 @@ const announcements = defineCollection({
           attributes {
             title slug dateOverride category summary body
             hideFromSearch hideFromSitemap showTableOfContents searchMeta mediaTitle
-            createdAt updatedAt publishedAt
-            media { data { id attributes { caption updatedAt url width height size formats } } }
-            splash { data { id attributes { caption name formats } } }
+            createdAt updatedAt publishedAt ${archivedSel('Announcement')}
+            media { data { id attributes { caption alternativeText updatedAt url width height size formats } } }
+            splash { data { id attributes { caption alternativeText name formats } } }
             attachments { data { attributes { createdAt updatedAt name alternativeText url ext size } } }
           }
         }
@@ -239,7 +267,7 @@ const announcements = defineCollection({
   schema: z
     .object({
       id: z.string(),
-      title: z.string(),
+      title: z.string().trim(),
       slug: z.string(),
       dateOverride: z.string().nullable().optional(),
       category: z.string().nullable().optional(),
@@ -253,12 +281,14 @@ const announcements = defineCollection({
       createdAt: z.string().optional(),
       updatedAt: z.string().optional(),
       publishedAt: z.string().optional(),
+      isArchived: z.boolean().nullable().optional(),
       media: z.unknown().optional(),
       splash: z.unknown().optional(),
       attachments: z.unknown().optional(),
     })
     .transform((data) => ({
       ...data,
+      archived: isArchived(data.isArchived) || forcedArchive('announcement', data.slug),
       summary: plainText(data.summary),
       postDate: data.dateOverride
         ? new Date(data.dateOverride).toISOString()
@@ -283,16 +313,16 @@ const spotlights = defineCollection({
           attributes {
             title slug tagline cohortURL summary body searchMeta
             hideFromSearch hideFromSitemap showTableOfContents
-            createdAt updatedAt publishedAt
+            createdAt updatedAt publishedAt ${archivedSel('Spotlight')}
             cohort {
               data {
                 id attributes { title slug year cohortNumber summary createdAt updatedAt publishedAt }
               }
             }
-            logo  { data { id attributes { caption updatedAt url width height size formats } } }
-            splash { data { id attributes { caption updatedAt url width height size formats } } }
+            logo  { data { id attributes { caption alternativeText updatedAt url width height size formats } } }
+            splash { data { id attributes { caption alternativeText updatedAt url width height size formats } } }
             mediaTitle
-            media  { data { id attributes { caption updatedAt url width height size formats } } }
+            media  { data { id attributes { caption alternativeText updatedAt url width height size formats } } }
           }
         }
       }
@@ -301,7 +331,7 @@ const spotlights = defineCollection({
   schema: z
     .object({
       id: z.string(),
-      title: z.string(),
+      title: z.string().trim(),
       slug: z.string(),
       tagline: z.string().nullable().optional(),
       cohortURL: z.string().nullable().optional(),
@@ -315,6 +345,7 @@ const spotlights = defineCollection({
       createdAt: z.string().optional(),
       updatedAt: z.string().optional(),
       publishedAt: z.string().optional(),
+      isArchived: z.boolean().nullable().optional(),
       cohort: z.unknown().optional(),
       logo: z.unknown().optional(),
       splash: z.unknown().optional(),
@@ -322,6 +353,7 @@ const spotlights = defineCollection({
     })
     .transform((data) => ({
       ...data,
+      archived: isArchived(data.isArchived) || forcedArchive('spotlight', data.slug),
       summary: plainText(data.summary),
       rawText: rawText(data.body),
       path: `/spotlights/${data.slug}`,
@@ -341,10 +373,10 @@ const graduations = defineCollection({
           attributes {
             title slug dateOverride summary body searchMeta mediaTitle
             hideFromSearch hideFromSitemap showTableOfContents
-            createdAt updatedAt publishedAt
-            cardImage { data { id attributes { caption updatedAt url width height size formats } } }
+            createdAt updatedAt publishedAt ${archivedSel('Graduation')}
+            cardImage { data { id attributes { caption alternativeText updatedAt url width height size formats } } }
             cohort { data { id attributes { title slug year cohortNumber summary } } }
-            media   { data { id attributes { caption updatedAt url width height size formats } } }
+            media   { data { id attributes { caption alternativeText updatedAt url width height size formats } } }
           }
         }
       }
@@ -353,7 +385,7 @@ const graduations = defineCollection({
   schema: z
     .object({
       id: z.string(),
-      title: z.string(),
+      title: z.string().trim(),
       slug: z.string(),
       dateOverride: z.string().nullable().optional(),
       summary: z.string().nullable().optional(),
@@ -366,12 +398,14 @@ const graduations = defineCollection({
       createdAt: z.string().optional(),
       updatedAt: z.string().optional(),
       publishedAt: z.string().optional(),
+      isArchived: z.boolean().nullable().optional(),
       cardImage: z.unknown().optional(),
       cohort: z.unknown().optional(),
       media: z.unknown().optional(),
     })
     .transform((data) => ({
       ...data,
+      archived: isArchived(data.isArchived) || forcedArchive('graduation', data.slug),
       summary: plainText(data.summary),
       postDate: data.dateOverride
         ? new Date(data.dateOverride).toISOString()
@@ -394,7 +428,7 @@ const cohorts = defineCollection({
         data {
           id
           attributes {
-            title slug year cohortNumber summary
+            title slug year cohortNumber summary ${archivedSel('Cohort')}
             spotlights {
               data {
                 id
@@ -412,15 +446,17 @@ const cohorts = defineCollection({
   schema: z
     .object({
       id: z.string(),
-      title: z.string(),
+      title: z.string().trim(),
       slug: z.string(),
       year: z.number().nullable().optional(),
       cohortNumber: z.number().nullable().optional(),
+      isArchived: z.boolean().nullable().optional(),
       summary: z.string().nullable().optional(),
       spotlights: z.unknown().optional(),
     })
     .transform((data) => ({
       ...data,
+      archived: isArchived(data.isArchived) || forcedArchive('cohort', data.slug),
       summary: plainText(data.summary),
       path: `/cohorts/${data.slug}`,
     })),

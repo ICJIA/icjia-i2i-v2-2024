@@ -3,6 +3,8 @@
 // Port of app/pages/announcements/[...slug].vue.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import ArchivedNotice from '~/components/ArchivedNotice.astro';
+import { archiveHref } from '~/lib/archive';
 import TableOfContents from '~/components/TableOfContents.astro';
 import DetailHero from '~/components/DetailHero.astro';
 import MediaSlider from '~/components/MediaSlider.astro';
@@ -12,6 +14,7 @@ import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
 import CmsImage from '~/components/CmsImage.astro';
 import { toSlug } from '~/lib/slug';
+import { cmsAlt } from '~/lib/mediaAlt';
 
 export async function getStaticPaths() {
   const items = await getCollection('announcements');
@@ -28,7 +31,7 @@ interface Props {
 const { item } = Astro.props;
 const data = item.data;
 
-const splash = (data.splash as { data?: { attributes?: { caption?: string; formats?: { large?: { url?: string } } } } } | undefined)?.data?.attributes;
+const splash = (data.splash as { data?: { attributes?: { caption?: string | null; alternativeText?: string | null; formats?: { large?: { url?: string } } } } } | undefined)?.data?.attributes;
 const splashURL = splash?.formats?.large?.url
   ? absoluteMediaURL(splash.formats.large.url)
   : null;
@@ -57,8 +60,13 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
   description={data.summary || data.title}
   publishedAt={data.postDate || data.publishedAt || data.createdAt}
   updatedAt={data.updatedAt}
+  noindex={data.archived}
 >
-  <DetailHero
+
+  {data.archived ? (
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('announcement', data.slug)} />
+  ) : (
+  <Fragment>  <DetailHero
     title={data.title}
     id={toSlug(data.title)}
     eyebrow={`${(data.category || 'News').toUpperCase()} | ${formatDateShort(data.postDate).toUpperCase()}`}
@@ -70,7 +78,7 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
         <div>
           <CmsImage
             url={splashURL}
-            alt={splash?.caption || data.title}
+            alt={cmsAlt(splash, data.title)}
             widths={[640, 960, 1280, 1920]}
             sizes="100vw"
             class="w-full object-cover"
@@ -120,4 +128,6 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
       </div>
     </div>
   </div>
+  </Fragment>
+  )}
 </BaseLayout>

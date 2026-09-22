@@ -9,6 +9,7 @@ import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
 import sanitizeHtml from 'sanitize-html';
 import { getCmsImage, isCmsUrl } from './cmsImage';
+import { mediaAltForUrl } from './mediaAlt';
 import type { CmsImageAttrs, CmsImageOptions } from './cmsImage';
 
 const md: MarkdownIt = new MarkdownIt({
@@ -108,6 +109,19 @@ async function resolveCmsImages(
   return new Map(results);
 }
 
+/**
+ * Media-library alt text for a batch of CMS URLs, keyed by URL. Only files
+ * that have alternative text appear in the map, so a plain `.get()` doubles as
+ * the "does the library know better?" test.
+ */
+async function resolveCmsAlts(urls: Iterable<string>): Promise<Map<string, string>> {
+  const unique = [...new Set([...urls].filter((u) => u && isCmsUrl(u)))];
+  const entries = await Promise.all(
+    unique.map(async (url) => [url, await mediaAltForUrl(url)] as const),
+  );
+  return new Map(entries.filter((e): e is readonly [string, string] => Boolean(e[1])));
+}
+
 const MDC_IMAGE_OPTS: CmsImageOptions = {
   widths: [640, 960, 1280],
   sizes: '(min-width: 768px) 50vw, 100vw',
@@ -121,12 +135,15 @@ async function stripMDC(body: string): Promise<string> {
     if (url && isCmsUrl(url)) urls.push(url);
   }
   const optimized = await resolveCmsImages(urls, MDC_IMAGE_OPTS);
+  const libraryAlts = await resolveCmsAlts(urls);
 
   // Pass 2 — substitute synchronously from the resolved map.
   return body.replace(MDC_IMAGE_RX, (_match, yaml) => {
     const props = parseMdcProps((yaml as string) ?? '');
     const url = props['url'] || '';
-    const alt = (props['alt'] || '').replace(/"/g, '&quot;');
+    // The media library's alt text wins over the one typed into the shortcode:
+    // it is written once, per file, and reviewed in one place.
+    const alt = (libraryAlts.get(url) || props['alt'] || '').replace(/"/g, '&quot;');
     const caption = props['caption'] || '';
 
     const img = optimized.get(url);
@@ -172,6 +189,7 @@ async function rewriteImages(html: string): Promise<string> {
     if (src && isCmsUrl(src)) urls.push(src);
   }
   const optimized = await resolveCmsImages(urls, BODY_IMAGE_OPTS);
+  const libraryAlts = await resolveCmsAlts(urls);
 
   // Pass 2 — substitute synchronously.
   return html.replace(IMG_RX, (_, attrs: string) => {
@@ -179,6 +197,14 @@ async function rewriteImages(html: string): Promise<string> {
 
     const srcMatch = out.match(SRC_ATTR_RX);
     if (srcMatch && isCmsUrl(srcMatch[2] ?? '')) {
+      // Media-library alt text replaces whatever the author's HTML carried.
+      const libraryAlt = libraryAlts.get(srcMatch[2] ?? '');
+      if (libraryAlt) {
+        const escaped = libraryAlt.replace(/"/g, '&quot;');
+        out = /\balt\s*=\s*("|')[^"']*\1/i.test(out)
+          ? out.replace(/\balt\s*=\s*("|')[^"']*\1/i, `alt="${escaped}"`)
+          : `${out} alt="${escaped}"`;
+      }
       const img = optimized.get(srcMatch[2] ?? '');
       if (img?.src && img.src !== srcMatch[2]) {
         out = out.replace(SRC_ATTR_RX, `src="${img.src}"`);

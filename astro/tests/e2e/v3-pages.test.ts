@@ -83,13 +83,29 @@ test.describe('v3 Training & Technical Assistance', () => {
     await expect(urls.first()).toHaveText('https://icjia.illinois.gov/grants/training/');
   });
 
-  test('no longer builds a standalone /grant-opportunities/ page', async ({ page }) => {
-    // The 301 itself lives in netlify.toml and cannot be exercised by `astro
-    // preview`; Task 8 verifies it on the branch deploy. What IS verifiable
-    // here is that the old page is gone from the build, which is the half that
-    // would silently collide with the new static route.
+  test('the standalone /grant-opportunities/ page exists alongside the merged copy', async ({ page }) => {
+    // v3 folded the page into Training & Technical Assistance; Week 8 brought
+    // the standalone page back at i2i's request, so both must build.
     const res = await page.goto('/grant-opportunities/');
-    expect(res?.status()).toBe(404);
+    expect(res?.status()).toBe(200);
+  });
+});
+
+test.describe('v3 archive', () => {
+  test('/archive/ is published, with a contents list or an explicit empty state', async ({ page }) => {
+    const res = await page.goto('/archive/');
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1, name: /archive/i })).toBeVisible();
+    const toc = page.locator('nav[aria-labelledby="archive-contents"]');
+    const empty = page.getByText('Nothing has been archived yet.');
+    expect((await toc.count()) + (await empty.count())).toBeGreaterThan(0);
+  });
+
+  test('the manifest of archived addresses is published', async ({ page }) => {
+    const res = await page.goto('/archive/manifest.json');
+    expect(res?.status()).toBe(200);
+    const json = (await res!.json()) as { archived: unknown[] };
+    expect(Array.isArray(json.archived)).toBe(true);
   });
 });
 

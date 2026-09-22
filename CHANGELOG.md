@@ -4,6 +4,55 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v3 branch] - 2026-09-22 — unreleased (Week 8)
+
+Full accessibility audit of the draft and the work that came out of it. The
+audit itself is `docs/v3/i2i-v3-accessibility-audit.md` (+ .html, .docx, .json,
+a `.llm.md` plain-text edition and a screenshot gallery), built by
+`docs/v3/build-audit.sh` and published by `publish.sh`.
+
+### Added
+
+- **Media-library alt text, end to end.** All 96 images in the Strapi library
+  were given `alternativeText` (none had any). New `src/lib/mediaAlt.ts` loads
+  the library once per build (GraphQL `uploadFiles`) and exposes `cmsAlt()` /
+  `mediaAltForUrl()`; every content query now fetches `alternativeText`, and
+  every image path — headshots, logos, splash, gallery thumbs and stage, the
+  resource cards, the Contact hero, MDC shortcodes and raw `<img>` in CMS
+  markdown — prefers it over the page's own wording. Verified in the built
+  HTML: 57 of 57 placed library images carry their text.
+- **`isArchived` archive feature** (`src/lib/archive.ts`, `/archive/`,
+  `ArchivedNotice` / `ArchivedCard` / `ArchivedChip`, `/archive/manifest.json`).
+  Every collection type can be archived: the old address becomes a `noindex`
+  placeholder with a link, list cards are replaced, the entry is listed in full
+  with a contents list on `/archive/`, search points at the archive anchor, the
+  sitemap omits placeholders, the footer links to the archive. The field is
+  requested only where the CMS has it (`strapiTypeHasField()`), so builds
+  succeed before the CMS gains it; `ARCHIVE_FORCE=kind:slug` previews the flow.
+  The CMS still needs the field — `docs/v3/CMS-ARCHIVE-FIELD.md`.
+- **`/grant-opportunities/` is a page again**, at i2i's request (it was a
+  forced 301 to Training & Technical Assistance). Built from its Strapi entry;
+  the redirect is gone from `netlify.toml`; its card is back on `/resources/`;
+  in the sitemap and the search index. Tests flipped accordingly.
+- `getCmsImage()` takes a `width` cap (aspect-correct via `inferRemoteSize`),
+  used by `MediaSlider` to serve gallery stage images at ≤1280 px instead of
+  the original upload (one was 3024×4032, 2.6 MB).
+- `BaseLayout` `noindex` prop (handed to astro-seo).
+- `docs/v3/llms.txt`, `build-audit.sh`, the `.llm.md` editions of both reports,
+  and the screenshot gallery `i2i-v3-accessibility-audit-screens.html`.
+
+### Fixed
+
+- `/program-overview/`: the "The PARLOR Process" link in the "Next:" line was
+  distinguishable by colour alone (navy in near-black, 1.7:1, no underline —
+  WCAG 1.4.1). Underlined.
+- Contact hero alt was "Contact Us", duplicating the h1; now the library's
+  description. The missing-photo placeholder headshot says "No photograph yet
+  of <name>" instead of the name.
+- CMS titles are trimmed in the Zod schemas, so trailing spaces no longer reach
+  `<title>`, alt text or gallery labels.
+- Report pages (`docs/v3/report.css`) widen to `min(84rem, 96vw)`.
+
 ## [v3 branch] - 2026-08-12 — unreleased
 
 Presentation rebuild against the **i2i Website Annotations** document. Not

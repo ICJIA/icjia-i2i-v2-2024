@@ -1,0 +1,345 @@
+---
+// /archive — every CMS entry whose `isArchived` toggle is on, in full, on one
+// long page: a contents list first, then each entry with an "Archived" chip,
+// its title, its content, and a divider before the next.
+//
+// See lib/archive.ts for why archived material is kept readable rather than
+// deleted. Each entry's old address shows an ArchivedNotice pointing here, and
+// each anchor below is what those notices link to.
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from '~/components/Section.astro';
+import ArchivedChip from '~/components/ArchivedChip.astro';
+import CmsImage from '~/components/CmsImage.astro';
+import MediaSlider from '~/components/MediaSlider.astro';
+import { getCollection } from 'astro:content';
+import { renderMarkdown } from '~/lib/markdown';
+import { absoluteMediaURL } from '~/lib/strapi';
+import { cmsAlt } from '~/lib/mediaAlt';
+import { formatDateShort } from '~/lib/dateFormat';
+import {
+  ARCHIVE_KIND_LABEL,
+  ARCHIVE_KIND_ORDER,
+  archiveAnchor,
+  type ArchiveKind,
+} from '~/lib/archive';
+
+interface MediaAttrs {
+  url?: string;
+  caption?: string | null;
+  alternativeText?: string | null;
+  formats?: { thumbnail?: { url?: string }; large?: { url?: string } };
+}
+interface MediaRelation {
+  data?: { attributes?: MediaAttrs } | null;
+}
+interface MediaList {
+  data?: Array<{ id: string; attributes: MediaAttrs }>;
+}
+
+interface Entry {
+  kind: ArchiveKind;
+  slug: string;
+  title: string;
+  anchor: string;
+  /** One line under the title: a date, a role, a category. */
+  meta?: string | null;
+  /** A picture that belonged to the entry: splash, logo or headshot. */
+  imageUrl?: string | null;
+  imageAlt?: string;
+  imageClass?: string;
+  /** A tagline or summary shown before the body. */
+  lead?: string | null;
+  html: string;
+  media?: MediaList | undefined;
+  galleryName?: string;
+}
+
+const [pages, announcements, spotlights, graduations, bios, cohorts] = await Promise.all([
+  getCollection('pages'),
+  getCollection('announcements'),
+  getCollection('spotlights'),
+  getCollection('graduations'),
+  getCollection('biographies'),
+  getCollection('cohorts'),
+]);
+
+const entries: Entry[] = [];
+
+for (const p of pages.filter((x) => x.data.archived)) {
+  entries.push({
+    kind: 'page',
+    slug: p.data.slug,
+    title: p.data.title,
+    anchor: archiveAnchor('page', p.data.slug),
+    html: await renderMarkdown(p.data.body),
+    media: p.data.media as MediaList | undefined,
+    galleryName: p.data.mediaTitle || p.data.title,
+  });
+}
+
+for (const a of announcements.filter((x) => x.data.archived)) {
+  const splash = (a.data.splash as MediaRelation | undefined)?.data?.attributes;
+  const splashUrl = splash?.formats?.large?.url ?? splash?.url;
+  entries.push({
+    kind: 'announcement',
+    slug: a.data.slug,
+    title: a.data.title,
+    anchor: archiveAnchor('announcement', a.data.slug),
+    meta: `${(a.data.category || 'News').toUpperCase()} | ${formatDateShort(a.data.postDate).toUpperCase()}`,
+    imageUrl: splashUrl ? absoluteMediaURL(splashUrl) : null,
+    imageAlt: cmsAlt(splash, a.data.title),
+    imageClass: 'archive__splash',
+    html: await renderMarkdown(a.data.body),
+    media: a.data.media as MediaList | undefined,
+    galleryName: a.data.mediaTitle || a.data.title,
+  });
+}
+
+for (const s of spotlights.filter((x) => x.data.archived)) {
+  const logo = (s.data.logo as MediaRelation | undefined)?.data?.attributes;
+  entries.push({
+    kind: 'spotlight',
+    slug: s.data.slug,
+    title: s.data.title,
+    anchor: archiveAnchor('spotlight', s.data.slug),
+    meta: 'Cohort Spotlight',
+    imageUrl: logo?.url ? absoluteMediaURL(logo.url) : null,
+    imageAlt: cmsAlt(logo, `${s.data.title} logo`),
+    imageClass: 'archive__logo',
+    lead: s.data.tagline,
+    html: await renderMarkdown(s.data.body),
+    media: s.data.media as MediaList | undefined,
+    galleryName: s.data.mediaTitle || s.data.title,
+  });
+}
+
+for (const g of graduations.filter((x) => x.data.archived)) {
+  entries.push({
+    kind: 'graduation',
+    slug: g.data.slug,
+    title: g.data.title,
+    anchor: archiveAnchor('graduation', g.data.slug),
+    meta: formatDateShort(g.data.postDate),
+    html: await renderMarkdown(g.data.body),
+    media: g.data.media as MediaList | undefined,
+    galleryName: g.data.mediaTitle || g.data.title,
+  });
+}
+
+for (const b of bios.filter((x) => x.data.archived)) {
+  entries.push({
+    kind: 'biography',
+    slug: b.data.slug,
+    title: b.data.title,
+    anchor: archiveAnchor('biography', b.data.slug),
+    meta: b.data.position,
+    imageUrl: b.data.headshotURL,
+    imageAlt: b.data.headshotAlt,
+    imageClass: 'archive__headshot',
+    html: await renderMarkdown(b.data.body),
+  });
+}
+
+for (const c of cohorts.filter((x) => x.data.archived)) {
+  entries.push({
+    kind: 'cohort',
+    slug: c.data.slug,
+    title: c.data.title,
+    anchor: archiveAnchor('cohort', c.data.slug),
+    meta: c.data.year ? `Cohort ${c.data.cohortNumber ?? ''} · ${c.data.year}`.replace(' ·', ' ·') : null,
+    lead: c.data.summary,
+    html: '',
+  });
+}
+
+const rank = (k: ArchiveKind) => ARCHIVE_KIND_ORDER.indexOf(k);
+entries.sort((a, b) => rank(a.kind) - rank(b.kind) || a.title.localeCompare(b.title));
+
+const hasGallery = (m: MediaList | undefined) => Boolean(m?.data && m.data.length > 0);
+---
+
+<BaseLayout
+  title="Archive"
+  description="Content i2i has archived, kept here in full so it stays available to everyone."
+  pageBackground="#f5e7de"
+>
+  <Section title="Archive" as="h1">
+    {/* min-height: while the archive is empty the page is short enough for the
+        footer to sit inside a phone's first screen, where the web-font swap
+        nudges it and Lighthouse counts the nudge as layout shift (CLS 0.11 on
+        the local build). Holding the body open keeps the footer below the fold,
+        as on every other page. */}
+    <div class="archive__body-wrap">
+    <p class="archive__lede">
+      When something on this site is retired, it is not deleted. It is marked
+      <ArchivedChip /> and moved here, in full, so that it stays available to
+      everyone, including people using screen readers and anyone who saved a
+      link. Its old address explains where it went and points to this page.
+    </p>
+
+    {
+      entries.length === 0 ? (
+        <p class="archive__empty">Nothing has been archived yet.</p>
+      ) : (
+        <>
+          <nav class="archive__toc" aria-labelledby="archive-contents">
+            <h2 id="archive-contents">Contents</h2>
+            <ol>
+              {entries.map((e) => (
+                <li>
+                  <a href={`#${e.anchor}`}>{e.title}</a>
+                  <span class="archive__toc-kind">{ARCHIVE_KIND_LABEL[e.kind]}</span>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          {entries.map((e, i) => (
+            <>
+              {i > 0 && <hr class="archive__divider" />}
+              <article class="archive__item" id={e.anchor} aria-labelledby={`${e.anchor}-title`}>
+                <p class="archive__chip">
+                  <ArchivedChip /> <span class="archive__kind">{ARCHIVE_KIND_LABEL[e.kind]}</span>
+                </p>
+                <h2 id={`${e.anchor}-title`} class="archive__title">{e.title}</h2>
+                {e.meta && <p class="archive__meta">{e.meta}</p>}
+                {e.imageUrl && (
+                  <CmsImage
+                    url={e.imageUrl}
+                    alt={e.imageAlt ?? ''}
+                    widths={[320, 640, 960]}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    class={`archive__image ${e.imageClass ?? ''}`}
+                    loading="lazy"
+                  />
+                )}
+                {e.lead && <p class="archive__lead">{e.lead}</p>}
+                {e.html && <div class="markdown-body archive__body" set:html={e.html} />}
+                {hasGallery(e.media) && (
+                  <MediaSlider media={e.media as MediaList} galleryName={e.galleryName} />
+                )}
+                <p class="archive__back"><a href="#archive-contents">Back to contents</a></p>
+              </article>
+            </>
+          ))}
+        </>
+      )
+    }
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .archive__body-wrap {
+    min-height: 70vh;
+  }
+  .archive__lede {
+    max-width: 62rem;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .archive__empty {
+    max-width: 62rem;
+    margin: 0 auto 4rem;
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 14px;
+    font-weight: 700;
+  }
+  .archive__toc {
+    max-width: 62rem;
+    margin: 0 auto 3rem;
+    padding: 1.5rem 1.75rem;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--i2i-shadow-card, 0 2px 8px rgba(0, 0, 0, 0.08));
+  }
+  .archive__toc h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
+  }
+  .archive__toc ol {
+    margin: 0;
+    padding-left: 1.5rem;
+    line-height: 1.8;
+  }
+  .archive__toc a {
+    color: var(--color-brand-blue-dark, #0e4474);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    font-weight: 700;
+  }
+  .archive__toc-kind {
+    margin-left: 0.6rem;
+    font-size: 0.85rem;
+    color: #444;
+  }
+  .archive__item {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 2rem 1.75rem 2.5rem;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--i2i-shadow-card, 0 2px 8px rgba(0, 0, 0, 0.08));
+    scroll-margin-top: 110px;
+  }
+  .archive__chip {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .archive__kind {
+    margin-left: 0.5rem;
+  }
+  .archive__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 900;
+  }
+  .archive__meta {
+    margin: 0 0 1.25rem;
+    font-weight: 700;
+    color: #444;
+  }
+  .archive__lead {
+    margin: 0 0 1.25rem;
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+  .archive__body {
+    margin: 0 0 1.5rem;
+  }
+  .archive__back {
+    margin: 1.5rem 0 0;
+    font-weight: 700;
+  }
+  .archive__back a {
+    color: var(--color-brand-blue-dark, #0e4474);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  /* :global() so the rules reach the <img> rendered by <CmsImage>. */
+  :global(.archive__image) {
+    display: block;
+    margin: 0 0 1.25rem;
+    border-radius: 12px;
+    max-width: 100%;
+    height: auto;
+  }
+  :global(.archive__logo) {
+    width: 150px;
+  }
+  :global(.archive__headshot) {
+    width: 175px;
+    border-radius: 14px;
+  }
+  .archive__divider {
+    max-width: 62rem;
+    margin: 3rem auto;
+    border: 0;
+    height: 6px;
+    background: var(--color-i2i-orange, #fea517);
+    border-radius: 999px;
+  }
+</style>

@@ -272,7 +272,15 @@ const applicationSteps = [
     color: var(--color-i2i-ink);
   }
 
-  .ov-next a { color: var(--color-brand-blue-dark); }
+  /* Underlined, not colour-only. The link is navy inside a near-black bold
+   * sentence — 1.7:1 apart, where WCAG 1.4.1 wants 3:1 for a link that has
+   * no other cue. axe-core could only mark it "needs review" (the section
+   * sits on a gradient); the 2026-09-22 hand check confirmed the failure. */
+  .ov-next a {
+    color: var(--color-brand-blue-dark);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
 
   .ov-grid {
     display: grid;

@@ -22,6 +22,16 @@ export interface ManualPage {
 const SITE = 'https://i2i.illinois.gov';
 
 export const manualPages: ManualPage[] = [
+  // Week 8: retired content is kept readable on one page rather than deleted.
+  {
+    id: 'manual-archive',
+    title: 'Archive',
+    slug: 'archive',
+    summary: 'Content i2i has archived, kept in full so it stays available to everyone.',
+    searchMeta: 'archive archived retired old previous former',
+    path: '/archive/',
+    url: `${SITE}/archive/`,
+  },
   {
     id: 'manual-graduations',
     title: 'Cohort Graduations',

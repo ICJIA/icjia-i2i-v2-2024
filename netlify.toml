@@ -29,14 +29,11 @@
 # ship as hashed same-origin files under /_astro/, so nothing requests
 # /.netlify/images any more and the allowlist was dead configuration.
 
-# /grant-opportunities/ merged into /training-and-technical-assistance/ in v3
-# (docs/v3 annotations: "Consider combining this section with Grant
-# Opportunities"). 301 so the retired URL keeps its search equity.
-[[redirects]]
-  from = "/grant-opportunities/*"
-  to = "/training-and-technical-assistance/"
-  status = 301
-  force = true
+# /grant-opportunities/ was 301'd to /training-and-technical-assistance/ while
+# v3 had the two merged (docs/v3 annotations: "Consider combining this section
+# with Grant Opportunities"). Restored as a page in Week 8 at i2i's request so
+# it stays in the site map; the redirect had to go with it, because a forced
+# redirect would have shadowed the rebuilt page.
 
 # ---------------------------------------------------------------------------
 # Production / branch-deploy security headers.

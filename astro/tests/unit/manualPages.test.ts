@@ -28,12 +28,6 @@ describe('manual search-index pages', () => {
     }
   });
 
-  it('no entry points at a page v3 retired', () => {
-    const retired = ['/grant-opportunities/'];
-    const offenders = manualPages.filter((p) => retired.includes(p.path));
-    expect(offenders.map((p) => p.title)).toEqual([]);
-  });
-
   it('paths are unique — a duplicate would show the same result twice', () => {
     const paths = manualPages.map((p) => p.path);
     expect(paths.length).toBe(new Set(paths).size);

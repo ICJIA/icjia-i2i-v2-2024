@@ -3,6 +3,8 @@
 // Port of app/pages/biographies/[...slug].vue.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import ArchivedNotice from '~/components/ArchivedNotice.astro';
+import { archiveHref } from '~/lib/archive';
 import CmsImage from '~/components/CmsImage.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
@@ -27,8 +29,13 @@ const data = bio.data;
   description={data.summary || data.title}
   publishedAt={data.publishedAt || data.createdAt}
   updatedAt={data.updatedAt}
+  noindex={data.archived}
 >
-  <h1 class="sr-only">{data.title}</h1>
+
+  {data.archived ? (
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('biography', data.slug)} />
+  ) : (
+  <Fragment>  <h1 class="sr-only">{data.title}</h1>
 
   <div class="container mx-auto mt-12 px-4">
     <div class="flex items-center justify-center">
@@ -39,7 +46,7 @@ const data = bio.data;
         >
           <CmsImage
             class="rounded-xl mt-12 bio-detail-headshot"
-            alt={data.title}
+            alt={data.headshotAlt}
             url={data.headshotURL}
             widths={[120, 240, 360]}
             sizes="120px"
@@ -81,6 +88,8 @@ const data = bio.data;
       <a href="/biographies/" class="text-link">All i2i team members&nbsp;&raquo;</a>
     </div>
   </div>
+  </Fragment>
+  )}
 </BaseLayout>
 
 <style>

@@ -61,6 +61,45 @@ export async function strapiQuery<T = unknown>(
 }
 
 /** Resolve a Strapi-relative upload URL to an absolute one. */
+/**
+ * Whether a GraphQL type exposes a field. Used to ask for CMS fields that may
+ * not exist yet (`isArchived`, added to every collection type in Week 8)
+ * without failing the build against a CMS that has not been updated: GraphQL
+ * rejects a query naming an unknown field, so the field is only requested
+ * where introspection says it is there. One introspection per type per build.
+ */
+const typeFieldsCache = new Map<string, Promise<Set<string>>>();
+
+export function strapiTypeHasField(typeName: string, field: string): Promise<boolean> {
+  if (!typeFieldsCache.has(typeName)) {
+    typeFieldsCache.set(
+      typeName,
+      (async () => {
+        try {
+          const res = await fetch(`${API}/graphql`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              query: `{ __type(name: ${JSON.stringify(typeName)}) { fields { name } } }`,
+            }),
+          });
+          const json = (await res.json()) as {
+            data?: { __type?: { fields?: { name: string }[] } | null };
+          };
+          return new Set((json.data?.__type?.fields ?? []).map((f) => f.name));
+        } catch (err) {
+          console.warn(
+            `[strapi] could not introspect ${typeName}:`,
+            err instanceof Error ? err.message : err,
+          );
+          return new Set<string>();
+        }
+      })(),
+    );
+  }
+  return typeFieldsCache.get(typeName)!.then((fields) => fields.has(field));
+}
+
 export function absoluteMediaURL(relativeUrl: string | undefined): string {
   // Root-relative, NOT https://i2i.illinois.gov/headshot.png. That absolute
   // form is same-origin only on production; on any branch or preview deploy it

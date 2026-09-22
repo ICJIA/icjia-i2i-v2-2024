@@ -22,11 +22,20 @@
 // The Strapi origin must be listed in `image.domains` in astro.config.ts or
 // getImage() throws for these URLs.
 
-import { getImage } from 'astro:assets';
+import { getImage, inferRemoteSize } from 'astro:assets';
 
 export interface CmsImageOptions {
   /** Pixel widths for srcset variants. Defaults to [640, 960, 1280]. */
   widths?: number[];
+  /**
+   * Pixel width of the `src` variant itself. Without this, `src` is rendered
+   * at the source's full size and only the srcset entries are resized — so a
+   * consumer that reads `.src` alone (the MediaSlider stage image, swapped by
+   * script) ships the original. The 2026-09-22 Lighthouse audit measured
+   * 2.6 MB for one spotlight's first gallery photo (3024×4032) because of
+   * this. Sharp never upscales, so a small source stays small.
+   */
+  width?: number;
   /** `sizes` attribute for the browser variant picker. Defaults to "100vw". */
   sizes?: string;
   /** WebP quality 1-100. Defaults to 82 (visually-lossless-ish). */
@@ -72,6 +81,19 @@ export async function getCmsImage(
   }
 
   try {
+    // A capped `src` needs BOTH dimensions spelled out. getImage()'s inferSize
+    // fills in whichever of width/height the caller left out from the source
+    // file, so `width: 1280` alone became 1280 × <original height> — a centre
+    // crop, not a resize (first seen as a 1280×4032 gallery photo). Read the
+    // source size here instead and derive the height from its aspect ratio.
+    // Sharp never enlarges, so the cap is also clamped to the source width.
+    let capped: { width: number; height: number } | undefined;
+    if (opts.width) {
+      const size = await inferRemoteSize(url);
+      const w = Math.min(opts.width, size.width);
+      capped = { width: w, height: Math.round((w * size.height) / size.width) };
+    }
+
     const img = await getImage({
       src: url,
       // Sharp reads the real dimensions off the downloaded file. Without this
@@ -79,6 +101,7 @@ export async function getCmsImage(
       // which are CLS reservations and not always the true aspect ratio —
       // handing those to Sharp would distort the output.
       inferSize: true,
+      ...(capped ?? {}),
       widths: [...widths].sort((a, b) => a - b),
       sizes,
       format,

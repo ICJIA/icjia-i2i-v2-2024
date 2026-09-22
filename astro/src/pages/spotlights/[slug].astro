@@ -10,6 +10,8 @@
 // and was the last page still using it.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import ArchivedNotice from '~/components/ArchivedNotice.astro';
+import { archiveHref } from '~/lib/archive';
 import TableOfContents from '~/components/TableOfContents.astro';
 import MediaSlider from '~/components/MediaSlider.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -17,6 +19,7 @@ import { renderMarkdown } from '~/lib/markdown';
 import { absoluteMediaURL } from '~/lib/strapi';
 import DetailHero from '~/components/DetailHero.astro';
 import { toSlug } from '~/lib/slug';
+import { cmsAlt } from '~/lib/mediaAlt';
 
 export async function getStaticPaths() {
   const items = await getCollection('spotlights');
@@ -38,6 +41,7 @@ interface MediaAttrs {
   width?: number;
   height?: number;
   caption?: string | null;
+  alternativeText?: string | null;
   formats?: { thumbnail?: { url?: string }; medium?: { url?: string } };
 }
 
@@ -62,12 +66,18 @@ const showTOC = data.showTableOfContents === true;
   description={data.summary || data.title}
   publishedAt={data.publishedAt || data.createdAt}
   updatedAt={data.updatedAt}
+  noindex={data.archived}
 >
-  <DetailHero
+
+  {data.archived ? (
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('spotlight', data.slug)} />
+  ) : (
+  <Fragment>  <DetailHero
     title={data.title}
     id={toSlug(data.title)}
     tagline={data.tagline}
     logoUrl={logoURL}
+    logoAlt={cmsAlt(logo, `${data.title} logo`)}
   />
 
   <div class="detail-page">
@@ -124,6 +134,8 @@ const showTOC = data.showTableOfContents === true;
       </div>
     </div>
   </div>
+  </Fragment>
+  )}
 </BaseLayout>
 
 <style>

@@ -67,6 +67,7 @@ export const footerMenu: NavItem[] = [
   { main: 'Meet the Team', link: '/biographies/' },
   { main: 'Announcements', link: '/announcements/' },
   { main: 'Contact', link: '/contact/' },
+  { main: 'Archive', link: '/archive/' },
   {
     main: 'Newsletter',
     external: true,

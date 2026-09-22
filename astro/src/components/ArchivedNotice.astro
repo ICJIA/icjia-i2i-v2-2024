@@ -1,0 +1,70 @@
+---
+// "This content is archived" — what stands at an archived entry's old address.
+//
+// The entry is not gone: it is on /archive/, in full. Keeping a page at the
+// old address (rather than a 404 or a redirect) means every bookmark, every
+// shared link and every old search result still lands somewhere that says, in
+// plain words, what happened and where to read on. The heading level is the
+// page's, so a placeholder page keeps a proper h1.
+import ArchivedChip from './ArchivedChip.astro';
+import { toSlug } from '~/lib/slug';
+
+interface Props {
+  /** The archived entry's title. */
+  title: string;
+  /** Its place on /archive/ (see archiveHref()). */
+  href: string;
+  /** h1 on a placeholder page, h3 inside a list card. */
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+
+const { title, href, as: Heading = 'h2', class: cls } = Astro.props;
+const id = `archived-${toSlug(title)}`;
+---
+
+<section class:list={['archived-notice', cls]} aria-labelledby={id}>
+  <p class="archived-notice__chip"><ArchivedChip /></p>
+  <Heading id={id} class="archived-notice__title">This content is archived</Heading>
+  <p class="archived-notice__text">
+    <strong>{title}</strong> has moved to the archive, where it is still
+    available in full.
+  </p>
+  <p class="archived-notice__link">
+    <a href={href}>Read “{title}” in the archive</a>
+  </p>
+</section>
+
+<style>
+  .archived-notice {
+    max-width: 62rem;
+    margin: 2rem auto;
+    padding: 1.5rem 1.75rem;
+    background: #fff;
+    border-left: 8px solid var(--color-i2i-navy, #0e4474);
+    border-radius: 0 14px 14px 0;
+    box-shadow: var(--i2i-shadow-card, 0 2px 8px rgba(0, 0, 0, 0.08));
+    color: var(--color-i2i-ink, #1a1a1a);
+  }
+  .archived-notice__chip {
+    margin: 0 0 0.5rem;
+  }
+  .archived-notice__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+  .archived-notice__text {
+    margin: 0 0 0.75rem;
+    line-height: 1.6;
+  }
+  .archived-notice__link {
+    margin: 0;
+    font-weight: 700;
+  }
+  .archived-notice__link a {
+    color: var(--color-brand-blue-dark, #0e4474);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

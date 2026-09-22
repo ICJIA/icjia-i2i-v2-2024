@@ -3,6 +3,8 @@
 // Port of app/pages/graduations/[...slug].vue.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import ArchivedNotice from '~/components/ArchivedNotice.astro';
+import { archiveHref } from '~/lib/archive';
 import TableOfContents from '~/components/TableOfContents.astro';
 import DetailHero from '~/components/DetailHero.astro';
 import MediaSlider from '~/components/MediaSlider.astro';
@@ -46,8 +48,13 @@ const showTOC = data.showTableOfContents === true;
   description={data.summary || data.title}
   publishedAt={data.publishedAt || data.createdAt}
   updatedAt={data.updatedAt}
+  noindex={data.archived}
 >
-  <DetailHero title={data.title} id={toSlug(data.title)} />
+
+  {data.archived ? (
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('graduation', data.slug)} />
+  ) : (
+  <Fragment>  <DetailHero title={data.title} id={toSlug(data.title)} />
 
   <div class="detail-page">
     <div class="container mx-auto px-5">
@@ -85,4 +92,6 @@ const showTOC = data.showTableOfContents === true;
       </div>
     </div>
   </div>
+  </Fragment>
+  )}
 </BaseLayout>

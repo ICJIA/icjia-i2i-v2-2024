@@ -17,6 +17,8 @@ interface MediaItemAttrs {
   width?: number;
   height?: number;
   caption?: string | null;
+  /** Media-library alt text; the screen-reader description of the photo. */
+  alternativeText?: string | null;
   formats?: {
     thumbnail?: { url?: string };
   };
@@ -55,18 +57,30 @@ const slides = await Promise.all(items.map(async (m, i) => {
   const a = m.attributes;
   const fullOriginal  = absoluteMediaURL(a.url);
   const thumbOriginal = absoluteMediaURL(a.formats?.thumbnail?.url || a.url);
-  const fullURL  = (await getCmsImage(fullOriginal,  { widths: [1280] })).src || fullOriginal;
-  const thumbURL = (await getCmsImage(thumbOriginal, { widths: [300] })).src  || thumbOriginal;
+  // `width` caps the `src` variant itself. `widths` alone only builds a srcset,
+  // and this component reads `.src` (the stage image is swapped by script), so
+  // without it every gallery shipped its originals — one 3024×4032 phone photo
+  // weighed 2.6 MB on a spotlight page in the 2026-09-22 audit. Sharp does not
+  // upscale, so smaller originals are left alone.
+  const full  = await getCmsImage(fullOriginal,  { widths: [1280], width: 1280 });
+  const thumb = await getCmsImage(thumbOriginal, { widths: [300],  width: 300 });
+  const fullURL  = full.src  || fullOriginal;
+  const thumbURL = thumb.src || thumbOriginal;
   const caption = a.caption?.trim() || '';
+  // What a screen reader hears: the media library's alternative text first,
+  // then the visible caption, then the position in the gallery so that no
+  // photo is ever nameless. The position is always appended — it is how a
+  // listener keeps their place while arrowing through the strip.
+  const description = a.alternativeText?.trim() || caption;
   const total = items.length;
-  const buttonAlt = caption
-    ? `View ${caption} (photo ${i + 1} of ${total})`
+  const buttonAlt = description
+    ? `View ${description} (photo ${i + 1} of ${total})`
     : `View photo ${i + 1} of ${total} from ${galleryName}`;
-  const thumbAlt = caption
-    ? `${caption} (${galleryName}, photo ${i + 1} of ${total})`
+  const thumbAlt = description
+    ? `${description} (${galleryName}, photo ${i + 1} of ${total})`
     : `${galleryName}: photo ${i + 1} of ${total}`;
-  const fullAlt = caption
-    ? `${caption} - ${galleryName}, full size view (photo ${i + 1} of ${total})`
+  const fullAlt = description
+    ? `${description} (${galleryName}, full size, photo ${i + 1} of ${total})`
     : `${galleryName}: full size photo ${i + 1} of ${total}`;
   return {
     fullURL,
@@ -75,8 +89,10 @@ const slides = await Promise.all(items.map(async (m, i) => {
     buttonAlt,
     thumbAlt,
     fullAlt,
-    width: a.width || 0,
-    height: a.height || 0,
+    // Intrinsic size of the file actually served, so the CLS reservation and
+    // the browser's decode hint match the 1280-wide variant, not the original.
+    width: full.width || a.width || 0,
+    height: full.height || a.height || 0,
   };
 }));
 

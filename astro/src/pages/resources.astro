@@ -6,6 +6,7 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import CmsImage from '~/components/CmsImage.astro';
+import { mediaAltForUrl } from '~/lib/mediaAlt';
 
 interface ResourceCard {
   title: string;
@@ -16,7 +17,7 @@ interface ResourceCard {
   alt: string;
 }
 
-const cards: ResourceCard[] = [
+const baseCards: ResourceCard[] = [
   {
     title: 'Meet the Team',
     cta: 'Click here',
@@ -24,9 +25,17 @@ const cards: ResourceCard[] = [
     img: 'https://i2i.icjia-api.cloud/uploads/thumbnail_Meet_the_Team_c494e03eaf.jpg',
     alt: 'Meet the Team',
   },
-  // The separate "Grant Opportunities" card is gone in v3 — that page merged
-  // into Training & Technical Assistance, so a second card pointing at the
-  // same destination would just be a duplicate.
+  // /grant-opportunities/ is a page again (it was merged into Training &
+  // Technical Assistance in v3, then restored in Week 8 when i2i asked for it
+  // to stay in the site map), so its card is back too — the page needs at
+  // least one link into it, or it is an orphan search engines discount.
+  {
+    title: 'Grant Opportunities',
+    cta: 'Apply here',
+    link: '/grant-opportunities/',
+    img: 'https://i2i.icjia-api.cloud/uploads/thumbnail_resources_Grants_b34029355c.png',
+    alt: 'Grant Opportunities',
+  },
   {
     title: 'Training & Technical Assistance',
     cta: 'Register here',
@@ -49,6 +58,12 @@ const cards: ResourceCard[] = [
     alt: 'Special Announcements',
   },
 ];
+
+// The picture's alt text comes from the media library; the card title above is
+// only the fallback for a file that has none.
+const cards: ResourceCard[] = await Promise.all(
+  baseCards.map(async (c) => ({ ...c, alt: (await mediaAltForUrl(c.img)) ?? c.alt })),
+);
 ---
 
 <BaseLayout

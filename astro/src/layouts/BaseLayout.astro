@@ -48,6 +48,12 @@ interface Props {
    * Pass on detail pages alongside publishedAt.
    */
   updatedAt?: string;
+  /**
+   * Keep the page out of search engines. Set on the placeholder that stands
+   * at an archived entry's old address: the words live on /archive/ now, and
+   * two copies of a page compete with each other in results.
+   */
+  noindex?: boolean;
 }
 
 const {
@@ -59,6 +65,7 @@ const {
   pageBackground = '#ffffff',
   publishedAt,
   updatedAt,
+  noindex = false,
 } = Astro.props;
 
 // Truncate meta description to ≤ 160 chars (SEO best practice; Google truncates
@@ -133,6 +140,7 @@ ldJSON['dateModified']  = dateModified;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <SEO
+      noindex={noindex}
       title={seoTitle}
       description={description}
       canonical={canonical}
