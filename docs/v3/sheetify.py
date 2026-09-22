@@ -69,6 +69,18 @@ def number_rows(t):
         t = t[:tb.start()] + re.sub(r'(<tr[^>]*>)', num, tb.group(0)) + t[tb.end():]
     return t
 
+ICON_CHARS = ('\u2705', '\u274c', '\u26a0', '\u2139')
+KEY_ITEMS = [
+    ('\u2705', 'Pass — or a count of zero.'),
+    ('\u274c', 'A failure. The one found was fixed the same day.'),
+    ('\u26a0\ufe0f', 'A question the engine put to a person because it could not decide by machine. Not a failure; every one was answered in the site\u2019s code the same day.'),
+    ('\u2139\ufe0f', 'A reminder from the engine\u2019s fixed checklist, raised on every page of every website. Not a finding.'),
+]
+def icon_key(open_=False, cls='sheet__key'):
+    items = ''.join(f'<li><span class="ico-key">{ch}</span> {htmlmod.escape(text)}</li>' for ch, text in KEY_ITEMS)
+    return (f'<details class="{cls}"{" open" if open_ else ""}><summary>What the icons mean</summary>'
+            f'<ul class="sheet__key-list">{items}</ul></details>')
+
 tables = list(re.finditer(r'<table[\s>].*?</table>', doc, re.S))
 out, last, written = [], 0, []
 for i, m in enumerate(tables, 1):
@@ -87,7 +99,8 @@ for i, m in enumerate(tables, 1):
         f'<div class="sheet" id="sheet-{i}">'
         f'<div class="sheet__bar"><span class="sheet__name">Table {i} · {htmlmod.escape(name)}</span>'
         f'<span class="sheet__meta">{len(body_rows)} rows × {ncols} columns</span>'
-        f'<a class="sheet__csv" href="{outdir}/{fname}" download>Download CSV</a></div>'
+        f'<a class="sheet__csv" href="{outdir}/{fname}" download>Download CSV</a>'
+        f'{icon_key() if any(c in src for c in ICON_CHARS) else ""}</div>'
         f'<div class="sheet__scroll table-scroll">{number_rows(src)}</div></div>'
     )
     out.append(doc[last:m.start()]); out.append(wrapped); last = m.end()
@@ -101,6 +114,7 @@ note = (f'<p class="sheets-note">Every table in this report is a spreadsheet: th
         f'it as CSV (opens in Excel, Numbers or Google Sheets), or take '
         f'<a href="{outdir}/all-tables.zip" download>all {len(written)} tables as one ZIP</a>. '
         f'The same data, as one JSON file, is linked in the appendix.</p>')
+note = note + icon_key(open_=True, cls='sheet__key sheet__key--top')
 doc = doc.replace('</header>', '</header>\n' + note, 1) if '</header>' in doc else doc.replace('<body>', '<body>\n' + note, 1)
 
 CSS = """
@@ -126,7 +140,14 @@ CSS = """
 .sheet thead th.sheet__n{z-index:2}
 .sheet td:has(> strong) strong{color:#041f60}
 .sheet table td{line-height:1.35}
-@media print{.sheet__scroll{max-height:none;overflow:visible}.sheet__csv{display:none}}
+.sheet__key{flex-basis:100%;font-size:.8rem;color:#1f2937}
+.sheet__key summary{cursor:pointer;color:#0b3d91;font-weight:700;padding:.15rem 0;list-style:revert}
+.sheet__key summary:focus-visible{outline:2px solid #0b3d91;outline-offset:2px}
+.sheet__key-list{margin:.35rem 0 .25rem;padding-left:1.25rem;line-height:1.5}
+.sheet__key-list li{margin:0 0 .15rem}
+.sheet__key--top{margin:0 0 1.5rem;padding:.6rem .9rem;background:#fff;border:1px solid #c9ced6;border-radius:6px;font-size:.9rem}
+.ico-key{display:inline-block;min-width:1.6em}
+@media print{.sheet__scroll{max-height:none;overflow:visible}.sheet__csv{display:none}.sheet__key{display:none}}
 </style>
 """
 doc = doc.replace('</head>', CSS + '</head>', 1)
