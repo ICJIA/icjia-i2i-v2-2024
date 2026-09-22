@@ -2,6 +2,7 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import searchFullText from './src/integrations/searchFullText';
+import checkerFriendlyCss from './src/integrations/checkerFriendlyCss';
 import { readFileSync } from 'node:fs';
 
 // The addresses archived entries vacated, from the manifest the build writes at
@@ -71,6 +72,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [
+    // After the build: gives @property rules their own <style> block so
+    // Siteimprove's engine reads the rest (see src/integrations/checkerFriendlyCss.ts).
+    checkerFriendlyCss(),
     sitemap({
       filter: (page) =>
         // Mirrors the Nuxt pipeline's hideFromSitemap exclusions.

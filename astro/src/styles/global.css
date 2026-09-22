@@ -236,6 +236,17 @@ h4 {
   display: list-item;
 }
 
+/* Footer links are white on the footer's navy (14:1). This rule lives here, in
+ * plain global CSS, and not only in SiteFooter.astro: Astro scopes a
+ * component's rules with generated attribute selectors, and at least one
+ * checker (Siteimprove's engine) did not apply the scoped rule and measured
+ * the links as the browser's default link blue on navy, 1.51:1. A plain
+ * selector no engine can misread keeps the measured colour the real one. */
+.site-footer a,
+.site-footer .footer-link-item {
+  color: #fff;
+}
+
 /* Captioned pictures. The figure shrinks to the picture's width, so the
  * caption sits under the picture and wraps at its edges (width: 0 keeps the
  * caption's own length out of the width calculation; min-width: 100% then
