@@ -8524,7 +8524,69 @@
    "pagesInError": [
     "https://v3--i2i.netlify.app/search/"
    ]
-  }
+  },
+  "sitemapRunAfterFix": {
+   "started": "2026-09-22T17:19:13Z",
+   "finished": "2026-09-22T17:20:35Z",
+   "total": 37,
+   "passes": 37,
+   "errors": 0,
+   "pagesInError": []
+  },
+  "searchPageAfterFix": [
+   {
+    "route": "/search/",
+    "viewport": "desktop",
+    "scheme": "light",
+    "timestamp": "2026-09-22T17:19:38.907Z",
+    "prefersDark": false,
+    "submitButtonPresent": true,
+    "counts": {
+     "error": 0,
+     "warning": 15,
+     "notice": 70
+    }
+   },
+   {
+    "route": "/search/",
+    "viewport": "desktop",
+    "scheme": "dark",
+    "timestamp": "2026-09-22T17:19:40.293Z",
+    "prefersDark": true,
+    "submitButtonPresent": true,
+    "counts": {
+     "error": 0,
+     "warning": 15,
+     "notice": 70
+    }
+   },
+   {
+    "route": "/search/",
+    "viewport": "mobile",
+    "scheme": "light",
+    "timestamp": "2026-09-22T17:19:41.867Z",
+    "prefersDark": false,
+    "submitButtonPresent": true,
+    "counts": {
+     "error": 0,
+     "warning": 19,
+     "notice": 70
+    }
+   },
+   {
+    "route": "/search/",
+    "viewport": "mobile",
+    "scheme": "dark",
+    "timestamp": "2026-09-22T17:19:43.445Z",
+    "prefersDark": true,
+    "submitButtonPresent": true,
+    "counts": {
+     "error": 0,
+     "warning": 19,
+     "notice": 70
+    }
+   }
+  ]
  },
  "reflowAt320px": {
   "pages": 35,
