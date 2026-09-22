@@ -16315,6 +16315,1958 @@
     ]
    }
   },
+  "finalPa11yCheck": {
+   "commit": "617c3be",
+   "source": {
+    "started": "2026-09-22T21:19:58.005Z",
+    "finished": "2026-09-22T21:22:14.302Z",
+    "engine": "HTML_CodeSniffer via Pa11y",
+    "standard": "WCAG2AA",
+    "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "source": "pa11y from registry.npmjs.org, run through puppeteer-core in the installed Google Chrome",
+    "shards": 2
+   },
+   "totals": {
+    "runs": 148,
+    "errors": 0,
+    "warnings": 0,
+    "notices": 10732,
+    "pages": 37
+   },
+   "runs": [
+    {
+     "route": "/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:00.484Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 68
+     },
+     "error": null
+    },
+    {
+     "route": "/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:00.484Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 68
+     },
+     "error": null
+    },
+    {
+     "route": "/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:02.104Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 68
+     },
+     "error": null
+    },
+    {
+     "route": "/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:02.104Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 68
+     },
+     "error": null
+    },
+    {
+     "route": "/announcements/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:04.100Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 63
+     },
+     "error": null
+    },
+    {
+     "route": "/announcements/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:04.097Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 63
+     },
+     "error": null
+    },
+    {
+     "route": "/announcements/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:05.705Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 63
+     },
+     "error": null
+    },
+    {
+     "route": "/announcements/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:05.833Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 63
+     },
+     "error": null
+    },
+    {
+     "route": "/announcements/i2i-team-growth/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:07.793Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/announcements/i2i-team-growth/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:07.803Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/announcements/i2i-team-growth/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:09.404Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/announcements/i2i-team-growth/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:09.398Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/archive/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:11.613Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 62
+     },
+     "error": null
+    },
+    {
+     "route": "/archive/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:11.675Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 62
+     },
+     "error": null
+    },
+    {
+     "route": "/archive/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:13.196Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 62
+     },
+     "error": null
+    },
+    {
+     "route": "/archive/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:13.428Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 62
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:15.225Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 95
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:15.334Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 95
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:16.823Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 95
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:16.924Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 95
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/aaliyah-gaston/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:18.818Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/aaliyah-gaston/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:18.818Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/aaliyah-gaston/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:20.463Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/aaliyah-gaston/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:20.404Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/andrea-gatewood/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:22.526Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/andrea-gatewood/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:22.371Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/andrea-gatewood/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:24.132Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/andrea-gatewood/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:24.068Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/biography/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:27.245Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/biography/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:27.122Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/biography/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:28.841Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/biography/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:28.699Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/brandon-hilton/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:30.742Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/brandon-hilton/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:30.608Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/brandon-hilton/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:32.321Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/brandon-hilton/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:32.195Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/chandrea-chaiyarat/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:34.209Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/chandrea-chaiyarat/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:34.173Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/chandrea-chaiyarat/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:35.780Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/chandrea-chaiyarat/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:35.751Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/clair-daney/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:37.767Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/clair-daney/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:37.759Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/clair-daney/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:39.376Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/clair-daney/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:39.382Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/cornelius-davis/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:41.290Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/cornelius-davis/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:41.289Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/cornelius-davis/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:42.885Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/cornelius-davis/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:42.879Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/courtney-wade/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:44.878Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/courtney-wade/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:44.873Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/courtney-wade/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:46.471Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/courtney-wade/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:46.471Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/demetri-alexakos/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:48.483Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/demetri-alexakos/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:48.477Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/demetri-alexakos/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:50.080Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/demetri-alexakos/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:50.074Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/dr-tasha-williams/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:52.070Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/dr-tasha-williams/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:52.067Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/dr-tasha-williams/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:53.662Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/dr-tasha-williams/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:53.653Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/katherine-l-staten/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:55.565Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/katherine-l-staten/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:55.554Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/katherine-l-staten/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:57.190Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/biographies/katherine-l-staten/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:57.160Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/cohorts/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:20:59.075Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 88
+     },
+     "error": null
+    },
+    {
+     "route": "/cohorts/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:20:59.085Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 88
+     },
+     "error": null
+    },
+    {
+     "route": "/cohorts/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:01.864Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 88
+     },
+     "error": null
+    },
+    {
+     "route": "/cohorts/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:01.763Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 88
+     },
+     "error": null
+    },
+    {
+     "route": "/contact/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:03.745Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 88
+     },
+     "error": null
+    },
+    {
+     "route": "/contact/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:03.785Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 88
+     },
+     "error": null
+    },
+    {
+     "route": "/contact/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:05.329Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 88
+     },
+     "error": null
+    },
+    {
+     "route": "/contact/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:05.387Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 88
+     },
+     "error": null
+    },
+    {
+     "route": "/graduations/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:07.237Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 65
+     },
+     "error": null
+    },
+    {
+     "route": "/graduations/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:07.249Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 65
+     },
+     "error": null
+    },
+    {
+     "route": "/graduations/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:08.833Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 65
+     },
+     "error": null
+    },
+    {
+     "route": "/graduations/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:08.945Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 65
+     },
+     "error": null
+    },
+    {
+     "route": "/graduations/2023-i2i-graduation/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:10.717Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 97
+     },
+     "error": null
+    },
+    {
+     "route": "/graduations/2023-i2i-graduation/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:10.920Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 97
+     },
+     "error": null
+    },
+    {
+     "route": "/graduations/2023-i2i-graduation/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:12.407Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 97
+     },
+     "error": null
+    },
+    {
+     "route": "/graduations/2023-i2i-graduation/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:12.485Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 97
+     },
+     "error": null
+    },
+    {
+     "route": "/grant-opportunities/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:14.391Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 64
+     },
+     "error": null
+    },
+    {
+     "route": "/grant-opportunities/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:14.391Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 64
+     },
+     "error": null
+    },
+    {
+     "route": "/grant-opportunities/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:15.992Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 64
+     },
+     "error": null
+    },
+    {
+     "route": "/grant-opportunities/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:15.994Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 64
+     },
+     "error": null
+    },
+    {
+     "route": "/privacy/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:17.938Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 80
+     },
+     "error": null
+    },
+    {
+     "route": "/privacy/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:17.977Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 80
+     },
+     "error": null
+    },
+    {
+     "route": "/privacy/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:19.535Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 80
+     },
+     "error": null
+    },
+    {
+     "route": "/privacy/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:19.561Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 80
+     },
+     "error": null
+    },
+    {
+     "route": "/program-approach/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:21.562Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 62
+     },
+     "error": null
+    },
+    {
+     "route": "/program-approach/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:21.562Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 62
+     },
+     "error": null
+    },
+    {
+     "route": "/program-approach/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:23.153Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 62
+     },
+     "error": null
+    },
+    {
+     "route": "/program-approach/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:23.153Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 62
+     },
+     "error": null
+    },
+    {
+     "route": "/program-overview/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:25.175Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 65
+     },
+     "error": null
+    },
+    {
+     "route": "/program-overview/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:25.174Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 65
+     },
+     "error": null
+    },
+    {
+     "route": "/program-overview/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:26.785Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 65
+     },
+     "error": null
+    },
+    {
+     "route": "/program-overview/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:26.784Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 65
+     },
+     "error": null
+    },
+    {
+     "route": "/resources/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:28.717Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 77
+     },
+     "error": null
+    },
+    {
+     "route": "/resources/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:28.717Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 77
+     },
+     "error": null
+    },
+    {
+     "route": "/resources/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:30.493Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 77
+     },
+     "error": null
+    },
+    {
+     "route": "/resources/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:30.429Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 77
+     },
+     "error": null
+    },
+    {
+     "route": "/search/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:33.234Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 70
+     },
+     "error": null
+    },
+    {
+     "route": "/search/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:33.234Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 70
+     },
+     "error": null
+    },
+    {
+     "route": "/search/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:34.666Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 70
+     },
+     "error": null
+    },
+    {
+     "route": "/search/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:34.832Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 70
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlight-submission/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:36.700Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 78
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlight-submission/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:36.711Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 78
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlight-submission/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:38.302Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 78
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlight-submission/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:38.303Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 78
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:40.173Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 86
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:40.275Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 86
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:41.757Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 86
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:41.842Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 86
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/chm-bible-theatre-productions/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:43.676Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 92
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/chm-bible-theatre-productions/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:43.721Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 92
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/chm-bible-theatre-productions/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:45.284Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 92
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/chm-bible-theatre-productions/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:45.298Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 92
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/equiticity/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:47.300Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 76
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/equiticity/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:47.302Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 76
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/equiticity/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:48.892Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 76
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/equiticity/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:48.895Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 76
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/metro-east-organizing-coalition/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:50.911Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 79
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/metro-east-organizing-coalition/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:50.911Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 79
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/metro-east-organizing-coalition/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:52.511Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 79
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/metro-east-organizing-coalition/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:52.513Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 79
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/public-narrative/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:54.574Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 67
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/public-narrative/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:54.574Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 67
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/public-narrative/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:56.181Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 67
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/public-narrative/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:56.181Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 67
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/reassemble-education-and-training/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:58.074Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 79
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/reassemble-education-and-training/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:58.199Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 79
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/reassemble-education-and-training/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:21:59.680Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 79
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/reassemble-education-and-training/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:21:59.764Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 79
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/true-believers-community-connections/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:22:01.689Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 94
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/true-believers-community-connections/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:22:01.682Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 94
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/true-believers-community-connections/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:22:03.304Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 94
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/true-believers-community-connections/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:22:03.300Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 94
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/urban-male-network/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:22:05.325Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/urban-male-network/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:22:05.328Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/urban-male-network/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:22:06.928Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/urban-male-network/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:22:06.928Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/vision-of-restoration/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:22:08.852Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/vision-of-restoration/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:22:08.852Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/vision-of-restoration/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:22:10.453Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/spotlights/vision-of-restoration/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:22:10.460Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 66
+     },
+     "error": null
+    },
+    {
+     "route": "/training-and-technical-assistance/",
+     "viewport": "desktop",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:22:12.480Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 64
+     },
+     "error": null
+    },
+    {
+     "route": "/training-and-technical-assistance/",
+     "viewport": "desktop",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:22:12.488Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 64
+     },
+     "error": null
+    },
+    {
+     "route": "/training-and-technical-assistance/",
+     "viewport": "mobile",
+     "scheme": "dark",
+     "timestamp": "2026-09-22T21:22:14.084Z",
+     "prefersDark": true,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 64
+     },
+     "error": null
+    },
+    {
+     "route": "/training-and-technical-assistance/",
+     "viewport": "mobile",
+     "scheme": "light",
+     "timestamp": "2026-09-22T21:22:14.103Z",
+     "prefersDark": false,
+     "counts": {
+      "error": 0,
+      "warning": 0,
+      "notice": 64
+     },
+     "error": null
+    }
+   ],
+   "sitemapRun": {
+    "started": "2026-09-22T21:22:31Z",
+    "finished": "2026-09-22T21:23:50Z",
+    "total": 37,
+    "passes": 37,
+    "errors": 0
+   }
+  },
   "siteimproveAlfa": {
    "before": {
     "meta": {
