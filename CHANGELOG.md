@@ -47,6 +47,15 @@ a `.llm.md` plain-text edition and a screenshot gallery), built by
   comes from the library's caption field via `cmsCaption()` /
   `mediaCaptionForUrl()`, else the alt text — and a caption identical to
   the alt is `aria-hidden` so screen readers hear it once.
+- **Siteimprove-readable stylesheet** (`src/integrations/checkerFriendlyCss.ts`,
+  run after every build). Siteimprove's engine (Alfa) rejects a whole `<style>`
+  block that contains a CSS `@property` rule — Tailwind 4 registers 37 of its
+  variables that way — and so read the white footer links as the browser's
+  default blue on navy (1.51:1) while every browser shows 14:1. The build now
+  gives those registrations their own `<style>` block; browsers treat it
+  identically, and Alfa (run locally on all 37 pages) goes from 4 contrast
+  failures per page to 0. The footer link colour is also stated in plain
+  global CSS. Unit test: `tests/unit/checkerFriendlyCss.test.ts`.
 - **The assessment's tables are spreadsheets** (`docs/v3/sheetify.py`, run by
   `build-audit.sh`): toolbar with name, size and a CSV download per table,
   row numbers, gridlines, a sticky header, plus `all-tables.zip`; static

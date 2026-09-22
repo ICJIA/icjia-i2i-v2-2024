@@ -16315,6 +16315,814 @@
     ]
    }
   },
+  "siteimproveAlfa": {
+   "before": {
+    "meta": {
+     "origin": "https://v3--i2i.netlify.app",
+     "started": "2026-09-22T21:12:07.360Z",
+     "finished": "2026-09-22T21:12:20.991Z",
+     "engine": "Siteimprove Alfa (@siteimprove/alfa-rules 0.119.0), rule SIA-R69 text contrast"
+    },
+    "pages": 37,
+    "failed": 148,
+    "passed": 906,
+    "pagesFailing": 37,
+    "results": [
+     {
+      "route": "/",
+      "failed": 4,
+      "passed": 29,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:08.300Z"
+     },
+     {
+      "route": "/announcements/",
+      "failed": 4,
+      "passed": 20,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:08.425Z"
+     },
+     {
+      "route": "/announcements/i2i-team-growth/",
+      "failed": 4,
+      "passed": 18,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:08.824Z"
+     },
+     {
+      "route": "/archive/",
+      "failed": 4,
+      "passed": 13,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:09.151Z"
+     },
+     {
+      "route": "/biographies/",
+      "failed": 4,
+      "passed": 53,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:09.289Z"
+     },
+     {
+      "route": "/biographies/aaliyah-gaston/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:09.710Z"
+     },
+     {
+      "route": "/biographies/andrea-gatewood/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:10.122Z"
+     },
+     {
+      "route": "/biographies/biography/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:10.733Z"
+     },
+     {
+      "route": "/biographies/brandon-hilton/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:11.210Z"
+     },
+     {
+      "route": "/biographies/chandrea-chaiyarat/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:11.483Z"
+     },
+     {
+      "route": "/biographies/clair-daney/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:11.934Z"
+     },
+     {
+      "route": "/biographies/cornelius-davis/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:12.430Z"
+     },
+     {
+      "route": "/biographies/courtney-wade/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:12.911Z"
+     },
+     {
+      "route": "/biographies/demetri-alexakos/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:13.368Z"
+     },
+     {
+      "route": "/biographies/dr-tasha-williams/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:13.513Z"
+     },
+     {
+      "route": "/biographies/katherine-l-staten/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:13.992Z"
+     },
+     {
+      "route": "/cohorts/",
+      "failed": 4,
+      "passed": 42,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:14.148Z"
+     },
+     {
+      "route": "/contact/",
+      "failed": 4,
+      "passed": 32,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:14.628Z"
+     },
+     {
+      "route": "/graduations/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:14.888Z"
+     },
+     {
+      "route": "/graduations/2023-i2i-graduation/",
+      "failed": 4,
+      "passed": 28,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:15.034Z"
+     },
+     {
+      "route": "/grant-opportunities/",
+      "failed": 4,
+      "passed": 15,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:15.295Z"
+     },
+     {
+      "route": "/privacy/",
+      "failed": 4,
+      "passed": 38,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:15.578Z"
+     },
+     {
+      "route": "/program-approach/",
+      "failed": 4,
+      "passed": 32,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:15.677Z"
+     },
+     {
+      "route": "/program-overview/",
+      "failed": 4,
+      "passed": 70,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:15.826Z"
+     },
+     {
+      "route": "/resources/",
+      "failed": 4,
+      "passed": 24,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:16.102Z"
+     },
+     {
+      "route": "/search/",
+      "failed": 4,
+      "passed": 14,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:16.540Z"
+     },
+     {
+      "route": "/spotlight-submission/",
+      "failed": 4,
+      "passed": 21,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:16.794Z"
+     },
+     {
+      "route": "/spotlights/",
+      "failed": 4,
+      "passed": 40,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:17.145Z"
+     },
+     {
+      "route": "/spotlights/chm-bible-theatre-productions/",
+      "failed": 4,
+      "passed": 30,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:17.605Z"
+     },
+     {
+      "route": "/spotlights/equiticity/",
+      "failed": 4,
+      "passed": 26,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:18.217Z"
+     },
+     {
+      "route": "/spotlights/metro-east-organizing-coalition/",
+      "failed": 4,
+      "passed": 27,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:18.658Z"
+     },
+     {
+      "route": "/spotlights/public-narrative/",
+      "failed": 4,
+      "passed": 23,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:19.091Z"
+     },
+     {
+      "route": "/spotlights/reassemble-education-and-training/",
+      "failed": 4,
+      "passed": 27,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:19.227Z"
+     },
+     {
+      "route": "/spotlights/true-believers-community-connections/",
+      "failed": 4,
+      "passed": 33,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:19.706Z"
+     },
+     {
+      "route": "/spotlights/urban-male-network/",
+      "failed": 4,
+      "passed": 25,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:20.200Z"
+     },
+     {
+      "route": "/spotlights/vision-of-restoration/",
+      "failed": 4,
+      "passed": 23,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:20.651Z"
+     },
+     {
+      "route": "/training-and-technical-assistance/",
+      "failed": 4,
+      "passed": 35,
+      "cantTell": 0,
+      "failures": [
+       "Illinois Criminal Justice Information Authority",
+       "Privacy",
+       "Contact",
+       "Newsletter"
+      ],
+      "at": "2026-09-22T21:12:20.913Z"
+     }
+    ]
+   },
+   "after": {
+    "meta": {
+     "origin": "https://v3--i2i.netlify.app",
+     "started": "2026-09-22T21:15:39.581Z",
+     "finished": "2026-09-22T21:15:53.260Z",
+     "engine": "Siteimprove Alfa (@siteimprove/alfa-rules 0.119.0), rule SIA-R69 text contrast"
+    },
+    "pages": 37,
+    "failed": 0,
+    "passed": 1017,
+    "pagesFailing": 0,
+    "results": [
+     {
+      "route": "/",
+      "failed": 0,
+      "passed": 32,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:40.177Z"
+     },
+     {
+      "route": "/announcements/",
+      "failed": 0,
+      "passed": 23,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:40.474Z"
+     },
+     {
+      "route": "/announcements/i2i-team-growth/",
+      "failed": 0,
+      "passed": 21,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:40.792Z"
+     },
+     {
+      "route": "/archive/",
+      "failed": 0,
+      "passed": 16,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:41.062Z"
+     },
+     {
+      "route": "/biographies/",
+      "failed": 0,
+      "passed": 56,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:41.368Z"
+     },
+     {
+      "route": "/biographies/aaliyah-gaston/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:41.763Z"
+     },
+     {
+      "route": "/biographies/andrea-gatewood/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:42.083Z"
+     },
+     {
+      "route": "/biographies/biography/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:42.513Z"
+     },
+     {
+      "route": "/biographies/brandon-hilton/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:42.819Z"
+     },
+     {
+      "route": "/biographies/chandrea-chaiyarat/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:43.298Z"
+     },
+     {
+      "route": "/biographies/clair-daney/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:43.743Z"
+     },
+     {
+      "route": "/biographies/cornelius-davis/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:44.168Z"
+     },
+     {
+      "route": "/biographies/courtney-wade/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:44.482Z"
+     },
+     {
+      "route": "/biographies/demetri-alexakos/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:44.919Z"
+     },
+     {
+      "route": "/biographies/dr-tasha-williams/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:45.323Z"
+     },
+     {
+      "route": "/biographies/katherine-l-staten/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:45.711Z"
+     },
+     {
+      "route": "/cohorts/",
+      "failed": 0,
+      "passed": 45,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:46.084Z"
+     },
+     {
+      "route": "/contact/",
+      "failed": 0,
+      "passed": 35,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:46.598Z"
+     },
+     {
+      "route": "/graduations/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:46.850Z"
+     },
+     {
+      "route": "/graduations/2023-i2i-graduation/",
+      "failed": 0,
+      "passed": 31,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:47.342Z"
+     },
+     {
+      "route": "/grant-opportunities/",
+      "failed": 0,
+      "passed": 18,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:47.622Z"
+     },
+     {
+      "route": "/privacy/",
+      "failed": 0,
+      "passed": 41,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:47.882Z"
+     },
+     {
+      "route": "/program-approach/",
+      "failed": 0,
+      "passed": 35,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:48.140Z"
+     },
+     {
+      "route": "/program-overview/",
+      "failed": 0,
+      "passed": 73,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:48.456Z"
+     },
+     {
+      "route": "/resources/",
+      "failed": 0,
+      "passed": 27,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:48.736Z"
+     },
+     {
+      "route": "/search/",
+      "failed": 0,
+      "passed": 17,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:49.074Z"
+     },
+     {
+      "route": "/spotlight-submission/",
+      "failed": 0,
+      "passed": 24,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:49.367Z"
+     },
+     {
+      "route": "/spotlights/",
+      "failed": 0,
+      "passed": 43,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:49.665Z"
+     },
+     {
+      "route": "/spotlights/chm-bible-theatre-productions/",
+      "failed": 0,
+      "passed": 33,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:50.077Z"
+     },
+     {
+      "route": "/spotlights/equiticity/",
+      "failed": 0,
+      "passed": 29,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:50.498Z"
+     },
+     {
+      "route": "/spotlights/metro-east-organizing-coalition/",
+      "failed": 0,
+      "passed": 30,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:50.933Z"
+     },
+     {
+      "route": "/spotlights/public-narrative/",
+      "failed": 0,
+      "passed": 26,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:51.265Z"
+     },
+     {
+      "route": "/spotlights/reassemble-education-and-training/",
+      "failed": 0,
+      "passed": 30,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:51.707Z"
+     },
+     {
+      "route": "/spotlights/true-believers-community-connections/",
+      "failed": 0,
+      "passed": 36,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:52.154Z"
+     },
+     {
+      "route": "/spotlights/urban-male-network/",
+      "failed": 0,
+      "passed": 28,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:52.485Z"
+     },
+     {
+      "route": "/spotlights/vision-of-restoration/",
+      "failed": 0,
+      "passed": 26,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:52.897Z"
+     },
+     {
+      "route": "/training-and-technical-assistance/",
+      "failed": 0,
+      "passed": 38,
+      "cantTell": 0,
+      "failures": [],
+      "at": "2026-09-22T21:15:53.173Z"
+     }
+    ]
+   },
+   "cause": "Alfa rejects a style block containing an @property rule; the build now gives those rules their own style block"
+  },
   "finalVerification": [
    {
     "route": "/",
@@ -21344,7 +22152,8 @@
   "Reports published in Markdown, LLM-ready and JSON editions with a screenshot gallery",
   "Removed every HTML_CodeSniffer warning (2,884 → 0) by changing ten markup patterns; no visual change",
   "Merged three bold-only labels with their text in the Urban Male Network spotlight body",
-  "A caption under every picture from the content system (caption field, else the alt text)"
+  "A caption under every picture from the content system (caption field, else the alt text)",
+  "Siteimprove-readable stylesheet: @property rules in their own style block (its engine had measured the white footer links as default blue, 1.51:1)"
  ],
  "stillNeeded": [
   "Commit the seven schema.json changes to the CMS project source if it is deployed from git",
