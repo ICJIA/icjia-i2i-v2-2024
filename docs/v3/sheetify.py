@@ -130,5 +130,32 @@ CSS = """
 </style>
 """
 doc = doc.replace('</head>', CSS + '</head>', 1)
+
+# Every status icon carries its meaning: a tooltip on hover (title) and an
+# accessible name (role="img" + aria-label) so a screen reader hears "pass"
+# rather than "check mark button". Only text between tags is touched.
+ICONS = {
+    '\u2705': ('pass', 'Pass — or a count of zero'),
+    '\u274c': ('failure', 'A failure — the one found was fixed the same day'),
+    '\u26a0\ufe0f': ('question', 'A question the engine put to a person because it could not decide by machine — not a failure; every one was answered in the site\u2019s code the same day'),
+    '\u26a0': ('question', 'A question the engine put to a person because it could not decide by machine — not a failure; every one was answered in the site\u2019s code the same day'),
+    '\u2139\ufe0f': ('reminder', 'A reminder from the engine\u2019s fixed checklist — raised on every page of every website; not a finding'),
+    '\u2139': ('reminder', 'A reminder from the engine\u2019s fixed checklist — raised on every page of every website; not a finding'),
+}
+ICON_RX = re.compile('(\u26a0\ufe0f|\u2139\ufe0f|\u2705|\u274c|\u26a0(?!\ufe0f)|\u2139(?!\ufe0f))')
+def label_icons(html):
+    # One pass with a single alternation, so a wrapped "⚠️" is never matched
+    # again by the bare "⚠" fallback (which would split off its emoji selector).
+    parts = re.split(r'(<[^>]+>)', html)
+    def wrap(m):
+        ch = m.group(1); kind, text = ICONS[ch]; esc = htmlmod.escape(text, quote=True)
+        return f'<span class="ico ico--{kind}" role="img" aria-label="{esc}" title="{esc}">{ch}</span>'
+    for k, part in enumerate(parts):
+        if not part.startswith('<'): parts[k] = ICON_RX.sub(wrap, part)
+    out = ''.join(parts)
+    return out, out.count('class="ico ')
+doc, icons = label_icons(doc)
+doc = doc.replace('</head>', '<style>.ico{cursor:help;border-bottom:1px dotted #9aa3b2;padding:0 .05em}.ico:hover{background:#fff7e0}</style></head>', 1)
 open(path, 'w', encoding='utf-8').write(doc)
+print(f'  icons given tooltips and labels: {icons}')
 print(f'  spreadsheets: {len(tables)} tables -> {outdir}/ ({len(written)} CSV files + all-tables.zip)')
