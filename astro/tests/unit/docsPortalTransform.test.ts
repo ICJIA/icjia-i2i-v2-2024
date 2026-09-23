@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   colorTrends,
   dropColgroups,
+  emptyHeadersToCells,
   extractBody,
   focusableCodeBlocks,
   iconTips,
@@ -16,6 +17,28 @@ import {
 } from '../../docs-portal/lib/transform.mjs';
 
 describe('docs portal: report transforms', () => {
+  // pandoc writes a blank Markdown header (a corner or row-number column) as
+  // <th></th>: axe flags it (empty-table-header) on every report page, and a
+  // screen reader announces a column with no name.
+  it('turns an empty header cell into an ordinary cell, and keeps headers that name something', () => {
+    const table =
+      '<table><thead><tr class="header"><th></th><th>What</th><th style="text-align: left;"> </th></tr></thead>' +
+      '<tbody><tr><td>1</td><td>x</td><td>y</td></tr></tbody></table>';
+    expect(emptyHeadersToCells(table)).toBe(
+      '<table><thead><tr class="header"><td></td><th>What</th><td style="text-align: left;"> </td></tr></thead>' +
+        '<tbody><tr><td>1</td><td>x</td><td>y</td></tr></tbody></table>',
+    );
+    expect(emptyHeadersToCells('<th scope="col"><span></span>&nbsp;</th><th>✅ Result</th>')).toBe(
+      '<td><span></span>&nbsp;</td><th>✅ Result</th>',
+    );
+  });
+
+  it('runs that on every report it prepares', () => {
+    expect(prepareReport('<body><table><thead><tr><th></th><th>A</th></tr></thead></table></body>')).not.toMatch(
+      /<th>\s*<\/th>/,
+    );
+  });
+
   it('keeps only the body of a standalone document, dropping its styles', () => {
     const html =
       '<!DOCTYPE html><html><head><style>body{background:#f5e7de}</style></head><body class="x">\n<p>Hi</p>\n</body></html>';

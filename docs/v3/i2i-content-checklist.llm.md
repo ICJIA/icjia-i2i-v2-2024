@@ -43,7 +43,7 @@ The decisions and material only i2i can supply · September 2026
 
 IDS asked every unit to sort its web pages into three groups before the federal accessibility deadline in April 2027: **Active** (stays up), **Archive** (kept for the record and marked as archived) or **Remove**. The i2i workbook is filled in, except for these three answers.
 
-| | What we need | Where to look |
+| # | What we need | Where to look |
 |---|---|---|
 | 1 | **Which 2023 items go to the archive?** The workbook suggests the "i2i Team Growth" announcement and the 2023 graduation. We suggest the Cohort Graduations list itself stays current, because future graduations will appear there. An archived page stays readable, in full, on the Archive page. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) · [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) |
 | 2 | **Is everyone on Meet the Team still with i2i?** Eleven people are listed. A page for anyone who has left can be archived or removed. | [Meet the Team](https://v3--i2i.netlify.app/biographies/) |

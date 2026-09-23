@@ -39,6 +39,12 @@ workbook against the draft.
   page type that shows one (pages, announcements, graduations, spotlights):
   it came after the article and gallery in the code, so Tab jumped back up
   the page. Same look (grid placement).
+- **Every documentation page is free of axe violations.** The portal turns
+  an empty table header cell into an ordinary cell (`emptyHeadersToCells` in
+  `docs-portal/lib/transform.mjs`, two new tests): pandoc writes a blank
+  Markdown header as `<th></th>`, which axe reported (`empty-table-header`) on
+  the progress report and the assessment. The checklist's own row-number
+  column now has a heading. axe-core 4.13.0 on all five portal pages: 0.
 - Tests: `tests/e2e/gallery.test.ts` now 12 (Tab order, Next/Previous and
   the announcement, wrapping, the page staying still, the guide, the
   contents box first), written first and watched failing. axe-core 4.13.0 on

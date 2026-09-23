@@ -63,6 +63,19 @@ const cellText = (inner) =>
     .trim();
 
 /**
+ * An empty header cell becomes an ordinary cell. pandoc writes a blank
+ * Markdown header (a corner, or a column of row numbers) as `<th></th>`, which
+ * names nothing: axe reports it on every report page (empty-table-header), and
+ * a screen reader announces a column with no name. As a `<td>` it is simply
+ * the empty corner it looks like. A header with any words in it is kept.
+ */
+export function emptyHeadersToCells(html) {
+  return html.replace(/<th\b([^>]*)>([\s\S]*?)<\/th>/gi, (cell, attrs, inner) =>
+    cellText(inner) ? cell : `<td${attrs.replace(/\s*\bscope="[^"]*"/i, '')}>${inner}</td>`,
+  );
+}
+
+/**
  * Mark table cells that hold running text (80+ characters, tags and entities
  * not counted) with `cell-long`, so the stylesheet can keep their column at a
  * readable width while short columns shrink to their content. A cap alone is
@@ -217,6 +230,8 @@ export function outlineSections(html) {
 
 /** Every transform, in order, for one standalone report. */
 export function prepareReport(html, { origins = [], published = new Set() } = {}) {
-  const cells = markChangeCells(markLongCells(dropColgroups(repointLinks(extractBody(html), origins, published))));
+  const cells = markChangeCells(
+    markLongCells(emptyHeadersToCells(dropColgroups(repointLinks(extractBody(html), origins, published)))),
+  );
   return keepPassTogether(iconTips(colorTrends(focusableCodeBlocks(wrapTables(cells)))));
 }
