@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- Cover template for the /docs/ portal: each card's cover and each page's
+       og:image. Adapted from ICJIA/icjia-docs design/og-card.html. Never
+       published. To make a cover, serve astro/docs-portal/ over http, open
+       this page with query params at 1072×563, screenshot it to
+       assets/og/<name>.png and compress it with pngquant — README.md has the
+       exact commands. Params: kind, title, sub, foot, tag, mono. -->
+  <style>
+    @font-face { font-family: "Public Sans"; font-weight: 100 900; src: url("../assets/fonts/public-sans-latin-wght-normal.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "IBM Plex Mono"; font-weight: 600; src: url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --navy: #0e4474; --gold: #e8c46a; --brand: #74b4ff; --text: #eaf0f7; --muted: #9fb0c3; }
+    html, body { width: 1072px; height: 563px; overflow: hidden; background: #0b1524; }
+    .frame {
+      width: 1200px; height: 630px;
+      transform: scale(0.893333); transform-origin: top left;
+      font-family: "Public Sans", system-ui, sans-serif; color: var(--text);
+      background:
+        radial-gradient(115% 150% at 90% 6%, rgba(116, 180, 255, 0.15), transparent 46%),
+        radial-gradient(90% 120% at 2% 108%, rgba(232, 196, 106, 0.10), transparent 52%),
+        linear-gradient(135deg, #0b1524, #0e2036 60%, #0a1830);
+      position: relative; overflow: hidden;
+      padding: 62px 70px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .frame::before {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent 0 46px, rgba(255, 255, 255, 0.03) 46px 47px);
+      -webkit-mask: linear-gradient(90deg, transparent, #000 30%); mask: linear-gradient(90deg, transparent, #000 30%);
+    }
+    .watermark {
+      position: absolute; right: -30px; top: 50%; transform: translateY(-50%);
+      font-weight: 800; font-size: 300px; line-height: 1; letter-spacing: -0.04em;
+      color: rgba(174, 203, 235, 0.06); white-space: nowrap;
+    }
+    .top { display: flex; align-items: center; gap: 15px; position: relative; z-index: 2; }
+    .mark {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(150deg, var(--navy), #08203a); border: 1px solid rgba(232, 196, 106, 0.5); color: var(--gold);
+    }
+    .mark svg { width: 28px; height: 28px; }
+    .brand { font-family: "IBM Plex Mono", monospace; letter-spacing: 0.13em; font-size: 19px; }
+    .brand b { color: var(--text); font-weight: 600; } .brand span { color: var(--muted); }
+    .center { position: relative; z-index: 2; max-width: 900px; }
+    .kick {
+      font-family: "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 0.26em;
+      font-size: 15px; color: var(--brand); display: flex; align-items: center; gap: 14px; margin-bottom: 22px;
+    }
+    .kick::before { content: ""; width: 42px; height: 1px; background: var(--gold); flex: none; }
+    h1 { font-weight: 800; font-size: 78px; line-height: 0.98; letter-spacing: -0.035em; }
+    .sub { color: var(--muted); font-size: 25px; margin-top: 20px; max-width: 760px; line-height: 1.4; }
+    .bottom {
+      display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2;
+      font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="watermark" id="wm"></div>
+    <div class="top">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3.5h8L18.5 8v11.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
+          <path d="M14 3.5V8h4.5" /><path d="M8.5 12.5h7M8.5 15.5h7M8.5 18h4" />
+        </svg>
+      </div>
+      <div class="brand"><b>ICJIA</b> <span>/ Documentation</span></div>
+    </div>
+    <div class="center">
+      <div class="kick" id="kind">DOCUMENT</div>
+      <h1 id="title">Untitled</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="bottom">
+      <span id="foot">v3--i2i.netlify.app/docs/v3</span>
+      <span id="tag">i2i v3 rebuild</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var title = p.get("title") || "Untitled";
+      document.getElementById("title").textContent = title;
+      document.getElementById("kind").textContent = p.get("kind") || "DOCUMENT";
+      var sub = p.get("sub"), subEl = document.getElementById("sub");
+      if (sub) subEl.textContent = sub; else subEl.style.display = "none";
+      if (p.get("foot")) document.getElementById("foot").textContent = p.get("foot");
+      if (p.get("tag")) document.getElementById("tag").textContent = p.get("tag");
+      var mono = p.get("mono");
+      if (!mono) {
+        var w = title.trim().split(/\s+/);
+        mono = w.length === 1 ? (w[0].length <= 4 ? w[0] : w[0].slice(0, 3)) : w.slice(0, 3).map(function (x) { return x[0]; }).join("").toUpperCase();
+      }
+      document.getElementById("wm").textContent = mono;
+    })();
+  </script>
+</body>
+</html>
