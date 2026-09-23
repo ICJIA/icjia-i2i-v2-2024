@@ -208,6 +208,13 @@ Nothing below changed your words. See section 4.
 | **A caption under every photo — built, then switched off at your request.** Every picture on the site can carry its description underneath, in words: the gallery photo (not the thumbnails), the headshots, the logos, the card pictures, the Contact photo and pictures inside articles. The words come from the content system's *caption* field when someone has written one, otherwise the picture's alt text. | Built and checked on every page, then hidden the same afternoon when you asked for the captions to come off for now. Nothing in the content system was removed: the caption field and every alt text are exactly as they were. | Off. One setting in the site's code turns the captions back on for every picture; the alt text, which is what screen readers use, is unaffected either way. |
 | **Reports an AI assistant can check.** | Both reports now come as plain-text editions that anyone can paste into Claude, ChatGPT or any other assistant and ask it to check the claims. The audit also comes as data. The web pages are wider on large screens. | Linked below and from every report. |
 
+#### Also new
+
+| What | What we did | Where that leaves it |
+|---|---|---|
+| **One place to read all three reports, with no password.** | A documentation portal on the draft site, at [v3--i2i.netlify.app/docs/v3](https://v3--i2i.netlify.app/docs/v3/): this progress report, the accessibility assessment and the July health check as cards, each opening on a dark, easy-to-scan page with big section tiles, and the Word version and the AI-ready edition one click away. It is public, asks search engines not to list it, and can never appear on the live site. | Open it any time. Each card shows when its report was last updated. |
+| **An accessibility assessment that is quicker to read.** | Every results table now opens with a Result column: a green ✅ Pass wherever a page scored 100 or had no violations, and the exact shortfall where it did not. "Phone" became "Mobile", Lighthouse's own word, and a note at the top names the three industry-standard tools used and says why testing by hand is still recommended. | The findings are unchanged; only how they read. |
+
 #### New report
 
 | What | Where |

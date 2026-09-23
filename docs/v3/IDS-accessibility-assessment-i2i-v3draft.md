@@ -13,6 +13,12 @@ subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify
 >
 > **Two things were found and fixed the same day**: a link that was told apart from its sentence by colour alone, and gallery photographs sent to phones at full camera size. **Three requests from i2i were also built today**: the Grant Opportunities page is back in the site map, an "archived" switch for every kind of content (with an Archive page that keeps retired material readable), and these reports in editions that an AI assistant can check.
 
+> ## How this was tested
+>
+> **Three industry-standard accessibility scanners, and every page went through all three.** Google Lighthouse, Deque's axe-core and Pa11y are the free, widely used tools that accessibility professionals run. Lighthouse's accessibility checks are built on axe-core; Pa11y runs a separately written engine (HTML_CodeSniffer), so two independent sets of rules looked at every page.
+>
+> **Scanners are not the whole story, so manual testing is always recommended.** A scanner finds what a machine can measure — colour contrast, missing labels, page structure — but not whether a page makes sense to someone using a keyboard or a screen reader. This audit adds checks a scanner cannot make on its own — the "needs review" items (section 9), reading every page by eye (section 10), the skip links (section 11) and every picture's description (section 12) — and a full manual review with a keyboard and a screen reader should still follow.
+
 ---
 
 ## Contents
