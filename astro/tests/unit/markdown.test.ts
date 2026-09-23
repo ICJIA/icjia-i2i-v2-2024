@@ -6,6 +6,17 @@
 
 import { describe, it, expect } from 'vitest';
 import { renderMarkdown } from '~/lib/markdown';
+import { SHOW_CAPTIONS } from '~/lib/captions';
+
+// The visible caption obeys the site-wide switch (src/lib/captions.ts): shown
+// when it is on, absent — with the alt text untouched — when it is off.
+const expectCaption = (html: string, text: string) => {
+  if (SHOW_CAPTIONS) expect(html).toContain(text);
+  else {
+    expect(html).not.toContain('<figcaption');
+    expect(html).not.toContain(text);
+  }
+};
 
 describe('renderMarkdown', () => {
   it('renders basic markdown to HTML', async () => {
@@ -37,7 +48,7 @@ outro`;
     expect(html).toContain('<figure');
     expect(html).toContain('src="https://example.com/foo.jpg"');
     expect(html).toContain('alt="An example"');
-    expect(html).toContain('A caption');
+    expectCaption(html, 'A caption');
     expect(html).toContain('width="600"');
     // Outer text is still rendered as paragraphs
     expect(html).toContain('intro');
@@ -115,7 +126,7 @@ width: 600
     expect(html).toContain('src="https://example.com/foo.jpg"');
     expect(html).toContain('alt="An example"');
     expect(html).toContain('width="600"');
-    expect(html).toContain('A caption');
+    expectCaption(html, 'A caption');
   });
 
   it('preserves the CLS aspect-ratio style the build injects on a bare image', async () => {
