@@ -21,36 +21,62 @@
           "title": "Progress Report",
           "description": "Where the rebuild stands — what is done, what comes next, and what i2i still needs to provide. Written for managers, updated in place.",
           "file": "i2i-v3-progress-report-v1.1.html",
+          "updated": "2026-09-23",
           "badge": "latest-week",
           "image": "/docs/assets/og/v3-progress-report.png",
-          "download": "i2i-v3-progress-report-v1.1.docx",
-          "companions": ["i2i-v3-progress-report-v1.1.md", "i2i-v3-progress-report-v1.1.llm.md"]
+          "downloads": [
+            { "kind": "docx", "file": "i2i-v3-progress-report-v1.1.docx" },
+            { "kind": "llm", "file": "i2i-v3-progress-report-v1.1.llm.md" },
+            { "kind": "md", "file": "i2i-v3-progress-report-v1.1.md" }
+          ],
+          "highlights": [
+            { "value": "0", "label": "accessibility failures left after the Week 8 audit" },
+            { "value": "96", "label": "pictures given a written description" },
+            { "value": "Unchanged", "label": "your words — we changed only how things look and work" },
+            { "value": "Untouched", "label": "the live site, until launch" }
+          ]
         },
         {
           "slug": "accessibility-assessment",
           "title": "IDS Accessibility Assessment",
           "description": "The official accessibility assessment of the draft site — every page checked with Lighthouse, axe-core and Pa11y, in plain language.",
           "file": "IDS-accessibility-assessment-i2i-v3draft.html",
-          "date": "2026-09-22",
+          "updated": "2026-09-23",
           "image": "/docs/assets/og/v3-accessibility.png",
-          "download": "IDS-accessibility-assessment-i2i-v3draft.docx",
-          "companions": [
-            "IDS-accessibility-assessment-i2i-v3draft-screens.html",
-            "IDS-accessibility-assessment-i2i-v3draft.md",
-            "IDS-accessibility-assessment-i2i-v3draft.llm.md",
-            "IDS-accessibility-assessment-i2i-v3draft.json",
-            "assets/audit/tables",
-            "assets/audit/screens"
-          ]
+          "downloads": [
+            { "kind": "docx", "file": "IDS-accessibility-assessment-i2i-v3draft.docx" },
+            { "kind": "llm", "file": "IDS-accessibility-assessment-i2i-v3draft.llm.md" },
+            { "kind": "json", "file": "IDS-accessibility-assessment-i2i-v3draft.json" },
+            { "kind": "zip", "file": "assets/audit/tables/all-tables.zip" },
+            { "kind": "gallery", "file": "IDS-accessibility-assessment-i2i-v3draft-screens.html" },
+            { "kind": "md", "file": "IDS-accessibility-assessment-i2i-v3draft.md" }
+          ],
+          "highlights": [
+            { "value": "35", "label": "pages, each checked on mobile and desktop, in light and dark mode" },
+            { "value": "0", "label": "violations in 210 axe-core scans" },
+            { "value": "100", "label": "Lighthouse accessibility score on every page" },
+            { "value": "0 · 0", "label": "Pa11y errors · warnings on the final check" }
+          ],
+          "companions": ["assets/audit/tables", "assets/audit/screens"]
         },
         {
           "slug": "health-check",
           "title": "Website Health Check",
           "description": "The July 2026 baseline for the current i2i.illinois.gov — traffic, engagement, accessibility, and a phased plan.",
           "file": "i2i-website-health-check.html",
-          "date": "2026-07-23",
+          "updated": "2026-07-23",
           "image": "/docs/assets/og/v3-health-check.png",
-          "download": "i2i-website-health-check.docx"
+          "downloads": [
+            { "kind": "docx", "file": "i2i-website-health-check.docx" },
+            { "kind": "llm", "file": "i2i-website-health-check.llm.md" },
+            { "kind": "md", "file": "i2i-website-health-check.md" }
+          ],
+          "highlights": [
+            { "value": "≈1,500", "label": "visitors in the last 12 months — up 9%" },
+            { "value": "58%", "label": "leave right away (the bounce rate) — up 4 points" },
+            { "value": "100", "label": "audit scores, desktop and mobile — technically in great shape" },
+            { "value": "Content", "label": "the highest-value fix — not a rebuild" }
+          ]
         }
       ]
     }

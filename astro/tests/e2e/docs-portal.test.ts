@@ -55,10 +55,36 @@ test.describe('The documentation portal — local build', () => {
       await expect(page).toHaveURL(new RegExp(`/docs/v3/${escapeRegExp(r.file)}$`));
       await expect(page.locator('.breadcrumb__current')).toHaveText(r.card);
       await expect(page.locator('.prose-doc h1.title')).toHaveText(r.title);
-      const download = page.locator('.doc-tools__download');
+      const download = page.locator('.download--docx');
       await expect(download).toHaveAttribute('href', r.word);
       const res = await page.request.get(new URL(r.word, page.url()).toString());
       expect(res.status(), r.word).toBe(200);
+    }
+  });
+
+  test('Every download on a report page works', async ({ page }) => {
+    for (const r of REPORTS) {
+      await page.goto(`/docs/v3/${r.file}`);
+      await expect(page.locator('.report__updated time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+      const hrefs = await page.locator('.downloads a').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+      // Every report offers at least Word, the AI-ready text and the Markdown.
+      expect(hrefs.length, r.file).toBeGreaterThanOrEqual(3);
+      for (const href of hrefs) {
+        const res = await page.request.get(new URL(href, page.url()).toString());
+        expect(res.status(), href).toBe(200);
+      }
+    }
+  });
+
+  test('Every section tile jumps to its section', async ({ page }) => {
+    for (const r of REPORTS) {
+      await page.goto(`/docs/v3/${r.file}`);
+      const targets = await page.locator('#portal-contents a').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+      expect(targets.length, r.file).toBeGreaterThan(5);
+      for (const hash of targets) {
+        await expect(page.locator(`${hash}.section-heading`), hash).toHaveCount(1);
+      }
+      await expect(page.locator('.to-contents')).toHaveAttribute('href', '#portal-contents');
     }
   });
 

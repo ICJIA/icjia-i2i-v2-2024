@@ -36,8 +36,30 @@ preview only.
   padding rather than past its box, which had left axe unable to see what was
   behind 69 table cells.
 - Tests: unit tests for the generator (fixtures plus the real manifest);
-  `docs-portal.feature` with six local scenarios and two live ones
+  `docs-portal.feature` with eight local scenarios and two live ones
   (`pnpm test:portal`), including "the portal never reaches the live site".
+- **An infographic layer on every report page**, for managers who scan: a
+  gold "Last updated" bar; "At a glance" tiles with the report's headline
+  numbers (copied from its own summary); "Take it with you" tiles to download
+  the Word version, an AI-ready text edition, the raw data (JSON), all tables
+  (CSV zip) and the screenshot gallery where a report has them; "In this
+  report", a tile for every section, and a floating ↑ Contents button back to
+  them; each section opens with a banner. The section landing gains a "how to
+  use these reports" strip, and every card shows when its report was last
+  updated and what it comes as. `docs.json` gains `updated` (required — the
+  portal is the managers' changelog), `downloads` and `highlights`.
+- **The health check comes as AI-ready text and Markdown too**, made with
+  pandoc from its HTML, each chart replaced by its written description.
+- **Tables size to their content**: pandoc's fixed column widths are dropped
+  (in the assessment's spreadsheets they were one column out of step), long
+  text keeps a readable 16rem floor, spreadsheets use the full width, and a
+  cell that opens with ✅ reads green.
+- **The assessment**: a ✅ Result column first in every results table
+  (Lighthouse, axe-core, contrast, Pa11y), "Mobile" instead of "Phone" for the
+  test mode, a "How this was tested" note at the top (three industry-standard
+  scanners, all used, manual testing still recommended), and no duplicated
+  row-number column (`sheetify.py`). The progress report's Week 8 records the
+  portal under "Also new".
 
 ### Changed
 

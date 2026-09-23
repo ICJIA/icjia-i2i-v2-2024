@@ -20,6 +20,16 @@ const HTTPS_RE = /^https:\/\/\S+$/;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const OG_PREFIX = '/docs/assets/og/';
 
+/** What a report can be downloaded as, and the file ending each kind must have. */
+export const DOWNLOAD_KINDS = {
+  docx: '.docx',
+  llm: '.llm.md',
+  md: '.md',
+  json: '.json',
+  zip: '.zip',
+  gallery: '.html',
+};
+
 /** A relative path that stays inside the directory it is relative to. */
 export function isSafeRelativePath(p) {
   return (
@@ -112,16 +122,42 @@ export function validateManifest(manifest) {
       }
       seenFiles.add(p.file.toLowerCase());
 
-      if (p.badge !== undefined) {
-        if (p.badge !== 'latest-week') fail(`${at}.badge must be "latest-week", got "${p.badge}"`);
-        if (p.date !== undefined) {
-          fail(`${at} has badge "latest-week", so its date comes from the document — remove "date"`);
-        }
-      } else if (typeof p.date !== 'string' || !DATE_RE.test(p.date)) {
-        fail(`${at}.date must be YYYY-MM-DD, got "${p.date}"`);
+      // The portal is the managers' changelog: every report says when it last
+      // changed, on its card and on its page. Bump `updated` with every scan,
+      // health check or piece of progress the report records.
+      if (p.date !== undefined) fail(`${at}: "date" is now "updated" — the day the report last changed`);
+      if (typeof p.updated !== 'string' || !DATE_RE.test(p.updated)) {
+        fail(`${at}.updated must be YYYY-MM-DD, got "${p.updated}"`);
       }
-      if (p.download !== undefined && (!isSafeRelativePath(p.download) || !/\.docx$/i.test(p.download))) {
-        fail(`${at}.download must be a relative path to a .docx file, got "${p.download}"`);
+      if (p.badge !== undefined && p.badge !== 'latest-week') {
+        fail(`${at}.badge must be "latest-week", got "${p.badge}"`);
+      }
+      if (p.download !== undefined) fail(`${at}: "download" is now "downloads", a list of { kind, file }`);
+      if (p.downloads !== undefined) {
+        if (!Array.isArray(p.downloads)) fail(`${at}.downloads must be an array of { kind, file }`);
+        const kinds = new Set();
+        p.downloads.forEach((d, k) => {
+          const dat = `${at}.downloads[${k}]`;
+          if (!d || !DOWNLOAD_KINDS[d.kind]) {
+            fail(`${dat}.kind must be one of ${Object.keys(DOWNLOAD_KINDS).join(', ')}, got "${d?.kind}"`);
+          }
+          if (kinds.has(d.kind)) fail(`${at}.downloads lists "${d.kind}" twice`);
+          kinds.add(d.kind);
+          if (!isSafeRelativePath(d.file)) fail(`${dat}.file "${d.file}" must be a relative path inside the section's source`);
+          if (!d.file.toLowerCase().endsWith(DOWNLOAD_KINDS[d.kind])) {
+            fail(`${dat}.file must end in ${DOWNLOAD_KINDS[d.kind]} for kind "${d.kind}", got "${d.file}"`);
+          }
+        });
+      }
+      if (p.highlights !== undefined) {
+        if (!Array.isArray(p.highlights) || p.highlights.length < 1 || p.highlights.length > 4) {
+          fail(`${at}.highlights must be 1 to 4 { value, label } tiles`);
+        }
+        p.highlights.forEach((h, k) => {
+          if (!h || typeof h.value !== 'string' || !h.value.trim() || typeof h.label !== 'string' || !h.label.trim()) {
+            fail(`${at}.highlights[${k}] needs a value and a label`);
+          }
+        });
       }
       if (p.companions !== undefined) {
         if (!Array.isArray(p.companions)) fail(`${at}.companions must be an array`);

@@ -54,8 +54,8 @@ beforeEach(() => {
           url: 'https://preview.example.org',
           image: '/docs/assets/og/cover.png',
           pages: [
-            { slug: 'report', title: 'Report', description: 'Weekly.', file: 'report.html', badge: 'latest-week', download: 'report.docx' },
-            { slug: 'audit', title: 'Audit', description: 'Audit.', file: 'audit.html', date: '2026-09-22', companions: ['audit-screens.html', 'tables'] },
+            { slug: 'report', title: 'Report', description: 'Weekly.', file: 'report.html', updated: '2026-09-23', badge: 'latest-week', downloads: [{ kind: 'docx', file: 'report.docx' }], highlights: [{ value: '0', label: 'failures' }] },
+            { slug: 'audit', title: 'Audit', description: 'Audit.', file: 'audit.html', updated: '2026-09-22', downloads: [{ kind: 'zip', file: 'tables/all.zip' }], companions: ['audit-screens.html', 'tables'] },
           ],
         },
       ],
@@ -82,6 +82,7 @@ beforeEach(() => {
   );
   put(path.join(sourceDir, 'audit-screens.html'), '<!DOCTYPE html><html><body><p>Screens</p></body></html>');
   put(path.join(sourceDir, 'tables/one.csv'), 'a,b\n1,2\n');
+  put(path.join(sourceDir, 'tables/all.zip'), Buffer.alloc(1500));
   // Beside the reports but not in the manifest — must never be published.
   put(path.join(sourceDir, 'MERGE-CHECKLIST.md'), 'cc someone@illinois.gov\n');
 });
@@ -110,6 +111,7 @@ describe('docs portal: generator', () => {
       'v3/index.html',
       'v3/report.docx',
       'v3/report.html',
+      'v3/tables/all.zip',
       'v3/tables/one.csv',
     ]);
   });
@@ -120,7 +122,8 @@ describe('docs portal: generator', () => {
     expect(html).toContain('<meta name="robots" content="noindex, nofollow" />');
     expect(html).toContain('<link rel="canonical" href="https://preview.example.org/docs/v3/report.html" />');
     expect(html).toContain('<nav class="breadcrumb" aria-label="Breadcrumb">');
-    expect(html).toContain('<article class="prose-doc">');
+    expect(html).toContain('<article class="report">');
+    expect(html).toContain('<div class="prose-doc report__title">');
     expect(html).toContain('Fixture Report');
     expect(html).toContain('<div class="table-scroll" tabindex="0"><table>');
     expect(html).not.toContain('#f5e7de');
@@ -134,18 +137,29 @@ describe('docs portal: generator', () => {
     expect(html).toContain('<a href="https://docs.example.org/notes.docx">the notes</a>');
   });
 
-  it('badges the weekly report with its newest diary week, and dates the rest', () => {
+  it('shows when each report was last updated, on its card and its page, and the weekly report’s latest week', () => {
     build();
     const landing = read('v3/index.html');
-    expect(landing).toContain('<p class="doc-card__date">Week 2 · August 9–15, 2026</p>');
-    expect(landing).toContain('<time datetime="2026-09-22">September 22, 2026</time>');
-    expect(read('index.html')).toContain('Updated <b><time datetime="2026-09-22">September 22, 2026</time></b>');
+    expect(landing).toContain('<p class="doc-card__date"><time datetime="2026-09-23">Updated September 23, 2026</time></p>');
+    expect(landing).toContain('<time datetime="2026-09-22">Updated September 22, 2026</time>');
+    expect(landing).toContain('<p class="doc-card__eyebrow">Latest: Week 2 · August 9–15, 2026</p>');
+    expect(read('v3/report.html')).toContain('Last updated <time datetime="2026-09-23">September 23, 2026</time>');
+    expect(read('index.html')).toContain('Updated <b><time datetime="2026-09-23">September 23, 2026</time></b>');
   });
 
-  it('offers the Word version on the report page', () => {
+  it('offers each download as a tile, and publishes a download inside a companion folder once', () => {
     build();
-    expect(read('v3/report.html')).toContain('<a class="doc-tools__download" href="report.docx" download>');
-    expect(read('v3/report.html')).toContain('.docx · 2 KB');
+    expect(read('v3/report.html')).toContain('<a class="download download--docx" href="report.docx" download>');
+    expect(read('v3/report.html')).toContain('<span class="download__meta">.docx · 2 KB</span>');
+    expect(read('v3/audit.html')).toContain('<a class="download download--zip" href="tables/all.zip" download>');
+  });
+
+  it('gives every report section a tile that jumps to it', () => {
+    build();
+    const html = read('v3/report.html');
+    expect(html).toContain('<a class="contents__tile" href="#w2">');
+    expect(html).toContain('<h3 id="w2" class="section-heading">');
+    expect(html).toContain('<a class="to-contents" href="#portal-contents">');
   });
 
   it('refuses to publish an email address, and leaves nothing behind', () => {
@@ -182,6 +196,7 @@ describe('docs portal: generator', () => {
       'v3/IDS-accessibility-assessment-i2i-v3draft-screens.html',
       'v3/assets/audit/tables/all-tables.zip',
       'v3/i2i-website-health-check.html',
+      'v3/i2i-website-health-check.llm.md',
       'assets/portal.css',
       'assets/og/v3.png',
     ]) {

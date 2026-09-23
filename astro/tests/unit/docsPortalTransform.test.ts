@@ -6,8 +6,10 @@ import {
   focusableCodeBlocks,
   keepPassTogether,
   markLongCells,
+  outlineSections,
   prepareReport,
   repointLinks,
+  splitTitleBlock,
   wrapTables,
 } from '../../docs-portal/lib/transform.mjs';
 
@@ -75,6 +77,40 @@ describe('docs portal: report transforms', () => {
       `<td>${icon} Pass · 6 flags were a false positive</td>`,
     );
     expect(keepPassTogether(`<td>${icon} 0 in all four modes</td>`)).toBe(`<td>${icon} 0 in all four modes</td>`);
+  });
+
+  it('lifts the report’s title block off the top, so the portal’s panels can follow it', () => {
+    const html = '<header id="title-block-header">\n<h1 class="title">T</h1>\n</header>\n<p class="sheets-note">x</p><h2 id="a">A</h2>';
+    expect(splitTitleBlock(html)).toEqual({
+      title: '<header id="title-block-header">\n<h1 class="title">T</h1>\n</header>',
+      rest: '\n<p class="sheets-note">x</p><h2 id="a">A</h2>',
+    });
+    expect(splitTitleBlock('<p>no title</p>')).toEqual({ title: '', rest: '<p>no title</p>' });
+  });
+
+  it('outlines the report’s top-level sections and marks their headings', () => {
+    const html =
+      '<blockquote><h2 id="if-you-read-one-thing">If you read one thing</h2></blockquote>' +
+      '<h2 id="contents">Contents</h2>' +
+      '<h2 id="what-was-audited">1. What was audited &amp; when</h2><h3 id="sub">Sub</h3>' +
+      '<h2 class="unnumbered" id="appendix">Appendix: <em>raw</em> evidence</h2>' +
+      '<h2>No id, so no tile</h2>';
+    const { html: out, sections } = outlineSections(html);
+    expect(sections).toEqual([
+      { id: 'if-you-read-one-thing', number: null, label: 'If you read one thing' },
+      { id: 'what-was-audited', number: '1', label: 'What was audited & when' },
+      { id: 'appendix', number: null, label: 'Appendix: raw evidence' },
+    ]);
+    expect(out).toContain('<h2 id="what-was-audited" class="section-heading">1. What was audited &amp; when</h2>');
+    expect(out).toContain('<h2 class="section-heading unnumbered" id="appendix">');
+    expect(out).toContain('<h2 id="contents">Contents</h2>');
+    expect(out).toContain('<h3 id="sub">Sub</h3>');
+  });
+
+  it('takes the highest heading level below the title as the section level', () => {
+    // The health check uses h1 for its sections, below its h1 title.
+    const html = '<h1 id="tldr">TL;DR</h1><h2 id="detail">Detail</h2><h1 id="plan">The plan</h1>';
+    expect(outlineSections(html).sections.map((s) => s.id)).toEqual(['tldr', 'plan']);
   });
 
   it('makes code blocks focusable unless they already say otherwise', () => {

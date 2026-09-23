@@ -9,8 +9,11 @@ the password, the light theme, or Tailwind.
 - `/docs/` — the portal home: one card per section.
 - `/docs/v3/` — the three report cards: Progress Report, IDS Accessibility
   Assessment, Website Health Check.
-- `/docs/v3/<report file>` — each report inside the portal, with a Word
-  download and a way back.
+- `/docs/v3/<report file>` — each report inside the portal: when it was last
+  updated, its headline numbers ("At a glance"), big download tiles ("Take it
+  with you": Word, AI-ready text, raw data, tables, screenshots), a tile for
+  every section ("In this report"), a floating **↑ Contents** button, and a way
+  back.
 
 ## How it builds
 
@@ -29,13 +32,22 @@ nofollow">`, and `netlify.toml` sends `X-Robots-Tag: noindex, nofollow` for
 `/docs/*`, which also covers the downloads. There is deliberately no
 `robots.txt` Disallow: it would stop crawlers from ever reading the noindex.
 
-## Update a report
+## Update a report — and its date
 
-Rebuild it as usual (`docs/v3/build-report.sh`, `docs/v3/build-audit.sh`) and
-commit. The next deploy picks it up — nothing to change here. The progress
-report's card shows its newest diary week, read from the report itself; the
-other cards show the `date` in `docs.json`, which changes only if the audit is
-redone.
+The portal is the managers' changelog: "What did you do on the site?" Every
+accessibility scan, health check or piece of progress on the site goes into
+its report, and **its `updated` date in `docs.json` moves with it** — that
+date is what the card and the page show as "Updated" / "Last updated".
+
+1. Rebuild the report as usual (`docs/v3/build-report.sh`,
+   `docs/v3/build-audit.sh`), keeping its `.md`, `.llm.md`, `.docx` and `.html`
+   in step.
+2. Set that page's `updated` in `docs.json` to today.
+3. Update its `highlights` if the headline numbers changed.
+4. Commit and push `v3`.
+
+The progress report's card also shows its newest diary week, read from the
+report itself.
 
 ## Add a report
 
@@ -61,9 +73,10 @@ styling — readable, not broken — until `styles.css` learns its components.
 | `url` | section | no | `https://` link on the section title (new tab) |
 | `image` | section, page | no | Cover and `og:image`, under `/docs/assets/og/` |
 | `slug`, `title`, `description`, `file` | page | yes | `file` is the source HTML and the output name |
-| `date` | page | yes, unless `badge` | `YYYY-MM-DD`, shown on the card |
-| `badge` | page | no | `"latest-week"`: the card shows the newest diary week in the report; omit `date` |
-| `download` | page | no | A `.docx` beside the report, offered on its page |
+| `updated` | page | yes | `YYYY-MM-DD`, the day the report last changed — shown on its card and its page |
+| `badge` | page | no | `"latest-week"`: the card and page also show the newest diary week in the report |
+| `downloads` | page | no | `[{ kind, file }]`; `kind` is `docx`, `llm` (`.llm.md`), `md`, `json`, `zip` or `gallery` (`.html`). One tile each, published beside the report |
+| `highlights` | page | no | 1–4 `{ value, label }` "At a glance" tiles — numbers copied from the report, never made up |
 | `companions` | page | no | Files or directories the report links to, published beside it |
 | `category` | page | no | Groups cards under a heading |
 
@@ -71,14 +84,20 @@ Cards appear in manifest order.
 
 ## What it will and will not publish
 
-Only what the manifest names: the pages, their `download`, their
+Only what the manifest names: the pages, their `downloads`, their
 `companions`, and the portal's own `assets/`. Never a directory copy —
 `docs/v3/` also holds `MERGE-CHECKLIST.md`, which names state employees by
 email address. The build **fails** if any published HTML contains a `<script>`
 or any published `.html`/`.md`/`.json`/`.csv`/`.txt` contains an email
 address, and deletes the half-built output.
 
-## Wide tables
+## Tables
+
+Each report's tables lose pandoc's fixed column widths, so columns size to
+their content; a cell of 80+ characters keeps its column at least 16rem wide,
+so a table with many long columns scrolls sideways instead of squeezing them.
+
+### Wide tables
 
 On screens 70rem and wider the article widens by 12rem and pads itself by
 6rem a side, so the text column stays 52rem while tables and spreadsheets grow

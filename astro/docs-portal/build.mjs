@@ -16,10 +16,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formatDate, latestWeek } from './lib/dates.mjs';
+import { latestWeek } from './lib/dates.mjs';
 import { PortalError, validateManifest } from './lib/manifest.mjs';
 import { docMain, homeMain, renderLayout, sectionMain } from './lib/render.mjs';
-import { prepareReport } from './lib/transform.mjs';
+import { outlineSections, prepareReport, splitTitleBlock } from './lib/transform.mjs';
 
 const PORTAL_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ASSET_PREFIX = '/docs/assets/';
@@ -40,20 +40,26 @@ function listFiles(dir, prefix = '') {
 
 /**
  * What a section publishes, and nothing more: its pages (rendered, not
- * copied), their Word downloads and their companions. Returns the files to
+ * copied), their downloads and their companions. Returns the files to
  * copy and the set of every published path, which link repointing consults.
  */
 function sectionFiles(section, sourceDir) {
   const copies = new Map(); // path relative to /docs/<slug>/ → absolute source path
   const published = new Set();
-  const taken = new Set(['index.html']); // lower-cased; the landing page owns index.html
+  const taken = new Map([['index.html', null]]); // lower-cased path → source; the landing page owns index.html
 
-  const claim = (rel, label) => {
-    if (taken.has(rel.toLowerCase())) {
+  // Publishing the same file twice (a download that also sits inside a
+  // companion directory, like the assessment's all-tables.zip) is fine; two
+  // different files at one address is not.
+  const claim = (rel, src, label, copy = true) => {
+    const key = rel.toLowerCase();
+    if (taken.has(key)) {
+      if (taken.get(key) === src) return;
       throw new PortalError(`${label} would overwrite /docs/${section.slug}/${rel}`);
     }
-    taken.add(rel.toLowerCase());
+    taken.set(key, src);
     published.add(rel);
+    if (copy) copies.set(rel, src); // report pages are rendered, not copied
   };
   const need = (rel, label) => {
     const abs = path.join(sourceDir, rel);
@@ -63,21 +69,14 @@ function sectionFiles(section, sourceDir) {
 
   for (const p of section.pages) {
     const at = `page "${section.slug}/${p.slug}"`;
-    need(p.file, `${at} file`);
-    claim(p.file, `${at} file`);
-    if (p.download) {
-      copies.set(p.download, need(p.download, `${at} download`));
-      claim(p.download, `${at} download`);
-    }
+    claim(p.file, need(p.file, `${at} file`), `${at} file`, false);
+    for (const d of p.downloads ?? []) claim(d.file, need(d.file, `${at} download`), `${at} download`);
     for (const c of p.companions ?? []) {
       const abs = need(c, `${at} companion`);
       const entries = fs.statSync(abs).isDirectory()
         ? listFiles(abs).map((f) => [`${c}/${f}`, path.join(abs, f)])
         : [[c, abs]];
-      for (const [rel, src] of entries) {
-        claim(rel, `${at} companion`);
-        copies.set(rel, src);
-      }
+      for (const [rel, src] of entries) claim(rel, src, `${at} companion`);
     }
   }
   return { copies, published };
@@ -142,14 +141,16 @@ export function generate({ portalDir = PORTAL_DIR, outDir, context = process.env
       return {
         ...p,
         html,
-        date: week ? week.start : p.date,
-        badge: week ? { iso: null, text: week.label } : { iso: p.date, text: formatDate(p.date) },
-        download: p.download
-          ? { href: p.download, bytes: fs.statSync(path.join(sourceDir, p.download)).size }
-          : null,
+        week: week ? week.label : null,
+        downloads: (p.downloads ?? []).map((d) => ({
+          kind: d.kind,
+          href: d.file,
+          bytes: fs.statSync(path.join(sourceDir, d.file)).size,
+        })),
       };
     });
-    const date = pages.reduce((max, p) => (p.date > max ? p.date : max), '0000-00-00');
+    // A section is as fresh as its most recently updated report.
+    const date = pages.reduce((max, p) => (p.updated > max ? p.updated : max), '0000-00-00');
     return { ...s, copies, published, pages, date };
   });
 
@@ -181,13 +182,20 @@ export function generate({ portalDir = PORTAL_DIR, outDir, context = process.env
       ogImage: `${site.url}${s.image ?? site.image}`,
       main: sectionMain(s),
     });
+    // The report, with its title block lifted to the top and its sections
+    // outlined for the tiles.
+    const reportMain = (sec, pg) => {
+      const { title, rest } = splitTitleBlock(prepareReport(pg.html, { origins, published: sec.published }));
+      const { html: body, sections: outline } = outlineSections(rest);
+      return docMain(sec, pg, { titleBlock: title, body, sections: outline });
+    };
     for (const p of s.pages) {
       emit(`${s.slug}/${p.file}`, {
         title: `${p.title} · ${s.title}`,
         description: p.description,
         canonical: `${site.url}/docs/${s.slug}/${p.file}`,
         ogImage: `${site.url}${p.image ?? s.image ?? site.image}`,
-        main: docMain(s, p, prepareReport(p.html, { origins, published: s.published })),
+        main: reportMain(s, p),
       });
     }
     for (const [rel, src] of s.copies) {

@@ -1,7 +1,7 @@
 # Behaviour of the /docs/ documentation portal on the v3 preview:
 # astro/docs-portal/, generated into public/docs/ by `pnpm build`.
 #
-# The first six scenarios run against the local build that `pnpm test:e2e`
+# The first eight scenarios run against the local build that `pnpm test:e2e`
 # serves. The last two are deploy-time properties a local build cannot show —
 # response headers come from netlify.toml, and "never on the live site" is a
 # property of the production deploy — so they run only against the real sites,
@@ -28,6 +28,16 @@ Feature: The documentation portal
     When I open each report from its card
     Then I see the report's own title under the portal's breadcrumb
     And a link to download its Word version, which downloads
+
+  Scenario: Every download on a report page works
+    When I open each report
+    Then every file in its "Take it with you" tiles downloads
+    And the page says when the report was last updated
+
+  Scenario: Every section tile jumps to its section
+    When I open each report
+    Then every tile under "In this report" points at a heading on the page
+    And the Contents button leads back to the tiles
 
   Scenario: The assessment's companion files are published beside it
     When I follow every link from the assessment to a file beside it

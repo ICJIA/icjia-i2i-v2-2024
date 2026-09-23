@@ -132,6 +132,56 @@ export function repointLinks(html, origins, published) {
   return out;
 }
 
+/**
+ * pandoc's title block (title, subtitle, author, date) comes first in every
+ * report. Lifted off, it can open the page with the portal's panels — last
+ * updated, at a glance, downloads, contents — between it and the report.
+ */
+export function splitTitleBlock(html) {
+  const m = /^\s*(<header id="title-block-header">[\s\S]*?<\/header>)/.exec(html);
+  return m ? { title: m[1], rest: html.slice(m[0].length) } : { title: '', rest: html };
+}
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", nbsp: ' ' };
+const plainText = (html) =>
+  html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&(amp|lt|gt|quot|#39|#x27|nbsp);/g, (_, e) => ENTITIES[e])
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const HEADING = /<h([1-3])\b([^>]*)>([\s\S]*?)<\/h\1>/gi;
+const isTitle = (attrs) => /\bclass="[^"]*\btitle\b/.test(attrs);
+
+/**
+ * The report's top-level sections, for the "In this report" tiles: every
+ * heading at the highest level below the title (h2 in the progress report and
+ * the assessment, h1 in the health check) that has an id to jump to. A heading
+ * that numbers itself ("1. What was audited") keeps its own number on its
+ * tile; the report's own "Contents" heading is not a destination. Each such
+ * heading gains `section-heading`, for the banner style and the sticky-header
+ * scroll offset.
+ */
+export function outlineSections(html) {
+  const levels = [...html.matchAll(HEADING)].filter((m) => !isTitle(m[2])).map((m) => Number(m[1]));
+  if (!levels.length) return { html, sections: [] };
+  const level = Math.min(...levels);
+  const sections = [];
+  const out = html.replace(HEADING, (full, lv, attrs, inner) => {
+    if (Number(lv) !== level || isTitle(attrs)) return full;
+    const id = /\bid="([^"]+)"/.exec(attrs)?.[1];
+    const text = plainText(inner);
+    if (!id || /^contents$/i.test(text)) return full;
+    const numbered = /^(\d+)\.\s+(.+)$/.exec(text);
+    sections.push({ id, number: numbered ? numbered[1] : null, label: numbered ? numbered[2] : text });
+    const marked = /\bclass="/.test(attrs)
+      ? attrs.replace(/\bclass="/, 'class="section-heading ')
+      : `${attrs} class="section-heading"`;
+    return `<h${lv}${marked}>${inner}</h${lv}>`;
+  });
+  return { html: out, sections };
+}
+
 /** Every transform, in order, for one standalone report. */
 export function prepareReport(html, { origins = [], published = new Set() } = {}) {
   return keepPassTogether(
