@@ -34,6 +34,13 @@
             { "value": "96", "label": "pictures given a written description" },
             { "value": "Unchanged", "label": "your words — we changed only how things look and work" },
             { "value": "Untouched", "label": "the live site, until launch" }
+          ],
+          "companions": [
+            "assets/report/preview-banner.png",
+            "assets/report/preview-strip.png",
+            "assets/report/site-draft.png",
+            "assets/report/site-live.png",
+            "assets/report/what-moves-the-numbers.png"
           ]
         },
         {
@@ -57,7 +64,12 @@
             { "value": "100", "label": "Lighthouse accessibility score on every page" },
             { "value": "0 · 0", "label": "Pa11y errors · warnings on the final check" }
           ],
-          "companions": ["assets/audit/tables", "assets/audit/screens"]
+          "companions": [
+            "assets/audit/tables",
+            "assets/audit/screens",
+            "assets/audit/parlor-step.png",
+            "assets/audit/skip-link-focused.png"
+          ]
         },
         {
           "slug": "health-check",

@@ -356,14 +356,14 @@ ${body}
 <p class="doc-foot"><a href="/docs/${section.slug}/">&larr; Back to ${esc(section.title)}</a></p>${toContents}`;
 }
 
-const TOKENS = /\{\{(?:TITLE|DESCRIPTION|CANONICAL|OG_IMAGE|YEAR|CSSV|MAIN)\}\}/g;
+const TOKENS = /\{\{(?:TITLE|DESCRIPTION|CANONICAL|OG_IMAGE|YEAR|CSSV|SITE_URL|MAIN)\}\}/g;
 
 /**
  * Fill the page shell. A function replacement inserts every value literally,
  * so a "$" in a report (a dollar figure) is never read as a replacement
  * pattern, and text inside a report is never scanned for tokens.
  */
-export function renderLayout(layout, { title, description, canonical, ogImage, main, year, cssVersion }) {
+export function renderLayout(layout, { title, description, canonical, ogImage, main, year, cssVersion, siteUrl = '' }) {
   const map = {
     '{{TITLE}}': esc(title),
     '{{DESCRIPTION}}': escAttr(description),
@@ -371,6 +371,7 @@ export function renderLayout(layout, { title, description, canonical, ogImage, m
     '{{OG_IMAGE}}': escAttr(ogImage),
     '{{YEAR}}': String(year),
     '{{CSSV}}': escAttr(cssVersion),
+    '{{SITE_URL}}': escAttr(siteUrl),
     '{{MAIN}}': main,
   };
   return layout.replace(TOKENS, (token) => map[token]);

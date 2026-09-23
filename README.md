@@ -40,7 +40,8 @@ Strapi-image-size deltas).
 - **SEO**: [`astro-seo`](https://github.com/jonasmerlin/astro-seo) `<SEO>`
   component in `BaseLayout.astro` + manual JSON-LD with
   `datePublished` + `dateModified` on every page
-- **Search**: Fuse.js (single-page island, ~26 KB on `/search` only)
+- **Search**: Fuse.js (a single-page script, ~30 KB — 11 KB gzipped — on
+  `/search` only)
 - **Analytics**: Self-hosted Plausible
   (`plausible.icjia.cloud/js/script.file-downloads.outbound-links.js`
   — bundled extensions for free outbound-click + file-download
@@ -76,7 +77,7 @@ pnpm dev          # http://localhost:4321
 
 ```bash
 cd astro
-pnpm build        # writes to astro/dist/ (36 routes, ~2 s)
+pnpm build        # writes to astro/dist/ (38 pages, ~10 s with CMS images cached)
 pnpm preview      # serve the build at http://localhost:4321
 ```
 
@@ -86,8 +87,9 @@ so the preview is a faithful copy of what ships.
 
 ## Tests
 
-Every module in `src/lib/` has a unit test, and every top-level route has
-browser coverage. `tests/e2e/site-wide.test.ts` loops over a route list
+Every module in `src/lib/` has a unit test (except `captions.ts`, a single
+on/off constant), and every top-level route has browser coverage.
+`tests/e2e/site-wide.test.ts` loops over a route list
 asserting the invariants that must hold everywhere — 200 status, non-empty
 `<title>`, exactly one `<h1>`, no horizontal overflow at 375 px, an `alt`
 attribute on every image, and no absolute `i2i.illinois.gov` URL in an image
@@ -105,18 +107,18 @@ script, both forms stop working, and the page still renders perfectly.
 
 ```bash
 cd astro
-pnpm test         # vitest unit tests (262 tests, ~600 ms)
-pnpm test:e2e     # playwright e2e (215 tests; builds + serves first)
-pnpm test:docs    # live checks against i2i-docs.netlify.app (11; needs a password)
-pnpm test:portal  # the /docs/ portal, including its live deploy checks (8)
+pnpm test         # vitest unit tests (278 tests, ~700 ms)
+pnpm test:e2e     # playwright e2e (228 tests; builds + serves first)
+pnpm test:docs    # live checks against i2i-docs.netlify.app (14; needs a password)
+pnpm test:portal  # the /docs/ portal, including its live deploy checks (10)
 ```
 
 ### Gherkin scenarios
 
 Four behaviours are specified as `.feature` files in
 [`astro/tests/features/`](./astro/tests/features/) — site search, the two email
-forms, publishing the progress report, and the documentation portal. There is
-no Cucumber runner: each
+forms, the documentation portal, and publishing the reports behind the password
+on i2i-docs.netlify.app. There is no Cucumber runner: each
 scenario is implemented as a Playwright test whose **title is the scenario name
 verbatim**, and
 [`tests/unit/features.test.ts`](./astro/tests/unit/features.test.ts) fails if a
@@ -126,9 +128,12 @@ describe behaviour nobody verifies and read as coverage while providing none.
 
 `pnpm test:docs` runs against the **live** site, because every fault it guards
 against is a deploy-time property a local build cannot show. The missing
-Content-Security-Policy on `/` is the example: `netlify.toml` matched `/*.html`,
-the landing-page request path is `/`, and `dist/` was correct throughout. It
-skips unless a password is supplied, so ordinary runs are unaffected:
+Content-Security-Policy on `/` is the example: `docs/v3/netlify.toml` matched
+`/*.html`, the landing-page request path is `/`, and the staged `_site/` was
+correct throughout. It also compares every portal page byte for byte with a
+local build, because Netlify keeps serving the last good deploy when a build
+fails. It skips unless a password is supplied, so ordinary runs are
+unaffected:
 
 ```bash
 DOCS_SITE_PASSWORD='…' pnpm test:docs
@@ -144,8 +149,11 @@ impossible to do quietly.
 
 The scenario worth keeping is *"Internal working documents are never
 published"*. `docs/v3` holds `MERGE-CHECKLIST.md`, which names two state
-employees by email address; `docs/v3/publish.sh` is an allowlist for that reason
-alone. The day it becomes a directory copy, those addresses become a public URL.
+employees by email address. The portal's manifest,
+[`astro/docs-portal/docs.json`](./astro/docs-portal/docs.json), is an allowlist
+for that reason alone, and the portal's build fails if any HTML, Markdown,
+JSON, CSV or text file it would publish contains an email address. The day it
+becomes a directory copy, those addresses become a URL.
 
 ## Tooling & scripts
 
@@ -153,12 +161,13 @@ alone. The day it becomes a directory copy, those addresses become a public URL.
 cd astro
 
 # Auditing
-pnpm check:links             # internal + external link sweep (~280 LoC)
+pnpm check:links             # internal + external link sweep (~300 lines)
 pnpm check:links:internal    # filesystem-only (fast, CI-friendly)
 pnpm audit:lh                # mobile Lighthouse against /
 pnpm audit:lh -- --all       # every page (slow; spawns local preview)
 pnpm audit:axe               # axe-core a11y against /
 pnpm audit:axe -- --all      # every page
+pnpm audit:lineheight        # WCAG 1.4.8: paragraph line-height >= 1.5 on every page
 
 # Image generation
 pnpm build:og                # regenerate the OG image (SVG → PNG)
@@ -179,21 +188,24 @@ Netlify is configured (see [`netlify.toml`](./netlify.toml)) to:
 - publish `astro/dist/`
 - pin Node 22.22.2 + `PNPM_VERSION=10.33.0` (belt-and-suspenders
   alongside the `packageManager` field in `package.json`)
-- allow Sharp + esbuild postinstall via
+- allow Sharp + esbuild postinstall (and chromedriver's, which
+  `@axe-core/cli` needs for `audit:axe`) via
   `pnpm.onlyBuiltDependencies` (otherwise pnpm 10's safe-default
   blocks the Sharp native-binary download and the build aborts
   with `MissingSharp` on the first `<Image>`)
 - *(the `[images] remote_images` allowlist is gone — CMS images are
   optimized at build time by Sharp, so nothing requests
   `/.netlify/images` any more)*
-- emit context-scoped CSP overrides for deploy previews so
-  Netlify's admin overlay can iframe back to itself (production
-  stays strict)
+- emit context-scoped CSP overrides for deploy previews and branch
+  deploys (v3--i2i.netlify.app is one) so Netlify's admin overlay can
+  iframe back to itself (production stays strict)
 - long-cache `/_astro/*` (immutable, max-age=31536000) and the
   OG image (`/og-template.*`, max-age=86400 + cross-origin)
 
 The build pulls live data from Strapi at build time — there is **no**
-prebuild pipeline. See [`astro/MIGRATION.md`](./astro/MIGRATION.md) for the
+content prebuild pipeline. (The one step before `astro build` is the
+`/docs/` portal's generator, which reads the reports in `docs/v3/`, not the
+CMS.) See [`astro/MIGRATION.md`](./astro/MIGRATION.md) for the
 full story on how the previous `/creators/` directory collapsed into one
 content config.
 
@@ -211,6 +223,9 @@ astro/
       SiteNav.astro
       SiteFooter.astro
       SkipLinks.astro      WCAG 2.1 AA skip-link pattern
+      Archived*.astro      card, chip and notice for archived content (v3)
+      ContentNotice.astro  "waiting on material from i2i" notice (v3)
+      TestModeNotice.astro "this form is not wired to staff yet" notice (v3)
       CmsImage.astro       build-time-optimized CMS <img> wrapper
       MediaSlider.astro    accessible photo gallery (vanilla JS)
       TableOfContents.astro
@@ -231,8 +246,15 @@ astro/
       contrast.ts          WCAG relative luminance + contrast ratio (v3)
       cohorts.ts           cohort rosters + content-gap counts (v3)
       submitForm.ts        dual-POST form submission, Strapi + mail (v3)
+      mediaAlt.ts          media-library alt text for every picture (v3)
+      archive.ts           the "archived" switch on every content type (v3)
+      captions.ts          one on/off switch for visible captions (v3)
       navConfig.ts         nav menu + footer link config
       manualPages.ts       static routes added to the search index
+    integrations/          post-build hooks (v3): searchFullText (search
+                           covers the words on each page) and
+                           checkerFriendlyCss (each @property rule in its
+                           own <style>, so Siteimprove reads the CSS)
     content.config.ts      Strapi → Astro Content Collections (the
                            heart of the migration; replaces /creators/)
     styles/global.css      Tailwind 4 entry + @theme tokens +
@@ -245,13 +267,20 @@ astro/
     audit-lh.mjs           Lighthouse wrapper (process-group cleanup)
     audit-axe.mjs          axe-core CLI wrapper
     build-og-image.mjs     OG SVG master → PNG via Sharp
+    audit-line-height.mjs  WCAG 1.4.8 paragraph line-height check
   tests/
     unit/                  vitest unit tests
     e2e/                   playwright e2e tests
+    features/              Gherkin scenarios, each a Playwright test by name
+    stubs/                 test stand-ins for Astro virtual modules
+  docs-portal/             the /docs/ documentation portal generator (v3)
   reference/               archived legacy code (not built/served)
   astro.config.ts
+  playwright.config.ts
+  vitest.config.ts
   package.json             packageManager: pnpm@10.33.0
-                           pnpm.onlyBuiltDependencies: [esbuild, sharp]
+                           pnpm.onlyBuiltDependencies: [esbuild, sharp,
+                           chromedriver]
   pnpm-lock.yaml
   CHANGELOG.md             Astro-rebuild version history
   MIGRATION.md             Nuxt+Vuetify → Astro 6 playbook
@@ -259,10 +288,14 @@ astro/
 
 docs/
   astro-conversion-checklist.md  v2 canonical migration checklist
-                                 (~43 KB, 20 sections)
+                                 (~47 KB, 20 numbered sections)
   MIGRATION_PLAYBOOK.md          two-path Nuxt+Vuetify migration record
+  v3/                            the v3 reports (progress report, IDS
+                                 accessibility assessment, health check),
+                                 their build scripts, the docs site's
+                                 netlify.toml + publish.sh, MERGE-CHECKLIST.md
 
-netlify.toml               build + security headers + redirects
+netlify.toml               build + security, cache and robots headers
 start-dev-server           canonical dev launcher (pnpm dev)
 dev.sh                     backward-compat shim → start-dev-server
 .gitignore
@@ -284,8 +317,9 @@ every route. A green-field Astro spike on the same Strapi data scored
 ### Astro pros (specific to this project)
 
 - **Zero JS by default.** No Vue runtime, no Nuxt runtime, no per-page
-  hydration payload. This site has only 3 small interactive islands
-  (search, gallery slider, TOC) — every other page ships HTML + CSS only.
+  hydration payload. The only JavaScript is a few small vanilla
+  `<script>`s — search, the gallery slider, the table of contents and the
+  shared form — plus the layout's inline URL normaliser and Plausible.
 - **Per-page CSS scoping.** Each route gets only the styles it uses,
   inlined into the HTML when small enough. Eliminates the monolithic
   `/_nuxt/entry.css` blocker that pinned the Nuxt build at 90–91 mobile
@@ -295,15 +329,19 @@ every route. A green-field Astro spike on the same Strapi data scored
   (15 Node scripts that fetched Strapi → wrote markdown fixtures →
   Nuxt Content read them) collapsed into one `src/content.config.ts`.
 - **HTML-first mental model.** Pages are `.astro` files (HTML + a
-  build-time JS frontmatter block). You opt into reactivity per island
-  with `client:load` / `client:visible` / `client:idle` directives.
+  build-time JS frontmatter block). Framework islands (`client:load` /
+  `client:visible` / `client:idle`) are there if a component ever needs
+  one; this site uses none, only plain `<script>` tags.
   See [`astro/CRASH_COURSE.md`](./astro/CRASH_COURSE.md) for the Vue/Nuxt
   developer's guide.
-- **Faster builds and deploys.** ~1.5–2 s `astro build` vs. ~22 s
-  `nuxt generate` for the same content. ~17 s Netlify deploy total
-  (install + build + upload) vs. several minutes for Nuxt.
-- **Smaller dist.** ~44 KB total output for the migrated routes vs.
-  ~119 MB on Nuxt (107 routes with JS chunks + CSS).
+- **Faster builds and deploys.** ~2 s `astro build` at v0.2.5 vs. ~22 s
+  `nuxt generate` for the same content (the v3 branch takes ~10 s,
+  because it also optimises every CMS image at build time). ~20 s
+  Netlify deploy total for production (install + build + upload) vs.
+  several minutes for Nuxt.
+- **Smaller dist.** ~2.7 MB of HTML, CSS and JS for all 35 production
+  pages (CSS is inlined per page) vs. ~119 MB on Nuxt (107 routes with
+  JS chunks + CSS).
 
 ### Astro cons (honest tradeoffs)
 
@@ -344,8 +382,8 @@ every route. A green-field Astro spike on the same Strapi data scored
 | Worst route | 35–44 | 50–55 | **96** |
 | Routes ≥ 99 | 0 | 0 | **35 / 35** |
 | `astro build` / `nuxt generate` | n/a | ~22 s | **~2 s** |
-| `dist/` size | 119 MB | 119 MB | **~44 KB** (HTML/CSS/JS) |
-| Netlify deploy total | ~2–3 min | ~2–3 min | **~17 s** |
+| `dist/` size | 119 MB | 119 MB | **~2.7 MB** (HTML/CSS/JS) |
+| Netlify deploy total | ~2–3 min | ~2–3 min | **~20 s** |
 | First Contentful Paint | 4.7 s | 2.8 s | **~1.1 s** |
 | Largest Contentful Paint | 5.6 s | 3.4 s | **~1.5 s** |
 
@@ -372,17 +410,23 @@ for review at **<https://v3--i2i.netlify.app>** and has not been merged.
   [`docs/v3/build-report.sh`](./docs/v3/build-report.sh), which verifies the
   outputs (no Word field codes, preview URL intact, external links open in a
   new tab, every preview picture clickable in both formats). Run it after
-  **any** edit to the `.md`; the three must stay in sync.
+  **any** edit to the `.md`; the three must stay in sync, and the plain-text
+  edition for AI assistants (`.llm.md`), kept by hand, needs the same edit.
 
   **The `v1.1` in the filename is frozen and does not increment.** The report is
-  updated in place. It is published as a second Netlify site off this same repo
-  — base directory `docs/v3`, config in
-  [`docs/v3/netlify.toml`](./docs/v3/netlify.toml), staged by
-  [`docs/v3/publish.sh`](./docs/v3/publish.sh) — so one URL always serves the
-  current copy and the filename is not how anyone tells revisions apart. The
-  week heading at the top of the work diary is. `publish.sh` stages an
-  **allowlist**, not the directory: `docs/v3` also holds `MERGE-CHECKLIST.md`
-  with staff email addresses, and that site is public.
+  updated in place and one URL always serves the current copy, so the filename
+  is not how anyone tells revisions apart. The week heading at the top of the
+  work diary is. The reports are published twice, both times through the
+  documentation portal below: publicly (and unindexed) on the v3 preview, and
+  behind a password on a second Netlify site off this same repo,
+  **i2i-docs.netlify.app** — production branch `v3`, base directory `docs/v3`,
+  config in [`docs/v3/netlify.toml`](./docs/v3/netlify.toml), staged by
+  [`docs/v3/publish.sh`](./docs/v3/publish.sh). That site opens the portal
+  (`/` → `/docs/v3/`), sends every address it served before the portal to the
+  portal's copy, and keeps the annotations `.docx` at its root. Neither copies
+  the directory: `docs/v3` also holds `MERGE-CHECKLIST.md` with staff email
+  addresses, so the portal publishes only what its manifest names, and
+  `publish.sh` adds only the files it names itself.
 - [`docs/v3/MERGE-CHECKLIST.md`](./docs/v3/MERGE-CHECKLIST.md) — **read before
   merging.** Things deliberately wrong on the branch so it can be tested
   safely, chiefly that every form posts to the mailer's `/test` route instead
@@ -392,10 +436,13 @@ for review at **<https://v3--i2i.netlify.app>** and has not been merged.
 - [`astro/docs-portal/`](./astro/docs-portal/) — the **documentation portal**
   at <https://v3--i2i.netlify.app/docs/v3/>: the progress report, the
   accessibility assessment and the health check as cards, each opened inside a
-  dark shell. Public and unindexed; generated into `public/docs/` before
-  `astro build`, and skipped on production builds so it never reaches
-  i2i.illinois.gov. Its [README](./astro/docs-portal/README.md) covers updating
-  and adding reports.
+  dark shell, with the report's last-updated date, headline numbers, download
+  tiles and a tile for every section. Public and unindexed; generated into
+  `public/docs/` before `astro build`, and skipped on production builds so it
+  never reaches i2i.illinois.gov. The same portal, behind the password, is what
+  i2i-docs.netlify.app serves: `publish.sh` runs the generator with
+  `--ignore-context`, because that site's production branch is `v3`. Its
+  [README](./astro/docs-portal/README.md) covers updating and adding reports.
 
 Design comps are committed as PNG; the source SVGs are gitignored — they are
 15 MB with every glyph outlined to a path (zero `<text>` elements) and the
@@ -432,8 +479,8 @@ Two files, split by scope — check both:
   history (current: v0.2.5).
 - [`CHANGELOG.md`](./CHANGELOG.md) — root project history (Nuxt era,
   Vuetify→Nuxt UI migration, and the `v3` branch rebuild).
-- [`netlify.toml`](./netlify.toml) — build config + security
-  headers + CSP recipe + Image CDN allowlist; the file is heavily
+- [`netlify.toml`](./netlify.toml) — build config + security and
+  cache headers + CSP recipe; the file is heavily
   commented and serves as the canonical doc for the deploy surface.
 - [`astro/reference/documentation/`](./astro/reference/documentation/) —
   archived internal dev docs from the Nuxt era.

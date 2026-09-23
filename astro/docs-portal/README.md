@@ -4,7 +4,8 @@ A public, unindexed, dark-only portal for the v3 reports, at
 **<https://v3--i2i.netlify.app/docs/v3/>**. A port of
 [ICJIA/icjia-docs](https://github.com/ICJIA/icjia-docs): the same manifest,
 the same cards, each report wrapped in the same kind of dark shell — without
-the password, the light theme, or Tailwind.
+the password, the light theme, or Tailwind. The same portal, behind a
+password, is what **<https://i2i-docs.netlify.app>** serves (below).
 
 - `/docs/` — the portal home: one card per section.
 - `/docs/v3/` — the three report cards: Progress Report, IDS Accessibility
@@ -27,10 +28,41 @@ it all to `astro/public/docs/` (gitignored). Astro copies `public/` into
 the `main` branch) the generator deletes `public/docs/` and writes nothing —
 see `docs/v3/MERGE-CHECKLIST.md` §7.
 
+```bash
+node docs-portal/build.mjs                        # → astro/public/docs/
+node docs-portal/build.mjs --out <dir>            # somewhere else
+node docs-portal/build.mjs --ignore-context       # build even on CONTEXT=production
+```
+
 **Not indexed.** Every page has `<meta name="robots" content="noindex,
 nofollow">`, and `netlify.toml` sends `X-Robots-Tag: noindex, nofollow` for
 `/docs/*`, which also covers the downloads. There is deliberately no
 `robots.txt` Disallow: it would stop crawlers from ever reading the noindex.
+
+## The password-protected docs site
+
+i2i-docs.netlify.app is a second Netlify site built from this repo: production
+branch `v3`, base directory `docs/v3`, configured by `docs/v3/netlify.toml`,
+staged by `docs/v3/publish.sh`. Every push to `v3` rebuilds both sites from the
+same reports. `publish.sh`:
+
+1. runs this generator into `_site/docs/` with `--ignore-context`, because
+   that site's *production* branch is `v3` — the skip exists for
+   i2i.illinois.gov only, and without the flag the site would deploy empty;
+2. copies the annotations `.docx` to the root, the one file published only
+   there;
+3. writes a `_redirects` that sends `/` to `/docs/v3/` (302) and every address
+   the site served before the portal to the portal's copy (301), so saved and
+   emailed links keep working;
+4. rewrites `llms.txt` to the portal's paths and adds a `robots.txt` that
+   disallows everything: right for a password-protected site nothing links
+   to, and wrong for the public portal (see **Not indexed** above).
+
+Its CSP (`docs/v3/netlify.toml`) is stricter than the i2i site's: no scripts
+at all; styles, fonts and images only from the site itself, plus the inline
+styles and `data:` pictures the reports carry. The portal needs nothing more.
+The `noindex` meta travels with every page, and that site's `X-Robots-Tag`
+header covers the downloads.
 
 ## Update a report — and its date
 
@@ -77,7 +109,7 @@ styling — readable, not broken — until `styles.css` learns its components.
 | `badge` | page | no | `"latest-week"`: the card and page also show the newest diary week in the report |
 | `downloads` | page | no | `[{ kind, file }]`; `kind` is `docx`, `llm` (`.llm.md`), `md`, `json`, `zip` or `gallery` (`.html`). One tile each, published beside the report |
 | `highlights` | page | no | 1–4 `{ value, label }` "At a glance" tiles — numbers copied from the report, never made up |
-| `companions` | page | no | Files or directories the report links to, published beside it |
+| `companions` | page | no | Files or directories the report or its downloads link to by path (a Markdown edition's pictures, say), published beside it |
 | `category` | page | no | Groups cards under a heading |
 
 Cards appear in manifest order.
@@ -131,7 +163,12 @@ Google Fonts.
   the real `docs.json`.
 - `tests/features/docs-portal.feature` + `tests/e2e/docs-portal.test.ts` —
   local scenarios in `pnpm test:e2e`; the deployed ones with `pnpm test:portal`.
+- `tests/features/docs-site.feature` + `tests/e2e/docs-site.test.ts` — the
+  password-protected copy, live: `DOCS_SITE_PASSWORD='…' pnpm test:docs`. It
+  compares every page byte for byte with a local build, follows every old
+  address, and renders the portal in a browser under that site's CSP.
 
 ## Retiring it
 
-`docs/v3/MERGE-CHECKLIST.md` §7 lists every file to delete.
+`docs/v3/MERGE-CHECKLIST.md` §7 lists every file to delete — and the docs
+site, which builds from this generator, has to be retired or re-pointed first.

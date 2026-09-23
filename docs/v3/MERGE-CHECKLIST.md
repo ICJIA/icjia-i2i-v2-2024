@@ -253,6 +253,12 @@ build), deletes `public/docs/` and writes nothing. After the merge,
 `https://i2i.illinois.gov/docs/` stays a 404 with nothing to remember, and
 `pnpm test:portal` checks exactly that.
 
+- **The docs site builds it too.** i2i-docs.netlify.app (password-protected,
+  production branch `v3`) runs the same generator from `docs/v3/publish.sh`,
+  with `--ignore-context`, and serves the portal as its whole site. Merging
+  `v3` into `main` does not affect it. Retiring the portal does: retire or
+  re-point that site first, or its next build fails and Netlify keeps serving
+  the last good deploy without saying so.
 - **To retire it entirely:** delete `astro/docs-portal/`; the
   `node docs-portal/build.mjs && ` prefix and the `docs:portal` / `test:portal`
   scripts in `astro/package.json`; `/public/docs/` in `astro/.gitignore`; the

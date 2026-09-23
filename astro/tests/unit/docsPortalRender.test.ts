@@ -153,7 +153,7 @@ describe('docs portal: markup', () => {
   it('fills the layout, inserting a report’s "$" literally', () => {
     const layout =
       '<title>{{TITLE}}</title><link href="{{CANONICAL}}"><i>{{CSSV}}</i><main>{{MAIN}}</main>' +
-      '<p>{{YEAR}}</p><meta content="{{DESCRIPTION}}"><meta content="{{OG_IMAGE}}">';
+      '<p>{{YEAR}}</p><meta content="{{DESCRIPTION}}"><meta content="{{OG_IMAGE}}"><a href="{{SITE_URL}}/">';
     const out = renderLayout(layout, {
       title: 'A & B',
       description: 'Say "hi"',
@@ -162,10 +162,11 @@ describe('docs portal: markup', () => {
       main: '<p>$1 and $& cost</p>',
       year: 2026,
       cssVersion: 'abc123',
+      siteUrl: 'https://x.org',
     });
     expect(out).toBe(
       '<title>A &amp; B</title><link href="https://x.org/docs/"><i>abc123</i><main><p>$1 and $& cost</p></main>' +
-        '<p>2026</p><meta content="Say &quot;hi&quot;"><meta content="https://x.org/o.png">',
+        '<p>2026</p><meta content="Say &quot;hi&quot;"><meta content="https://x.org/o.png"><a href="https://x.org/">',
     );
   });
 });

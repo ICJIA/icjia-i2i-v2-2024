@@ -101,6 +101,11 @@ describe('docs portal: generator', () => {
     expect(fs.existsSync(outDir)).toBe(false);
   });
 
+  it('builds on production when told to — for the docs site, whose production branch is v3', () => {
+    expect(generate({ portalDir, outDir, context: 'production', ignoreContext: true, log: quiet }).skipped).toBe(false);
+    expect(fs.existsSync(path.join(outDir, 'v3/report.html'))).toBe(true);
+  });
+
   it('publishes the pages, the download and the companions — and nothing else', () => {
     expect(build().files).toEqual([
       'assets/og/cover.png',

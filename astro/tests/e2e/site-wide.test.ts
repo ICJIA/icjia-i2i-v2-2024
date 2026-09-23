@@ -10,6 +10,7 @@ const ROUTES = [
   '/program-overview/',
   '/program-approach/',
   '/training-and-technical-assistance/',
+  '/grant-opportunities/',
   '/cohorts/',
   '/resources/',
   '/announcements/',
@@ -20,6 +21,7 @@ const ROUTES = [
   '/contact/',
   '/spotlight-submission/',
   '/search/',
+  '/archive/',
 ];
 
 test.describe('every page', () => {

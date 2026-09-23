@@ -103,10 +103,16 @@ function guard(outDir, files) {
   if (problems.length) throw new PortalError(`refusing to publish:\n  ${problems.join('\n  ')}`);
 }
 
-export function generate({ portalDir = PORTAL_DIR, outDir, context = process.env.CONTEXT, log = console.log } = {}) {
+export function generate({
+  portalDir = PORTAL_DIR,
+  outDir,
+  context = process.env.CONTEXT,
+  ignoreContext = false,
+  log = console.log,
+} = {}) {
   const out = outDir ?? path.resolve(portalDir, '..', 'public', 'docs');
   fs.rmSync(out, { recursive: true, force: true });
-  if (context === 'production') {
+  if (context === 'production' && !ignoreContext) {
     log('docs portal: skipped — production build (CONTEXT=production). /docs/ is published on the v3 preview only.');
     return { skipped: true, files: [] };
   }
@@ -163,7 +169,7 @@ export function generate({ portalDir = PORTAL_DIR, outDir, context = process.env
   const emit = (rel, fields) => {
     const abs = path.join(out, rel);
     fs.mkdirSync(path.dirname(abs), { recursive: true });
-    fs.writeFileSync(abs, renderLayout(layout, { ...fields, year, cssVersion }));
+    fs.writeFileSync(abs, renderLayout(layout, { ...fields, year, cssVersion, siteUrl: site.url }));
   };
 
   emit('index.html', {
@@ -226,9 +232,19 @@ export function generate({ portalDir = PORTAL_DIR, outDir, context = process.env
 }
 
 // Run as a script; stay quiet when imported by the tests.
+//   --out <dir>        write the portal there instead of astro/public/docs/
+//   --ignore-context   build even when CONTEXT=production. For the password-
+//                      protected docs site (docs/v3/publish.sh): its production
+//                      branch IS v3. The skip exists for the i2i site, whose
+//                      production is i2i.illinois.gov.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const at = args.indexOf('--out');
   try {
-    generate();
+    generate({
+      outDir: at > -1 ? path.resolve(args[at + 1]) : undefined,
+      ignoreContext: args.includes('--ignore-context'),
+    });
   } catch (err) {
     if (!(err instanceof PortalError)) throw err;
     console.error(`\n✗ docs portal: ${err.message}\n`);

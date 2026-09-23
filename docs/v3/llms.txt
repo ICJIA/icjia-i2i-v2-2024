@@ -1,6 +1,6 @@
 # i2i v3 website — reports for ICJIA
 
-> Progress report and accessibility audit for the rebuild of i2i.illinois.gov (the "v3" draft at https://v3--i2i.netlify.app), written for non-technical managers at the Illinois Criminal Justice Information Authority. Each report exists as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition that can be pasted into an AI assistant to check.
+> Progress report, accessibility audit and website health check for the rebuild of i2i.illinois.gov (the "v3" draft at https://v3--i2i.netlify.app), written for non-technical managers at the Illinois Criminal Justice Information Authority. Each report exists as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition that can be pasted into an AI assistant to check.
 
 ## IDS Accessibility Assessment of the i2i v3 draft (September 22, 2026)
 
@@ -10,6 +10,7 @@
 - [Web page](/IDS-accessibility-assessment-i2i-v3draft.html)
 - [Word document](/IDS-accessibility-assessment-i2i-v3draft.docx)
 - [Screenshot gallery](/IDS-accessibility-assessment-i2i-v3draft-screens.html): full-page captures of every page at phone and desktop width.
+- [Every results table as a spreadsheet](/assets/audit/tables/all-tables.zip): a zip of CSV files, one per table in the audit.
 
 ## Progress Report (version 1.1, updated in place)
 
@@ -18,7 +19,15 @@
 - [Web page](/i2i-v3-progress-report-v1.1.html)
 - [Word document](/i2i-v3-progress-report-v1.1.docx)
 
+## Website Health Check (the July 2026 baseline of the current i2i.illinois.gov)
+
+- [LLM-ready edition](/i2i-website-health-check.llm.md): traffic, engagement, accessibility and a phased plan for the site as it was before the rebuild. Charts are replaced with their written descriptions.
+- [Markdown source](/i2i-website-health-check.md)
+- [Web page](/i2i-website-health-check.html)
+- [Word document](/i2i-website-health-check.docx)
+
 ## Context
 
 - The draft site: https://v3--i2i.netlify.app (not the live site; i2i.illinois.gov is unchanged until launch).
-- Tools used, all open source: Lighthouse (Google), axe-core (Deque), and ICJIA's own MCP servers lightcap, axecap, contrastcap and viewcap (https://github.com/ICJIA).
+- All three reports, with their downloads, in one place: [the documentation portal](/).
+- Tools used, all open source: Lighthouse (Google), axe-core (Deque), Pa11y with HTML_CodeSniffer, and ICJIA's own MCP servers lightcap, axecap, contrastcap and viewcap (https://github.com/ICJIA).

@@ -1,6 +1,7 @@
-# Netlify config for the SECOND site built out of this repo: the progress-report
-# docs site. The repo-root netlify.toml builds the i2i site itself from astro/
-# and is not affected by anything here.
+# Netlify config for the SECOND site built out of this repo: the password-
+# protected docs site, i2i-docs.netlify.app, which serves the documentation
+# portal (astro/docs-portal/; staged by publish.sh). The repo-root netlify.toml
+# builds the i2i site itself from astro/ and is not affected by anything here.
 #
 # HOW NETLIFY FINDS THIS FILE. It does not scan for it. The docs site must have
 # its base directory set to `docs/v3` in the Netlify UI (Site configuration →
@@ -17,6 +18,10 @@
   command = "bash publish.sh"
   publish = "_site"
 
+[build.environment]
+  # publish.sh runs the portal generator: plain Node, no packages to install.
+  NODE_VERSION = "22"
+
 # One block covering every path, NOT a `/*` block plus a `/*.html` one.
 #
 # Netlify matches these against the REQUEST path, and the request for the
@@ -29,11 +34,12 @@
 # turn up in a search for "i2i" beside the real site, and X-Robots-Tag reaches
 # the .docx files, which a robots.txt Disallow does less reliably.
 #
-# The CSP is denial-by-default because it can be: the reports are pandoc
-# `--embed-resources` output — inline <style>, images as data: URIs, and zero
-# <script> tags (checked). Sending it on the .docx too is harmless; a download
-# is not a browsing context. img-src keeps 'self' for a future report whose
-# images are not inlined.
+# The CSP is denial-by-default because it can be: the portal ships zero
+# <script> tags (its build fails on one), its own stylesheet and self-hosted
+# fonts are same-origin files (style-src and font-src 'self'), the reports keep
+# some inline style attributes ('unsafe-inline') and their images are data:
+# URIs or same-origin files. Sending it on the .docx too is harmless; a download
+# is not a browsing context.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -41,4 +47,4 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
-    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
