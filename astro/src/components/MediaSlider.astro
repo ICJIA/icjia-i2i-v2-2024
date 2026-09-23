@@ -141,7 +141,7 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
       <p class="media-slider-legend" id={legendId}>
         <strong>Keyboard:</strong> <kbd>Tab</kbd> to the photos, then use the
         <kbd>←</kbd> <kbd>→</kbd> arrow keys to move between them
-        (<kbd>Home</kbd> and <kbd>End</kbd> for the first and last).
+        <span class="media-slider-legend__nobr">(<kbd>Home</kbd></span> and <kbd>End</kbd> for the first and last).
         <kbd>Tab</kbd> again for the large photo.
       </p>
 
@@ -368,6 +368,10 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
     font-size: 0.875rem;
     line-height: 1.8;
     color: #333;
+  }
+  /* Keeps "(" with the Home keycap when the legend wraps on a phone. */
+  .media-slider-legend__nobr {
+    white-space: nowrap;
   }
   .media-slider-legend kbd {
     display: inline-block;
