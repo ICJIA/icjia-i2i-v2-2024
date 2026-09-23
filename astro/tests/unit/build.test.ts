@@ -209,6 +209,18 @@ describe.skipIf(!distExists)('build output', () => {
     );
   });
 
+  it('visitor analytics load on production builds only', () => {
+    // The Plausible tag reports to the i2i.illinois.gov dashboard from any
+    // address it runs on, so the v3 draft carrying it counted reviewers as
+    // live visitors (September 2026 health check). BaseLayout renders it only
+    // when Netlify's CONTEXT is "production"; this checks the build at hand.
+    const production = process.env['CONTEXT'] === 'production';
+    const tagged = builtPages().filter(({ html }) => /<script\b[^>]*plausible\.icjia\.cloud/.test(html));
+    expect(tagged.length, production ? 'production pages without analytics' : 'analytics on a non-production build').toBe(
+      production ? builtPages().length : 0,
+    );
+  });
+
   it('the sitemap lists /grant-opportunities/ — i2i asked for it to stay', () => {
     // Retired in v3 as a 301 to Training & Technical Assistance, restored in
     // Week 8 when a manager checked the site map and found it missing.

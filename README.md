@@ -45,7 +45,8 @@ Strapi-image-size deltas).
 - **Analytics**: Self-hosted Plausible
   (`plausible.icjia.cloud/js/script.file-downloads.outbound-links.js`
   — bundled extensions for free outbound-click + file-download
-  tracking)
+  tracking), on production builds only: the v3 draft, deploy previews and
+  local builds carry no tag, so they never count as visits to the live site
 - **Security headers**: Strict CSP with SHA-256 hashes for inline
   scripts (no `'unsafe-inline'` on `script-src`), COOP, CORP, HSTS,
   Permissions-Policy, X-Frame-Options. See [`netlify.toml`](./netlify.toml).
@@ -107,7 +108,7 @@ script, both forms stop working, and the page still renders perfectly.
 
 ```bash
 cd astro
-pnpm test         # vitest unit tests (280 tests, ~700 ms)
+pnpm test         # vitest unit tests (281 tests, ~700 ms)
 pnpm test:e2e     # playwright e2e (228 tests; builds + serves first)
 pnpm test:docs    # live checks against i2i-docs.netlify.app (14; needs a password)
 pnpm test:portal  # the /docs/ portal, including its live deploy checks (10)

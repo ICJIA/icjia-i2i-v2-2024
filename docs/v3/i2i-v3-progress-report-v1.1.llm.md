@@ -198,6 +198,7 @@ Nothing below changed your words. See section 4.
 | **The Contact page said "Contact Us" twice to screen readers.** The decorative photograph at the top of the [Contact](https://v3--i2i.netlify.app/contact/) page was described as "Contact Us", and the heading under it says the same. | The photograph now carries its own description from the content system: three wooden blocks printed with a phone, an envelope and an @ sign. | One heading, one picture, each announced once. |
 | **A grey silhouette was announced as a person.** Andrea Gatewood has no photograph in the content system, so her page shows a placeholder. It was described as her name. | It now says there is no photograph yet. | Honest to the listener. A photograph is on the list in section 6. |
 | **Stray spaces in names.** A few organisation and staff names in the content system end with a space, and it leaked into browser tab titles and picture descriptions. | Names are tidied as they come in. | Clean titles and descriptions. |
+| **The draft was counted as the live site.** Both carried the same visitor counter, so every visit to the draft — ours, and yours while reviewing it — was added to i2i.illinois.gov's numbers. The new health check found it. | The draft no longer loads the counter. Only the live site does, and the finished site will too. | The live site's numbers are its own again from Week 8 on. The health check marks the two months it affected. |
 
 #### Built at your request
 

@@ -7,9 +7,19 @@
 //   - <meta charset> and <meta name="viewport"> (astro-seo doesn't emit these)
 //   - hreflang alternates, favicon links, preconnect (via SEO `extend.link`)
 //   - JSON-LD structured data <script type="application/ld+json">
-//   - The URL-normalizer + Plausible scripts
+//   - The URL-normalizer + Plausible scripts (Plausible on production builds only)
 
 import { SEO } from 'astro-seo';
+
+// Visitor analytics count the LIVE site only. Netlify sets CONTEXT to
+// "production" for the main branch, which is i2i.illinois.gov; branch deploys
+// (the v3 draft), deploy previews and local builds leave the Plausible tag out.
+// The tag reports to the i2i.illinois.gov dashboard from whatever address it
+// runs on, so while the draft carried it, everyone reviewing the draft was
+// counted as a visitor to the live site — the September 2026 health check had
+// to mark August and September as unreliable because of it. Nothing to change
+// at merge: the production build brings the tag back.
+const countVisits = process.env['CONTEXT'] === 'production';
 import '~/styles/global.css';
 import SkipLinks from '~/components/SkipLinks.astro';
 import SiteNav from '~/components/SiteNav.astro';
@@ -229,13 +239,16 @@ ldJSON['dateModified']  = dateModified;
          - `File Download` for any <a> ending in .pdf, .zip, .docx, .xlsx, etc.
          No per-link instrumentation needed; events appear under Plausible's
          "Goals" tab. No preconnect: the script is deferred, so preconnecting
-         only steals a critical-path slot from the LCP image. -->
-    <script
-      is:inline
-      defer
-      data-domain="i2i.illinois.gov"
-      src="https://plausible.icjia.cloud/js/script.file-downloads.outbound-links.js"
-    ></script>
+         only steals a critical-path slot from the LCP image. Production
+         builds only: see countVisits in the frontmatter. -->
+    {countVisits && (
+      <script
+        is:inline
+        defer
+        data-domain="i2i.illinois.gov"
+        src="https://plausible.icjia.cloud/js/script.file-downloads.outbound-links.js"
+      ></script>
+    )}
   </head>
   <body class="page-body" style={`--page-bg: ${pageBackground};`}>
     <SkipLinks />

@@ -87,6 +87,14 @@ it.
   and `build-health.sh`, which redraws the charts and builds the `.html`,
   `.docx` and a generated `.llm.md`, with 12 checks. The portal's card and cover
   say September 2026, and `llms.txt` lists the JSON.
+- **Visitor analytics count the live site only.** `BaseLayout.astro` renders
+  the Plausible tag only when Netlify's `CONTEXT` is `production`, so the v3
+  draft, deploy previews and local builds no longer report to the
+  i2i.illinois.gov dashboard — the health check had found reviewers of the
+  draft counted as live visitors since August. Checked both ways
+  (`build.test.ts`: every page tagged on a production build, none otherwise).
+  Nothing to change at merge. The health check marks the recommendation done,
+  and the progress report records it in Week 8.
 - The progress report's Week 8 lists the new health check, and its claim that
   the site's "speed and code did not change over that year" is corrected: the
   site moved to new technology in May 2026 and became far faster, and visitors

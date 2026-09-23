@@ -270,7 +270,7 @@ def roadmap():
     phases = [
         ("IMMEDIATE", "Next few weeks", "#1765c0", [
             ("draft", "Fix the 3 worst pages"), ("done", "No expired grants listed"),
-            ("done", "Keep the perfect scores"), ("todo", "Count only the live site (new)")]),
+            ("done", "Keep the perfect scores"), ("done", "Count only the live site (new)")]),
         ("INTERIM", "1–3 months", "#0f4474", [
             ("todo", "Refresh every key page"), ("draft", "Clear next steps (buttons)"),
             ("todo", "Start a review calendar")]),

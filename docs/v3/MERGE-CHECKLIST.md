@@ -148,6 +148,13 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
 
 ## 4. Housekeeping
 
+- **Check that visitor analytics came back.** Nothing to change: since
+  2026-09-23 `BaseLayout.astro` adds the Plausible tag only when Netlify's
+  `CONTEXT` is `production`, so the draft stopped counting as the live site
+  and the launch build brings the tag back. After the launch deploy, open the
+  Plausible dashboard for i2i.illinois.gov and confirm live visits appear
+  within the hour; view the source of any live page and look for
+  `plausible.icjia.cloud`.
 - **Delete the Strapi test rows.** Connectivity checks during development
   created entries in the `forms` collection (at least id **26**,
   `type: "connectivity check"`), plus whatever test-mode submissions get made
