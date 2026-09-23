@@ -51,6 +51,21 @@ workbook against the draft.
   six gallery pages, 4 modes: 24 runs, 0 violations; the only new
   needs-review items are the legend's ← → keycaps (axe's `nonBmp`: symbols
   are not measured), 17.4:1 by hand.
+- **The two forms report mistakes clearly** (`SiteForm.astro` — Contact and
+  Community Spotlight). The summary said the missing fields were "marked
+  below" while sitting below every field, and "still empty" when the only
+  fault was a mistyped email; it now names the fields to check ("Please check
+  these 5 fields: …"). "Must be valid" became "Enter an email address in the
+  correct format, like name@example.org" (WCAG 3.3.3). Field messages are no
+  longer `role="alert"`: an empty submit fired seven alerts at once; the
+  summary is now the one announcement and each message is read at its field.
+  A corrected field's error clears as it is fixed, and the summary once
+  nothing is left. The **Clear** button is gone (next after Submit in the Tab
+  order, it erased everything with one press). New SiteForm script hash in
+  all three `script-src` blocks. Tests first: `forms.feature` gains two
+  scenarios and three steps; 239 browser tests. axe-core 4.13.0 on both
+  forms, desktop and mobile, as loaded and with errors shown: 8 runs, 0
+  violations, 0 needs-review.
 - **The Resources dropdown is a list of links, not an ARIA menu.** Its
   `role="menu"`/`menuitem` promised arrow-key navigation it never had, so
   screen readers announced a menu their users could not operate as one.

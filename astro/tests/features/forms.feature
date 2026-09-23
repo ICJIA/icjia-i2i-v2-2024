@@ -57,6 +57,7 @@ Feature: Sending a message to i2i
     Then nothing is sent to the mailer
     And I am told the message has not been sent yet
     And the empty fields are marked
+    And the message names each missing field, without pointing up or down the page
 
     Examples:
       | page                    |
@@ -73,6 +74,8 @@ Feature: Sending a message to i2i
     When I fill in every field but give "not-an-email" as the email
     Then nothing is sent to the mailer
     And the email field is marked as needing attention
+    And I am told what a valid email address looks like
+    And nothing claims that a field is empty
 
   Scenario: The submit button stays usable so the block can be explained
     Given I am on "/contact/"
@@ -124,3 +127,22 @@ Feature: Sending a message to i2i
     When I submit without filling anything in
     Then each field points at its own error message
     And focus moves to the first field needing attention
+    And only the summary is announced, not every field at once
+
+  Scenario: Fixing a field clears its error straight away
+    Given I am on "/contact/"
+    When I submit without filling anything in
+    And I fill in the subject
+    Then the subject is no longer marked, before I submit again
+    When I fill in every other field
+    Then the summary goes away too
+
+  Scenario Outline: There is no button that wipes the form
+    Given I am on "<page>"
+    Then there is no Clear or Reset button next to Submit
+    # One stray press of a Clear button erased everything typed, with no undo.
+
+    Examples:
+      | page                    |
+      | /contact/               |
+      | /spotlight-submission/  |

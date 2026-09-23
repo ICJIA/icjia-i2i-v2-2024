@@ -107,7 +107,11 @@ const errId = (name: string) => `${slug(name)}-err`;
             aria-describedby={errId(f.name)}
           />
         )}
-        <span class="sf__error" id={errId(f.name)} role="alert" hidden />
+        {/* Not an alert. Each message is read when its field is reached
+            (aria-describedby), and the summary below is the one announcement:
+            seven alerts firing at once on an empty submit were read in a pile,
+            or dropped. */}
+        <span class="sf__error" id={errId(f.name)} hidden />
       </div>
     ))}
 
@@ -125,15 +129,20 @@ const errId = (name: string) => `${slug(name)}-err`;
       />
     </div>
 
-    {/* One banner, two messages. An incomplete form and a failed send are
-        different problems with different fixes, and "could not be submitted"
-        for a blank field sends people off to try again later when the actual
-        remedy is right there on screen. Kept as data- attributes so the copy
-        stays in the template rather than buried in the script. */}
+    {/* One banner, two messages. A form that needs fixing and a failed send
+        are different problems with different fixes, and "could not be
+        submitted" for a blank field sends people off to try again later when
+        the actual remedy is right there on screen. The first names the fields
+        to check ({fields}; {count} when there are several) rather than saying
+        where they are: it used to say "marked below" while sitting below every
+        field, and "still empty" when the only fault was a mistyped email. Kept
+        as data- attributes so the copy stays in the template rather than
+        buried in the script. */}
     <div
       class="sf__banner"
       data-error-banner
-      data-msg-incomplete="Nothing has been sent yet — every field is required, and some are still empty. The missing ones are marked below."
+      data-msg-check-one="Nothing has been sent yet. Please check this field: {fields}."
+      data-msg-check-many="Nothing has been sent yet. Please check these {count} fields: {fields}."
       data-msg-failed="Sorry — your message could not be submitted. Please try again in a few minutes."
       role="alert"
       tabindex="-1"
@@ -141,9 +150,10 @@ const errId = (name: string) => `${slug(name)}-err`;
     >
     </div>
 
+    {/* No Clear button. It sat next after Submit in the Tab order and erased
+        everything with one press and no undo. */}
     <div class="sf__actions">
       <button type="submit" class="sf__submit">Submit</button>
-      <button type="reset" class="sf__clear">Clear</button>
     </div>
   </form>
 
@@ -182,37 +192,61 @@ const errId = (name: string) => `${slug(name)}-err`;
     };
 
     /**
+     * What is wrong with one field, or null when nothing is. Every field on
+     * both i2i forms is required — there is no optional one — so a blank value
+     * always fails. A mistyped email says what a right one looks like
+     * (WCAG 3.3.3): "must be valid" told nobody what to change.
+     */
+    const check = (name: string, label: string): string | null => {
+      const value = field(name).value.trim();
+      if (!value) return `${label} is required`;
+      if (name === emailKey && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        return 'Enter an email address in the correct format, like name@example.org';
+      }
+      return null;
+    };
+
+    /**
      * Marks every field and returns the labels that failed. Empty array means
-     * the form may be sent. Every field on both i2i forms is required — there
-     * is no optional one — so a blank value always fails here.
+     * the form may be sent.
      *
      * Returns the failures rather than a boolean so the blocked-submit path
-     * can name them in the console alongside the send receipts from
-     * ~/lib/submitForm.
+     * can name them in the summary, and in the console alongside the send
+     * receipts from ~/lib/submitForm.
      */
     const validate = (): string[] => {
       const failed: string[] = [];
       for (const { name, label } of meta) {
-        const value = field(name).value.trim();
-        if (!value) {
-          setError(name, `${label} is required`);
-          failed.push(label);
-        } else if (name === emailKey && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-          setError(name, `${label} must be valid`);
-          failed.push(label);
-        } else {
-          setError(name, null);
-        }
+        const message = check(name, label);
+        setError(name, message);
+        if (message) failed.push(label);
       }
       return failed;
     };
 
-    const showBanner = (which: 'incomplete' | 'failed') => {
-      banner.textContent =
-        (which === 'incomplete' ? banner.dataset['msgIncomplete'] : banner.dataset['msgFailed']) ??
-        '';
+    const showBanner = (message: string) => {
+      banner.textContent = message;
       banner.hidden = false;
     };
+
+    const checkMessage = (labels: string[]) =>
+      (labels.length === 1 ? banner.dataset['msgCheckOne'] : banner.dataset['msgCheckMany'])!
+        .replace('{count}', String(labels.length))
+        .replace('{fields}', labels.join(', '));
+
+    // A field marked in error is re-checked as it is corrected, so its message
+    // goes the moment the value is right rather than lingering until the next
+    // Submit. Unmarked fields are left alone: no error while someone is still
+    // typing. The summary is hidden once nothing is left to fix, and otherwise
+    // left untouched, because changing an alert's text announces it again.
+    form.addEventListener('input', (event) => {
+      const input = event.target as HTMLInputElement | HTMLTextAreaElement;
+      if (input.getAttribute('aria-invalid') !== 'true') return;
+      const entry = meta.find((m) => m.name === input.name);
+      if (!entry || check(entry.name, entry.label)) return;
+      setError(entry.name, null);
+      if (!form.querySelector('[aria-invalid="true"]')) banner.hidden = true;
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -224,8 +258,8 @@ const errId = (name: string) => `${slug(name)}-err`;
       // accessible equivalent, and it is just as absolute.
       const missing = validate();
       if (missing.length) {
-        showBanner('incomplete');
-        console.warn('[i2i form] not sent — required fields are empty:', missing);
+        showBanner(checkMessage(missing));
+        console.warn('[i2i form] not sent — required fields are empty or invalid:', missing);
         form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
         return;
       }
@@ -261,15 +295,11 @@ const errId = (name: string) => `${slug(name)}-err`;
         success.hidden = false;
         success.focus();
       } else {
-        showBanner('failed');
+        showBanner(banner.dataset['msgFailed'] ?? '');
         banner.focus();
       }
     });
 
-    form.addEventListener('reset', () => {
-      meta.forEach(({ name }) => setError(name, null));
-      banner.hidden = true;
-    });
   });
 </script>
 
@@ -360,7 +390,7 @@ const errId = (name: string) => `${slug(name)}-err`;
     margin-top: 1rem;
   }
 
-  .sf__submit, .sf__clear {
+  .sf__submit {
     padding: 0.7rem 1.75rem;
     border-radius: 6px;
     font: inherit;
@@ -375,12 +405,6 @@ const errId = (name: string) => `${slug(name)}-err`;
     border: none;
   }
   .sf__submit:disabled { opacity: 0.6; cursor: default; }
-
-  .sf__clear {
-    background: transparent;
-    color: var(--color-i2i-navy);
-    border: 2px solid var(--color-i2i-navy);
-  }
 
   .sf__success {
     text-align: center;

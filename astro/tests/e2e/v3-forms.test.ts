@@ -41,7 +41,7 @@ test.describe('v3 contact form', () => {
     await fill(page);
     await formOf(page).getByLabel('Email').fill('not-an-address');
     await page.getByRole('button', { name: /^submit$/i }).click();
-    await expect(page.getByText('Email must be valid')).toBeVisible();
+    await expect(page.getByText(/Enter an email address in the correct format, like name@example\.org/)).toBeVisible();
   });
 
   test('submits to both endpoints and shows success', async ({ page }) => {

@@ -24291,8 +24291,34 @@
     "Errors do not clear when the field is corrected until the next submit",
     "Optional: the Clear button erases the form without confirmation"
    ],
-   "status": "proposed; not changed",
-   "networkDuringProbe": "all requests to mail.icjia.cloud and /api/forms blocked; none attempted"
+   "status": "fixed the same day (both forms, one component)",
+   "networkDuringProbe": "all requests to mail.icjia.cloud and /api/forms blocked; none attempted",
+   "fixes": {
+    "summary": "names the fields to check ('Please check these N fields: ...'); no location words; no 'empty' for a mistyped email",
+    "emailMessage": "Enter an email address in the correct format, like <example address>",
+    "announcements": "field messages are no longer role=alert; the summary is the one alert; messages read at each field via aria-describedby",
+    "clearOnFix": "a flagged field's message clears as the value becomes valid; the summary hides once nothing is left",
+    "clearButton": "removed",
+    "tests": "forms.feature: two new scenarios, three new steps; 40 form tests pass; 239 browser tests",
+    "axeCore": {
+     "version": "4.13.0",
+     "pages": [
+      "/contact/",
+      "/spotlight-submission/"
+     ],
+     "states": [
+      "as loaded",
+      "errors shown"
+     ],
+     "viewports": [
+      "desktop",
+      "mobile"
+     ],
+     "runs": 8,
+     "violations": 0,
+     "needsReview": 0
+    }
+   }
   }
  }
 }

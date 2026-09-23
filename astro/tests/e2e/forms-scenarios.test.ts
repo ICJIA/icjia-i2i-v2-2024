@@ -114,6 +114,14 @@ test.describe('Sending a message to i2i', () => {
       expect(await form(page).locator('[aria-invalid="true"]').count()).toBe(
         FIELDS[route]!.length,
       );
+      // It names what is missing, rather than pointing somewhere on the page:
+      // it used to say "marked below" while sitting below every field.
+      const text = (await banner.textContent()) ?? '';
+      for (const [label] of FIELDS[route]!) {
+        const name = typeof label === 'string' ? label : 'What would you like featured';
+        expect(text, `the summary does not name ${name}`).toContain(name);
+      }
+      expect(text).not.toMatch(/\b(below|above)\b/i);
     });
   }
 
@@ -135,7 +143,16 @@ test.describe('Sending a message to i2i', () => {
     await submit(page).click();
 
     expect(state.mailed).toBe(false);
-    await expect(form(page).getByLabel('Email')).toHaveAttribute('aria-invalid', 'true');
+    const email = form(page).getByLabel('Email');
+    await expect(email).toHaveAttribute('aria-invalid', 'true');
+    // WCAG 3.3.3: when the fix is known, say it. "Must be valid" did not.
+    const message = page.locator(`#${await email.getAttribute('aria-describedby')}`);
+    await expect(message).toContainText(/like name@example\.org/);
+    // Every field is filled in, so nothing may say otherwise.
+    const banner = page.locator('[data-error-banner]');
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText('Email');
+    await expect(banner).not.toContainText(/empty|missing|required/i);
   });
 
   test('The submit button stays usable so the block can be explained', async ({ page }) => {
@@ -246,5 +263,37 @@ test.describe('Sending a message to i2i', () => {
     // Focus lands on the first field needing attention, so a screen-reader user
     // is taken to the problem rather than told one exists somewhere above.
     await expect(form(page).locator('[aria-invalid="true"]').first()).toBeFocused();
+
+    // One announcement, not seven: the field messages are read when each field
+    // is reached (aria-describedby); only the summary is a live alert.
+    const liveAlerts = await page
+      .locator('[data-site-form] [role="alert"]')
+      .evaluateAll((els) => els.filter((e) => !(e as HTMLElement).hidden).length);
+    expect(liveAlerts).toBe(1);
   });
+
+  test('Fixing a field clears its error straight away', async ({ page }) => {
+    await stubBothOk(page);
+    await page.goto('/contact/');
+    await submit(page).click();
+
+    const subject = form(page).getByLabel('Subject');
+    await subject.fill('Question about Cohort 4');
+    await expect(subject).toHaveAttribute('aria-invalid', 'false');
+    await expect(page.getByText('Subject is required')).toBeHidden();
+    await expect(page.locator('[data-error-banner]')).toBeVisible();
+
+    for (const [label, value] of FIELDS['/contact/']!.slice(1)) {
+      await form(page).getByLabel(label).fill(value);
+    }
+    await expect(page.locator('[data-error-banner]')).toBeHidden();
+  });
+
+  for (const route of ROUTES) {
+    test(`There is no button that wipes the form [${route}]`, async ({ page }) => {
+      await page.goto(route);
+      await expect(form(page).locator('button[type="reset"], input[type="reset"]')).toHaveCount(0);
+      await expect(form(page).getByRole('button', { name: /clear|reset/i })).toHaveCount(0);
+    });
+  }
 });
