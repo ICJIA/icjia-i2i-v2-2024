@@ -1,36 +1,36 @@
-﻿Page,"contrastcap (pass / measured, time)","axe colour-contrast rule, 4 modes","Dark vs light (pixels that differ, phone · desktop)",Read by eye (phone · desktop),Issue(s),Remediation
-Institute 2 Innovate (i2i) | Illinois Capacity Building,"36 / 36, 09:31:00",0 violations; needs-review items settled in section 9,0 · 0 of 412×1891 · 1072×1591,OK · OK (captured 10:27:12 · 10:30:23),Splash and Directory text sits on a gradient; the rule engine could not read the background,Settled by pixel sampling: 36 of 36 pass
-Announcements,"23 / 23, 10:27:13",0 violations,0 · 0 of 412×1243 · 1072×1059,OK · OK (captured 10:30:20 · 10:30:25),None,No action needed
-i2i Team Growth,"20 / 20, 10:27:15",0 violations,0 · 0 of 412×1220 · 1072×1235,OK · OK (captured 10:30:27 · 10:30:30),None,No action needed
-Meet the Team,"46 / 46, 10:27:16",0 violations,0 · 0 of 412×8816 · 1072×6532,OK · OK (captured 10:32:27 · 10:32:30),None,No action needed
-Aaliyah Gaston,"17 / 17, 10:37:44",0 violations,0 · 0 of 412×1116 · 1072×1011,OK · OK (captured 10:32:33 · 10:32:35),None,No action needed
-Andrea Gatewood,"17 / 17, 10:37:45",0 violations,0 · 0 of 412×1116 · 1072×966,OK · OK (captured 10:32:38 · 10:32:41),None,No action needed
-Dr. Michelle Martinez,"17 / 17, 10:37:46",0 violations,0 · 0 of 412×1116 · 1072×1072,OK · OK (captured 10:34:06 · 10:34:08),None,No action needed
-Brandon Hilton,"17 / 17, 10:37:47",0 violations,0 · 0 of 412×1116 · 1072×1072,OK · OK (captured 10:34:11 · 10:34:14),None,No action needed
-Chandrea Chaiyarat,"17 / 17, 10:39:19",0 violations,0 · 0 of 412×1116 · 1072×1033,OK · OK (captured 10:34:16 · 10:34:19),None,No action needed
-Clair Daney,"17 / 17, 10:39:20",0 violations,0 · 0 of 412×987 · 1072×900,OK · OK (captured 10:37:28 · 10:37:31),None,No action needed
-Dr. Cornelius Davis Sr.,"17 / 17, 10:39:21",0 violations,0 · 0 of 412×1116 · 1072×966,OK · OK (captured 10:37:34 · 10:37:36),None,No action needed
-Courtney Wade,"17 / 17, 10:39:23",0 violations,0 · 0 of 412×1032 · 1072×900,OK · OK (captured 10:37:39 · 10:37:42),None,No action needed
-Demetri Alexakos,"17 / 17, 10:39:24",0 violations,0 · 0 of 412×1116 · 1072×1011,OK · OK (captured 10:39:00 · 10:39:03),None,No action needed
-Dr. Tasha Williams,"17 / 17, 10:40:53",0 violations,0 · 0 of 412×1116 · 1072×1072,OK · OK (captured 10:39:06 · 10:39:08),None,No action needed
-Katherine L. Staten,"17 / 17, 10:40:54",0 violations,0 · 0 of 412×987 · 1072×900,OK · OK (captured 10:39:10 · 10:39:13),None,No action needed
-The i2i Cohorts,"45 / 45, 10:27:17",0 violations,0 · 0 of 412×2885 · 1072×1941,OK · OK (captured 10:39:16 · 10:39:18),None,No action needed
-Contact i2i,"42 / 42, 10:30:31",0 violations,0 · 0 of 412×2936 · 1072×2633,OK · OK (captured 10:40:36 · 10:40:38),None,No action needed
-Cohort Graduations,"17 / 17, 10:30:32",0 violations,0 · 0 of 412×1124 · 1072×1120,OK · OK (captured 10:40:40 · 10:40:42),None,No action needed
-2023 Graduation,"30 / 30, 10:30:34",0 violations,0 · 0 of 412×2408 · 1072×2236,OK · OK (captured 10:40:44 · 10:40:46),None,No action needed
-State of Illinois Privacy Policy,"41 / 41, 10:30:35",0 violations,0 · 0 of 412×4850 · 1072×3315,OK · OK (captured 10:40:49 · 10:40:52),None,No action needed
-The PARLOR Process,"28 / 34 (6 flagged), 09:31:02",0 violations; needs-review items settled in section 9,0 · 0 of 412×1529 · 1072×1306,OK · OK (captured 10:43:36 · 10:43:39),contrastcap flagged the six PARLOR letters at 1.21:1,"False positive — white on navy, 15.3:1; screenshot in section 9. No change"
-i2i Overview,"67 / 68 (1 warning), 10:31:03",0 violations; needs-review items settled in section 9,0 · 0 of 412×5470 · 1072×3481,OK · OK (captured 10:43:42 · 10:43:45),"""Next:"" line over a gradient (warning, 6.73:1); the ""The PARLOR Process"" link was distinguishable by colour alone",Warning passes as measured. The link is now underlined (fixed today)
-Resources,"21 / 21, 10:30:36",0 violations,0 · 0 of 412×1393 · 1072×907,OK · OK (captured 10:43:47 · 10:43:50),None,No action needed
-Search i2i,"17 / 17, 10:32:42",0 violations,0 · 0 of 412×823 · 1072×900,OK · OK (captured 10:43:51 · 10:43:53),None,No action needed
-Community Spotlight Submission,"31 / 31, 10:32:43",0 violations,0 · 0 of 412×1626 · 1072×1533,OK · OK (captured 10:46:15 · 10:46:18),None,No action needed
-Cohort Spotlights,"36 / 36, 10:32:44",0 violations,0 · 0 of 412×4609 · 1072×3054,OK · OK (captured 10:46:20 · 10:46:23),None,No action needed
-Spotlight on CHM Bible Theatre Productions (CHMBT),"30 / 30, 10:32:45",0 violations; needs-review items settled in section 9,0 · 0 of 412×3088 · 1072×2832,OK · OK (captured 10:46:26 · 10:46:28),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
-Spotlight on Equiticity,"27 / 27, 09:31:04",0 violations; needs-review items settled in section 9,0 · 0 of 412×2309 · 1072×2130,OK · OK (captured 10:46:30 · 10:46:31),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
-Spotlight on Metro East Organizing Coalition (MEOC),"28 / 28, 10:32:46",0 violations; needs-review items settled in section 9,0 · 0 of 412×2892 · 1072×2740,OK · OK (captured 10:47:54 · 10:47:56),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
-Spotlight on Public Narrative,"26 / 26, 10:34:20",0 violations; needs-review items settled in section 9,0 · 0 of 412×2210 · 1072×1696,OK · OK (captured 10:47:58 · 10:48:01),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
-"Spotlight on Reassemble, Education, & Training Inc (R.E.T)","28 / 28, 10:34:21",0 violations; needs-review items settled in section 9,0 · 0 of 412×2957 · 1072×2625,OK · OK (captured 10:48:04 · 10:48:06),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
-Spotlight on True Believers Community Connections (TBCC),"34 / 34, 10:34:22",0 violations; needs-review items settled in section 9,0 · 0 of 412×3098 · 1072×2948,OK · OK (captured 10:48:09 · 10:48:11),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
-Spotlight on The Urban Male Network,"28 / 28, 10:34:23",0 violations; needs-review items settled in section 9,0 · 0 of 412×2341 · 1072×1787,OK · OK (captured 10:49:38 · 10:49:41),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
-Spotlight on Vision of Restoration,"26 / 26, 10:34:24",0 violations; needs-review items settled in section 9,0 · 0 of 412×2233 · 1072×1679,OK · OK (captured 10:49:43 · 10:49:46),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
-Training & Technical Assistance,"36 / 36, 10:37:43",0 violations,0 · 0 of 412×2536 · 1072×1742,OK · OK (captured 10:49:49 · 10:49:52),None,No action needed
+﻿Result,Page,"contrastcap (pass / measured, time)","axe colour-contrast rule, 4 modes","Dark vs light (pixels that differ, mobile · desktop)",Read by eye (mobile · desktop),Issue(s),Remediation
+✅ Pass,Institute 2 Innovate (i2i) | Illinois Capacity Building,"36 / 36, 09:31:00",0 violations; needs-review items settled in section 9,0 · 0 of 412×1891 · 1072×1591,OK · OK (captured 10:27:12 · 10:30:23),Splash and Directory text sits on a gradient; the rule engine could not read the background,Settled by pixel sampling: 36 of 36 pass
+✅ Pass,Announcements,"23 / 23, 10:27:13",0 violations,0 · 0 of 412×1243 · 1072×1059,OK · OK (captured 10:30:20 · 10:30:25),None,No action needed
+✅ Pass,i2i Team Growth,"20 / 20, 10:27:15",0 violations,0 · 0 of 412×1220 · 1072×1235,OK · OK (captured 10:30:27 · 10:30:30),None,No action needed
+✅ Pass,Meet the Team,"46 / 46, 10:27:16",0 violations,0 · 0 of 412×8816 · 1072×6532,OK · OK (captured 10:32:27 · 10:32:30),None,No action needed
+✅ Pass,Aaliyah Gaston,"17 / 17, 10:37:44",0 violations,0 · 0 of 412×1116 · 1072×1011,OK · OK (captured 10:32:33 · 10:32:35),None,No action needed
+✅ Pass,Andrea Gatewood,"17 / 17, 10:37:45",0 violations,0 · 0 of 412×1116 · 1072×966,OK · OK (captured 10:32:38 · 10:32:41),None,No action needed
+✅ Pass,Dr. Michelle Martinez,"17 / 17, 10:37:46",0 violations,0 · 0 of 412×1116 · 1072×1072,OK · OK (captured 10:34:06 · 10:34:08),None,No action needed
+✅ Pass,Brandon Hilton,"17 / 17, 10:37:47",0 violations,0 · 0 of 412×1116 · 1072×1072,OK · OK (captured 10:34:11 · 10:34:14),None,No action needed
+✅ Pass,Chandrea Chaiyarat,"17 / 17, 10:39:19",0 violations,0 · 0 of 412×1116 · 1072×1033,OK · OK (captured 10:34:16 · 10:34:19),None,No action needed
+✅ Pass,Clair Daney,"17 / 17, 10:39:20",0 violations,0 · 0 of 412×987 · 1072×900,OK · OK (captured 10:37:28 · 10:37:31),None,No action needed
+✅ Pass,Dr. Cornelius Davis Sr.,"17 / 17, 10:39:21",0 violations,0 · 0 of 412×1116 · 1072×966,OK · OK (captured 10:37:34 · 10:37:36),None,No action needed
+✅ Pass,Courtney Wade,"17 / 17, 10:39:23",0 violations,0 · 0 of 412×1032 · 1072×900,OK · OK (captured 10:37:39 · 10:37:42),None,No action needed
+✅ Pass,Demetri Alexakos,"17 / 17, 10:39:24",0 violations,0 · 0 of 412×1116 · 1072×1011,OK · OK (captured 10:39:00 · 10:39:03),None,No action needed
+✅ Pass,Dr. Tasha Williams,"17 / 17, 10:40:53",0 violations,0 · 0 of 412×1116 · 1072×1072,OK · OK (captured 10:39:06 · 10:39:08),None,No action needed
+✅ Pass,Katherine L. Staten,"17 / 17, 10:40:54",0 violations,0 · 0 of 412×987 · 1072×900,OK · OK (captured 10:39:10 · 10:39:13),None,No action needed
+✅ Pass,The i2i Cohorts,"45 / 45, 10:27:17",0 violations,0 · 0 of 412×2885 · 1072×1941,OK · OK (captured 10:39:16 · 10:39:18),None,No action needed
+✅ Pass,Contact i2i,"42 / 42, 10:30:31",0 violations,0 · 0 of 412×2936 · 1072×2633,OK · OK (captured 10:40:36 · 10:40:38),None,No action needed
+✅ Pass,Cohort Graduations,"17 / 17, 10:30:32",0 violations,0 · 0 of 412×1124 · 1072×1120,OK · OK (captured 10:40:40 · 10:40:42),None,No action needed
+✅ Pass,2023 Graduation,"30 / 30, 10:30:34",0 violations,0 · 0 of 412×2408 · 1072×2236,OK · OK (captured 10:40:44 · 10:40:46),None,No action needed
+✅ Pass,State of Illinois Privacy Policy,"41 / 41, 10:30:35",0 violations,0 · 0 of 412×4850 · 1072×3315,OK · OK (captured 10:40:49 · 10:40:52),None,No action needed
+✅ Pass · 6 flags were a false positive,The PARLOR Process,"28 / 34 (6 flagged), 09:31:02",0 violations; needs-review items settled in section 9,0 · 0 of 412×1529 · 1072×1306,OK · OK (captured 10:43:36 · 10:43:39),contrastcap flagged the six PARLOR letters at 1.21:1,"False positive — white on navy, 15.3:1; screenshot in section 9. No change"
+✅ Pass · 1 warning passes as measured,i2i Overview,"67 / 68 (1 warning), 10:31:03",0 violations; needs-review items settled in section 9,0 · 0 of 412×5470 · 1072×3481,OK · OK (captured 10:43:42 · 10:43:45),"""Next:"" line over a gradient (warning, 6.73:1); the ""The PARLOR Process"" link was distinguishable by colour alone",Warning passes as measured. The link is now underlined (fixed today)
+✅ Pass,Resources,"21 / 21, 10:30:36",0 violations,0 · 0 of 412×1393 · 1072×907,OK · OK (captured 10:43:47 · 10:43:50),None,No action needed
+✅ Pass,Search i2i,"17 / 17, 10:32:42",0 violations,0 · 0 of 412×823 · 1072×900,OK · OK (captured 10:43:51 · 10:43:53),None,No action needed
+✅ Pass,Community Spotlight Submission,"31 / 31, 10:32:43",0 violations,0 · 0 of 412×1626 · 1072×1533,OK · OK (captured 10:46:15 · 10:46:18),None,No action needed
+✅ Pass,Cohort Spotlights,"36 / 36, 10:32:44",0 violations,0 · 0 of 412×4609 · 1072×3054,OK · OK (captured 10:46:20 · 10:46:23),None,No action needed
+✅ Pass,Spotlight on CHM Bible Theatre Productions (CHMBT),"30 / 30, 10:32:45",0 violations; needs-review items settled in section 9,0 · 0 of 412×3088 · 1072×2832,OK · OK (captured 10:46:26 · 10:46:28),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
+✅ Pass,Spotlight on Equiticity,"27 / 27, 09:31:04",0 violations; needs-review items settled in section 9,0 · 0 of 412×2309 · 1072×2130,OK · OK (captured 10:46:30 · 10:46:31),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
+✅ Pass,Spotlight on Metro East Organizing Coalition (MEOC),"28 / 28, 10:32:46",0 violations; needs-review items settled in section 9,0 · 0 of 412×2892 · 1072×2740,OK · OK (captured 10:47:54 · 10:47:56),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
+✅ Pass,Spotlight on Public Narrative,"26 / 26, 10:34:20",0 violations; needs-review items settled in section 9,0 · 0 of 412×2210 · 1072×1696,OK · OK (captured 10:47:58 · 10:48:01),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
+✅ Pass,"Spotlight on Reassemble, Education, & Training Inc (R.E.T)","28 / 28, 10:34:21",0 violations; needs-review items settled in section 9,0 · 0 of 412×2957 · 1072×2625,OK · OK (captured 10:48:04 · 10:48:06),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
+✅ Pass,Spotlight on True Believers Community Connections (TBCC),"34 / 34, 10:34:22",0 violations; needs-review items settled in section 9,0 · 0 of 412×3098 · 1072×2948,OK · OK (captured 10:48:09 · 10:48:11),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
+✅ Pass,Spotlight on The Urban Male Network,"28 / 28, 10:34:23",0 violations; needs-review items settled in section 9,0 · 0 of 412×2341 · 1072×1787,OK · OK (captured 10:49:38 · 10:49:41),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
+✅ Pass,Spotlight on Vision of Restoration,"26 / 26, 10:34:24",0 violations; needs-review items settled in section 9,0 · 0 of 412×2233 · 1072×1679,OK · OK (captured 10:49:43 · 10:49:46),"A decorative ""→"" glyph beside a link","Exempt (decorative, hidden from screen readers). No change"
+✅ Pass,Training & Technical Assistance,"36 / 36, 10:37:43",0 violations,0 · 0 of 412×2536 · 1072×1742,OK · OK (captured 10:49:49 · 10:49:52),None,No action needed

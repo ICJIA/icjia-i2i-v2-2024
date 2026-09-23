@@ -55,6 +55,15 @@ def heading_before(pos):
     return plain(name) or 'Table'
 
 def number_rows(t):
+    # A table that already numbers its own rows ("#" as its first heading) would
+    # otherwise show two number columns side by side.
+    first = re.search(r'<thead>.*?<th[^>]*>(.*?)</th>', t, re.S)
+    if first and plain(first.group(1)) == '#':
+        return t
+    # The added column gets its own <col>; without one, pandoc's widths slide one
+    # column left and the row number takes the first column's share (half of a
+    # two-column table), squeezing the last column.
+    t = re.sub(r'<colgroup>', '<colgroup>\n<col class="sheet__n-col" />', t, count=1)
     parts = re.split(r'(<thead>.*?</thead>)', t, flags=re.S)
     for k, part in enumerate(parts):
         if part.startswith('<thead>'):
