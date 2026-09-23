@@ -721,6 +721,28 @@ describe.skipIf(!distExists)('build output', () => {
     expect(header).not.toMatch(/role="(menu|menuitem|none)"/);
   });
 
+  // Every photo gallery is the tabs pattern (tests/e2e/gallery.test.ts covers
+  // the keys): one Tab stop for the whole strip, the large photo as the panel,
+  // and a legend the strip points to. Checked on every built page that has a
+  // gallery, so a spotlight or an announcement cannot quietly keep the old
+  // one-Tab-stop-per-thumbnail markup.
+  it('every photo gallery is a tab list with one Tab stop and a keyboard legend', () => {
+    const galleries = builtPages().filter(({ html }) => /class="media-slider[" ]/.test(html));
+    expect(galleries.length).toBeGreaterThan(0);
+    for (const { route, html } of galleries) {
+      const tabs = html.match(/<button[^>]*role="tab"[^>]*>/g) ?? [];
+      expect(tabs.length, `${route}: thumbnails as tabs`).toBeGreaterThan(0);
+      expect(tabs.filter((t) => /tabindex="0"/.test(t)).length, `${route}: Tab stops in the strip`).toBe(1);
+      expect(tabs.every((t) => !/aria-pressed/.test(t)), `${route}: no toggle-button semantics`).toBe(true);
+
+      const tablist = html.match(/<[a-z]+[^>]*role="tablist"[^>]*>/)?.[0] ?? '';
+      const legendId = tablist.match(/aria-describedby="([^"]+)"/)?.[1];
+      expect(legendId, `${route}: the strip points to a legend`).toBeTruthy();
+      expect(html, `${route}: the legend exists`).toMatch(new RegExp(`id="${legendId}"[^>]*>[\\s\\S]*?<kbd`));
+      expect(html, `${route}: the large photo is the panel`).toMatch(/role="tabpanel"/);
+    }
+  });
+
   // The archive's way in. /archive/ says "Nothing has been archived yet" when
   // it is empty, and the footer links to it only once that is no longer true.
   it('the footer links to /archive/ exactly when the archive holds something', () => {

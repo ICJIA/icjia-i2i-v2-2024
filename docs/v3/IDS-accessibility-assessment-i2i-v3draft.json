@@ -24209,6 +24209,90 @@
    },
    "fixableInSiteCode": false,
    "decision": "IDS Content Governance Meeting: is it within ICJIA's Title II scope (28 CFR 35.200(a)(1): content provided 'directly or through contractual, licensing, or other arrangements')?"
+  },
+  "galleryKeyboard": {
+   "component": "astro/src/components/MediaSlider.astro",
+   "pages": [
+    "/graduations/2023-i2i-graduation/",
+    "/spotlights/chm-bible-theatre-productions/",
+    "/spotlights/equiticity/",
+    "/spotlights/metro-east-organizing-coalition/",
+    "/spotlights/reassemble-education-and-training/",
+    "/spotlights/true-believers-community-connections/"
+   ],
+   "before": {
+    "tabPressesThrough9PhotoGallery": 12,
+    "arrowKeysMovedFocus": false,
+    "endKeptThumbnailInView": false,
+    "thumbnailRole": "toggle button (aria-pressed)",
+    "announcedOnArrow": "Image N of 9 (live region)",
+    "keyboardLegend": false
+   },
+   "after": {
+    "pattern": "WAI-ARIA tabs (tablist / tab / tabpanel, roving tabindex)",
+    "tabPressesThrough9PhotoGallery": 3,
+    "arrowKeysMoveFocusAndPhoto": true,
+    "wrap": true,
+    "homeEnd": true,
+    "thumbnailScrollsIntoView": true,
+    "scrollArrowsInTabOrder": false,
+    "keyboardLegend": "visible, <kbd> keycaps, referenced by aria-describedby"
+   },
+   "tests": {
+    "browser": "tests/e2e/gallery.test.ts — 8 passing",
+    "build": "every gallery page ships tabs, one Tab stop, the legend"
+   },
+   "axeCore": {
+    "version": "4.13.0",
+    "site": "local build of the same commit, before publishing",
+    "runs": 24,
+    "violations": 0,
+    "newNeedsReview": {
+     "selectors": [
+      "legend kbd ←",
+      "legend kbd →"
+     ],
+     "axeReason": "nonBmp (symbol-only text is not measured)",
+     "handMeasuredContrast": "#1a1a1a on #ffffff = 17.4:1"
+    }
+   }
+  },
+  "forms": {
+   "pages": [
+    "/spotlight-submission/",
+    "/contact/ (same component)"
+   ],
+   "axeCore": {
+    "viewports": [
+     "desktop",
+     "mobile"
+    ],
+    "level": "WCAG AA + best practices",
+    "violations": 0
+   },
+   "lighthouseAccessibility": {
+    "viewport": "mobile",
+    "score": 100
+   },
+   "passes": [
+    "visible labels tied to every field",
+    "autocomplete on name, email, organization (WCAG 1.3.5)",
+    "required stated up front and on every field",
+    "logical Tab order",
+    "spam trap hidden from keyboard and screen readers",
+    "empty submit sends nothing and focuses the first empty field",
+    "no horizontal scrolling at 320px",
+    "success and failure messages take focus"
+   ],
+   "proposed": [
+    "Error banner says the missing fields are 'marked below' although it sits below them, and 'some are still empty' when only the email is mistyped (WCAG 1.3.3; inaccurate error description)",
+    "'Contact Email must be valid' gives no suggestion (WCAG 3.3.3, Level AA)",
+    "An empty submit raises six role=alert regions at once; one summary alert is the usual pattern",
+    "Errors do not clear when the field is corrected until the next submit",
+    "Optional: the Clear button erases the form without confirmation"
+   ],
+   "status": "proposed; not changed",
+   "networkDuringProbe": "all requests to mail.icjia.cloud and /api/forms blocked; none attempted"
   }
  }
 }

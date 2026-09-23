@@ -108,8 +108,8 @@ script, both forms stop working, and the page still renders perfectly.
 
 ```bash
 cd astro
-pnpm test         # vitest unit tests (289 tests, ~700 ms)
-pnpm test:e2e     # playwright e2e (228 tests; builds + serves first)
+pnpm test         # vitest unit tests (290 tests, ~700 ms)
+pnpm test:e2e     # playwright e2e (236 tests; builds + serves first)
 pnpm test:docs    # live checks against i2i-docs.netlify.app (14; needs a password)
 pnpm test:portal  # the /docs/ portal, including its live deploy checks (10)
 ```

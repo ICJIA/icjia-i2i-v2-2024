@@ -32,6 +32,25 @@ workbook against the draft.
   Archive link once anything is archived.
 - **"Cohort Graduations" opens the graduations list**, not the 2023 page, so
   archiving that page cannot leave the menu pointing at a notice.
+- **Photo galleries follow the WAI-ARIA tabs pattern, with a keyboard legend**
+  (`MediaSlider.astro` — every gallery: graduations, spotlights,
+  announcements, the archive). A 9-photo gallery cost 12 Tab presses; the
+  arrow keys stepped from the photo on show rather than the focused thumbnail
+  and never moved focus; End left the last thumbnail scrolled out of view;
+  thumbnails were announced as toggle buttons, and arrowing spoke only "Image
+  2 of 9". Now the strip is a tab list and one Tab stop (roving tabindex):
+  ←/→ move focus and the photo together and wrap, Home/End jump to the ends,
+  the chosen thumbnail scrolls into view, and the large photo is the tab
+  panel and the next Tab stop (3 Tab presses in all). The scroll arrows are
+  mouse helpers out of the Tab order; the counter is no longer a live region.
+  A visible legend above the strip names the keys in `<kbd>` keycaps, and the
+  tab list points to it with `aria-describedby`. New script hash in
+  `netlify.toml` (all three `script-src` blocks). Tests:
+  `tests/e2e/gallery.test.ts` (8) and a build check that every gallery page
+  ships the tab markup, one Tab stop and the legend. axe-core 4.13.0 on the
+  six gallery pages, 4 modes: 24 runs, 0 violations; the only new
+  needs-review items are the legend's ← → keycaps (axe's `nonBmp`: symbols
+  are not measured), 17.4:1 by hand.
 - **The Resources dropdown is a list of links, not an ARIA menu.** Its
   `role="menu"`/`menuitem` promised arrow-key navigation it never had, so
   screen readers announced a menu their users could not operate as one.
