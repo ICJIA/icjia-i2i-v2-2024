@@ -4,7 +4,9 @@ import {
   dropColgroups,
   extractBody,
   focusableCodeBlocks,
+  iconTips,
   keepPassTogether,
+  markChangeCells,
   markLongCells,
   outlineSections,
   prepareReport,
@@ -68,6 +70,35 @@ describe('docs portal: report transforms', () => {
     expect(markLongCells('<td><img src="data:image/png;base64,' + 'A'.repeat(500) + '" alt="" /></td>')).toBe(
       '<td><img src="data:image/png;base64,' + 'A'.repeat(500) + '" alt="" /></td>',
     );
+  });
+
+  it('keeps a short before → after cell on one line, and shows a fix in the pass colour', () => {
+    const q = '<span class="ico ico--question" role="img" aria-label="Question" title="Question">⚠️</span>';
+    const pass = '<span class="ico ico--pass" role="img" aria-label="Pass" title="Pass">✅</span>';
+    expect(markChangeCells(`<td>${q} 14 · 18 → ${pass} 0</td>`)).toBe(
+      `<td class="cell-change">${q} 14 · 18 <span class="change-to">→ ${pass} 0</span></td>`,
+    );
+    // A change that is not a pass stays on one line, uncoloured.
+    expect(markChangeCells('<td>94 → 100</td>')).toBe('<td class="cell-change">94 → 100</td>');
+    expect(markChangeCells('<td class="x">12:01:17 → 13:28:33</td>')).toBe(
+      '<td class="cell-change x">12:01:17 → 13:28:33</td>',
+    );
+    // Prose that mentions an arrow, and long cells, wrap as usual.
+    const prose = '<td>None; the decorative &quot;→&quot; glyph is exempt</td>';
+    expect(markChangeCells(prose)).toBe(prose);
+    const long = '<td>The score went from 94 → 100 after the fix was deployed</td>';
+    expect(markChangeCells(long)).toBe(long);
+  });
+
+  it('moves each status icon’s title to data-tip for the portal’s instant tooltip', () => {
+    const icon = (title: string) =>
+      `<span class="ico ico--reminder" role="img" aria-label="Reminder" ${title}>ℹ️</span>`;
+    expect(iconTips(`<td>${icon('title="A reminder, not a finding"')} 77 · 77</td>`)).toBe(
+      `<td>${icon('data-tip="A reminder, not a finding"')} 77 · 77</td>`,
+    );
+    // Only the icons: any other title in the report is left alone.
+    const other = '<abbr title="Web Content Accessibility Guidelines">WCAG</abbr>';
+    expect(iconTips(other)).toBe(other);
   });
 
   it('keeps a pass check and its word on one line', () => {

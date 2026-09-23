@@ -22,6 +22,18 @@
   # publish.sh runs the portal generator: plain Node, no packages to install.
   NODE_VERSION = "22"
 
+# Serve exactly what publish.sh staged. This site had Netlify's "Pretty URLs"
+# post-processing switched on in its dashboard, and it rewrote every page's
+# links on the way out: ".html" dropped, attributes re-quoted, even paths
+# lowercased (IDS-accessibility-… became ids-accessibility-…). The links still
+# resolved, but the pages no longer matched the portal this repo builds, or the
+# public copy on the v3 preview, and `pnpm test:docs` compares them byte for
+# byte. Settings in this file override the dashboard's.
+[build.processing]
+  skip_processing = true
+[build.processing.html]
+  pretty_urls = false
+
 # One block covering every path, NOT a `/*` block plus a `/*.html` one.
 #
 # Netlify matches these against the REQUEST path, and the request for the

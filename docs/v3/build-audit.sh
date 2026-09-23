@@ -57,7 +57,9 @@ check "html: all-tables.zip present" "ok" "$([ -s assets/audit/tables/all-tables
 check "html: every external link opens a new tab" "0" "$(grep -oE '<a href="https?://[^"]+"[^>]*>' "$BASE.html" | grep -cv 'target="_blank"' || true)"
 check "html: both screenshots embedded" "2" "$(grep -c 'src="data:image/png;base64' "$BASE.html" || true)"
 check "no email addresses" "0" "$(grep -cE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' "$BASE.md" || true)"
-check "publish.sh ships the audit" "ok" "$(grep -q 'IDS-accessibility-assessment-i2i-v3draft.html' publish.sh && echo ok || echo missing)"
+# Both sites publish the audit through the documentation portal: its manifest
+# must name the audit, and the docs site's publish.sh must run the portal.
+check "the portal publishes the audit" "ok" "$(grep -q '"file": "IDS-accessibility-assessment-i2i-v3draft.html"' ../../astro/docs-portal/docs.json && grep -q 'docs-portal/build.mjs' publish.sh && echo ok || echo missing)"
 echo
 if [ "$fail" -ne 0 ]; then echo "One or more checks FAILED — do not hand this out."; exit 1; fi
 echo "All checks passed. $BASE.docx and $BASE.html are ready."

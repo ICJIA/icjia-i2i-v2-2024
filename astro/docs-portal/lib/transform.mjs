@@ -1,8 +1,8 @@
 // transform.mjs — what happens to a report's HTML before it is wrapped in the
 // portal shell. Pure string in, string out; unit-tested in
 // tests/unit/docsPortalTransform.test.ts. extractBody, focusableCodeBlocks and
-// colorTrends are ICJIA/icjia-docs build.js unchanged; wrapTables and
-// repointLinks are new to this portal.
+// colorTrends are ICJIA/icjia-docs build.js unchanged; the rest are new to this
+// portal.
 
 /**
  * The contents of <body> in a standalone pandoc document. Its <head> and
@@ -50,6 +50,18 @@ export function dropColgroups(html) {
   return html.replace(/<colgroup\b[^>]*>[\s\S]*?<\/colgroup>/gi, '');
 }
 
+/** An element's attributes with one more class. */
+const withClass = (attrs, name) =>
+  /\bclass="/i.test(attrs) ? attrs.replace(/\bclass="/i, `class="${name} `) : `${attrs} class="${name}"`;
+
+/** A cell's words: tags and entities not counted, spaces collapsed. */
+const cellText = (inner) =>
+  inner
+    .replace(/<[^>]*>/g, '')
+    .replace(/&[a-z0-9#]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 /**
  * Mark table cells that hold running text (80+ characters, tags and entities
  * not counted) with `cell-long`, so the stylesheet can keep their column at a
@@ -60,18 +72,42 @@ export function dropColgroups(html) {
  * more long columns than fit scrolls sideways instead of squeezing them.
  */
 export function markLongCells(html, minChars = 80) {
+  return html.replace(/<td\b([^>]*)>([\s\S]*?)<\/td>/gi, (cell, attrs, inner) =>
+    cellText(inner).length < minChars ? cell : `<td${withClass(attrs, 'cell-long')}>${inner}</td>`,
+  );
+}
+
+/**
+ * A short cell that records a change — "⚠️ 14 · 18 → ✅ 0", "94 → 100",
+ * "12:01:17 → 13:28:33" — is marked `cell-change`, so the stylesheet keeps it
+ * on one line: before and after are read together instead of breaking at the
+ * arrow. When the after side is a pass (→ ✅ 0) it is wrapped in `change-to`
+ * and set in the pass colour, because that is the fix, and the fix is what a
+ * reader is looking for.
+ */
+export function markChangeCells(html, maxChars = 28) {
   return html.replace(/<td\b([^>]*)>([\s\S]*?)<\/td>/gi, (cell, attrs, inner) => {
-    const text = inner
-      .replace(/<[^>]*>/g, '')
-      .replace(/&[a-z0-9#]+;/gi, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (text.length < minChars) return cell;
-    const marked = /\bclass="/i.test(attrs)
-      ? attrs.replace(/\bclass="/i, 'class="cell-long ')
-      : `${attrs} class="cell-long"`;
-    return `<td${marked}>${inner}</td>`;
+    const text = cellText(inner);
+    if (text.length > maxChars || !/\S → \S/.test(text)) return cell;
+    const body = inner.replace(
+      /→ (<span class="ico ico--pass"[^>]*>✅<\/span>[^<]*)$/,
+      '<span class="change-to">→ $1</span>',
+    );
+    return `<td${withClass(attrs, 'cell-change')}>${body}</td>`;
   });
+}
+
+/**
+ * The status icons (✅ ⚠️ ℹ️ ❌) explain themselves in a title attribute, which
+ * a browser shows only after the pointer rests on the icon for a second or so,
+ * and never on a click, so the question-mark cursor seemed to promise something
+ * that did not happen. The portal shows the explanation at once, as its own
+ * tooltip (styles.css), from `data-tip`. The title goes: two tooltips for one
+ * icon would be worse than one. The aria-label, which screen readers use, is
+ * untouched.
+ */
+export function iconTips(html) {
+  return html.replace(/<span class="ico ico--[a-z]+"[^>]*>/g, (tag) => tag.replace(/ title="/, ' data-tip="'));
 }
 
 /**
@@ -174,21 +210,13 @@ export function outlineSections(html) {
     if (!id || /^contents$/i.test(text)) return full;
     const numbered = /^(\d+)\.\s+(.+)$/.exec(text);
     sections.push({ id, number: numbered ? numbered[1] : null, label: numbered ? numbered[2] : text });
-    const marked = /\bclass="/.test(attrs)
-      ? attrs.replace(/\bclass="/, 'class="section-heading ')
-      : `${attrs} class="section-heading"`;
-    return `<h${lv}${marked}>${inner}</h${lv}>`;
+    return `<h${lv}${withClass(attrs, 'section-heading')}>${inner}</h${lv}>`;
   });
   return { html: out, sections };
 }
 
 /** Every transform, in order, for one standalone report. */
 export function prepareReport(html, { origins = [], published = new Set() } = {}) {
-  return keepPassTogether(
-    colorTrends(
-      focusableCodeBlocks(
-        wrapTables(markLongCells(dropColgroups(repointLinks(extractBody(html), origins, published)))),
-      ),
-    ),
-  );
+  const cells = markChangeCells(markLongCells(dropColgroups(repointLinks(extractBody(html), origins, published))));
+  return keepPassTogether(iconTips(colorTrends(focusableCodeBlocks(wrapTables(cells)))));
 }

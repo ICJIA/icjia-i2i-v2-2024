@@ -829,6 +829,54 @@
   /* A pass reads at a glance: a cell that opens with the ✅ is green and bold
      (the Result column, and the Pa11y tables' "✅ 0 in all four modes"). */
   .prose-doc td:has(> .ico--pass:first-child) { color: var(--up); font-weight: 700; }
+  /* A change reads as one unit: "⚠️ 14 · 18 → ✅ 0" stays on one line, and
+     the after side of a fix is green (transform.mjs markChangeCells). */
+  .prose-doc td.cell-change { white-space: nowrap; }
+  .prose-doc .change-to { color: var(--up); font-weight: 700; }
+
+  /* Each status icon explains itself the moment the pointer is on it. The
+     report kept the explanation in a title, which a browser shows only after a
+     second's rest and never on a click, so the question-mark cursor promised
+     more than it gave (transform.mjs iconTips moves it to data-tip). The tip
+     is anchored to the icon and fixed to the viewport, so a table's scroll box
+     cannot clip it, and it flips above or leftward when there is no room.
+     Screen readers use the icon's aria-label; "What the icons mean" above each
+     table is the key for everyone. */
+  .prose-doc .ico[data-tip] { position: relative; }
+  .prose-doc .ico[data-tip]:hover { background: var(--surface-3); border-radius: 3px; }
+  .prose-doc .ico[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    z-index: 30;
+    width: max-content;
+    max-width: min(20rem, 80vw);
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font: 500 0.85rem/1.45 var(--font-sans);
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+    pointer-events: none;
+  }
+  @supports (anchor-name: --a) {
+    .prose-doc .ico[data-tip] { position: static; }
+    .prose-doc .ico[data-tip]:hover { anchor-name: --ico-tip; }
+    .prose-doc .ico[data-tip]:hover::after {
+      position: fixed;
+      position-anchor: --ico-tip;
+      inset: auto;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      margin-block-start: 0.4rem;
+    }
+  }
 
   /* Expanders */
   .prose-doc summary { cursor: pointer; color: var(--brand); font-weight: 600; }

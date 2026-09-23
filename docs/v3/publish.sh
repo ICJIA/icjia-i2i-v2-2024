@@ -56,6 +56,16 @@ fi
   printf '/  /docs/v3/  302\n'
   printf '/index.html  /docs/v3/  301\n'
   sed 's|.*|/& /docs/v3/& 301|' "$OUT/.moved"
+  # Files the portal has since renamed (a table's title changed, and the name
+  # of its CSV with it): the old address, at the root and under /docs/v3/,
+  # goes to the new file. Old name, then new.
+  while read -r old new; do
+    [ -f "$OUT/docs/v3/$new" ] || { echo "error: $new (renamed from $old) is not published" >&2; exit 1; }
+    printf '/%s  /docs/v3/%s  301\n/docs/v3/%s  /docs/v3/%s  301\n' "$old" "$new" "$old" "$new"
+  done <<'RENAMED'
+assets/audit/tables/11-every-page-today-the-deployed-site-after-the-fixes.csv assets/audit/tables/11-every-page-after-the-fixes-the-deployed-site-on-september-22-2026.csv
+assets/audit/tables/21-14-what-was-fixed-and-built-today.csv assets/audit/tables/21-14-what-was-fixed-and-built-on-september-22-2026.csv
+RENAMED
 } > "$OUT/_redirects"
 moved=$(wc -l < "$OUT/.moved" | tr -d ' ')
 rm "$OUT/.moved"

@@ -99,6 +99,31 @@ it.
   as companions: their Markdown downloads link them by path. The header's
   "Open the v3 draft" link takes the site URL from the manifest
   (`{{SITE_URL}}`), so it opens the draft from either site.
+- **Status icons explain themselves at once.** In the portal, pointing at
+  ✅ ⚠️ ℹ️ ❌ shows what the icon means straight away. The reports kept that in
+  a `title`, which a browser shows only after a second's rest and never on a
+  click, so the question-mark cursor promised more than it gave. It becomes
+  `data-tip` for a tooltip anchored to the icon and fixed to the viewport, so
+  a table's scroll box cannot clip it; it flips above or leftward when there
+  is no room (CSS anchor positioning, with a plain fallback). The icons'
+  aria-labels are unchanged.
+- **A fix reads at a glance.** Short "before → after" cells (⚠️ 14 · 18 → ✅ 0,
+  94 → 100, run times; 155 in the assessment) stay on one line, and a change
+  that ends in ✅ shows its after side in green.
+- **Dates instead of "today".** The assessment said "today" 13 times, each
+  meaning the audit day; each now gives the date, September 22, 2026 (section
+  14 is "What was fixed and built on September 22, 2026";
+  `gen-patch-dates.py` in the gitignored audit folder applies it). The progress
+  report's "this week" became the week's number. Two of the assessment's CSVs
+  are renamed with their tables' titles, and the docs site redirects their old
+  addresses.
+- **i2i-docs.netlify.app serves exactly what was built.** Netlify's "Pretty
+  URLs" post-processing was on for the docs site and rewrote every page's
+  links on the way out, lowercasing some paths; `docs/v3/netlify.toml` turns
+  post-processing off. The byte-for-byte scenario found it on its first live
+  run. `build-audit.sh` now checks that the portal publishes the audit (its
+  manifest names it and `publish.sh` runs the portal), replacing a check on
+  `publish.sh`'s old list of files.
 - `tests/e2e/site-wide.test.ts` covers `/archive/` and `/grant-opportunities/`
   too, so every top-level route gets the site-wide checks, as the README says
   (eight more tests).

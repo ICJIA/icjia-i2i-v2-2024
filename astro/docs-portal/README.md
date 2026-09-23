@@ -129,6 +129,17 @@ Each report's tables lose pandoc's fixed column widths, so columns size to
 their content; a cell of 80+ characters keeps its column at least 16rem wide,
 so a table with many long columns scrolls sideways instead of squeezing them.
 
+### Changes and icons
+
+A short "before → after" cell ("⚠️ 14 · 18 → ✅ 0", "94 → 100") stays on one
+line, and when the after side is a pass it is green: that is the fix, and the
+fix is what a reader looks for. Each status icon (✅ ⚠️ ℹ️ ❌) shows what it means
+the moment the pointer is on it. The reports carry that in a `title`, which a
+browser shows only after a second's rest; the portal moves it to `data-tip` and
+shows it as a tooltip anchored to the icon, which a table's scroll box cannot
+clip. Screen readers use the icon's `aria-label`, and "What the icons mean"
+above each table is the key for everyone.
+
 ### Wide tables
 
 On screens 70rem and wider the article widens by 12rem and pads itself by

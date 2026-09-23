@@ -293,7 +293,8 @@ test.describe('Publishing the reports behind the password', () => {
         const look = await page.evaluate(async () => {
           await document.fonts.ready;
           return {
-            background: getComputedStyle(document.body).backgroundColor,
+            // The portal paints its dark background on <html>, not <body>.
+            background: getComputedStyle(document.documentElement).backgroundColor,
             fonts: [...document.fonts]
               .filter((f) => f.status === 'loaded')
               .map((f) => f.family.replace(/["']/g, '')),

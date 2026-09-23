@@ -1,7 +1,7 @@
 ﻿Website,"The draft, at https://v3--i2i.netlify.app. The live site, i2i.illinois.gov, was not part of this audit."
 Version audited,"The v3 branch at commit cdfe9d6, which is exactly what the draft address was serving during the morning audit. The fixes in section 14 were made on top of it the same day and deployed as commit c452360; section 7 and section 8 also carry the re-run of the official engines against that deployed version, and section 14 the final verification."
 When,"September 22, 2026, between 09:20:31 and 10:49:52 Central Time (UTC−5) for the audit itself, and 13:24:17–13:55:05 for the re-run after the fixes, and 16:19:58–16:22:14 for the final Pa11y check on the last deploy. Every table gives the exact time of each run."
-Pages,"All 35 pages in the site map — every page the site publishes — plus the two pages added today — checked on the local build in the morning (section 3), and on the deployed site in the re-run."
+Pages,"All 35 pages in the site map — every page the site publishes — plus the two pages added on September 22, 2026 — checked on the local build that morning (section 3), and on the deployed site in the re-run."
 Screens,"Mobile and desktop, for every tool that can switch."
 Colour modes,"Light and dark (the operating system's ""prefers dark"" setting), for the accessibility scans, the contrast rule and the screenshots."
 Google Lighthouse,"Version 13.4.0, run through ICJIA's lightcap MCP server v0.2.0. Four categories: performance, accessibility, best practices, SEO. 70 runs."
