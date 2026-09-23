@@ -40,6 +40,50 @@ export function wrapTables(html) {
 }
 
 /**
+ * Drop pandoc's <colgroup> column widths, so the browser sizes each column to
+ * its content: short label columns shrink and long text gets the room. pandoc
+ * derives the widths from the Markdown's dash counts (equal, in these reports),
+ * and in the assessment's spreadsheets they were one column out of step with
+ * the added row numbers — Table 1's 176-character descriptions got 123 px.
+ */
+export function dropColgroups(html) {
+  return html.replace(/<colgroup\b[^>]*>[\s\S]*?<\/colgroup>/gi, '');
+}
+
+/**
+ * Mark table cells that hold running text (80+ characters, tags and entities
+ * not counted) with `cell-long`, so the stylesheet can keep their column at a
+ * readable width while short columns shrink to their content. A cap alone is
+ * not enough: browsers lay out a `width: max-content` table as "fit the space",
+ * shrinking every column toward its narrowest — a 150-character column in the
+ * assessment ended up 182 px wide. With a floor on long cells, a table with
+ * more long columns than fit scrolls sideways instead of squeezing them.
+ */
+export function markLongCells(html, minChars = 80) {
+  return html.replace(/<td\b([^>]*)>([\s\S]*?)<\/td>/gi, (cell, attrs, inner) => {
+    const text = inner
+      .replace(/<[^>]*>/g, '')
+      .replace(/&[a-z0-9#]+;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (text.length < minChars) return cell;
+    const marked = /\bclass="/i.test(attrs)
+      ? attrs.replace(/\bclass="/i, 'class="cell-long ')
+      : `${attrs} class="cell-long"`;
+    return `<td${marked}>${inner}</td>`;
+  });
+}
+
+/**
+ * "✅ Pass" is one unit in a narrow Result column: join the check and the word
+ * with a no-break space, so they never land on separate lines. Longer notes
+ * after the word ("· 6 flags were a false positive") still wrap as usual.
+ */
+export function keepPassTogether(html) {
+  return html.replace(/(<span class="ico ico--pass"[^>]*>✅<\/span>) Pass\b/g, '$1 Pass');
+}
+
+/**
  * Code blocks scroll sideways too (`.prose-doc pre` has overflow-x: auto), so
  * they need the same tabindex. Skips any <pre> that already declares one.
  */
@@ -90,7 +134,11 @@ export function repointLinks(html, origins, published) {
 
 /** Every transform, in order, for one standalone report. */
 export function prepareReport(html, { origins = [], published = new Set() } = {}) {
-  return colorTrends(
-    focusableCodeBlocks(wrapTables(repointLinks(extractBody(html), origins, published))),
+  return keepPassTogether(
+    colorTrends(
+      focusableCodeBlocks(
+        wrapTables(markLongCells(dropColgroups(repointLinks(extractBody(html), origins, published)))),
+      ),
+    ),
   );
 }

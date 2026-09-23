@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   colorTrends,
+  dropColgroups,
   extractBody,
   focusableCodeBlocks,
+  keepPassTogether,
+  markLongCells,
   prepareReport,
   repointLinks,
   wrapTables,
@@ -41,6 +44,37 @@ describe('docs portal: report transforms', () => {
       '<div class="table-scroll" tabindex="0">\n<table><tr><td>a</td></tr></table></div><p>x</p>' +
         '<div class="table-scroll" tabindex="0"><table><tr><td>b</td></tr></table></div>',
     );
+  });
+
+  it('drops the fixed column widths, so columns size to their content', () => {
+    const html =
+      '<table>\n<colgroup>\n<col style="width: 50%" />\n<col style="width: 50%" />\n</colgroup>\n<tbody><tr><td>a</td></tr></tbody></table>';
+    expect(dropColgroups(html)).toBe('<table>\n\n<tbody><tr><td>a</td></tr></tbody></table>');
+    expect(dropColgroups('<table><tr><td>no widths</td></tr></table>')).toBe(
+      '<table><tr><td>no widths</td></tr></table>',
+    );
+  });
+
+  it('marks cells that hold running text, so their column keeps a readable width', () => {
+    const long = 'A description long enough to be running text rather than a label or a number, well past eighty characters.';
+    expect(markLongCells(`<tr><td>Short</td><td>${long}</td><td class="sheet__n">3</td></tr>`)).toBe(
+      `<tr><td>Short</td><td class="cell-long">${long}</td><td class="sheet__n">3</td></tr>`,
+    );
+    // An existing class is kept; tags and entities do not count as text.
+    const linked = `<td class="x"><a href="https://example.org/a-very-long-address-that-is-not-text">${long}</a></td>`;
+    expect(markLongCells(linked)).toBe(linked.replace('class="x"', 'class="cell-long x"'));
+    expect(markLongCells('<td><img src="data:image/png;base64,' + 'A'.repeat(500) + '" alt="" /></td>')).toBe(
+      '<td><img src="data:image/png;base64,' + 'A'.repeat(500) + '" alt="" /></td>',
+    );
+  });
+
+  it('keeps a pass check and its word on one line', () => {
+    const icon = '<span class="ico ico--pass" role="img" aria-label="Pass" title="Pass">✅</span>';
+    expect(keepPassTogether(`<td>${icon} Pass</td>`)).toBe(`<td>${icon} Pass</td>`);
+    expect(keepPassTogether(`<td>${icon} Pass · 6 flags were a false positive</td>`)).toBe(
+      `<td>${icon} Pass · 6 flags were a false positive</td>`,
+    );
+    expect(keepPassTogether(`<td>${icon} 0 in all four modes</td>`)).toBe(`<td>${icon} 0 in all four modes</td>`);
   });
 
   it('makes code blocks focusable unless they already say otherwise', () => {
@@ -87,6 +121,10 @@ describe('docs portal: report transforms', () => {
       '<p><a href="a.html">a</a> <span class="trend-up">▲</span></p>' +
         '<div class="table-scroll" tabindex="0"><table><tr><td>1</td></tr></table></div>' +
         '<pre tabindex="0">code</pre>',
+    );
+    // …and a table's fixed widths go with the rest of the report's styling.
+    expect(prepareReport('<body><table><colgroup><col style="width: 50%" /></colgroup><tr><td>1</td></tr></table></body>')).toBe(
+      '<div class="table-scroll" tabindex="0"><table><tr><td>1</td></tr></table></div>',
     );
   });
 });

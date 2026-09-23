@@ -601,6 +601,10 @@
     color: var(--muted);
   }
   .prose-doc tbody tr:last-child td { border-bottom: 0; }
+  /* Running text (build.mjs marks cells of 80+ characters) keeps a readable
+     line: its column never shrinks below 16rem, while short columns shrink to
+     their content. A table with more long columns than fit scrolls sideways. */
+  .prose-doc td.cell-long { min-width: 16rem; }
 
   .doc-foot { max-width: var(--measure); margin: 2.5rem auto 0; padding-top: 1.4rem; border-top: 1px solid var(--border); }
   .doc-foot a { color: var(--brand); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
@@ -730,9 +734,11 @@
   .prose-doc a:focus-visible > img { outline: 3px solid var(--ring); outline-offset: 3px; }
 
   /* Spreadsheets (sheetify.py): a bar with name, size and CSV download over a
-     scrolling grid with a sticky header row and sticky row numbers. */
+     scrolling grid with a sticky header row and sticky row numbers. Vertical
+     margins only: a `margin` shorthand here reset the wide-screen breakout's
+     inline margins, and the spreadsheets stayed at the 52rem text width. */
   .prose-doc .sheet {
-    margin: 1.5rem 0 2rem;
+    margin-block: 1.5rem 2rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -772,6 +778,9 @@
   .prose-doc .sheet__csv:hover,
   .prose-doc .sheet__csv:focus-visible { background: var(--brand); color: var(--on-brand); }
   .prose-doc .sheet .table-scroll { max-height: 75vh; overflow: auto; margin: 0; border: 0; border-radius: 0; }
+  /* Columns size to their content (build.mjs drops pandoc's fixed widths): each
+     as wide as its text up to 26rem, a comfortable line; the table fills its
+     frame when that is narrower, and scrolls sideways only when it is wider. */
   .prose-doc .sheet table {
     width: max-content;
     min-width: 100%;
@@ -782,7 +791,7 @@
     font-variant-numeric: tabular-nums;
   }
   .prose-doc .sheet :is(th, td) {
-    max-width: 36ch;
+    max-width: 26rem;
     padding: 0.36rem 0.6rem;
     background: var(--surface);
     color: var(--text);
@@ -809,6 +818,8 @@
     position: sticky;
     left: 0;
     z-index: 1;
+    width: 1%;           /* only as wide as its digits */
+    white-space: nowrap;
     min-width: 2.2em;
     text-align: right;
     font-family: var(--font-mono);
@@ -833,6 +844,9 @@
   .prose-doc .sheet__key-list li { margin: 0 0 0.2rem; }
   .prose-doc .ico-key { display: inline-block; min-width: 1.6em; }
   .prose-doc .ico { cursor: help; border-bottom: 1px dotted var(--muted); }
+  /* A pass reads at a glance: a cell that opens with the ✅ is green and bold
+     (the Result column, and the Pa11y tables' "✅ 0 in all four modes"). */
+  .prose-doc td:has(> .ico--pass:first-child) { color: var(--up); font-weight: 700; }
 
   /* Expanders */
   .prose-doc summary { cursor: pointer; color: var(--brand); font-weight: 600; }
