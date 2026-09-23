@@ -11,6 +11,7 @@
 
 import { absoluteMediaURL } from '~/lib/strapi';
 import { getCmsImage } from '~/lib/cmsImage';
+import { SHOW_CAPTIONS } from '~/lib/captions';
 
 interface MediaItemAttrs {
   url?: string;
@@ -86,8 +87,8 @@ const slides = await Promise.all(items.map(async (m, i) => {
   // there is one, otherwise the description (the alt text). When it is the
   // description it is hidden from assistive technology, which already gets it
   // from the picture's alt.
-  const captionText = caption || description;
-  const captionFromAlt = !caption && !!description;
+  const captionText = SHOW_CAPTIONS ? caption || description : '';
+  const captionFromAlt = SHOW_CAPTIONS && !caption && !!description;
   return {
     fullURL,
     thumbURL,

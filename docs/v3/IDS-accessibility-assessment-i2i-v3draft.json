@@ -24104,7 +24104,7 @@
   "Reports published in Markdown, LLM-ready and JSON editions with a screenshot gallery",
   "Removed every HTML_CodeSniffer warning (2,884 → 0) by changing ten markup patterns; no visual change",
   "Merged three bold-only labels with their text in the Urban Male Network spotlight body",
-  "A caption under every picture from the content system (caption field, else the alt text)",
+  "A caption under every picture from the content system (caption field, else the alt text) — built, then switched off the same day at i2i's request; alt text unchanged",
   "Siteimprove-readable stylesheet: @property rules in their own style block (its engine had measured the white footer links as default blue, 1.51:1)"
  ],
  "stillNeeded": [

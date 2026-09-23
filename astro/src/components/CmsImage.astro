@@ -22,6 +22,7 @@
 //   />
 
 import { getCmsImage } from '~/lib/cmsImage';
+import { SHOW_CAPTIONS } from '~/lib/captions';
 
 interface Props {
   /** Strapi-hosted image URL (absolute). Falsy renders nothing. */
@@ -69,7 +70,11 @@ const {
 } = Astro.props;
 
 const img = await getCmsImage(url, { widths, sizes });
-const captionText = (caption ?? '').trim();
+// The figure wrapper is kept whenever a caller asked for a caption or a figure
+// class, so the layout does not shift when captions are switched off; only the
+// caption text itself obeys the site-wide switch (~/lib/captions).
+const wrap = Boolean(caption || figureClass);
+const captionText = SHOW_CAPTIONS ? (caption ?? '').trim() : '';
 const captionHidden = captionText !== '' && captionText === alt.trim();
 const attrs = {
   src: img.src,
@@ -87,12 +92,14 @@ const attrs = {
 ---
 
 {
-  img.src && captionText ? (
+  img.src && wrap ? (
     <figure class:list={['cms-figure', figureClass]}>
       <img {...attrs} />
-      <figcaption class="cms-figure__caption" aria-hidden={captionHidden ? 'true' : undefined}>
-        {captionText}
-      </figcaption>
+      {captionText && (
+        <figcaption class="cms-figure__caption" aria-hidden={captionHidden ? 'true' : undefined}>
+          {captionText}
+        </figcaption>
+      )}
     </figure>
   ) : img.src ? (
     <img {...attrs} />

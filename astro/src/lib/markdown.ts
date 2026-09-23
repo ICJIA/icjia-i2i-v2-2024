@@ -10,6 +10,7 @@ import anchor from 'markdown-it-anchor';
 import sanitizeHtml from 'sanitize-html';
 import { getCmsImage, isCmsUrl } from './cmsImage';
 import { mediaAltForUrl, mediaCaptionForUrl } from './mediaAlt';
+import { SHOW_CAPTIONS } from './captions';
 import type { CmsImageAttrs, CmsImageOptions } from './cmsImage';
 
 const md: MarkdownIt = new MarkdownIt({
@@ -126,6 +127,7 @@ async function resolveCmsCaptions(urls: Iterable<string>): Promise<Map<string, s
 
 /** The visible caption for a picture in a body: editor's caption, else the alt. */
 function captionMarkup(caption: string, alt: string): string {
+  if (!SHOW_CAPTIONS) return '';
   const hidden = caption === alt ? ' aria-hidden="true"' : '';
   return `<figcaption class="cms-figure__caption"${hidden}>${caption.replace(/</g, '&lt;')}</figcaption>`;
 }
@@ -277,7 +279,7 @@ async function rewriteImages(html: string): Promise<string> {
     const alt = (img.match(/\balt\s*=\s*"([^"]*)"/i)?.[1] ?? '').replace(/&quot;/g, '"');
     const src = img.match(SRC_ATTR_RX)?.[2] ?? '';
     const caption = libraryCaptions.get(src) || alt;
-    if (!caption) return whole;
+    if (!caption || !SHOW_CAPTIONS) return whole;
     return `<figure class="cms-figure cms-figure--center my-8">${img}${captionMarkup(caption, alt)}</figure>`;
   });
 }

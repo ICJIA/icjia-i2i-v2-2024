@@ -39,7 +39,9 @@ a `.llm.md` plain-text edition and a screenshot gallery), built by
   used by `MediaSlider` to serve gallery stage images at ≤1280 px instead of
   the original upload (one was 3024×4032, 2.6 MB).
 - `BaseLayout` `noindex` prop (handed to astro-seo).
-- **A caption under every picture from the content system.** `CmsImage`
+- **A caption under every picture from the content system — switched off**
+  the same day at i2i's request (`src/lib/captions.ts`, `SHOW_CAPTIONS =
+  false`; one line turns them back on; alt text unaffected). `CmsImage`
   takes `caption` (+ `figureClass`) and renders a `<figure>`/`<figcaption>`,
   left-aligned to the picture; `MediaSlider` captions the full-size photo
   (not the thumbnails) and updates it on swap; `DetailHero` captions the

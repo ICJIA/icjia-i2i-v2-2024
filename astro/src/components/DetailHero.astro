@@ -7,6 +7,7 @@
 // Full-bleed by design: it sits outside the content grid so the navy runs edge
 // to edge exactly like every other v3 page.
 import CmsImage from '~/components/CmsImage.astro';
+import { SHOW_CAPTIONS } from '~/lib/captions';
 
 interface Props {
   title: string;
@@ -25,7 +26,7 @@ interface Props {
 
 const { title, id, eyebrow, tagline, logoUrl, logoAlt, logoCaption } = Astro.props;
 const altText = logoAlt ?? `${title} logo`;
-const captionText = (logoCaption ?? '').trim() || altText;
+const captionText = SHOW_CAPTIONS ? (logoCaption ?? '').trim() || altText : '';
 const captionHidden = captionText === altText;
 ---
 
@@ -48,9 +49,11 @@ const captionHidden = captionText === altText;
             loading="eager"
           />
         </div>
-        <figcaption class="cms-figure__caption" aria-hidden={captionHidden ? 'true' : undefined}>
-          {captionText}
-        </figcaption>
+        {captionText && (
+          <figcaption class="cms-figure__caption" aria-hidden={captionHidden ? 'true' : undefined}>
+            {captionText}
+          </figcaption>
+        )}
       </figure>
     )
   }
