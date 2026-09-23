@@ -19,9 +19,10 @@
 - [Web page](/i2i-v3-progress-report-v1.1.html)
 - [Word document](/i2i-v3-progress-report-v1.1.docx)
 
-## Website Health Check (the July 2026 baseline of the current i2i.illinois.gov)
+## Website Health Check (September 2026, against the July 2026 baseline)
 
-- [LLM-ready edition](/i2i-website-health-check.llm.md): traffic, engagement, accessibility and a phased plan for the site as it was before the rebuild. Charts are replaced with their written descriptions.
+- [LLM-ready edition](/i2i-website-health-check.llm.md): traffic, engagement, accessibility and the phased plan's progress for the live i2i.illinois.gov, measured again in September 2026 with July's figures alongside. Charts are replaced with their written descriptions.
+- [The numbers as JSON](/i2i-website-health-check.json): every figure in the report — monthly visitors, pages, sources, devices, the clean before-and-after window, the audits — with notes on where each came from.
 - [Markdown source](/i2i-website-health-check.md)
 - [Web page](/i2i-website-health-check.html)
 - [Word document](/i2i-website-health-check.docx)

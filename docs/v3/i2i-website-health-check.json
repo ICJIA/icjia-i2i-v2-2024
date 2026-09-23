@@ -1,0 +1,111 @@
+{
+  "report": "i2i.illinois.gov — Website Health Check",
+  "edition": "September 2026",
+  "measured": "2026-09-23",
+  "baseline": "July 2026 (the previous edition of this report)",
+  "notes": [
+    "Analytics: Plausible (plausible.icjia.cloud), site i2i.illinois.gov. The 12-month window is October 1, 2025 to September 23, 2026 and the 6-month window April 1 to September 23, 2026, each compared with the equal period before it — the same windows the July edition used. Exact counts are from Plausible's CSV export of October 1, 2025 to September 30, 2026; percentage changes are Plausible's own.",
+    "From August 2026 the numbers include some visits to the draft site, v3--i2i.netlify.app, by people reviewing it: the draft carries the same analytics tag, and the data available here cannot separate the two. Signs: 4 to 5 pages per visit in the weeks of August 10 and September 21 (about 2.3 is usual); a recorded visit to /archive/, a page only the draft has; 59 pageviews referred by the password-protected reports site. The clean window below (May 24 to July 31) predates the draft.",
+    "Since May 24, 2026 every address on the site ends in a slash, and the site adds a missing one before counting a visit. Addresses without the slash in the 12-month data are therefore the old site's, before May 24. The page table combines the two forms: visitors and pageviews added, bounce weighted by entrances, time on page weighted by pageviews."
+  ],
+  "overview": {
+    "twelve_months": { "visitors_approx": 1700, "visitors_change_pct": 28, "visits": 2153, "visits_change_pct": 22, "pageviews": 5582, "pageviews_change_pct": 20, "pages_per_visit": 2.6, "pages_per_visit_change": -0.1, "bounce_pct": 58, "bounce_change_pts": 4, "visit_duration_s": 133, "visit_duration_change_pct": -9 },
+    "six_months": { "visitors_approx": 1000, "visitors_change_pct": 47, "visits": 1306, "visits_change_pct": 55, "pageviews": 3466, "pageviews_change_pct": 64, "pages_per_visit": 2.7, "pages_per_visit_change": 0.1, "bounce_pct": 57, "bounce_change_pts": -1, "visit_duration_s": 144, "visit_duration_change_pct": 24 },
+    "july_edition": {
+      "twelve_months": { "visitors_approx": 1500, "visitors_change_pct": 9, "visits_approx": 1800, "pageviews_approx": 4700, "pages_per_visit": 2.5, "bounce_pct": 58, "bounce_change_pts": 4, "visit_duration_s": 120, "visit_duration_change_pct": -25 },
+      "six_months": { "visitors": 770, "visitors_change_pct": 13, "visits": 956, "pageviews_approx": 2400, "pages_per_visit": 2.5, "bounce_pct": 61, "bounce_change_pts": 6, "visit_duration_s": 123, "visit_duration_change_pct": 7 }
+    }
+  },
+  "by_month": [
+    { "month": "2025-10", "visitors": 123, "pageviews": 357, "visits": 159, "bounce_pct": 65, "visit_duration_s": 66 },
+    { "month": "2025-11", "visitors": 103, "pageviews": 354, "visits": 128, "bounce_pct": 58, "visit_duration_s": 137 },
+    { "month": "2025-12", "visitors": 111, "pageviews": 383, "visits": 142, "bounce_pct": 51, "visit_duration_s": 125 },
+    { "month": "2026-01", "visitors": 135, "pageviews": 490, "visits": 172, "bounce_pct": 52, "visit_duration_s": 190 },
+    { "month": "2026-02", "visitors": 107, "pageviews": 248, "visits": 123, "bounce_pct": 63, "visit_duration_s": 86 },
+    { "month": "2026-03", "visitors": 109, "pageviews": 284, "visits": 123, "bounce_pct": 61, "visit_duration_s": 64 },
+    { "month": "2026-04", "visitors": 130, "pageviews": 503, "visits": 176, "bounce_pct": 52, "visit_duration_s": 146 },
+    { "month": "2026-05", "visitors": 120, "pageviews": 524, "visits": 147, "bounce_pct": 56, "visit_duration_s": 206 },
+    { "month": "2026-06", "visitors": 159, "pageviews": 470, "visits": 207, "bounce_pct": 68, "visit_duration_s": 130 },
+    { "month": "2026-07", "visitors": 196, "pageviews": 501, "visits": 239, "bounce_pct": 62, "visit_duration_s": 112 },
+    { "month": "2026-08", "visitors": 237, "pageviews": 923, "visits": 329, "bounce_pct": 49, "visit_duration_s": 170, "includes_draft_reviews": true },
+    { "month": "2026-09", "visitors": 165, "pageviews": 545, "visits": 208, "bounce_pct": 59, "visit_duration_s": 110, "includes_draft_reviews": true, "partial": "to September 23" }
+  ],
+  "sources": {
+    "groups": [
+      { "name": "Direct (bookmarks, typed addresses, email links)", "visitors": 946 },
+      { "name": "Search engines", "visitors": 803, "members": { "Google": 591, "Bing": 152, "Yahoo!": 35, "DuckDuckGo": 24, "Ecosia": 1 } },
+      { "name": "Links from other websites", "visitors": 69, "members": { "icjia.illinois.gov": 23, "ltgov.illinois.gov": 10, "ilgov.sharepoint.com": 9, "i2i-docs.netlify.app": 7, "ilgovalliance.org": 6, "illinois.webex.com": 5, "statics.teams.cdn.office.net": 3, "ncja.org": 2, "bilibili.com": 1, "gbc-excel.officeapps.live.com": 1, "teams.public.onecdn.static.microsoft": 1, "i2i.icjia.dev": 1 } },
+      { "name": "Social media", "visitors": 23, "members": { "Facebook": 16, "LinkedIn": 6, "YouTube": 1 } },
+      { "name": "AI assistants", "visitors": 15, "members": { "chatgpt.com": 14, "copilot.com": 1 } }
+    ],
+    "detail": [
+      { "name": "Direct / None", "visitors": 946, "bounce_pct": 63, "visit_duration_s": 149 },
+      { "name": "Google", "visitors": 591, "bounce_pct": 53, "visit_duration_s": 116 },
+      { "name": "Bing", "visitors": 152, "bounce_pct": 52, "visit_duration_s": 91 },
+      { "name": "Yahoo!", "visitors": 35, "bounce_pct": 47, "visit_duration_s": 87 },
+      { "name": "DuckDuckGo", "visitors": 24, "bounce_pct": 50, "visit_duration_s": 58 },
+      { "name": "icjia.illinois.gov", "visitors": 23, "bounce_pct": 30, "visit_duration_s": 202 },
+      { "name": "Facebook", "visitors": 16, "bounce_pct": 76, "visit_duration_s": 27 },
+      { "name": "chatgpt.com", "visitors": 14, "bounce_pct": 57, "visit_duration_s": 154 },
+      { "name": "ltgov.illinois.gov", "visitors": 10, "bounce_pct": 30, "visit_duration_s": 246 }
+    ]
+  },
+  "devices": [
+    { "name": "Desktop / laptop", "visitors": 1111, "bounce_pct": 56, "visit_duration_s": 144 },
+    { "name": "Mobile phone", "visitors": 573, "bounce_pct": 62, "visit_duration_s": 110 },
+    { "name": "Tablet", "visitors": 4, "bounce_pct": 75, "visit_duration_s": 20 },
+    { "name": "(not recorded)", "visitors": 4, "bounce_pct": 60, "visit_duration_s": 31 }
+  ],
+  "pages": [
+    { "page": "Home", "path": "/", "visitors": 987, "pageviews": 1778, "entrances": 1100, "bounce_pct": 45, "time_on_page_s": 143, "july_bounce_pct": 44 },
+    { "page": "Program overview", "path": "/program-overview/", "visitors": 385, "pageviews": 641, "entrances": 136, "bounce_pct": 68, "time_on_page_s": 142, "july_bounce_pct": 65 },
+    { "page": "Grant opportunities", "path": "/grant-opportunities/", "visitors": 363, "pageviews": 505, "entrances": 227, "bounce_pct": 63, "time_on_page_s": 163, "july_bounce_pct": 81 },
+    { "page": "Biographies", "path": "/biographies/", "visitors": 354, "pageviews": 519, "entrances": 178, "bounce_pct": 69, "time_on_page_s": 94, "july_bounce_pct": 66 },
+    { "page": "Cohorts", "path": "/cohorts/", "visitors": 183, "pageviews": 255, "entrances": 21, "bounce_pct": 76, "time_on_page_s": 89, "july_bounce_pct": 60 },
+    { "page": "Training & technical assistance", "path": "/training-and-technical-assistance/", "visitors": 166, "pageviews": 241, "entrances": 48, "bounce_pct": 62, "time_on_page_s": 142, "july_bounce_pct": 93 },
+    { "page": "Contact", "path": "/contact/", "visitors": 136, "pageviews": 202, "entrances": 34, "bounce_pct": 68, "time_on_page_s": 97, "july_bounce_pct": 81 },
+    { "page": "Announcements", "path": "/announcements/", "visitors": 123, "pageviews": 174, "entrances": 20, "bounce_pct": 65, "time_on_page_s": 22, "july_bounce_pct": 50 },
+    { "page": "Resources", "path": "/resources/", "visitors": 108, "pageviews": 192, "entrances": 19, "bounce_pct": 68, "time_on_page_s": 7, "july_bounce_pct": 42 },
+    { "page": "2023 graduation", "path": "/graduations/2023-i2i-graduation/", "visitors": 85, "pageviews": 117, "entrances": 16, "bounce_pct": 81, "time_on_page_s": 114, "july_bounce_pct": 67 }
+  ],
+  "clean_window": {
+    "what": "The new site's first ten weeks (May 24 to July 31, 2026: after the relaunch, before the draft existed) against the old site in the same weeks of 2025.",
+    "site": {
+      "new_2026": { "visitors": 394, "visits": 499, "pageviews_approx": 1300, "pages_per_visit": 2.5, "bounce_pct": 64, "visit_duration_s": 151 },
+      "old_2025": { "visitors": 314, "visits": 444, "pageviews_approx": 1200, "pages_per_visit": 2.7, "bounce_pct": 54, "visit_duration_s": 188 }
+    },
+    "pages": [
+      { "page": "Home", "new_2026": { "visitors": 226, "entrances": 260, "bounce_pct": 53 }, "old_2025": { "visitors": 210, "entrances": 245, "bounce_pct": 41 } },
+      { "page": "Program overview", "new_2026": { "visitors": 87, "entrances": 55, "bounce_pct": 58 }, "old_2025": { "visitors": 103, "entrances": 38, "bounce_pct": 53 } },
+      { "page": "Grant opportunities", "new_2026": { "visitors": 70, "entrances": 33, "bounce_pct": 58 }, "old_2025": { "visitors": 105, "entrances": 61, "bounce_pct": 80 } },
+      { "page": "Biographies", "new_2026": { "visitors": 58, "entrances": 29, "bounce_pct": 79 }, "old_2025": { "visitors": 76, "entrances": 32, "bounce_pct": 84 } }
+    ]
+  },
+  "audits": {
+    "tools": { "lighthouse": "13.4.0", "axe_core": "4.13.0" },
+    "pages": ["/", "/program-overview/", "/biographies/", "/grant-opportunities/", "/training-and-technical-assistance/", "/cohorts/", "/contact/", "/announcements/", "/resources/", "/graduations/2023-i2i-graduation/"],
+    "lighthouse": {
+      "runs": 20,
+      "accessibility": { "100": 20 },
+      "best_practices": { "100": 20 },
+      "seo": { "100": 20 },
+      "performance": { "100": 18, "99": 2 },
+      "below_100": [
+        { "page": "/contact/", "device": "mobile", "performance": 99, "largest_contentful_paint_s": 2.0, "reproduced": true },
+        { "page": "/resources/", "device": "mobile", "performance": 99, "largest_contentful_paint_s": 2.1, "reproduced": true }
+      ],
+      "home_mobile_largest_contentful_paint_s": 1.7
+    },
+    "axe": { "standard": "WCAG 2.1 AA", "runs": 20, "violations": 0 }
+  },
+  "content_checks": {
+    "announcements": "One announcement on the live site: \"I2I Team Growth\", December 11, 2023. None since.",
+    "grant_and_training_pages": "Both end in a bare web address (\"Learn more and apply here: https://icjia.illinois.gov/grants/funding\"; \"… register here: https://icjia.illinois.gov/grants/training/\"). The draft's Training & Technical Assistance page has two buttons, \"Learn More & Register Here!\" and \"Learn More & Apply Here!\"; its Grant Opportunities page still has the bare address, which comes from the content system.",
+    "expired_grants": "None listed: the live Grant Opportunities page describes ICJIA funding in general and links to ICJIA's funding page.",
+    "parlor_process": "The page exists on the live site (/program-approach/) but nothing in the menu links to it. On the draft it has a diagram and a place in the Resources menu.",
+    "biographies": "11 biography pages; at least one (Andrea Gatewood) shows the placeholder silhouette, no photograph.",
+    "cohorts": "No page per cohort on the live site. The draft gives each cohort its own expandable section, which works by tap and keyboard.",
+    "graduations": "One graduation page, 2023.",
+    "live_deploys_since_july": "One, on August 12, 2026: a speed improvement (the site's styles now arrive with each page)."
+  }
+}

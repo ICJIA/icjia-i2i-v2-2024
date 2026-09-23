@@ -292,8 +292,10 @@ docs/
   MIGRATION_PLAYBOOK.md          two-path Nuxt+Vuetify migration record
   v3/                            the v3 reports (progress report, IDS
                                  accessibility assessment, health check),
-                                 their build scripts, the docs site's
-                                 netlify.toml + publish.sh, MERGE-CHECKLIST.md
+                                 their build scripts (build-report.sh,
+                                 build-audit.sh, build-health.sh), the docs
+                                 site's netlify.toml + publish.sh,
+                                 MERGE-CHECKLIST.md
 
 netlify.toml               build + security, cache and robots headers
 start-dev-server           canonical dev launcher (pnpm dev)
@@ -427,6 +429,17 @@ for review at **<https://v3--i2i.netlify.app>** and has not been merged.
   the directory: `docs/v3` also holds `MERGE-CHECKLIST.md` with staff email
   addresses, so the portal publishes only what its manifest names, and
   `publish.sh` adds only the files it names itself.
+- [`docs/v3/i2i-website-health-check.md`](./docs/v3/i2i-website-health-check.md)
+  — the health check of the **live** site, for the same managers: traffic,
+  engagement, accessibility and the phased plan's progress. Updated in place
+  when a new check is run (July 2026, then September 2026), with the previous
+  edition's figures kept as the baseline. Its numbers live in
+  [`i2i-website-health-check.json`](./docs/v3/i2i-website-health-check.json);
+  [`docs/v3/build-health.sh`](./docs/v3/build-health.sh) draws the charts from
+  it (`health-charts.py`), builds the `.html`, `.docx` and plain-text
+  `.llm.md`, and verifies them. One caveat it carries: the v3 draft shares the
+  live site's analytics tag, so from August 2026 reviewers of the draft are
+  counted as live visitors.
 - [`docs/v3/MERGE-CHECKLIST.md`](./docs/v3/MERGE-CHECKLIST.md) — **read before
   merging.** Things deliberately wrong on the branch so it can be tested
   safely, chiefly that every form posts to the mailer's `/test` route instead

@@ -203,6 +203,7 @@ Nothing below changed your words. See section 4.
 | What | Where |
 |---|---|
 | **The full audit, page by page.** Every score, every run and the time of each. What each tool is, in plain English. Colour contrast on every page in every mode. The skip-link check. Every picture in the content system with its description and proof it shows on the page. How to get a second opinion. | [The IDS Accessibility Assessment](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.html), also as a [Word document](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.docx), a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.llm.md), and a [screenshot gallery](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft-screens.html). This report's own plain-text edition is [here](https://i2i-docs.netlify.app/i2i-v3-progress-report-v1.1.llm.md). |
+| **A new health check of the live site.** The July numbers measured again: how many people visit, how many leave at once, which pages lose them, speed and accessibility. What changed since July. Where each step of July's plan stands. | [The Website Health Check](https://i2i-docs.netlify.app/i2i-website-health-check.html), also as a [Word document](https://i2i-docs.netlify.app/i2i-website-health-check.docx), a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/i2i-website-health-check.llm.md) and [the numbers](https://i2i-docs.netlify.app/i2i-website-health-check.json). |
 
 *Weeks 4 to 7: no changes were made to the draft.*
 
@@ -801,9 +802,7 @@ are staying.** They look at almost as many pages as last year despite there
 being more of them, they leave sooner, and more of them leave without clicking
 anything at all.
 
-That is what a content problem looks like in numbers. The old site's speed and
-code did not change over that year, so neither of them is the cause — the one
-other thing that stayed the same is that there was nothing new to read.
+That is what a content problem looks like in numbers. Speed and code are not the cause. When the site moved to its new technology in May 2026 it became far faster, and visitors still did not stay longer. The one thing that stayed the same is that there was nothing new to read. The [September health check](https://i2i-docs.netlify.app/i2i-website-health-check.html) measures this cleanly.
 
 **Some pages are worse than others.** "Leave rate" below means the share of
 people who looked at that one page and then left the site entirely:

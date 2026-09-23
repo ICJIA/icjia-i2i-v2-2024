@@ -63,6 +63,35 @@ it.
   row-number column (`sheetify.py`). The progress report's Week 8 records the
   portal under "Also new".
 
+- **A new health check of the live site** (September 2026 edition of
+  `docs/v3/i2i-website-health-check.*`), measured again the way July's was,
+  with July's figures alongside: Plausible analytics for the 12 months to
+  September 23 (exact counts from Plausible's export), Google Lighthouse 13.4.0
+  and axe-core 4.13.0 on the ten most-visited pages, desktop and phone
+  (accessibility, best practices and SEO 100 in all 20 runs; performance 100 in
+  18 and 99 in two; 0 axe violations), and a check of each July recommendation
+  on the live site and the draft. Visitors are up 28% on the year before;
+  bounce is unchanged at 58%; Grant Opportunities is genuinely better since the
+  May rebuild; the content refresh has not reached the live site. New finding:
+  the draft shares the live site's analytics tag, so from August reviewers are
+  counted as live visitors. The report stripes those months, uses a clean
+  window (May 24 to July 31) for its before-and-after comparisons, and
+  recommends counting only the live site. July's "today's baseline" became
+  "the July 2026 baseline".
+- **The health check has a source now**: the report
+  (`i2i-website-health-check.md`); its numbers
+  (`i2i-website-health-check.json`, also the portal's new raw-data download);
+  `health-charts.py`, which draws its eight data charts from the JSON in the
+  July edition's style (striping months that include draft reviews, marking
+  July's figure on each page's bar, and a status board for the phased plan);
+  and `build-health.sh`, which redraws the charts and builds the `.html`,
+  `.docx` and a generated `.llm.md`, with 12 checks. The portal's card and cover
+  say September 2026, and `llms.txt` lists the JSON.
+- The progress report's Week 8 lists the new health check, and its claim that
+  the site's "speed and code did not change over that year" is corrected: the
+  site moved to new technology in May 2026 and became far faster, and visitors
+  still did not stay longer.
+
 ### Changed
 
 - `astro/package.json` `build` runs the portal generator first; new

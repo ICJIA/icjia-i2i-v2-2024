@@ -11,7 +11,7 @@
       "slug": "v3",
       "title": "i2i v3 website rebuild",
       "url": "https://v3--i2i.netlify.app",
-      "description": "The rebuild of i2i.illinois.gov: where the work stands, how accessible the draft is, and the health check it started from.",
+      "description": "The rebuild of i2i.illinois.gov: where the work stands, how accessible the draft is, and how the live site is doing.",
       "category": "Websites",
       "source": "../../docs/v3",
       "image": "/docs/assets/og/v3.png",
@@ -74,21 +74,23 @@
         {
           "slug": "health-check",
           "title": "Website Health Check",
-          "description": "The July 2026 baseline for the current i2i.illinois.gov — traffic, engagement, accessibility, and a phased plan.",
+          "description": "The September 2026 health check of the live i2i.illinois.gov, against the July baseline — traffic, engagement, accessibility, and where the plan stands.",
           "file": "i2i-website-health-check.html",
-          "updated": "2026-07-23",
+          "updated": "2026-09-23",
           "image": "/docs/assets/og/v3-health-check.png",
           "downloads": [
             { "kind": "docx", "file": "i2i-website-health-check.docx" },
             { "kind": "llm", "file": "i2i-website-health-check.llm.md" },
+            { "kind": "json", "file": "i2i-website-health-check.json" },
             { "kind": "md", "file": "i2i-website-health-check.md" }
           ],
           "highlights": [
-            { "value": "≈1,500", "label": "visitors in the last 12 months — up 9%" },
-            { "value": "58%", "label": "leave right away (the bounce rate) — up 4 points" },
-            { "value": "100", "label": "audit scores, desktop and mobile — technically in great shape" },
-            { "value": "Content", "label": "the highest-value fix — not a rebuild" }
-          ]
+            { "value": "≈1,700", "label": "visitors in the last 12 months — up 28%" },
+            { "value": "58%", "label": "leave after one page — no better than in July" },
+            { "value": "100", "label": "accessibility score on the 10 most-visited pages, desktop and phone" },
+            { "value": "Content", "label": "still the highest-value fix — the redesign is waiting on it" }
+          ],
+          "companions": ["assets/health"]
         }
       ]
     }

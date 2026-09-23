@@ -72,8 +72,9 @@ its report, and **its `updated` date in `docs.json` moves with it** — that
 date is what the card and the page show as "Updated" / "Last updated".
 
 1. Rebuild the report as usual (`docs/v3/build-report.sh`,
-   `docs/v3/build-audit.sh`), keeping its `.md`, `.llm.md`, `.docx` and `.html`
-   in step.
+   `docs/v3/build-audit.sh`, `docs/v3/build-health.sh`), keeping its `.md`,
+   `.llm.md`, `.docx` and `.html` in step. (The health check's numbers live in
+   its `.json`; its build redraws the charts from them.)
 2. Set that page's `updated` in `docs.json` to today.
 3. Update its `highlights` if the headline numbers changed.
 4. Commit and push `v3`.
