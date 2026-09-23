@@ -59,7 +59,7 @@
             { "kind": "md", "file": "IDS-accessibility-assessment-i2i-v3draft.md" }
           ],
           "highlights": [
-            { "value": "35", "label": "pages, each checked on mobile and desktop, in light and dark mode" },
+            { "value": "37", "label": "pages, each checked on mobile and desktop, in light and dark mode" },
             { "value": "0", "label": "violations in 210 axe-core scans" },
             { "value": "100", "label": "Lighthouse accessibility score on every page" },
             { "value": "0 · 0", "label": "Pa11y errors · warnings on the final check" }
