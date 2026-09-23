@@ -1,0 +1,58 @@
+{
+  "site": {
+    "title": "i2i v3 Documentation",
+    "description": "Progress, accessibility and health reports for the rebuild of the i2i website, collected in one place.",
+    "url": "https://v3--i2i.netlify.app",
+    "image": "/docs/assets/og/v3.png",
+    "rewriteOrigins": ["https://i2i-docs.netlify.app"]
+  },
+  "sections": [
+    {
+      "slug": "v3",
+      "title": "i2i v3 website rebuild",
+      "url": "https://v3--i2i.netlify.app",
+      "description": "The rebuild of i2i.illinois.gov: where the work stands, how accessible the draft is, and the health check it started from.",
+      "category": "Websites",
+      "source": "../../docs/v3",
+      "image": "/docs/assets/og/v3.png",
+      "pages": [
+        {
+          "slug": "progress-report",
+          "title": "Progress Report",
+          "description": "Where the rebuild stands — what is done, what comes next, and what i2i still needs to provide. Written for managers, updated in place.",
+          "file": "i2i-v3-progress-report-v1.1.html",
+          "badge": "latest-week",
+          "image": "/docs/assets/og/v3-progress-report.png",
+          "download": "i2i-v3-progress-report-v1.1.docx",
+          "companions": ["i2i-v3-progress-report-v1.1.md", "i2i-v3-progress-report-v1.1.llm.md"]
+        },
+        {
+          "slug": "accessibility-assessment",
+          "title": "IDS Accessibility Assessment",
+          "description": "The official accessibility assessment of the draft site — every page checked with Lighthouse, axe-core and Pa11y, in plain language.",
+          "file": "IDS-accessibility-assessment-i2i-v3draft.html",
+          "date": "2026-09-22",
+          "image": "/docs/assets/og/v3-accessibility.png",
+          "download": "IDS-accessibility-assessment-i2i-v3draft.docx",
+          "companions": [
+            "IDS-accessibility-assessment-i2i-v3draft-screens.html",
+            "IDS-accessibility-assessment-i2i-v3draft.md",
+            "IDS-accessibility-assessment-i2i-v3draft.llm.md",
+            "IDS-accessibility-assessment-i2i-v3draft.json",
+            "assets/audit/tables",
+            "assets/audit/screens"
+          ]
+        },
+        {
+          "slug": "health-check",
+          "title": "Website Health Check",
+          "description": "The July 2026 baseline for the current i2i.illinois.gov — traffic, engagement, accessibility, and a phased plan.",
+          "file": "i2i-website-health-check.html",
+          "date": "2026-07-23",
+          "image": "/docs/assets/og/v3-health-check.png",
+          "download": "i2i-website-health-check.docx"
+        }
+      ]
+    }
+  ]
+}

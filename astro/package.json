@@ -18,7 +18,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node docs-portal/build.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
@@ -31,7 +31,9 @@
     "audit:axe": "node scripts/audit-axe.mjs",
     "audit:lineheight": "node scripts/audit-line-height.mjs",
     "build:og": "node scripts/build-og-image.mjs",
-    "test:docs": "playwright test tests/e2e/docs-site.test.ts"
+    "test:docs": "playwright test tests/e2e/docs-site.test.ts",
+    "docs:portal": "node docs-portal/build.mjs",
+    "test:portal": "PORTAL_LIVE=1 playwright test tests/e2e/docs-portal.test.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",

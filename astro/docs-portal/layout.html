@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <!-- Public, but not for search engines. netlify.toml sends the same as an
+       X-Robots-Tag header for /docs/*, which also covers the downloads. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b1524" />
+  <link rel="canonical" href="{{CANONICAL}}" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e4474'/%3E%3Cg stroke='%23e8c46a' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M10 11h12M10 16h12M10 21h7'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Link previews (Teams, Slack, email). The portal is public, so these
+       unfurl — unlike icjia-docs, whose password hides its covers. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="i2i v3 Documentation" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:url" content="{{CANONICAL}}" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta property="og:image:width" content="1072" />
+  <meta property="og:image:height" content="563" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{TITLE}}" />
+  <meta name="twitter:description" content="{{DESCRIPTION}}" />
+  <meta name="twitter:image" content="{{OG_IMAGE}}" />
+
+  <!-- Self-hosted fonts: the site's CSP allows font-src 'self' only. -->
+  <link rel="preload" href="/docs/assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/docs/assets/portal.css?v={{CSSV}}" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/docs/" aria-label="ICJIA Documentation — portal home">
+        <img class="brand__logo" src="/docs/assets/icjia-logo.png" alt="" width="41" height="29" />
+        <span class="brand__text">
+          <span class="brand__sep" aria-hidden="true">/</span>
+          <span class="brand__name">Documentation</span>
+        </span>
+      </a>
+      <a class="header-link" href="/" target="_blank" rel="noopener"><span class="header-link__long">Open the </span>v3 draft<span aria-hidden="true"> ↗</span><span class="u-visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <div class="wrap">
+      {{MAIN}}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__line">ICJIA Web Team · Temporary documentation portal</p>
+      <p class="site-footer__meta">Not indexed by search engines · © {{YEAR}}</p>
+    </div>
+  </footer>
+</body>
+</html>

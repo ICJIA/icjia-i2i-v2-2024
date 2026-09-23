@@ -154,14 +154,19 @@ describe.skipIf(!distExists)('build output', () => {
 
   const SITE = 'https://i2i.illinois.gov';
 
-  /** Every built page as { route, html }, excluding 404.html. */
+  /** Every built page as { route, html }, excluding 404.html and the /docs/ portal. */
   const builtPages = (): Array<{ route: string; html: string }> => {
     const out: Array<{ route: string; html: string }> = [];
     const walk = (dir: string) => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) walk(full);
-        else if (entry.name === 'index.html') {
+        if (entry.isDirectory()) {
+          // The /docs/ portal (astro/docs-portal/) is copied in from public/:
+          // noindex, deliberately outside the sitemap, its own canonicals. It
+          // is not part of the site's SEO contract, so these checks skip it.
+          if (full === path.join(distPath, 'docs')) continue;
+          walk(full);
+        } else if (entry.name === 'index.html') {
           out.push({
             route: `/${path.relative(distPath, full).replace(/index\.html$/, '')}`,
             html: readFileSync(full, 'utf8'),

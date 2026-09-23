@@ -1,0 +1,657 @@
+/* The /docs/ portal's stylesheet — dark only.
+ *
+ * Ported from ICJIA/icjia-docs src/styles.css. Its dark palette is the only
+ * palette here, and this is plain CSS: icjia-docs compiles through Tailwind but
+ * uses almost none of it, and the portal stays out of the i2i site's Tailwind
+ * build entirely. Without Tailwind there is no preflight reset, so the few
+ * resets the port relied on are written out (box-sizing, footer margins, the
+ * skip link's underline, code-block font).
+ *
+ * Served as /docs/assets/portal.css; build.mjs stamps the URL with a content
+ * hash. Layers as in icjia-docs: base, then components. The print blocks at
+ * the end are unlayered on purpose — unlayered rules outrank layered ones. */
+
+@layer base, components;
+
+/* ---- Fonts ----------------------------------------------------------------
+ * Self-hosted: the site's CSP is font-src 'self' data:. Public Sans is a
+ * variable font, so one file per style covers every weight. */
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/public-sans-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+
+/* ---- Design tokens: icjia-docs' dark palette, derived from ICJIA navy ----- */
+:root {
+  --font-display: "Public Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-sans: "Public Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --bg: #0b1524;
+  --surface: #101f33;
+  --surface-2: #15263d;
+  --surface-3: #1b3049;
+  --border: #24344b;
+  --border-strong: #35496380;
+  --text: #eaf0f7;
+  --muted: #a2b3c6;
+  --brand: #74b4ff;
+  --brand-strong: #9ecbff;
+  --on-brand: #0b1524;
+  --gold: #e8c46a;
+  --ring: #74b4ff;
+  --up: #57cf82;
+  --down: #f2827a;
+  --draft: #b3261e;
+  --row-alt: #13243a;
+  --row-hover: #1c3150;
+
+  --ph-l1: 0.34;
+  --ph-l2: 0.19;
+  --ledger-line: rgba(233, 240, 247, 0.05);
+  --ph-fg: rgba(174, 203, 235, 0.14);
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 34px rgba(0, 0, 0, 0.34);
+  --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.45), 0 22px 54px rgba(0, 0, 0, 0.5);
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --maxw: 1120px;
+  /* The report reading column. icjia-docs uses 44rem; these reports carry
+     wide tables, so a little more. */
+  --measure: 52rem;
+}
+
+/* ---- Base ------------------------------------------------------------------ */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  a { color: var(--brand); text-underline-offset: 3px; }
+  img, svg { max-width: 100%; display: block; }
+  img { height: auto; }
+  ::selection { background: color-mix(in oklab, var(--brand) 30%, transparent); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+
+  .u-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 50;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: top 0.18s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---- Components ----------------------------------------------------------- */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 64px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  /* The ICJIA wordmark is a navy chip; a hairline ring lifts it off the header. */
+  .brand__logo {
+    height: 29px;
+    width: auto;
+    flex: none;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  .brand__text { display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.98rem; letter-spacing: 0.01em; }
+  .brand__sep { color: var(--border-strong); font-weight: 400; }
+  .brand__name { color: var(--muted); font-weight: 500; }
+  /* Where icjia-docs keeps its theme toggle. This portal is dark only, and the
+     place a reader most often wants next is the draft itself. */
+  .header-link {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding-inline: 0.9rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .header-link:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  @media (max-width: 30rem) {
+    .header-link__long { display: none; }
+  }
+
+  .main { flex: 1 0 auto; padding-block: clamp(2.25rem, 6vw, 4.5rem); }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+  .site-footer__inner p { margin: 0; }
+
+  /* Hero (portal home) */
+  .hero { max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.25rem); }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin: 0 0 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; }
+  .hero__lead { color: var(--muted); font-size: clamp(1.05rem, 2.4vw, 1.25rem); margin: 1rem 0 0; max-width: 40rem; }
+  .index-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin-top: 1.6rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .index-meta b { color: var(--text); font-weight: 600; }
+
+  /* Breadcrumb + section head */
+  .breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--brand); }
+  .breadcrumb__sep { color: var(--border-strong); }
+  .breadcrumb__current { color: var(--text); }
+
+  .section-head { max-width: 46rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+  .section-head h1 { font-size: clamp(2rem, 5vw, 3rem); }
+  .section-head__site-link {
+    color: inherit;
+    overflow-wrap: anywhere; /* a site address is one unbreakable word (WCAG 1.4.10) */
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .section-head__site-link:hover { color: var(--brand); text-decoration-color: currentColor; }
+  .section-head__site-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 6px; }
+  .section-head__lead { color: var(--muted); font-size: clamp(1.02rem, 2.2vw, 1.18rem); margin: 0.9rem 0 0; }
+
+  /* Card groups */
+  .card-group { margin-top: clamp(2rem, 5vw, 3rem); }
+  .card-group:first-of-type { margin-top: 0; }
+  .card-group__head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.3rem; }
+  .card-group__title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .card-group__rule { flex: 1; height: 1px; background: var(--border); }
+  .card-group__count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); opacity: 0.8; }
+  @media (max-width: 30rem) {
+    .card-group__title { white-space: normal; }
+  }
+
+  /* Card grid: 1 / 2 / 3 columns */
+  .card-grid { display: grid; gap: clamp(1.1rem, 2.4vw, 1.6rem); grid-template-columns: 1fr; }
+  @media (min-width: 640px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .card-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* The card */
+  .doc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .doc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); }
+  .doc-card:has(.doc-card__cta:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .doc-card__media { position: relative; }
+  .doc-card__cover {
+    position: relative;
+    aspect-ratio: 1200 / 630;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-card__cover img { width: 100%; height: 100%; object-fit: cover; }
+  /* Gold hairline seam under the cover — icjia-docs' signature accent. */
+  .doc-card__cover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent 65%);
+    opacity: 0.55;
+    transition: opacity 0.2s ease;
+  }
+  .doc-card:hover .doc-card__cover::after { opacity: 1; }
+  /* Managers scan these to see when each report was produced, so the date rides
+     the cover as a near-opaque chip that reads on any cover. */
+  .doc-card__date {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    z-index: 2;
+    margin: 0;
+    padding: 0.34rem 0.62rem;
+    border-radius: 9px;
+    background: rgba(9, 18, 32, 0.9);
+    border: 1px solid rgba(232, 196, 106, 0.65);
+    color: #f4f7fb;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+  .doc-card__cover--placeholder {
+    --_h: var(--ph-hue, 224);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 21px, var(--ledger-line) 21px 22px),
+      linear-gradient(140deg, oklch(var(--ph-l1) 0.055 var(--_h)), oklch(var(--ph-l2) 0.05 var(--_h)));
+    display: grid;
+    place-items: center;
+  }
+  .doc-card__monogram {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 7vw, 3.4rem);
+    letter-spacing: 0.02em;
+    color: var(--ph-fg);
+    line-height: 1;
+    user-select: none;
+  }
+  .doc-card__stamp {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ph-fg);
+  }
+  .doc-card__body { display: flex; flex-direction: column; flex: 1; padding: 1.15rem 1.25rem 1.35rem; }
+  .doc-card__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.6rem;
+  }
+  .doc-card__title { font-size: 1.32rem; color: var(--text); margin: 0; }
+  /* Section-card titles link to the site in a new tab; the card's stretched CTA
+     sits at z-index 1, so the title link rides above it. */
+  .doc-card__title-link {
+    position: relative;
+    z-index: 2;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .doc-card__title-link:hover { color: var(--brand); text-decoration-color: currentColor; }
+  .doc-card__title-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+  .doc-card__summary { color: var(--muted); margin: 0.55rem 0 0; font-size: 0.96rem; }
+  .doc-card__cta {
+    margin-top: auto;
+    padding-top: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    color: var(--brand);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .doc-card__cta svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+  .doc-card:hover .doc-card__cta svg { transform: translateX(4px); }
+  .doc-card__cta::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .doc-card__cta:focus-visible { outline: none; }
+
+  /* ---- The wrapped report --------------------------------------------------- */
+  .doc-tools { max-width: var(--measure); margin: -0.4rem auto 1.8rem; }
+  .doc-tools__download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.95rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .doc-tools__download:hover { border-color: var(--brand); background: var(--surface-2); }
+  .doc-tools__download svg { width: 16px; height: 16px; color: var(--gold); flex: none; }
+  .doc-tools__meta { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--muted); font-weight: 400; }
+
+  .prose-doc {
+    max-width: var(--measure);
+    margin-inline: auto;
+    font-size: 1.02rem;
+    line-height: 1.72;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+  .prose-doc > :first-child { margin-top: 0; }
+
+  /* pandoc's title block */
+  #title-block-header { margin-bottom: 2.4rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--border); }
+  .prose-doc .title {
+    overflow-wrap: anywhere;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .prose-doc .subtitle { color: var(--muted); font-size: 1.15rem; font-weight: 400; margin: 0.75rem 0 0; }
+  .prose-doc .author { font-family: var(--font-mono); font-size: 0.79rem; letter-spacing: 0.03em; color: var(--muted); margin: 0.9rem 0 0; }
+  /* The report date is load-bearing: a gold-accented badge with a calendar icon. */
+  .prose-doc .date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.15rem 0 0;
+    padding: 0.5rem 0.95rem;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--gold);
+    background: var(--surface-2);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .prose-doc .date::before {
+    content: "";
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    background-color: var(--gold);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='17' rx='2.5'/%3E%3Cpath d='M3 9.5h18M8 2.5v4M16 2.5v4'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='17' rx='2.5'/%3E%3Cpath d='M3 9.5h18M8 2.5v4M16 2.5v4'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .prose-doc :is(h1, h2, h3, h4) {
+    font-family: var(--font-display);
+    color: var(--text);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 2.4rem 0 0.7rem;
+    overflow-wrap: anywhere;
+  }
+  .prose-doc h1 { font-size: 1.8rem; }
+  .prose-doc h2 { font-size: 1.4rem; }
+  .prose-doc h3 { font-size: 1.16rem; }
+  .prose-doc h4 { font-size: 1.04rem; }
+  .prose-doc :is(h1, h2, h3, h4) + * { margin-top: 0.45rem; }
+
+  .prose-doc p { margin: 1.05rem 0; }
+  .prose-doc strong { color: var(--text); font-weight: 700; }
+  .prose-doc em { color: var(--text); }
+  .prose-doc .trend-up { color: var(--up); font-weight: 700; }
+  .prose-doc .trend-down { color: var(--down); font-weight: 700; }
+  .prose-doc a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: color-mix(in oklab, var(--brand) 45%, transparent);
+  }
+  .prose-doc a:hover { text-decoration-color: var(--brand); }
+  .prose-doc :is(ul, ol) { margin: 1.05rem 0; padding-left: 1.45rem; }
+  .prose-doc li { margin: 0.4rem 0; }
+  .prose-doc li::marker { color: var(--gold); }
+  .prose-doc hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* Charts and screenshots are drawn for white paper: frame them on white. */
+  .prose-doc img {
+    margin: 1.6rem auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .prose-doc code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.1em 0.4em;
+  }
+  .prose-doc :is(p, li, td) code { overflow-wrap: anywhere; }
+  .prose-doc pre {
+    font-family: var(--font-mono);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    margin: 1.3rem 0;
+  }
+  .prose-doc pre code { background: none; border: 0; padding: 0; font-size: 0.85rem; }
+  .prose-doc pre:focus-visible { border-radius: 10px; }
+
+  .table-scroll { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 10px; }
+  .table-scroll:focus-visible { border-radius: 10px; }
+  .prose-doc table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  .prose-doc :is(th, td) { padding: 0.6rem 0.85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .prose-doc thead th {
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .prose-doc tbody tr:last-child td { border-bottom: 0; }
+
+  .doc-foot { max-width: var(--measure); margin: 2.5rem auto 0; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+  .doc-foot a { color: var(--brand); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
+  .doc-foot a:hover { text-decoration: underline; }
+}
+
+/* ---- Print ------------------------------------------------------------------
+ * These reports get printed and PDF'd for meetings. Browsers drop background
+ * colours by default but always print text colour, so the dark theme would put
+ * near-white text on white paper. Force light tokens for print and strip the
+ * screen chrome. Unlayered, so it outranks everything above. */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f2f5f9;
+    --surface-3: #eef2f8;
+    --border: #c9d2dd;
+    --border-strong: #9aabbd;
+    --text: #16202e;
+    --muted: #454f5e;
+    --brand: #0e4474;
+    --brand-strong: #0e4474;
+    --on-brand: #ffffff;
+    --gold: #7d5f10;
+    --up: #10592a;
+    --down: #a81f1f;
+    --row-alt: #f6f8fb;
+    --row-hover: #ffffff;
+    --shadow: none;
+    --shadow-hover: none;
+    color-scheme: light;
+  }
+  html, body { background: #fff; color: var(--text); }
+  @page { margin: 0.75in; }
+  .site-header, .site-footer, .skip-link, .header-link, .breadcrumb, .doc-tools, .doc-foot { display: none; }
+  .main { padding-block: 0; }
+  .wrap { max-width: none; padding-inline: 0; }
+  .prose-doc { max-width: none; font-size: 10.5pt; }
+  .table-scroll { overflow: visible; border: 0; margin: 0.9rem 0; }
+  .prose-doc table { font-size: 8.5pt; }
+  .prose-doc thead th { background: none; border-bottom: 1.5px solid var(--muted); }
+  .prose-doc thead { display: table-header-group; }
+  .prose-doc :is(tr, img, blockquote) { break-inside: avoid; }
+  .prose-doc :is(h1, h2, h3) { break-after: avoid; }
+  .prose-doc :is(p, li) { orphans: 3; widows: 3; }
+  .prose-doc .date::before { display: none; }
+  .doc-card__date { background: none; color: var(--text); border-color: var(--border-strong); box-shadow: none; }
+  .doc-card { break-inside: avoid; box-shadow: none; }
+  .prose-doc a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    font-weight: 400;
+    color: var(--muted);
+    word-break: break-all;
+  }
+}
