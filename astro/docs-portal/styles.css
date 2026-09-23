@@ -203,9 +203,12 @@
   .brand__name { color: var(--muted); font-weight: 500; }
   /* Where icjia-docs keeps its theme toggle. This portal is dark only, and the
      place a reader most often wants next is the draft itself. */
+  /* A flex container trims the spaces at the edges of its child spans ("Open
+     the " + "v3 draft"), so the words are spaced with gap, not whitespace. */
   .header-link {
     display: inline-flex;
     align-items: center;
+    gap: 0.45em;
     height: 38px;
     padding-inline: 0.9rem;
     background: var(--surface);
@@ -653,5 +656,208 @@
     font-weight: 400;
     color: var(--muted);
     word-break: break-all;
+  }
+}
+
+/* ---- The reports' own components, in the dark -----------------------------
+ * The reports ship light CSS — docs/v3/report.css, sheetify.py's spreadsheet
+ * styles, pandoc's defaults — which build.mjs drops with their <head>. These
+ * are dark equivalents of everything they use. */
+@layer components {
+  /* Wide tables and spreadsheets may use the page's full width. At 70rem the
+     content box is 65rem and the column 52rem, leaving 6.5rem either side. */
+  /* The article itself widens and pads by the same amount, so the text column
+     stays 52rem and the wide elements grow into the article's own padding.
+     Pulling them past the article's box instead (negative margins alone)
+     leaves axe unable to tell what is behind their cells — it reports every
+     one as "needs review" (elmPartiallyObscuring), and contrast checkers
+     built on it fall back to guessing from pixels. */
+  @media (min-width: 70rem) {
+    .prose-doc { max-width: calc(var(--measure) + 12rem); padding-inline: 6rem; }
+    .prose-doc > :is(.table-scroll, .sheet) { margin-inline: -6rem; }
+  }
+
+  /* Callouts. In these reports a blockquote is a boxed note, often with a
+     heading — not a pull quote, so no italics. */
+  .prose-doc blockquote {
+    margin: 1.6rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+  }
+  .prose-doc blockquote > :first-child { margin-top: 0; }
+  .prose-doc blockquote > :last-child { margin-bottom: 0; }
+  .prose-doc blockquote p { margin: 0.55rem 0; }
+  /* The progress report's one call to action — the draft's address — as a pill. */
+  .prose-doc blockquote h3 a {
+    display: inline-block;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 800;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .prose-doc blockquote h3 a:hover { background: var(--brand-strong); }
+
+  /* The draft tag. Every link to the draft site is tagged, because the draft
+     looks finished and a reader cannot otherwise tell they are not on
+     i2i.illinois.gov (docs/v3/report.css has the full reasoning). The selector
+     follows the address, so no link can miss it; pictures carry the wording
+     themselves. inline-block keeps the link's underline off the tag. */
+  .prose-doc a[href^="https://v3--i2i.netlify.app"]:not(:has(img))::after {
+    content: "draft";
+    display: inline-block;
+    margin-left: 0.35em;
+    padding: 0.1em 0.45em;
+    border-radius: 4px;
+    background: var(--draft);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.62em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: 0.12em;
+    white-space: nowrap;
+  }
+
+  /* Pictures that are links: the side-by-side site pictures and the banners. */
+  .prose-doc a:hover > img { filter: brightness(1.08); }
+  .prose-doc a:focus-visible > img { outline: 3px solid var(--ring); outline-offset: 3px; }
+
+  /* Spreadsheets (sheetify.py): a bar with name, size and CSV download over a
+     scrolling grid with a sticky header row and sticky row numbers. */
+  .prose-doc .sheet {
+    margin: 1.5rem 0 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .prose-doc .sheet__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.6rem 0.85rem;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+  .prose-doc .sheet__name { font-weight: 700; color: var(--text); }
+  .prose-doc .sheet__meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-doc .sheet__csv {
+    margin-left: auto;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--brand);
+    border-radius: 999px;
+    color: var(--brand);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .prose-doc .sheet__csv:hover,
+  .prose-doc .sheet__csv:focus-visible { background: var(--brand); color: var(--on-brand); }
+  .prose-doc .sheet .table-scroll { max-height: 75vh; overflow: auto; margin: 0; border: 0; border-radius: 0; }
+  .prose-doc .sheet table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-doc .sheet :is(th, td) {
+    max-width: 36ch;
+    padding: 0.36rem 0.6rem;
+    background: var(--surface);
+    color: var(--text);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .prose-doc .sheet :is(th, td):last-child { border-right: 0; }
+  .prose-doc .sheet tr:last-child td { border-bottom: 0; }
+  .prose-doc .sheet thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface-3);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    border-bottom: 2px solid var(--border-strong);
+  }
+  .prose-doc .sheet tbody tr:nth-child(even) td { background: var(--row-alt); }
+  .prose-doc .sheet tbody tr:hover td { background: var(--row-hover); }
+  .prose-doc .sheet .sheet__n {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 2.2em;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--surface-2);
+  }
+  .prose-doc .sheet thead th.sheet__n { z-index: 2; }
+
+  /* Keys: "What the icons mean", and each spreadsheet's own key. */
+  .prose-doc .sheet__key { flex-basis: 100%; font-size: 0.82rem; color: var(--muted); }
+  .prose-doc .sheet__key--top {
+    margin: 0 0 1.6rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .prose-doc .sheet__key-list { margin: 0.45rem 0 0.2rem; padding-left: 1.25rem; line-height: 1.55; }
+  .prose-doc .sheet__key-list li { margin: 0 0 0.2rem; }
+  .prose-doc .ico-key { display: inline-block; min-width: 1.6em; }
+  .prose-doc .ico { cursor: help; border-bottom: 1px dotted var(--muted); }
+
+  /* Expanders */
+  .prose-doc summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+  .prose-doc summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* pandoc's highlighted code (the assessment's JSON block). */
+  .prose-doc div.sourceCode { margin: 1.3rem 0; }
+  .prose-doc pre.sourceCode { margin: 0; }
+  .prose-doc .sourceCode :is(.dt, .kw) { color: var(--brand); }
+  .prose-doc .sourceCode .st { color: var(--up); }
+  .prose-doc .sourceCode :is(.fu, .ot, .op) { color: var(--muted); }
+  .prose-doc pre.sourceCode a { text-decoration: none; }
+}
+
+/* Print, for the components above (unlayered, like the main print block). */
+@media print {
+  .prose-doc > :is(.table-scroll, .sheet) { margin-inline: 0; }
+  .prose-doc .sheet { box-shadow: none; }
+  .prose-doc .sheet .table-scroll { max-height: none; overflow: visible; }
+  .prose-doc .sheet__csv, .prose-doc .sheet__key { display: none; }
+  .prose-doc .sheet thead th { position: static; }
+  /* White text on a background that will not print is invisible: outline the tag instead. */
+  .prose-doc a[href^="https://v3--i2i.netlify.app"]:not(:has(img))::after {
+    background: none;
+    color: #a81f1f;
+    border: 1px solid #a81f1f;
   }
 }
