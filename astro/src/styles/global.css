@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* The /docs/ portal (docs-portal/) is plain HTML and CSS of its own. Keep its
+ * templates and scripts out of Tailwind's class scan, so nothing in them can
+ * ever add a rule to the site's stylesheet. */
+@source not "../../docs-portal";
+
 /* Self-hosted Roboto (via @fontsource/roboto). CSS below declares
  * font-family: Roboto, sans-serif; previously the font itself was never
  * loaded — pages fell back to system sans-serif. Weights 400, 700, 900
