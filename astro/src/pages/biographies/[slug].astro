@@ -33,7 +33,7 @@ const data = bio.data;
 >
 
   {data.archived ? (
-    <ArchivedNotice as="h1" title={data.title} href={archiveHref('biography', data.slug)} />
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('biography', data.slug)} archivedOn={data.updatedAt} />
   ) : (
   <Fragment>
 

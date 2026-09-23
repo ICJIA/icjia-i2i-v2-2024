@@ -21,14 +21,21 @@
 // Both notices use ContentNotice, which is red and is meant to look foreign to
 // the site, and both sit FIRST in what they describe — above the intro card for
 // the page-level one, above the roster for the per-cohort one.
+//
+// ALL OF THAT IS FOR THE DRAFT. The live build (lib/buildContext.ts) shows the
+// finished page: no status panel, no roster warning, and a logo-less
+// organization gets a plain white tile — the mockup's own look, which is the
+// right one for the public — instead of the dashed "Logo needed" frame.
 import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Section from '~/components/Section.astro';
 import Card from '~/components/Card.astro';
 import ContentNotice from '~/components/ContentNotice.astro';
 import { cohorts, cohortGaps } from '~/lib/cohorts';
+import { isLiveSiteBuild } from '~/lib/buildContext';
 
 const gaps = cohortGaps();
+const draft = !isLiveSiteBuild();
 const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
 ---
 
@@ -42,7 +49,7 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
          Not decoration: this is the ask. It tells i2i staff precisely what is
          outstanding, and it empties itself as content lands. First on the page
          so it is read before the rosters it is warning about. */}
-    {gaps.missingLogo > 0 && (
+    {draft && gaps.missingLogo > 0 && (
       <div class="co-status">
         <ContentNotice title="This section needs additional content from i2i">
           <p class="co-status__lede">
@@ -115,7 +122,7 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
           <div class="co-panel__body">
             {/* Ahead of the note and the roster both: a warning that the list
                 below may be wrong is worth nothing once the list has been read. */}
-            {cohort.rosterIncomplete && (
+            {draft && cohort.rosterIncomplete && (
               <div class="co-panel__warn">
                 {/* bleed={false}: this one sits inside an accordion panel, and
                     a band bursting out of its own container reads as a layout
@@ -140,9 +147,9 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
             ) : (
               <ul class="co-grid">
                 {cohort.orgs.map((org) => (
-                  <li class:list={['co-org', !org.logo && 'co-org--gap']}>
+                  <li class:list={['co-org', draft && !org.logo && 'co-org--gap']}>
                     <div class="co-org__frame">
-                      {!org.logo && <span class="co-org__stripes"></span>}
+                      {draft && !org.logo && <span class="co-org__stripes"></span>}
                       {org.logo ? (
                         <Image
                           src={org.logo}
@@ -152,9 +159,9 @@ const pct = Math.round((gaps.withLogo / gaps.totalOrgs) * 100);
                           class="co-org__logo"
                           loading="lazy"
                         />
-                      ) : (
+                      ) : draft ? (
                         <span class="co-org__placeholder" data-search-skip>Logo needed</span>
-                      )}
+                      ) : null}
                     </div>
                     <p class="co-org__name">
                       {org.spotlight ? (

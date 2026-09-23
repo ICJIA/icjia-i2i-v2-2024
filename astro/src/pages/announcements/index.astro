@@ -87,7 +87,7 @@ const humanAge = (months: number): string => {
           announcements.map((item) => (
             <li>
               {item.data.archived ? (
-                <ArchivedCard title={item.data.title} kind="announcement" href={archiveHref('announcement', item.data.slug)} />
+                <ArchivedCard title={item.data.title} kind="announcement" href={archiveHref('announcement', item.data.slug)} archivedOn={item.data.updatedAt} />
               ) : (
                 <a
                   href={`/announcements/${item.data.slug}/`}

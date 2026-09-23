@@ -48,7 +48,11 @@ export const navMenu: NavItem[] = [
       { title: 'Meet the Team', link: '/biographies/' },
       { divider: true },
       { title: 'The i2i Cohorts', link: '/cohorts/' },
-      { title: 'Cohort Graduations', link: '/graduations/2023-i2i-graduation/' },
+      // The listing, not the 2023 page: that page is the only graduation today
+      // and the likeliest thing to be archived, and an archived entry keeps
+      // just a notice at its old address. The listing's own title is "Cohort
+      // Graduations", so the link says what it opens.
+      { title: 'Cohort Graduations', link: '/graduations/' },
     ],
   },
   {

@@ -65,7 +65,7 @@ function cohortTitle(cohort: unknown): string {
           const preview = previewURL(g.data.cardImage);
           const cohort = cohortTitle(g.data.cohort);
           return <li>{g.data.archived ? (
-            <ArchivedCard title={g.data.title} kind="graduation" href={archiveHref('graduation', g.data.slug)} />
+            <ArchivedCard title={g.data.title} kind="graduation" href={archiveHref('graduation', g.data.slug)} archivedOn={g.data.updatedAt} />
           ) : (
             <a href={`/graduations/${g.data.slug}/`} class="grad-card flexcard">
               {preview && (

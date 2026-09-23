@@ -579,11 +579,18 @@ describe.skipIf(!distExists)('build output', () => {
   // they warn about, so "is it above X" is the behaviour worth pinning —
   // a notice that drifts below its roster still renders and still passes
   // every other check while being useless.
+  //
+  // They are scaffolding for i2i's reviewers, so they exist on the draft and
+  // every other non-production build, and never on the live site
+  // (lib/buildContext.ts). Each check below runs on the kind of build it is
+  // about; the test-mode ones run on both, because a live form still wired to
+  // the test inbox is the one thing a visitor must be told.
   describe('content-gap notices', () => {
+    const liveBuild = process.env['CONTEXT'] === 'production';
     const cohortsHtml = () =>
       readFileSync(path.join(distPath, 'cohorts', 'index.html'), 'utf8');
 
-    it('the page-level notice comes before the intro card', () => {
+    it.skipIf(liveBuild)('the page-level notice comes before the intro card', () => {
       const html = cohortsHtml();
       const notice = html.indexOf('needs additional content from i2i');
       const intro = html.indexOf('i2i community partners');
@@ -592,7 +599,7 @@ describe.skipIf(!distExists)('build output', () => {
       expect(notice).toBeLessThan(intro);
     });
 
-    it('the roster notice comes before the roster it doubts', () => {
+    it.skipIf(liveBuild)('the roster notice comes before the roster it doubts', () => {
       // Scoped to the Cohort III panel on purpose. Six organizations sit in
       // both Cohort II and Cohort III, so a document-wide indexOf finds the
       // Cohort II copy and compares against the wrong panel entirely.
@@ -621,7 +628,7 @@ describe.skipIf(!distExists)('build output', () => {
     // does not separate "the site" from "the content in it", so a content gap
     // labelled as build work reads as the developer having left the job half
     // done — which is what "this section is not finished" used to say.
-    it('content gaps are labelled as content, not as build work', () => {
+    it.skipIf(liveBuild)('content gaps are labelled as content, not as build work', () => {
       const html = cohortsHtml();
       const labels = [...html.matchAll(/class="cn__label[^"]*"[^>]*>([^<]*)</g)].map(
         (m) => m[1],
@@ -644,7 +651,7 @@ describe.skipIf(!distExists)('build output', () => {
     // that search engines judge the site on freshness, so a provably wrong
     // number on the page is worse than no number. This checks the figure
     // against the date the newest announcement actually carries.
-    it('the announcements staleness notice computes its age from the newest post', () => {
+    it.skipIf(liveBuild)('the announcements staleness notice computes its age from the newest post', () => {
       const listing = readFileSync(path.join(distPath, 'announcements', 'index.html'), 'utf8');
       const claimed = listing.match(
         /newest announcement here is <strong[^>]*>(\d+) years? and (\d+) months? old/,
@@ -668,20 +675,85 @@ describe.skipIf(!distExists)('build output', () => {
       }).toEqual(expected);
     });
 
-    it('every notice is a named landmark', () => {
+    it.skipIf(liveBuild)('every notice is a named landmark', () => {
       const html = cohortsHtml();
       const asides = html.match(/<aside class="cn[^"]*"[^>]*>/g) ?? [];
       expect(asides.length).toBeGreaterThanOrEqual(2);
       for (const aside of asides) expect(aside).toMatch(/aria-labelledby="/);
     });
 
-    it('notices are red, not brand orange', () => {
+    it.skipIf(liveBuild)('notices are red, not brand orange', () => {
       // The point of these panels is that they do not look like the site, so
       // the alert token reaching the page is the thing worth pinning.
       const css = inlineCss(cohortsHtml());
       expect(css).toContain('--color-i2i-alert:');
       expect(css).toMatch(/\.cn__head\[[^\]]*\]\{[^}]*var\(--color-i2i-alert\)/);
     });
+  });
+
+  it.runIf(process.env['CONTEXT'] === 'production')(
+    'the live site carries none of the draft scaffolding',
+    () => {
+      const pages = builtPages();
+      const withNotice = pages
+        .filter(({ html }) => /class="cn__label[^"]*"[^>]*>Content needed/.test(html))
+        .map(({ route }) => route);
+      expect(withNotice, 'content-gap notices on a production build').toEqual([]);
+
+      const cohorts = readFileSync(path.join(distPath, 'cohorts', 'index.html'), 'utf8');
+      expect(cohorts).not.toContain('Logo needed');
+      // In markup, not the page's inline CSS, which still carries the rule.
+      expect(cohorts).not.toMatch(/class="[^"]*\bco-org--gap\b/);
+      expect(cohorts).not.toContain('needs additional content from i2i');
+      expect(cohorts).not.toContain('needs confirming by i2i');
+
+      const news = readFileSync(path.join(distPath, 'announcements', 'index.html'), 'utf8');
+      expect(news).not.toContain('needs new posts');
+    },
+  );
+
+  // role="menu" promises arrow-key navigation the dropdown never had, so
+  // screen-reader users were told "menu" and reached for keys that did nothing.
+  it('the header dropdown is a plain list of links, not an ARIA menu', () => {
+    const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
+    const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    expect(header).toContain('class="nav-dropdown"');
+    expect(header).not.toMatch(/role="(menu|menuitem|none)"/);
+  });
+
+  // The archive's way in. /archive/ says "Nothing has been archived yet" when
+  // it is empty, and the footer links to it only once that is no longer true.
+  it('the footer links to /archive/ exactly when the archive holds something', () => {
+    const archive = readFileSync(path.join(distPath, 'archive', 'index.html'), 'utf8');
+    const empty = archive.includes('Nothing has been archived yet.');
+    for (const { route, html } of builtPages()) {
+      // id="footer": the site footer, not a <footer> inside page content (a
+      // quotation's attribution on /program-overview/ is one).
+      const footer = html.match(/<footer id="footer"[\s\S]*?<\/footer>/)?.[0] ?? '';
+      expect(footer.includes('href="/archive/"'), `footer of ${route}`).toBe(!empty);
+    }
+  });
+
+  // IDS's definition of ARCHIVE is "moved to an archive location and labeled
+  // with a dated 'archived content' banner". Only meaningful on a build with
+  // something archived (ARCHIVE_FORCE=… pnpm build, or the CMS toggle).
+  it('every archived entry is dated, at its old address and on /archive/', (ctx) => {
+    const { archived } = JSON.parse(
+      readFileSync(path.join(distPath, 'archive', 'manifest.json'), 'utf8'),
+    ) as { archived: { path: string; anchor: string }[] };
+    if (archived.length === 0) ctx.skip();
+
+    const archive = readFileSync(path.join(distPath, 'archive', 'index.html'), 'utf8');
+    for (const row of archived) {
+      const placeholder = readFileSync(path.join(distPath, row.path, 'index.html'), 'utf8');
+      const notice = placeholder.match(/<section class="archived-notice[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(notice, `${row.path} notice`).toMatch(
+        /moved to the archive on\s*<time datetime="[^"]+"[^>]*>[A-Z][a-z]{2} \d{1,2}, \d{4}<\/time>/,
+      );
+
+      const entry = archive.split(`id="${row.anchor}"`)[1]?.split('</article>')[0] ?? '';
+      expect(entry, `/archive/#${row.anchor}`).toMatch(/Archived on <time datetime="[^"]+"[^>]*>/);
+    }
   });
 
   it('CSS bundle stays under the regression cap (<80 KB)', () => {

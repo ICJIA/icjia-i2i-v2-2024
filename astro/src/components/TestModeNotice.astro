@@ -36,7 +36,10 @@ const { titleAs = 'h2', id } = Astro.props;
         Edge to edge (ContentNotice bleeds by default): a reviewer skimming a
         page must not be able to take this for an ordinary card and scroll on,
         because doing so means believing a form reaches staff when it does not. */}
-    <ContentNotice title="Test mode" label="Site build notice" titleAs={titleAs} id={id}>
+    {/* onLiveSite: the one notice that must survive a production build. If a
+        merge ever shipped with the forms still on the test route, the live
+        page has to say so. */}
+    <ContentNotice title="Test mode" label="Site build notice" titleAs={titleAs} id={id} onLiveSite>
       <p>
         Submissions from this branch deploy go to the mailer&rsquo;s test inbox
         (admin@icjia.cloud) instead of i2i staff. See

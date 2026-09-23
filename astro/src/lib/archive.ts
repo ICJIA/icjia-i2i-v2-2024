@@ -10,6 +10,8 @@
 // user must still be able to reach every word of it, from one predictable
 // place, without hunting.
 
+import { formatDateShort } from './dateFormat';
+
 export type ArchiveKind =
   | 'page'
   | 'announcement'
@@ -48,6 +50,24 @@ export function archiveAnchor(kind: ArchiveKind, slug: string): string {
 /** Where an archived entry now lives, as a link target. */
 export function archiveHref(kind: ArchiveKind, slug: string): string {
   return `${ARCHIVE_PATH}#${archiveAnchor(kind, slug)}`;
+}
+
+/**
+ * The date an archived entry shows ("Sep 23, 2026") on its old address, its
+ * list card and /archive/. IDS's definition of ARCHIVE asks for a *dated*
+ * "archived content" banner.
+ *
+ * The CMS keeps no separate archive date, and needs none: switching
+ * `isArchived` on is itself a save, so the entry's `updatedAt` is the day it
+ * was archived. The date holds because archived material is left as it was —
+ * the DOJ Title II rule's archived-content exception depends on exactly that —
+ * and if someone does edit an archived entry, the date moving with the edit is
+ * the honest outcome. Blank when there is no usable date, and the notices then
+ * just say "archived".
+ */
+export function archivedDate(updatedAt: string | null | undefined): string {
+  if (!updatedAt || Number.isNaN(new Date(updatedAt).getTime())) return '';
+  return formatDateShort(updatedAt);
 }
 
 /**

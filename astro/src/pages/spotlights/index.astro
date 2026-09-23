@@ -51,7 +51,7 @@ function logoURL(logo: unknown): string | null {
             const logoAttrs = (s.data.logo as LogoData)?.data?.attributes;
             const logoAlt = cmsAlt(logoAttrs, `${s.data.title} logo`);
             return <li>{s.data.archived ? (
-              <ArchivedCard title={s.data.title} kind="spotlight" href={archiveHref('spotlight', s.data.slug)} />
+              <ArchivedCard title={s.data.title} kind="spotlight" href={archiveHref('spotlight', s.data.slug)} archivedOn={s.data.updatedAt} />
             ) : (
               <a href={`/spotlights/${s.data.slug}/`} class="spot-card flexcard">
                 {logo && (

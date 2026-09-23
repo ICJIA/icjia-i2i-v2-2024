@@ -431,7 +431,7 @@ const cohorts = defineCollection({
         data {
           id
           attributes {
-            title slug year cohortNumber summary ${archivedSel('Cohort')}
+            title slug year cohortNumber summary updatedAt ${archivedSel('Cohort')}
             spotlights {
               data {
                 id
@@ -454,6 +454,7 @@ const cohorts = defineCollection({
       year: z.number().nullable().optional(),
       cohortNumber: z.number().nullable().optional(),
       isArchived: z.boolean().nullable().optional(),
+      updatedAt: z.string().optional(),
       summary: z.string().nullable().optional(),
       spotlights: z.unknown().optional(),
     })

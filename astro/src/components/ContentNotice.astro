@@ -26,7 +26,14 @@
 //
 // Colors come from the --color-i2i-alert-* tokens in global.css, whose
 // contrast is asserted in tests/unit/palette.test.ts.
+//
+// NEVER ON THE LIVE SITE, by default. A content gap is a request to i2i, made
+// on the draft where i2i reviews it; the public should see the finished page,
+// not the to-do list (see lib/buildContext.ts). The one exception is passed
+// `onLiveSite`: TestModeNotice, because a live form that is still wired to the
+// test inbox is exactly what a visitor must be told about.
 import { toSlug } from '~/lib/slug';
+import { isLiveSiteBuild } from '~/lib/buildContext';
 
 interface Props {
   /** The headline. Names what is needed, not what is broken. */
@@ -63,6 +70,11 @@ interface Props {
    * so two notices sharing a title on one page need an explicit id.
    */
   id?: string;
+  /**
+   * Render on the live site too. Off by default — see the note at the top.
+   * Only TestModeNotice sets it.
+   */
+  onLiveSite?: boolean;
 }
 
 const {
@@ -72,35 +84,39 @@ const {
   compact = false,
   bleed = true,
   id,
+  onLiveSite = false,
 } = Astro.props;
 
 const headingId = id ?? `content-notice-${toSlug(title)}`;
+const show = onLiveSite || !isLiveSiteBuild();
 ---
 
 {/* data-search-skip: this panel is scaffolding and disappears with the content
     it asks for, so it must not be what makes the page findable. Honoured by
     src/integrations/searchFullText.ts. */}
-<aside
-  class:list={['cn', compact && 'cn--compact', bleed && 'cn--bleed']}
-  aria-labelledby={headingId}
-  data-search-skip
->
-  {/* The colour goes edge to edge; the words do not. A line of text running the
-      full width of a wide monitor is unreadable, so cn__inner keeps the content
-      on the same measure as the rest of the page while the band behind it
-      spans the viewport. */}
-  <div class="cn__head">
-    <div class="cn__inner">
-      <p class="cn__label">{label}</p>
-      <Heading class="cn__title" id={headingId}>{title}</Heading>
+{show && (
+  <aside
+    class:list={['cn', compact && 'cn--compact', bleed && 'cn--bleed']}
+    aria-labelledby={headingId}
+    data-search-skip
+  >
+    {/* The colour goes edge to edge; the words do not. A line of text running the
+        full width of a wide monitor is unreadable, so cn__inner keeps the content
+        on the same measure as the rest of the page while the band behind it
+        spans the viewport. */}
+    <div class="cn__head">
+      <div class="cn__inner">
+        <p class="cn__label">{label}</p>
+        <Heading class="cn__title" id={headingId}>{title}</Heading>
+      </div>
     </div>
-  </div>
-  <div class="cn__body">
-    <div class="cn__inner">
-      <slot />
+    <div class="cn__body">
+      <div class="cn__inner">
+        <slot />
+      </div>
     </div>
-  </div>
-</aside>
+  </aside>
+)}
 
 <style>
   .cn {

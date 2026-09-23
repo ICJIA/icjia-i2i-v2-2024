@@ -93,6 +93,14 @@ describe('navigation labels', () => {
     }
   });
 
+  // The listing, not the 2023 page: archiving that page would otherwise leave
+  // the menu pointing at a notice.
+  it('Cohort Graduations opens the graduations listing', () => {
+    const resources = navMenu.find((m) => m.main === 'Resources')!;
+    const grads = (resources.children ?? []).find((c) => c.title === 'Cohort Graduations');
+    expect(grads?.link).toBe('/graduations/');
+  });
+
   it('links to the Community Spotlight form v3 added', () => {
     expect(internalLinks()).toContain('/spotlight-submission/');
   });

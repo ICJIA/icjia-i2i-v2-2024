@@ -57,7 +57,7 @@ const showTOC = data.showTableOfContents === true;
 
 <BaseLayout title={data.title} description={data.summary || data.title} noindex={data.archived}>
   {data.archived ? (
-    <ArchivedNotice as="h1" title={data.title} href={archiveHref('page', data.slug)} />
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('page', data.slug)} archivedOn={data.updatedAt} />
   ) : (
   <Fragment>
   <div class="pb-12" style="min-height: 80vh;">

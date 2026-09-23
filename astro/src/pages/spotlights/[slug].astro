@@ -70,7 +70,7 @@ const showTOC = data.showTableOfContents === true;
 >
 
   {data.archived ? (
-    <ArchivedNotice as="h1" title={data.title} href={archiveHref('spotlight', data.slug)} />
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('spotlight', data.slug)} archivedOn={data.updatedAt} />
   ) : (
   <Fragment>  <DetailHero
     title={data.title}

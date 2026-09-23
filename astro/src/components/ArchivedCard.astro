@@ -3,16 +3,19 @@
 // announcements, graduations). Same footprint as its neighbours so the grid
 // does not jump; a chip, the title and one link to the archive.
 import ArchivedChip from './ArchivedChip.astro';
-import { ARCHIVE_KIND_LABEL, type ArchiveKind } from '~/lib/archive';
+import { ARCHIVE_KIND_LABEL, archivedDate, type ArchiveKind } from '~/lib/archive';
 
 interface Props {
   title: string;
   kind: ArchiveKind;
   href: string;
+  /** The entry's `updatedAt` — the day it was archived (see archivedDate()). */
+  archivedOn?: string | null;
   class?: string;
 }
 
-const { title, kind, href, class: cls } = Astro.props;
+const { title, kind, href, archivedOn, class: cls } = Astro.props;
+const date = archivedDate(archivedOn);
 ---
 
 <div class:list={['archived-card', cls]}>
@@ -20,7 +23,13 @@ const { title, kind, href, class: cls } = Astro.props;
     <ArchivedChip /> <span class="archived-card__kind">{ARCHIVE_KIND_LABEL[kind]}</span>
   </p>
   <h2 class="archived-card__title">{title}</h2>
-  <p class="archived-card__text">This content is archived.</p>
+  <p class="archived-card__text">
+    {date ? (
+      <>Archived on <time datetime={archivedOn}>{date}</time>.</>
+    ) : (
+      'This content is archived.'
+    )}
+  </p>
   <p class="archived-card__link"><a href={href}>Read it in the archive</a></p>
 </div>
 

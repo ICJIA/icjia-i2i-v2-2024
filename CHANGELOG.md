@@ -8,7 +8,43 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 A documentation portal for the v3 reports: public and unindexed on the
 preview, and behind its password on i2i-docs.netlify.app, which now opens on
-it.
+it. Then the fixes that came out of checking IDS's ADA website-classification
+workbook against the draft.
+
+### Fixed (ADA classification review)
+
+- **Draft-only scaffolding stays off the live site.** The red "content needed"
+  notices — the stale-news panel on `/announcements/`, the status panel and
+  the Cohort III roster warning on `/cohorts/` — and the dashed "Logo needed"
+  tiles had no production guard and would have shipped to i2i.illinois.gov at
+  merge. They now render on every build except Netlify's `CONTEXT=production`
+  one (new `src/lib/buildContext.ts`); a logo-less organization gets a plain
+  white tile on the live build. The Test mode notice still shows everywhere
+  (`onLiveSite`). MERGE-CHECKLIST §8.
+- **Archived content is dated**, as IDS's definition of ARCHIVE requires ("a
+  dated 'archived content' banner"): the notice at the old address, the list
+  card and the entry on `/archive/` all say when it was archived — the entry's
+  `updatedAt`, since switching `isArchived` on is itself a save
+  (`archivedDate()` in `lib/archive.ts`; cohorts now query `updatedAt` too).
+- **The archive has a way in.** Nothing linked to `/archive/`: the footer entry
+  existed only in `navConfig.ts`'s unused `footerMenu`, while
+  `CMS-ARCHIVE-FIELD.md` said the footer linked to it. The footer now shows an
+  Archive link once anything is archived.
+- **"Cohort Graduations" opens the graduations list**, not the 2023 page, so
+  archiving that page cannot leave the menu pointing at a notice.
+- **The Resources dropdown is a list of links, not an ARIA menu.** Its
+  `role="menu"`/`menuitem` promised arrow-key navigation it never had, so
+  screen readers announced a menu their users could not operate as one.
+  Scanners do not flag this; the pattern is a known manual-review failure.
+- Tests: `buildContext.test.ts`; `archivedDate` in `archive.test.ts`; the
+  graduations link in `navConfig.test.ts`; in `build.test.ts` the
+  content-gap checks now run on the kind of build they are about, plus checks
+  for no scaffolding on a production build, no ARIA menu roles in the header,
+  the footer's archive link, and dated archive notices (run by
+  `ARCHIVE_FORCE=… pnpm build`). Verified on a draft, a production and an
+  archive-preview build: unit 287 / 282 / 288 of 289 passing, the rest skipping
+  themselves by design; 142 browser tests (navigation, site-wide, pages);
+  `astro check` 0 errors.
 
 ### Added
 

@@ -64,7 +64,7 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
 >
 
   {data.archived ? (
-    <ArchivedNotice as="h1" title={data.title} href={archiveHref('announcement', data.slug)} />
+    <ArchivedNotice as="h1" title={data.title} href={archiveHref('announcement', data.slug)} archivedOn={data.updatedAt} />
   ) : (
   <Fragment>  <DetailHero
     title={data.title}

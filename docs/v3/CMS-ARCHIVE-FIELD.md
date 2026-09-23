@@ -84,13 +84,32 @@ gains the field automatically.
 ## What the visitor sees
 
 - **At the old address:** a page headed "This content is archived", naming
-  the entry, with one link: "Read *Title* in the archive". The page is marked
-  `noindex` so it does not compete with the archive in search results; the
-  address itself keeps working.
+  the entry and the date it was archived ("*Title* moved to the archive on
+  Sep 23, 2026, where it is still available in full"), with one link: "Read
+  *Title* in the archive". The page is marked `noindex` so it does not compete
+  with the archive in search results; the address itself keeps working.
 - **In lists** (team, spotlights, announcements, graduations): a dashed card
-  with the "Archived" chip, the title and the same link, in the entry's place.
+  with the "Archived" chip, the title, "Archived on *date*" and the same link,
+  in the entry's place.
 - **On /archive/:** an explanation, a **Contents** list of every archived
   title (so a reader can still find a page by name), then each entry in full —
-  chip, title, its picture, its text and its photo gallery — with an orange
-  divider before the next. Search results for an archived entry open the
-  archive directly. The footer links to the archive on every page.
+  chip, title, the date it was archived, its picture, its text and its photo
+  gallery — with an orange divider before the next. Search results for an
+  archived entry open the archive directly.
+- **In the footer:** an "Archive" link on every page, **once anything is
+  archived**. While the archive is empty it only says "Nothing has been
+  archived yet", so it gets no link.
+
+**The date is the entry's last save in Strapi.** There is no separate
+archive-date field, and none is needed: switching `isArchived` on is itself a
+save, so `updatedAt` is the day the entry was archived (IDS's definition of
+ARCHIVE asks for a *dated* banner). **Do not edit an entry after archiving
+it.** The date would move with the edit — and the DOJ Title II rule's
+archived-content exception covers only content that stays unaltered after it
+is archived. To correct archived content, switch it back to active first.
+
+**Cohorts are the exception.** A cohort switched to archived is listed on
+`/archive/`, but `/cohorts/` is built from `astro/src/lib/cohorts.ts`, not from
+the CMS, so that page keeps listing it until the roster in code changes. The
+menu's "Cohort Graduations" link opens the graduations list, so archiving the
+2023 graduation leaves the menu working.

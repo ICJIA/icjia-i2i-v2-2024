@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { archiveAnchor, archiveHref, forcedArchive, isArchived } from '../../src/lib/archive';
+import {
+  archiveAnchor,
+  archiveHref,
+  archivedDate,
+  forcedArchive,
+  isArchived,
+} from '../../src/lib/archive';
 
 describe('archive helpers', () => {
   it('builds a stable anchor and link from the kind and slug', () => {
@@ -13,6 +19,14 @@ describe('archive helpers', () => {
     expect(isArchived(null)).toBe(false);
     expect(isArchived(undefined)).toBe(false);
     expect(isArchived('true')).toBe(false);
+  });
+
+  it('dates an archived entry by its last save, and says nothing without a usable date', () => {
+    expect(archivedDate('2026-09-23T15:00:00.000Z')).toBe('Sep 23, 2026');
+    expect(archivedDate(undefined)).toBe('');
+    expect(archivedDate(null)).toBe('');
+    expect(archivedDate('')).toBe('');
+    expect(archivedDate('not a date')).toBe('');
   });
 
   describe('ARCHIVE_FORCE preview switch', () => {

@@ -277,3 +277,18 @@ build), deletes `public/docs/` and writes nothing. After the merge,
 - **To ship it to production after all:** remove the `CONTEXT === 'production'`
   early return in `generate()` — and decide first whether these reports should
   be public on the state site.
+
+## 8. Draft-only scaffolding hides itself on the live build (nothing to do at merge)
+
+The red "content needed" notices (the stale-news panel on `/announcements/`,
+the status panel and the Cohort III roster warning on `/cohorts/`) and the
+dashed "Logo needed" tiles are requests to i2i, shown so reviewers can see what
+is outstanding. They render on every build **except** Netlify's
+`CONTEXT=production` one (`astro/src/lib/buildContext.ts`): the live site gets
+the finished page, and a logo-less organization gets a plain white tile. The
+**Test mode** notice is the one exception and shows on production too, so a
+merge that left the forms on the test route would say so on the live page.
+
+- To see the live look before merging: `CONTEXT=production pnpm build && pnpm preview`.
+- `tests/unit/build.test.ts` checks the build it is given: the notices on a
+  draft build, none of them on a production one.

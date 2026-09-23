@@ -20,6 +20,7 @@ import {
   ARCHIVE_KIND_LABEL,
   ARCHIVE_KIND_ORDER,
   archiveAnchor,
+  archivedDate,
   type ArchiveKind,
 } from '~/lib/archive';
 
@@ -41,6 +42,8 @@ interface Entry {
   slug: string;
   title: string;
   anchor: string;
+  /** The entry's `updatedAt`: the day it was archived (see archivedDate()). */
+  archivedOn?: string | null;
   /** One line under the title: a date, a role, a category. */
   meta?: string | null;
   /** A picture that belonged to the entry: splash, logo or headshot. */
@@ -73,6 +76,7 @@ for (const p of pages.filter((x) => x.data.archived)) {
     slug: p.data.slug,
     title: p.data.title,
     anchor: archiveAnchor('page', p.data.slug),
+    archivedOn: p.data.updatedAt,
     html: await renderMarkdown(p.data.body),
     media: p.data.media as MediaList | undefined,
     galleryName: p.data.mediaTitle || p.data.title,
@@ -87,6 +91,7 @@ for (const a of announcements.filter((x) => x.data.archived)) {
     slug: a.data.slug,
     title: a.data.title,
     anchor: archiveAnchor('announcement', a.data.slug),
+    archivedOn: a.data.updatedAt,
     meta: `${(a.data.category || 'News').toUpperCase()} | ${formatDateShort(a.data.postDate).toUpperCase()}`,
     imageUrl: splashUrl ? absoluteMediaURL(splashUrl) : null,
     imageAlt: cmsAlt(splash, a.data.title),
@@ -105,6 +110,7 @@ for (const s of spotlights.filter((x) => x.data.archived)) {
     slug: s.data.slug,
     title: s.data.title,
     anchor: archiveAnchor('spotlight', s.data.slug),
+    archivedOn: s.data.updatedAt,
     meta: 'Cohort Spotlight',
     imageUrl: logo?.url ? absoluteMediaURL(logo.url) : null,
     imageAlt: cmsAlt(logo, `${s.data.title} logo`),
@@ -123,6 +129,7 @@ for (const g of graduations.filter((x) => x.data.archived)) {
     slug: g.data.slug,
     title: g.data.title,
     anchor: archiveAnchor('graduation', g.data.slug),
+    archivedOn: g.data.updatedAt,
     meta: formatDateShort(g.data.postDate),
     html: await renderMarkdown(g.data.body),
     media: g.data.media as MediaList | undefined,
@@ -136,6 +143,7 @@ for (const b of bios.filter((x) => x.data.archived)) {
     slug: b.data.slug,
     title: b.data.title,
     anchor: archiveAnchor('biography', b.data.slug),
+    archivedOn: b.data.updatedAt,
     meta: b.data.position,
     imageUrl: b.data.headshotURL,
     imageAlt: b.data.headshotAlt,
@@ -151,6 +159,7 @@ for (const c of cohorts.filter((x) => x.data.archived)) {
     slug: c.data.slug,
     title: c.data.title,
     anchor: archiveAnchor('cohort', c.data.slug),
+    archivedOn: c.data.updatedAt,
     meta: c.data.year ? `Cohort ${c.data.cohortNumber ?? ''} · ${c.data.year}`.replace(' ·', ' ·') : null,
     lead: c.data.summary,
     html: '',
@@ -208,6 +217,11 @@ const hasGallery = (m: MediaList | undefined) => Boolean(m?.data && m.data.lengt
                 </p>
                 <h2 id={`${e.anchor}-title`} class="archive__title">{e.title}</h2>
                 {e.meta && <p class="archive__meta">{e.meta}</p>}
+                {archivedDate(e.archivedOn) && (
+                  <p class="archive__meta">
+                    Archived on <time datetime={e.archivedOn}>{archivedDate(e.archivedOn)}</time>
+                  </p>
+                )}
                 {e.imageUrl && (
                   <CmsImage
                     url={e.imageUrl}

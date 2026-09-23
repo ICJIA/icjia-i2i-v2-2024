@@ -8,6 +8,7 @@
 // page's, so a placeholder page keeps a proper h1.
 import ArchivedChip from './ArchivedChip.astro';
 import { toSlug } from '~/lib/slug';
+import { archivedDate } from '~/lib/archive';
 
 interface Props {
   /** The archived entry's title. */
@@ -16,19 +17,32 @@ interface Props {
   href: string;
   /** h1 on a placeholder page, h3 inside a list card. */
   as?: 'h1' | 'h2' | 'h3';
+  /** The entry's `updatedAt` — the day it was archived (see archivedDate()). */
+  archivedOn?: string | null;
   class?: string;
 }
 
-const { title, href, as: Heading = 'h2', class: cls } = Astro.props;
+const { title, href, as: Heading = 'h2', archivedOn, class: cls } = Astro.props;
 const id = `archived-${toSlug(title)}`;
+const date = archivedDate(archivedOn);
 ---
 
 <section class:list={['archived-notice', cls]} aria-labelledby={id}>
   <p class="archived-notice__chip"><ArchivedChip /></p>
   <Heading id={id} class="archived-notice__title">This content is archived</Heading>
   <p class="archived-notice__text">
-    <strong>{title}</strong> has moved to the archive, where it is still
-    available in full.
+    {date ? (
+      <>
+        <strong>{title}</strong> moved to the archive on
+        <time datetime={archivedOn}>{date}</time>, where it is still available
+        in full.
+      </>
+    ) : (
+      <>
+        <strong>{title}</strong> has moved to the archive, where it is still
+        available in full.
+      </>
+    )}
   </p>
   <p class="archived-notice__link">
     <a href={href}>Read “{title}” in the archive</a>
