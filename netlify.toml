@@ -185,6 +185,26 @@
   [headers.values]
     Cross-Origin-Resource-Policy = "cross-origin"
 
+# ---------------------------------------------------------------------------
+# /docs/ — the temporary documentation portal (astro/docs-portal/). Built on
+# the v3 preview only; production builds skip it (docs/v3/MERGE-CHECKLIST.md
+# §7). Public by design, but not for search engines: every page also carries
+# <meta name="robots" content="noindex, nofollow">, and this header covers the
+# files a meta tag cannot reach — the Word, CSV, Markdown and JSON downloads
+# and the screenshots. Deliberately NO robots.txt Disallow: a crawler that
+# obeys Disallow never fetches the page, so it never sees the noindex.
+[[headers]]
+  for = "/docs/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# The portal's covers double as og:image, so a shared link unfurls with its
+# picture. The same per-path relaxation /og-template.* gets above.
+[[headers]]
+  for = "/docs/assets/og/*"
+  [headers.values]
+    Cross-Origin-Resource-Policy = "cross-origin"
+
 # Astro hashes asset filenames in /_astro/ so they can be cached forever.
 [[headers]]
   for = "/_astro/*"
