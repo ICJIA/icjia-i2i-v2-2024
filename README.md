@@ -108,13 +108,15 @@ cd astro
 pnpm test         # vitest unit tests (186 tests, ~300 ms)
 pnpm test:e2e     # playwright e2e (192 tests; builds + serves first)
 pnpm test:docs    # live checks against i2i-docs.netlify.app (11; needs a password)
+pnpm test:portal  # the /docs/ portal, including its live deploy checks (8)
 ```
 
 ### Gherkin scenarios
 
-Three behaviours are specified as `.feature` files in
+Four behaviours are specified as `.feature` files in
 [`astro/tests/features/`](./astro/tests/features/) — site search, the two email
-forms, and publishing the progress report. There is no Cucumber runner: each
+forms, publishing the progress report, and the documentation portal. There is
+no Cucumber runner: each
 scenario is implemented as a Playwright test whose **title is the scenario name
 verbatim**, and
 [`tests/unit/features.test.ts`](./astro/tests/unit/features.test.ts) fails if a
@@ -387,6 +389,13 @@ for review at **<https://v3--i2i.netlify.app>** and has not been merged.
   of to real recipients. One constant (`TEST_MODE_ROUTE` in
   `src/lib/submitForm.ts`) switches it, and the test suite is pinned to the
   current mode so the flip cannot happen silently.
+- [`astro/docs-portal/`](./astro/docs-portal/) — the **documentation portal**
+  at <https://v3--i2i.netlify.app/docs/v3/>: the progress report, the
+  accessibility assessment and the health check as cards, each opened inside a
+  dark shell. Public and unindexed; generated into `public/docs/` before
+  `astro build`, and skipped on production builds so it never reaches
+  i2i.illinois.gov. Its [README](./astro/docs-portal/README.md) covers updating
+  and adding reports.
 
 Design comps are committed as PNG; the source SVGs are gitignored — they are
 15 MB with every glyph outlined to a path (zero `<text>` elements) and the

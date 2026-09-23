@@ -238,3 +238,29 @@ have the field** (added 2026-09-22 on all seven types, every entry set to
 Archive page says so. One thing to check with whoever keeps the CMS: if the
 Strapi project is deployed from git, the seven `schema.json` changes the
 Content-Type Builder wrote on the server need to be committed there.
+
+## 7. The `/docs/` portal stays off the live site (nothing to do at merge)
+
+`astro/docs-portal/` publishes a documentation portal at `/docs/`: the progress
+report, the IDS accessibility assessment and the health check as cards at
+`/docs/v3/`, each report wrapped in a dark shell. It is **public and
+unindexed** — a `noindex, nofollow` meta tag on every page, plus an
+`X-Robots-Tag` header for `/docs/*` in `netlify.toml` — and **temporary**.
+
+It cannot reach i2i.illinois.gov: `astro/docs-portal/build.mjs` runs before
+`astro build` and, when Netlify's `CONTEXT` is `production` (the `main`
+build), deletes `public/docs/` and writes nothing. After the merge,
+`https://i2i.illinois.gov/docs/` stays a 404 with nothing to remember, and
+`pnpm test:portal` checks exactly that.
+
+- **To retire it entirely:** delete `astro/docs-portal/`; the
+  `node docs-portal/build.mjs && ` prefix and the `docs:portal` / `test:portal`
+  scripts in `astro/package.json`; `/public/docs/` in `astro/.gitignore`; the
+  two `/docs/` header blocks in `netlify.toml`; the `@source not` line in
+  `astro/src/styles/global.css`; the `dist/docs` skip in
+  `astro/tests/unit/build.test.ts`; and the portal's tests
+  (`astro/tests/unit/docsPortal*.test.ts`, `astro/tests/features/docs-portal.feature`,
+  `astro/tests/e2e/docs-portal.test.ts`).
+- **To ship it to production after all:** remove the `CONTEXT === 'production'`
+  early return in `generate()` — and decide first whether these reports should
+  be public on the state site.
