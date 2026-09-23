@@ -1,6 +1,6 @@
 ---
 title: "IDS Accessibility Assessment — i2i v3 draft"
-subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify.app) · September 22, 2026"
+subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify.app) · September 22, 2026 · updated September 23, 2026"
 ---
 
 > ## If you read one thing, read this
@@ -12,6 +12,8 @@ subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify
 > **Every picture now has a written description ("alt text") for screen readers, and it lives in one place.** The site's picture library in the content system held 96 images and not one had a description. All 96 were written on the day of the audit, September 22, 2026. The site was changed to read them, and the 57 pictures that appear on the site were checked one by one in the built pages: all 57 show their description. Every page has a working "Skip to main content" link.
 >
 > **Two things were found and fixed the same day**: a link that was told apart from its sentence by colour alone, and gallery photographs sent to phones at full camera size. **Three requests from i2i were also built the same day**: the Grant Opportunities page is back in the site map, an "archived" switch for every kind of content (with an Archive page that keeps retired material readable), and these reports in editions that an AI assistant can check.
+>
+> **September 23, 2026: four more fixes, and one failure outside the site.** Checking IDS's ADA website-classification workbook against the draft, page by page, found four things no scanner reports: a menu that described itself wrongly to screen readers, notices meant for i2i that would have reached the live site, archived content with no date on it, and nothing linking to the Archive page. All four are fixed and re-checked on the deployed draft: **148 axe-core scans, 0 violations**. The one failure found is not on the site: the **Newsletter** sign-up page, which Constant Contact hosts, fails one Level A check that only Constant Contact can fix (section 14).
 
 > ## How this was tested
 >
@@ -914,6 +916,19 @@ All changes are in the site's code on the `v3` branch, or in the content system.
 After the changes the site's own automatic checks were run again in full: **202 unit checks pass**, and the browser suite passes (196 checks; 11 more test the reports website and only run against it). A full rebuild of all 39 pages succeeded.
 
 **Final verification on the deployed site** (commit `c452360`): all 37 pages were opened once more. 169 pictures, none without an alt attribute and none blank. The skip link was reached with one Tab, appeared on screen, and moved focus to the main content on 36 of 37 pages — the exception is the Search page (section 11), where the search box takes focus first by design and the skip link is one Shift+Tab away. 37 of 37 pages have exactly one H1, one main landmark and a declared language. At 320 CSS pixels wide, no page need horizontal scrolling.
+
+### September 23, 2026: four more fixes, found checking IDS's ADA classification workbook
+
+IDS's *ICJIA ADA – New i2i Website Classification* workbook asks every unit to label each of its sites and pages Active, Archive or Remove ahead of the DOJ Title II deadline (April 26, 2027). Filling it in against the draft, page by page, turned up four things no automated rule reports. All four are fixed in the site's code (commit `8f5abf2`) and re-checked on the deployed draft.
+
+- **The Resources menu described itself wrongly to screen readers.** The desktop dropdown's list carried `role="menu"` and its links `role="menuitem"`, which promise the arrow-key behaviour of an application menu; nothing implemented it. A screen reader announced a menu, and its user reached for arrow keys that did nothing (a WCAG 4.1.2 Name, Role, Value concern; axe-core, Lighthouse and Pa11y do not test a role's behaviour). The dropdown is now a plain list of links inside the native `<details>` disclosure, which is the pattern a site's navigation needs. Nothing looks different.
+- **Notices meant for i2i would have reached the live site.** The red "content needed" panels — the stale-news panel on Announcements, the status panel and the Cohort III roster warning on The i2i Cohorts — and the dashed "Logo needed" squares are requests to i2i, shown on the draft. Nothing stopped them shipping to i2i.illinois.gov at launch. They now render on every build except the live one; there, an organisation without a logo gets a plain white square. The **Test mode** notice still shows everywhere, on purpose: a live form still wired to the test inbox is something a visitor must be told.
+- **Archived content carried no date.** IDS's definition of ARCHIVE is "moved to an archive location and labeled with a dated 'archived content' banner". An archived item now says when it was archived — at its old address ("*Title* moved to the archive on *date*"), on its card in any list, and on the Archive page. The date is the item's last save in the content system, because switching it to archived is itself a save.
+- **Nothing linked to the Archive page.** The footer now links to it once anything is archived, and the menu's "Cohort Graduations" opens the list of graduations rather than the 2023 page, so archiving that page leaves the menu working.
+
+**Re-checked on the deployed draft** (commit `8f5abf2`, September 23, 2026): axe-core 4.13.0 from the npm registry, injected by Playwright into the installed Google Chrome, every page × mobile and desktop × light and dark — **148 runs, 0 violations**, and exactly the same "needs review" colour-contrast items as the September 22 re-audit, run for run (section 9 covers them). Lighthouse accessibility **100** on the home page (desktop and mobile), Cohort Graduations (desktop) and The i2i Cohorts (mobile). The site's own checks: 287 of 289 unit checks pass on a draft build — the other two apply only to the live build and to a build with archived content, and pass there — and 142 browser checks for the menus and every page. A preview build with the 2023 announcement and graduation switched to archived showed the dated notice, card and Archive entry and the footer link; a live-context build showed none of the draft notices.
+
+**One page outside the site fails a check.** The **Newsletter** link — in the header, the footer and on the Contact page — opens a sign-up page that Constant Contact hosts (`lp.constantcontactpages.com/su/XY9X6Rb`). Scanned on September 23, 2026: axe-core 4.13 reports **1 critical Level A violation**, `meta-refresh` (WCAG 2.2.1 Timing Adjustable — the page reloads itself on a timer, so someone who reads or types slowly can lose their place), and Lighthouse scores its accessibility **93** on mobile. The page is Constant Contact's; nothing in i2i's code can change it. Whether it falls within ICJIA's Title II scope — the rule covers web content a public entity provides or makes available "directly or through contractual, licensing, or other arrangements" (28 CFR 35.200(a)(1)) — is a question for IDS's Content Governance Meeting. The options: ask Constant Contact to remove the refresh, move the sign-up onto the i2i site, or accept the page as it is.
 
 ---
 

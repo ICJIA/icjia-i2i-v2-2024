@@ -24113,5 +24113,102 @@
   "Slug for Dr. Michelle Martinez",
   "Review alt text and add names",
   "Optional captions for gallery photographs"
- ]
+ ],
+ "updateSeptember23": {
+  "date": "2026-09-23",
+  "why": "Checking IDS's 'ICJIA ADA - New i2i Website Classification' workbook against the draft, page by page.",
+  "commit": "8f5abf2",
+  "fixes": [
+   {
+    "what": "The desktop Resources dropdown carried role=\"menu\"/\"menuitem\"/\"none\" with no arrow-key support (WCAG 4.1.2 concern; not tested by axe-core, Lighthouse or Pa11y).",
+    "done": "Plain list of links inside the native <details> disclosure."
+   },
+   {
+    "what": "Content-gap notices and 'Logo needed' tiles (draft scaffolding) had no production guard.",
+    "done": "Rendered on every build except Netlify CONTEXT=production; the Test mode notice still shows everywhere."
+   },
+   {
+    "what": "Archived content carried no date; IDS's ARCHIVE definition asks for a dated banner.",
+    "done": "Old-address notice, list card and /archive/ entry show the date archived (the entry's updatedAt)."
+   },
+   {
+    "what": "Nothing linked to /archive/.",
+    "done": "Footer links to it once anything is archived; 'Cohort Graduations' opens /graduations/."
+   }
+  ],
+  "recheck": {
+   "site": "https://v3--i2i.netlify.app",
+   "axeCore": {
+    "version": "4.13.0",
+    "source": "axe-core from registry.npmjs.org, injected by Playwright",
+    "browser": "153.0.8010.53",
+    "window": {
+     "first": "2026-09-23T15:53:49.867Z",
+     "last": "2026-09-23T15:56:30.410Z"
+    },
+    "routes": 37,
+    "runs": 148,
+    "violations": 0,
+    "needsReviewNodes": 164,
+    "needsReviewSameAsSeptember22AfterFixes": true
+   },
+   "lighthouseAccessibility": [
+    {
+     "page": "/",
+     "viewport": "desktop",
+     "score": 100
+    },
+    {
+     "page": "/",
+     "viewport": "mobile",
+     "score": 100
+    },
+    {
+     "page": "/graduations/",
+     "viewport": "desktop",
+     "score": 100
+    },
+    {
+     "page": "/cohorts/",
+     "viewport": "mobile",
+     "score": 100
+    }
+   ],
+   "unitTests": {
+    "draftBuild": "287 of 289 pass (2 apply only to other build kinds)",
+    "productionBuild": "282 of 289 pass (7 draft-only)",
+    "archivePreviewBuild": "288 of 289 pass (1 production-only)"
+   },
+   "browserTests": "142 pass (navigation, site-wide, v3 pages, spotlight banner)"
+  },
+  "thirdPartyNewsletter": {
+   "url": "https://lp.constantcontactpages.com/su/XY9X6Rb",
+   "linkedFrom": [
+    "header",
+    "footer",
+    "/contact/"
+   ],
+   "host": "Constant Contact",
+   "axeCore": {
+    "version": "4.13",
+    "viewport": "desktop",
+    "violations": [
+     {
+      "id": "meta-refresh",
+      "impact": "critical",
+      "wcag": "2.2.1 Timing Adjustable (Level A)"
+     }
+    ]
+   },
+   "lighthouseAccessibility": {
+    "viewport": "mobile",
+    "score": 93,
+    "failing": [
+     "meta-refresh"
+    ]
+   },
+   "fixableInSiteCode": false,
+   "decision": "IDS Content Governance Meeting: is it within ICJIA's Title II scope (28 CFR 35.200(a)(1): content provided 'directly or through contractual, licensing, or other arrangements')?"
+  }
+ }
 }

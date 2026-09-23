@@ -44,6 +44,14 @@ Version 1.1 · September 2026
 > AI assistant can check. The exact details are in a new report linked from
 > the work diary.
 >
+>
+> **IDS's ADA workbook is filled in against the draft.** IDS asked every unit to
+> label each of its web pages Active, Archive or Remove ahead of the April 2027
+> federal accessibility deadline. Checking the draft page by page turned up four
+> more fixes, all made and re-checked, and one question for IDS: the newsletter
+> sign-up page, which Constant Contact runs, fails one accessibility rule that
+> only Constant Contact can fix.
+>
 > **We need writing from you — that is the whole ask.** New announcements (the
 > last one is nearly 3 years old). Graduation photos and write-ups from past
 > cohorts. A few sentences about each of the 43 partner organisations. Section
@@ -169,7 +177,7 @@ Nothing below changed your words. See section 4.
 
 ### Week 8 · September 20–26, 2026
 
-**A full accessibility audit of the draft: every page, on phone and desktop, in light and dark mode. No failures. A description written for every picture. Two faults fixed, every question a second checking engine raised answered in the site's code, and three requests from i2i built the same day, the content-system switch included.**
+**A full accessibility audit of the draft: every page, on phone and desktop, in light and dark mode. No failures. A description written for every picture. Two faults fixed, every question a second checking engine raised answered in the site's code, and three requests from i2i built the same day, the content-system switch included. Then IDS's ADA classification workbook, checked against the draft page by page: four more fixes, and one question for IDS about the newsletter sign-up page.**
 
 #### Checked
 
@@ -184,6 +192,8 @@ Nothing below changed your words. See section 4.
 | **Dark mode** | **Turning dark mode on changes nothing.** The draft has no dark colour scheme, on purpose, so it looks the same either way. Every page was captured in both modes and compared picture to picture: identical, all 70 pairs. |
 | **Speed, best practice and findability** | **100 out of 100** for best practice and findability on every page, phone and desktop. Speed is 100 on every desktop page and 97–100 on every phone page. |
 | **All the automatic checks, again** | **All passing.** After the changes below the checks were run again in full: 202 unit checks and 196 browser checks pass. (11 more test this report's own website and only run when pointed at it.) |
+| **IDS's ADA website-classification workbook** | **Filled in against the draft.** IDS asked every unit to label each of its web pages Active (stays, and must meet the accessibility rules), Archive (kept for the record, marked as archived) or Remove, ahead of the April 2027 federal deadline. The draft's 37 pages were checked one by one: 34 stay as they are, and 3 from 2023 are proposed for the archive, for you to confirm (section 6). The live site is marked as replaced by the draft at launch. Four more things turned up, none of which a checking tool reports; all four are fixed below. |
+| **The newsletter sign-up page** | **One failure, and it is not ours to fix.** The Newsletter link opens a sign-up page that Constant Contact hosts. Checked with the same tools: it reloads itself on a timer, which fails a Level A accessibility rule (people who read or type slowly can lose their place), and Google's Lighthouse scores it 93. Nothing in the site can change that page, so whether it counts under the federal rule is a question for IDS's Content Governance Meeting. |
 
 #### Fixed
 
@@ -199,13 +209,17 @@ Nothing below changed your words. See section 4.
 | **A grey silhouette was announced as a person.** Andrea Gatewood has no photograph in the content system, so her page shows a placeholder. It was described as her name. | It now says there is no photograph yet. | Honest to the listener. A photograph is on the list in section 6. |
 | **Stray spaces in names.** A few organisation and staff names in the content system end with a space, and it leaked into browser tab titles and picture descriptions. | Names are tidied as they come in. | Clean titles and descriptions. |
 | **The draft was counted as the live site.** Both carried the same visitor counter, so every visit to the draft — ours, and yours while reviewing it — was added to i2i.illinois.gov's numbers. The new health check found it. | The draft no longer loads the counter. Only the live site does, and the finished site will too. | The live site's numbers are its own again from Week 8 on. The health check marks the two months it affected. |
+| **The Resources menu told screen readers it was a different kind of menu.** It announced itself as the kind of menu you work with the arrow keys, but the arrow keys did nothing. Checking tools do not test for this; the workbook review did. | It is now a plain list of links, which is what a website's menu is. | Nothing looks different. Keyboard and screen-reader users get the menu they are told about. |
+| **Notices meant for you would have gone live.** The red "content needed" panels and the "Logo needed" squares on the Cohorts page are requests to i2i, shown on the draft. Nothing stopped them reaching the live site at launch — including the one on Announcements that argues about search rankings. | They now appear on the draft only. On the live site, an organisation without a logo gets a plain white square. | You still see every request on the draft. The public will not. |
+| **Archived items did not say when they were archived.** IDS's own definition of an archive asks for a dated notice. | Every archived item now shows the date it was archived: at its old address, on its card in any list, and on the Archive page. | Ready for the first thing you archive. |
+| **Nothing linked to the Archive page.** | The footer links to it as soon as anything is archived. The menu's "Cohort Graduations" now opens the list of graduations rather than the 2023 page, so archiving that page leaves the menu working. | Nothing is archived yet, so the footer link is not showing yet. |
 
 #### Built at your request
 
 | What you asked for | What we did | Where that leaves it |
 |---|---|---|
 | **Grant Opportunities back in the site map.** A manager checked the site map and found the page missing. It was: the rebuild had folded it into Training & Technical Assistance and forwarded the old address there. | The page is back at its old address, built from its entry in the content system. The forwarding is removed, its card is back on the Resources page, and it is in the site map and in site search. The combined copy on Training & Technical Assistance stays as it was. | In the site map. Both pages carry the same grant text, which is how the live site has it today. |
-| **An "archived" switch for every kind of content.** | Every kind of content — pages, announcements, spotlights, graduations, team members, cohorts — gets an *archived* switch, off by default. Switched on, the item's old address and its card in any list show "This content is archived" with a link, and the item appears in full on a new Archive page: an "Archived" tag, the title, the pictures and text, a divider, and a contents list of every archived title so a reader can still find it by name. Search results for an archived item open the archive. The footer links to it. | **Live, end to end.** The switch was added to the content system the same afternoon, to every kind of content, and every existing item was set to "not archived". Nothing is archived yet, so the Archive page says so. One small job for whoever keeps the content system is in section 6. |
+| **An "archived" switch for every kind of content.** | Every kind of content — pages, announcements, spotlights, graduations, team members, cohorts — gets an *archived* switch, off by default. Switched on, the item's old address and its card in any list show "This content is archived" with a link, and the item appears in full on a new Archive page: an "Archived" tag, the title, the pictures and text, a divider, and a contents list of every archived title so a reader can still find it by name. Search results for an archived item open the archive. The footer links to it once anything is archived, and every archived item shows the date it was archived. | **Live, end to end.** The switch was added to the content system the same afternoon, to every kind of content, and every existing item was set to "not archived". Nothing is archived yet, so the Archive page says so. One small job for whoever keeps the content system is in section 6. |
 | **A caption under every photo — built, then switched off at your request.** Every picture on the site can carry its description underneath, in words: the gallery photo (not the thumbnails), the headshots, the logos, the card pictures, the Contact photo and pictures inside articles. The words come from the content system's *caption* field when someone has written one, otherwise the picture's alt text. | Built and checked on every page, then hidden the same afternoon when you asked for the captions to come off for now. Nothing in the content system was removed: the caption field and every alt text are exactly as they were. | Off. One setting in the site's code turns the captions back on for every picture; the alt text, which is what screen readers use, is unaffected either way. |
 | **Reports an AI assistant can check.** | Both reports now come as plain-text editions that anyone can paste into Claude, ChatGPT or any other assistant and ask it to check the claims. The audit also comes as data. The web pages are wider on large screens. | Linked below and from every report. |
 
@@ -718,7 +732,7 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 | **34 cohort logos** | 🖼️ *looks only* | Makes the Cohorts page look finished. No effect on search. |
 | **A working web address for CHM Bible Theatre Productions** | 🖼️ *looks only* | The button on its spotlight page goes to www.chmbt.org, and that website no longer exists. If CHMBT has a new address, we will point the button there. If not, we will remove the button. |
 
-### Two questions for you
+### Four questions for you
 
 1. **Who should receive Community Spotlight requests?** At the moment they go to
    the same people as general contact messages. If somebody else looks after
@@ -728,6 +742,17 @@ with its gap marked, so **you can use that page itself as the shopping list**.
    a simpler option — just a link out to the organisation's own website — and
    that is what we built. Giving all 43 their own page would mean writing a
    mission, vision and impact summary for every one of them.
+
+3. **Which items from 2023 go to the archive?** IDS's ADA workbook proposes
+   archiving the 2023 "i2i Team Growth" announcement and the 2023 graduation,
+   with the Graduations page that lists it, and asks whether the eight Cohort I
+   partner spotlights stay as they are or go to the archive too. Archiving
+   keeps every word readable on the Archive page; it is one switch per item in
+   the content system.
+
+4. **Is everyone on Meet the Team still with i2i?** IDS's workbook needs each
+   biography confirmed as current. Anyone who has moved on can be archived or
+   removed.
 
 ### Three small jobs before it goes live
 
@@ -752,8 +777,8 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **399 checks: 388 pass, 11 only run against the report website** — run again in full in Week 8 |
-| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8 |
+| Automatic checks that catch broken pages | **All passing** — 289 unit checks, and the browser checks for the menus and every page, run again after the last Week 8 changes |
+| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again after the last Week 8 changes: 148 scans, 0 violations |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **97–100 out of 100** — all 35 pages, Week 8 |
 | Google Lighthouse — Best practice | **100 out of 100** |
