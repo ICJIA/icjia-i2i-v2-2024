@@ -8,8 +8,9 @@ the password, the light theme, or Tailwind. The same portal, behind a
 password, is what **<https://i2i-docs.netlify.app>** serves (below).
 
 - `/docs/` — the portal home: one card per section.
-- `/docs/v3/` — the three report cards: Progress Report, IDS Accessibility
-  Assessment, Website Health Check.
+- `/docs/v3/` — the four cards, first to last: What i2i Needs to Do (the
+  content checklist, built by `docs/v3/build-checklist.sh`), Progress Report,
+  IDS Accessibility Assessment, Website Health Check.
 - `/docs/v3/<report file>` — each report inside the portal: when it was last
   updated, its headline numbers ("At a glance"), big download tiles ("Take it
   with you": Word, AI-ready text, raw data, tables, screenshots), a tile for

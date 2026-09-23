@@ -24229,32 +24229,32 @@
     "keyboardLegend": false
    },
    "after": {
-    "pattern": "WAI-ARIA tabs (tablist / tab / tabpanel, roving tabindex)",
-    "tabPressesThrough9PhotoGallery": 3,
-    "arrowKeysMoveFocusAndPhoto": true,
-    "wrap": true,
-    "homeEnd": true,
-    "thumbnailScrollsIntoView": true,
-    "scrollArrowsInTabOrder": false,
-    "keyboardLegend": "visible, <kbd> keycaps, referenced by aria-describedby"
+    "pattern": "Previous photo / Next photo buttons (primary keyboard path) + thumbnail strip as WAI-ARIA tabs (one Tab stop)",
+    "tabOrder": [
+     "thumbnail strip",
+     "large photo (tab panel)",
+     "Previous photo",
+     "Next photo"
+    ],
+    "announcement": "polite live region: 'Photo N of M: <description>' after Previous/Next",
+    "pageScrollOnNext": false,
+    "keyboardLegend": "one line under the buttons: Tab to Previous photo or Next photo and press Enter",
+    "buttonIcons": "SVG chevrons (typed arrow characters cannot be contrast-measured)"
    },
    "tests": {
-    "browser": "tests/e2e/gallery.test.ts — 8 passing",
-    "build": "every gallery page ships tabs, one Tab stop, the legend"
+    "browser": "tests/e2e/gallery.test.ts — 12 passing (written first)",
+    "build": "every gallery page ships Previous/Next buttons, the announcement and the guide"
    },
    "axeCore": {
     "version": "4.13.0",
     "site": "local build of the same commit, before publishing",
     "runs": 24,
     "violations": 0,
-    "newNeedsReview": {
-     "selectors": [
-      "legend kbd ←",
-      "legend kbd →"
-     ],
-     "axeReason": "nonBmp (symbol-only text is not measured)",
-     "handMeasuredContrast": "#1a1a1a on #ffffff = 17.4:1"
-    }
+    "needsReview": "20 — identical to before any gallery work (none new)"
+   },
+   "firstRebuild": {
+    "pattern": "WAI-ARIA tabs (arrow keys) with a legend 'Tab to the photos'",
+    "result": "failed in use: Tab starts from wherever focus is (after mouse scrolling, the skip link at the top); Home/End scroll the page unless a thumbnail has focus"
    }
   },
   "forms": {
@@ -24319,6 +24319,17 @@
      "needsReview": 0
     }
    }
+  },
+  "contentsBoxFocusOrder": {
+   "problem": "on pages with a contents box (top right on desktop), the box came after the article and gallery in the code, so Tab ran down the page then jumped back up",
+   "fix": "box first in the code, before the article; same look",
+   "templates": [
+    "pages",
+    "announcements",
+    "graduations",
+    "spotlights"
+   ],
+   "test": "tests/e2e/gallery.test.ts: the contents box comes before the article in the Tab order"
   }
  }
 }

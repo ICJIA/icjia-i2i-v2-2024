@@ -5,15 +5,24 @@
 // photo full size below. Every gallery on the site is this component
 // (graduations, spotlights, announcements, the archive).
 //
-// KEYBOARD AND SCREEN READERS: the WAI-ARIA tabs pattern. The strip is a tab
-// list and ONE Tab stop (roving tabindex: only the thumbnail on show is in the
-// Tab order); ←/→ move focus and the photo together, wrapping at the ends;
-// Home/End jump to the first and last; the large photo is the tab panel, the
-// next Tab stop. Screen readers announce "description, tab 3 of 9, selected"
-// and already know the keys. A visible legend above the strip says the same
-// for sighted keyboard users, and the tab list points to it (aria-describedby).
-// Before this, a 9-photo gallery cost 12 Tab presses, and the arrow keys moved
-// the photo without moving focus (IDS assessment, September 23, 2026).
+// KEYBOARD AND SCREEN READERS. The way through for anyone on a keyboard is two
+// ordinary buttons under the large photo, Previous photo and Next photo: Tab
+// to one and press Enter, as on any site, with focus staying on the button so
+// Enter can be pressed again. A polite live region then says "Photo 4 of 9:
+// <description>". A one-line legend under the buttons says so.
+//
+// The thumbnail strip stays for the mouse, and is also the WAI-ARIA tabs
+// pattern for anyone who knows it: ONE Tab stop (roving tabindex), ←/→ move
+// focus and photo together and wrap, Home/End jump to the ends, the large
+// photo is the tab panel. Tab order is strip, photo, Previous, Next — the same
+// order as on screen.
+//
+// History (IDS assessment, September 23, 2026): the original took 12 Tab
+// presses and its arrow keys moved the photo without moving focus. The first
+// fix relied on the arrow keys plus a legend saying "Tab to the photos", which
+// failed in use: Tab starts from wherever focus is — after scrolling down with
+// a mouse, the top of the page and its skip link — and Home/End scroll the
+// whole page unless a thumbnail already has focus. Buttons need neither.
 //
 // Vanilla-JS island — no Vue/React. The full-size <img> is server-rendered
 // for the first photo so the page paints instantly with valid content; JS
@@ -119,11 +128,10 @@ const slides = await Promise.all(items.map(async (m, i) => {
 
 const total = slides.length;
 const first = slides[0];
-// Ids for the tab ↔ panel ↔ legend wiring. The first photo's media-library id
+// Ids for the tab ↔ panel wiring. The first photo's media-library id
 // keeps them unique on a page with several galleries (the archive) and stable
 // from build to build.
 const uid = `ms-${items[0]?.id ?? 'gallery'}`;
-const legendId = `${uid}-keys`;
 const panelId = `${uid}-panel`;
 const tabId = (i: number) => `${uid}-tab-${i}`;
 ---
@@ -134,17 +142,6 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
       class="media-slider"
       data-slides={JSON.stringify(slides)}
     >
-      {/* The keys, in words, for anyone using a keyboard. Visible, because a
-          sighted keyboard user has no other way to learn that the arrow keys
-          work; the tab list names it with aria-describedby, so a screen reader
-          reads it once on the way in. */}
-      <p class="media-slider-legend" id={legendId}>
-        <strong>Keyboard:</strong> <kbd>Tab</kbd> to the photos, then use the
-        <kbd>←</kbd> <kbd>→</kbd> arrow keys to move between them
-        <span class="media-slider-legend__nobr">(<kbd>Home</kbd></span> and <kbd>End</kbd> for the first and last).
-        <kbd>Tab</kbd> again for the large photo.
-      </p>
-
       <div class="media-slider-thumbs">
         {/* Mouse helpers. Keyboard users move with the arrow keys, which also
             scroll the strip, so these stay out of the Tab order and out of the
@@ -165,7 +162,6 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
           data-track
           role="tablist"
           aria-label={`${galleryName}: choose a photo`}
-          aria-describedby={legendId}
         >
           {slides.map((s, i) => (
             <button
@@ -203,11 +199,6 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
         </button>
       </div>
 
-      {/* Not a live region: the tab list already announces "tab 3 of 9". */}
-      <div class="media-slider-caption text-center mt-2 mb-4">
-        Image <span data-counter>1</span> of {total}
-      </div>
-
       <div
         class="media-slider-stage"
         role="tabpanel"
@@ -243,6 +234,30 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
           </figcaption>
         </figure>
       </div>
+
+      {/* The keyboard path through the gallery: two ordinary buttons. The
+          counter between them is not a live region; the announcement below
+          speaks for the buttons, and the tab list announces its own place. */}
+      <div class="media-slider-controls">
+        <button type="button" class="ms-step ms-step--prev" data-step="-1" aria-controls={panelId}>
+          <svg class="ms-step__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" /></svg> Previous photo
+        </button>
+        <p class="media-slider-counter">
+          Photo <span data-counter>1</span> of {total}
+        </p>
+        <button type="button" class="ms-step ms-step--next" data-step="1" aria-controls={panelId}>
+          Next photo <svg class="ms-step__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
+        </button>
+      </div>
+
+      <p class="media-slider-legend">
+        <strong>Keyboard:</strong> <kbd>Tab</kbd> to <strong>Previous photo</strong> or
+        <strong>Next photo</strong> and press <kbd>Enter</kbd>.
+      </p>
+
+      {/* What a screen reader hears after Previous or Next: which photo, and
+          what it shows. Filled by the script, never on page load. */}
+      <p class="sr-only" data-announce aria-live="polite"></p>
     </div>
   )
 }
@@ -280,15 +295,29 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
       const fullImg = slider.querySelector<HTMLImageElement>('img[data-full]');
       const captionEl = slider.querySelector<HTMLElement>('[data-caption]');
       const counterEl = slider.querySelector<HTMLElement>('[data-counter]');
-      if (!tablist || !panel || !fullImg || !captionEl || !counterEl) return;
+      const announceEl = slider.querySelector<HTMLElement>('[data-announce]');
+      if (!tablist || !panel || !fullImg || !captionEl || !counterEl || !announceEl) return;
 
-      // Show photo `index` and move focus to its thumbnail. Focus and the
-      // photo on show never part company: the thumbnail on show is the one in
-      // the Tab order (roving tabindex), and it scrolls into view in the strip.
-      function select(index: number) {
+      // Scroll the strip sideways, and only sideways, until `tab` is in view.
+      // scrollIntoView() would also scroll the page to bring the strip itself
+      // on screen — a jump away from the Next button someone is pressing.
+      function reveal(tab: HTMLElement) {
+        if (!tablist) return;
+        const strip = tablist.getBoundingClientRect();
+        const box = tab.getBoundingClientRect();
+        if (box.left < strip.left) tablist.scrollLeft -= strip.left - box.left + 8;
+        else if (box.right > strip.right) tablist.scrollLeft += box.right - strip.right + 8;
+      }
+
+      // Show photo `index`. From the thumbnails ('tab'), focus moves to the
+      // chosen thumbnail — the one in the Tab order (roving tabindex) — so the
+      // arrow keys carry on from there. From Previous/Next ('step'), focus
+      // stays on the button so Enter can be pressed again, and the live region
+      // says which photo is on show and what it is.
+      function select(index: number, from: 'tab' | 'step') {
         const s = slides[index];
         const tab = tabs[index];
-        if (!s || !tab || !panel || !fullImg || !captionEl || !counterEl) return;
+        if (!s || !tab || !panel || !fullImg || !captionEl || !counterEl || !announceEl) return;
         fullImg.src = s.fullURL;
         fullImg.alt = s.fullAlt;
         // Set width/height attrs (intrinsic-size hint for browser CLS reservation)
@@ -308,11 +337,21 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
           t.tabIndex = on ? 0 : -1;
         });
         panel.setAttribute('aria-labelledby', tab.id);
-        tab.focus();
-        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        reveal(tab);
+        if (from === 'tab') tab.focus({ preventScroll: true });
+        else announceEl.textContent = `Photo ${index + 1} of ${slides.length}: ${s.tabLabel}`;
       }
 
-      tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+      tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i, 'tab')));
+
+      // Previous / Next, wrapping at the ends like the arrow keys.
+      const current = () => tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      slider.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const n = tabs.length;
+          select((current() + Number(button.dataset['step']) + n) % n, 'step');
+        });
+      });
 
       // The tabs pattern's keys, counted from the focused thumbnail. The arrows
       // wrap at the ends, as tab lists do.
@@ -328,7 +367,7 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
           : -1;
         if (next < 0) return;
         e.preventDefault();
-        select(next);
+        select(next, 'tab');
       });
 
       // Arrow buttons scroll the thumbnail track horizontally.
@@ -360,18 +399,15 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
     max-width: 100%;
   }
 
-  /* The keyboard legend. Small but full-contrast body text (#333 on the
-   * page's white or peach, 10:1 or better); the keys are drawn as keycaps so
-   * they read as keys at a glance. */
+  /* The keyboard legend, one line under the buttons. Small but full-contrast
+   * body text (#333 on the page's white or peach, 10:1 or better); the keys
+   * are drawn as keycaps so they read as keys at a glance. */
   .media-slider-legend {
-    margin: 0 0 0.75rem;
+    margin: 0.75rem 0 0;
     font-size: 0.875rem;
     line-height: 1.8;
     color: #333;
-  }
-  /* Keeps "(" with the Home keycap when the legend wraps on a phone. */
-  .media-slider-legend__nobr {
-    white-space: nowrap;
+    text-align: center;
   }
   .media-slider-legend kbd {
     display: inline-block;
@@ -470,14 +506,66 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
     object-fit: cover;
   }
 
-  .media-slider-caption {
-    font-size: 12px;
+  /* Previous | Photo 4 of 9 | Next, under the large photo. On a narrow
+   * phone the counter takes its own line and the buttons share the next, so
+   * nothing is squeezed or pushed sideways. */
+  .media-slider-controls {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'prev count next';
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 1rem;
+  }
+  .ms-step--prev { grid-area: prev; }
+  .ms-step--next { grid-area: next; }
+  .media-slider-counter {
+    grid-area: count;
+    margin: 0;
+    text-align: center;
     font-weight: 700;
+    color: #333;
+  }
+  @media (max-width: 479px) {
+    .media-slider-controls {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: 'count count' 'prev next';
+    }
+  }
+  /* Ordinary buttons, at least 44px tall (WCAG 2.5.8 wants 24px; 44 is the
+   * comfortable size). Navy #0e4474 on white: 10:1 for the text and the edge. */
+  .ms-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--color-i2i-navy, #0e4474);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--color-i2i-navy, #0e4474);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  /* Chevrons drawn as SVG, not the ← → characters: a checker cannot measure
+   * a symbol's contrast and lists every one as "needs review". */
+  .ms-step__icon { flex: 0 0 auto; }
+  .ms-step:hover {
+    background: var(--color-i2i-navy, #0e4474);
+    color: #fff;
+  }
+  .ms-step:focus-visible {
+    outline: 3px solid #1976d2;
+    outline-offset: 2px;
   }
 
   /* Active image stage — elevated card with breathing-room padding mirroring
    * the original Vuetify v-sheet elevation-10 + py-8. */
   .media-slider-stage {
+    margin-top: 1rem;
     background: #fff;
     min-height: 200px;
     box-shadow:

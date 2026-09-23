@@ -2,6 +2,13 @@
 
 > Progress report, accessibility audit and website health check for the rebuild of i2i.illinois.gov (the "v3" draft at https://v3--i2i.netlify.app), written for non-technical managers at the Illinois Criminal Justice Information Authority. Each report exists as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition that can be pasted into an AI assistant to check.
 
+## What i2i Needs to Do (updated in place)
+
+- [LLM-ready edition](/i2i-content-checklist.llm.md): every decision, word and picture only i2i can supply for the new website, soonest first — three answers for IDS's accessibility workbook, what the launch needs, what will bring people to the site, and two questions for ICJIA's leadership.
+- [Markdown source](/i2i-content-checklist.md)
+- [Web page](/i2i-content-checklist.html)
+- [Word document](/i2i-content-checklist.docx)
+
 ## IDS Accessibility Assessment of the i2i v3 draft (September 22, 2026; updated September 23, 2026)
 
 - [LLM-ready edition](/IDS-accessibility-assessment-i2i-v3draft.llm.md): the whole audit as plain text — every page, every mode, every score, times, findings, alt text, remediation. Paste this into an assistant.

@@ -195,6 +195,10 @@ describe('docs portal: generator', () => {
     for (const f of [
       'index.html',
       'v3/index.html',
+      'v3/i2i-content-checklist.html',
+      'v3/i2i-content-checklist.docx',
+      'v3/i2i-content-checklist.llm.md',
+      'assets/og/v3-content-checklist.png',
       'v3/i2i-v3-progress-report-v1.1.html',
       'v3/i2i-v3-progress-report-v1.1.docx',
       'v3/IDS-accessibility-assessment-i2i-v3draft.html',
@@ -210,6 +214,13 @@ describe('docs portal: generator', () => {
     expect(files.some((f) => /MERGE-CHECKLIST|annotations|publish\.sh|report\.css/i.test(f))).toBe(false);
     const landing = fs.readFileSync(path.join(real, 'v3/index.html'), 'utf8');
     const titles = [...landing.matchAll(/<h2 class="doc-card__title">([^<]*)<\/h2>/g)].map((m) => m[1]);
-    expect(titles).toEqual(['Progress Report', 'IDS Accessibility Assessment', 'Website Health Check']);
+    // The content checklist leads: it is where people are sent to see what i2i
+    // still has to supply.
+    expect(titles).toEqual([
+      'What i2i Needs to Do',
+      'Progress Report',
+      'IDS Accessibility Assessment',
+      'Website Health Check',
+    ]);
   });
 });

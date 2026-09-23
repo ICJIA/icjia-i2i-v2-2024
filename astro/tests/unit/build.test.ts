@@ -721,12 +721,12 @@ describe.skipIf(!distExists)('build output', () => {
     expect(header).not.toMatch(/role="(menu|menuitem|none)"/);
   });
 
-  // Every photo gallery is the tabs pattern (tests/e2e/gallery.test.ts covers
-  // the keys): one Tab stop for the whole strip, the large photo as the panel,
-  // and a legend the strip points to. Checked on every built page that has a
-  // gallery, so a spotlight or an announcement cannot quietly keep the old
-  // one-Tab-stop-per-thumbnail markup.
-  it('every photo gallery is a tab list with one Tab stop and a keyboard legend', () => {
+  // Every photo gallery (tests/e2e/gallery.test.ts covers the keys): Previous
+  // and Next buttons with a live announcement, a one-line legend, and the
+  // thumbnail strip as one Tab stop with the large photo as its panel.
+  // Checked on every built page that has a gallery, so a spotlight or an
+  // announcement cannot quietly keep older markup.
+  it('every photo gallery has Previous/Next buttons, an announcement and a legend', () => {
     const galleries = builtPages().filter(({ html }) => /class="media-slider[" ]/.test(html));
     expect(galleries.length).toBeGreaterThan(0);
     for (const { route, html } of galleries) {
@@ -735,11 +735,11 @@ describe.skipIf(!distExists)('build output', () => {
       expect(tabs.filter((t) => /tabindex="0"/.test(t)).length, `${route}: Tab stops in the strip`).toBe(1);
       expect(tabs.every((t) => !/aria-pressed/.test(t)), `${route}: no toggle-button semantics`).toBe(true);
 
-      const tablist = html.match(/<[a-z]+[^>]*role="tablist"[^>]*>/)?.[0] ?? '';
-      const legendId = tablist.match(/aria-describedby="([^"]+)"/)?.[1];
-      expect(legendId, `${route}: the strip points to a legend`).toBeTruthy();
-      expect(html, `${route}: the legend exists`).toMatch(new RegExp(`id="${legendId}"[^>]*>[\\s\\S]*?<kbd`));
       expect(html, `${route}: the large photo is the panel`).toMatch(/role="tabpanel"/);
+      expect(html, `${route}: a Previous photo button`).toMatch(/<button[^>]*data-step="-1"[^>]*>[\s\S]*?Previous photo/);
+      expect(html, `${route}: a Next photo button`).toMatch(/<button[^>]*data-step="1"[^>]*>[\s\S]*?Next photo/);
+      expect(html, `${route}: a polite announcement`).toMatch(/data-announce[^>]*aria-live="polite"|aria-live="polite"[^>]*data-announce/);
+      expect(html, `${route}: the legend`).toMatch(/class="media-slider-legend[^"]*"[^>]*>[\s\S]*?<kbd/);
     }
   });
 

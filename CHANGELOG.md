@@ -11,7 +11,39 @@ preview, and behind its password on i2i-docs.netlify.app, which now opens on
 it. Then the fixes that came out of checking IDS's ADA website-classification
 workbook against the draft.
 
+### Added
+
+- **"What i2i Needs to Do"** (`docs/v3/i2i-content-checklist.*`, built by the
+  new `docs/v3/build-checklist.sh`): every decision, word and picture only
+  i2i can supply, soonest first — three answers for IDS's workbook, ten items
+  the launch needs, the content that will bring people to the site, and two
+  questions for Juan Lyle and Webster Vital. The first card on the
+  documentation portal (`docs.json`, new cover `v3-content-checklist.png`),
+  with Word and AI-ready editions; the progress report links to it from its
+  opening box, section 6 and the Week 8 diary.
+
 ### Fixed (ADA classification review)
+
+- **The photo galleries' keyboard path is two ordinary buttons.** The first
+  rebuild (below) leaned on the arrow keys and a legend saying "Tab to the
+  photos", which failed in use: Tab starts from wherever focus is — after
+  mouse scrolling, the top of the page and its skip link — and Home/End
+  scroll the page unless a thumbnail has focus. Each gallery now has
+  **Previous photo** / **Next photo** buttons under the large photo (wrapping;
+  focus stays on the button; a polite live region says "Photo 4 of 9:
+  <description>"; the strip scrolls sideways only, never the page), a
+  one-line guide under them, and SVG chevrons rather than typed arrows (a
+  checker cannot measure a symbol). The thumbnail strip keeps the tabs
+  pattern. New MediaSlider script hash in all three `script-src` blocks.
+- **The contents box comes before the article in the Tab order** on every
+  page type that shows one (pages, announcements, graduations, spotlights):
+  it came after the article and gallery in the code, so Tab jumped back up
+  the page. Same look (grid placement).
+- Tests: `tests/e2e/gallery.test.ts` now 12 (Tab order, Next/Previous and
+  the announcement, wrapping, the page staying still, the guide, the
+  contents box first), written first and watched failing. axe-core 4.13.0 on
+  the six gallery pages, 4 modes: 24 runs, 0 violations, needs-review
+  unchanged from before the gallery work.
 
 - **Draft-only scaffolding stays off the live site.** The red "content needed"
   notices — the stale-news panel on `/announcements/`, the status panel and

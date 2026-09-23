@@ -34,6 +34,9 @@ subtitle: "Version 1.1 · September 2026"
 > sign-up page, which Constant Contact runs, fails one accessibility rule that
 > only Constant Contact can fix.
 >
+> **Everything i2i needs to do is on one page now, soonest first:
+> [What i2i Needs to Do](https://i2i-docs.netlify.app/i2i-content-checklist.html).** Three answers are needed this week.
+>
 > **We need writing from you — that is the whole ask.** New announcements (the
 > last one is nearly 3 years old). Graduation photos and write-ups from past
 > cohorts. A few sentences about each of the 43 partner organisations. Section
@@ -195,7 +198,7 @@ Nothing below changed your words. See section 4.
 | **The Resources menu told screen readers it was a different kind of menu.** It announced itself as the kind of menu you work with the arrow keys, but the arrow keys did nothing. Checking tools do not test for this; the workbook review did. | It is now a plain list of links, which is what a website's menu is. | Nothing looks different. Keyboard and screen-reader users get the menu they are told about. |
 | **Notices meant for you would have gone live.** The red "content needed" panels and the "Logo needed" squares on the Cohorts page are requests to i2i, shown on the draft. Nothing stopped them reaching the live site at launch — including the one on Announcements that argues about search rankings. | They now appear on the draft only. On the live site, an organisation without a logo gets a plain white square. | You still see every request on the draft. The public will not. |
 | **Archived items did not say when they were archived.** IDS's own definition of an archive asks for a dated notice. | Every archived item now shows the date it was archived: at its old address, on its card in any list, and on the Archive page. | Ready for the first thing you archive. |
-| **The photo galleries were hard to use with a keyboard.** It took 12 presses of the Tab key to get past the graduation photos. The arrow keys changed the photo but left the keyboard focus behind, so the two did not match. Nothing on the page said the arrow keys worked. | Each gallery is now one stop for the Tab key. The arrow keys move to the next photo and show it at once. Home and End jump to the first and last. Screen readers now say which photo is chosen, and how many there are. A short key guide sits above every gallery. | Three Tab presses in place of 12. It looks the same for mouse users. |
+| **The photo galleries were hard to use with a keyboard.** It took 12 presses of the Tab key to get past the graduation photos. The arrow keys changed the photo but left the keyboard focus behind. Our first fix leaned on the arrow keys and a short key guide. It did not work in use: the Tab key starts from wherever you are, often the top of the page. | Each gallery now has **Previous photo** and **Next photo** buttons under the big photo. Press Tab to reach them and Enter to move, as on any website. Screen readers say which photo is showing and what it shows. A one-line guide under each gallery says so. On those pages, the Tab key now reaches the contents box first, not after the gallery. | It looks almost the same for mouse users, and the thumbnails still work. |
 | **The forms were unclear about mistakes.** A message said the missing boxes were "below" when they were above it. A mistyped email was called "empty". Screen readers heard seven warnings at once. A fixed box still said it was wrong. A Clear button could wipe the whole form with one press. | The message now names each box to check. A wrong email says what a right one looks like. Screen readers hear one short summary. A box stops saying it is wrong as soon as it is right. The Clear button is gone. | Both forms. Every checking tool still finds no failures. |
 | **Nothing linked to the Archive page.** | The footer links to it as soon as anything is archived. The menu's "Cohort Graduations" now opens the list of graduations rather than the 2023 page, so archiving that page leaves the menu working. | Nothing is archived yet, so the footer link is not showing yet. |
 
@@ -220,6 +223,7 @@ Nothing below changed your words. See section 4.
 
 | What | Where |
 |---|---|
+| **What i2i needs to do, on one page.** Every decision, word and picture only i2i can supply, soonest first: three answers for IDS's workbook, what the launch needs, and what will bring people to the site. | [What i2i Needs to Do](https://i2i-docs.netlify.app/i2i-content-checklist.html), also as a [Word document](https://i2i-docs.netlify.app/i2i-content-checklist.docx) and a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/i2i-content-checklist.llm.md). |
 | **The full audit, page by page.** Every score, every run and the time of each. What each tool is, in plain English. Colour contrast on every page in every mode. The skip-link check. Every picture in the content system with its description and proof it shows on the page. How to get a second opinion. | [The IDS Accessibility Assessment](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.html), also as a [Word document](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.docx), a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.llm.md), and a [screenshot gallery](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft-screens.html). This report's own plain-text edition is [here](https://i2i-docs.netlify.app/i2i-v3-progress-report-v1.1.llm.md). |
 | **A new health check of the live site.** The July numbers measured again: how many people visit, how many leave at once, which pages lose them, speed and accessibility. What changed since July. Where each step of July's plan stands. | [The Website Health Check](https://i2i-docs.netlify.app/i2i-website-health-check.html), also as a [Word document](https://i2i-docs.netlify.app/i2i-website-health-check.docx), a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/i2i-website-health-check.llm.md) and [the numbers](https://i2i-docs.netlify.app/i2i-website-health-check.json). |
 
@@ -650,6 +654,9 @@ rebuilding rather than dropping the files straight in.
 
 This is the part that decides how quickly the rest can be finished. Everything
 left is **content** — words and photographs that only i2i has.
+
+**The same list, sorted by when each thing is needed, is its own page:
+[What i2i Needs to Do](https://i2i-docs.netlify.app/i2i-content-checklist.html).**
 
 **The graphical redesign is done.** It will not bring one more visitor. What is
 below is the work that will. Each row is marked:

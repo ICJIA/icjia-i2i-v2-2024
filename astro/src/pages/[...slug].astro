@@ -63,18 +63,22 @@ const showTOC = data.showTableOfContents === true;
   <div class="pb-12" style="min-height: 80vh;">
     <div class="container mx-auto px-5 mt-6" style="min-height: 60vh;">
       <div class={`grid grid-cols-1 ${showTOC ? 'lg:grid-cols-12' : ''} gap-6`}>
-        <div class={showTOC ? 'lg:col-span-9' : ''}>
-          <h1>{data.title.toUpperCase()}</h1>
-          <article class="markdown-body" set:html={bodyHTML} />
-        </div>
-
+        {/* First in the page code, so Tab reaches the contents box before the
+            article it lists; the grid still draws it on the right. It used to come
+            after the article and any gallery, so Tab ran down the page and then
+            jumped back up to it. */}
         {
           showTOC && (
-            <div class="hidden lg:block lg:col-span-3">
+            <div class="hidden lg:block lg:col-span-3 lg:col-start-10 lg:row-start-1">
               <TableOfContents title={data.title} />
             </div>
           )
         }
+        <div class={showTOC ? 'lg:col-span-9 lg:col-start-1 lg:row-start-1' : ''}>
+          <h1>{data.title.toUpperCase()}</h1>
+          <article class="markdown-body" set:html={bodyHTML} />
+        </div>
+
       </div>
     </div>
   </div>
