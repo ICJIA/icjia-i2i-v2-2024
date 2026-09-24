@@ -714,30 +714,40 @@ describe.skipIf(!distExists)('build output', () => {
     // The staleness banner states an age. A typed one is wrong the day it is
     // written and wronger every day after — and the banner's own argument is
     // that search engines judge the site on freshness, so a provably wrong
-    // number on the page is worse than no number. This checks the figure
-    // against the date the newest announcement actually carries.
-    it.skipIf(liveBuild)('the announcements staleness notice computes its age from the newest post', () => {
+    // number on the page is worse than no number. It counts CURRENT posts
+    // only: an archived post is kept for the record, not news, so once every
+    // post is archived the banner says there are none, rather than dating a
+    // post the list shows as archived (September 24, 2026). Otherwise the age
+    // is checked against the newest current post's own published date.
+    it.skipIf(liveBuild)('the announcements staleness notice counts current posts, not archived ones', () => {
       const listing = readFileSync(path.join(distPath, 'announcements', 'index.html'), 'utf8');
-      const claimed = listing.match(
-        /newest announcement here is <strong[^>]*>(\d+) years? and (\d+) months? old/,
-      );
-      expect(claimed, 'the staleness notice is missing or reworded').toBeTruthy();
+      const notice = listing.match(/<aside class="cn[\s\S]*?<\/aside>/)?.[0] ?? '';
+      expect(notice, 'the staleness notice is missing').toContain('needs new posts');
 
-      // The newest post's own published date, from its JSON-LD.
-      const dates = builtPages()
+      const current = builtPages()
         .filter(({ route }) => /^\/announcements\/.+\//.test(route))
+        .filter(({ html }) => !/class="archived-notice/.test(html));
+      const archivedCards = (listing.match(/class="archived-card\b/g) ?? []).length;
+
+      if (current.length === 0) {
+        expect(notice).toContain('no current posts');
+        expect(notice).not.toMatch(/newest announcement here is/);
+        if (archivedCards) expect(notice).toMatch(/has been archived|have been archived/);
+        return;
+      }
+
+      const claimed = notice.match(/newest announcement here is <strong[^>]*>(\d+) years? and (\d+) months? old/);
+      expect(claimed, 'the staleness notice is missing its age').toBeTruthy();
+      const dates = current
         .map(({ html }) => html.match(/"datePublished":"([^"]+)"/)?.[1])
         .filter(Boolean) as string[];
       expect(dates.length).toBeGreaterThan(0);
-
       const newest = Math.max(...dates.map((d) => new Date(d).getTime()));
       const months = Math.floor((Date.now() - newest) / (1000 * 60 * 60 * 24 * 30.44));
-      const expected = { years: Math.floor(months / 12), months: months % 12 };
-
-      expect({
-        years: Number(claimed![1]),
-        months: Number(claimed![2]),
-      }).toEqual(expected);
+      expect({ years: Number(claimed![1]), months: Number(claimed![2]) }).toEqual({
+        years: Math.floor(months / 12),
+        months: months % 12,
+      });
     });
 
     it.skipIf(liveBuild)('every notice is a named landmark', () => {

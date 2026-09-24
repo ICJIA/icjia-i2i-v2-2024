@@ -1,10 +1,10 @@
 // The "Archived" chip explains itself (the user's request, September 24,
-// 2026): a tooltip above the chip says the item is not on the site but is
-// still available, and what "archived" means for accessibility. Built to WCAG
-// 1.4.13 (content on hover or focus): it can be dismissed with Escape, the
-// pointer can move onto it, and it stays until hover or focus leaves. It opens
-// on hover, on keyboard focus and on a tap, and screen readers hear it as the
-// chip's description.
+// 2026): a tooltip above the chip says the item is no longer one of the
+// site's current pages but is still available, and what "archived" means
+// for accessibility. Built to WCAG 1.4.13 (content on hover or focus): it
+// can be dismissed with Escape, the pointer can move onto it, and it stays
+// until hover or focus leaves. It opens on hover, on keyboard focus and on a
+// tap, and screen readers hear it as the chip's description.
 
 import { test, expect, type Page } from '@playwright/test';
 
@@ -46,7 +46,10 @@ test.describe('The Archived chip tooltip', () => {
 
   test('it says the page is available on request, and what archived means for accessibility', async ({ page }) => {
     const text = ((await tip(page).textContent()) ?? '').replace(/\s+/g, ' ');
-    expect(text).toMatch(/not on the site/i);
+    // True wherever the chip appears, /archive/ included: the item is still
+    // shown there, but it is not one of the site's current pages.
+    expect(text).toMatch(/no longer one of the site.s current pages/i);
+    expect(text).not.toMatch(/not on the site/i);
     expect(text).toMatch(/available/i);
     expect(text).toMatch(/cja\.info@illinois\.gov/);
     expect(text).toMatch(/accessible format/i);

@@ -26,12 +26,22 @@ const announcements = (await getCollection('announcements')).sort((a, b) => {
 // improves it is a new post. This exists to ask for one.
 const STALE_AFTER_MONTHS = 12;
 
-const newestPost = announcements[0]?.data.postDate;
+// Only current posts count. An archived post is kept for the record, not as
+// news, so once every post is archived the notice says there are none rather
+// than dating a post the list shows as archived (September 2026).
+const current = announcements.filter((a) => !a.data.archived);
+const archived = announcements.filter((a) => a.data.archived);
+
+const newestPost = current[0]?.data.postDate;
 const monthsOld = newestPost
   ? Math.floor((Date.now() - new Date(newestPost).getTime()) / (1000 * 60 * 60 * 24 * 30.44))
   : null;
 
-const isStale = monthsOld !== null && monthsOld >= STALE_AFTER_MONTHS;
+const isStale = current.length === 0 || (monthsOld !== null && monthsOld >= STALE_AFTER_MONTHS);
+
+/** "December 2023". */
+const monthYear = (iso: string): string =>
+  new Date(iso).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** "2 years and 8 months" — plain words, no decimals, no "≈". */
 const humanAge = (months: number): string => {
@@ -53,11 +63,22 @@ const humanAge = (months: number): string => {
         and a heading there would make the first heading on the page an h2. */}
     {isStale && (
       <ContentNotice title="This news section needs new posts" titleAs="p">
-        <p>
-          The newest announcement here is <strong>{humanAge(monthsOld!)} old</strong>,
-          and there {announcements.length === 1 ? 'is only one post' : `are only ${announcements.length} posts`} in
-          total.
-        </p>
+        {current.length === 0 ? (
+          <p>
+            There are no current posts here.
+            {archived.length === 1 ? (
+              <> The only one, from {monthYear(archived[0]!.data.postDate)}, has been archived.</>
+            ) : archived.length > 1 ? (
+              <> All {archived.length} have been archived.</>
+            ) : null}
+          </p>
+        ) : (
+          <p>
+            The newest announcement here is <strong>{humanAge(monthsOld!)} old</strong>,
+            and there {current.length === 1 ? 'is only one post' : `are only ${current.length} posts`} in
+            total.
+          </p>
+        )}
         <p>
           This costs the site real search traffic. Search engines treat a news
           section that has not been updated in years as a sign the whole site is

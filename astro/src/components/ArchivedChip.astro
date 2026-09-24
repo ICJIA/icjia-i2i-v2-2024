@@ -4,7 +4,8 @@
 // archived page's old address, and on list cards.
 //
 // It explains itself (September 2026): a tooltip above the chip says the item
-// is not on the site but is still available on request, and what "archived"
+// is no longer one of the site's current pages but is still available on
+// request (true on /archive/ too, where it is shown), and what "archived"
 // means for accessibility. The chip is a button so it can take keyboard focus
 // and a tap; the tooltip is its accessible description (aria-describedby), so
 // a screen reader hears it on focus. WCAG 1.4.13, content on hover or focus:
@@ -34,8 +35,8 @@ const id = `archived-tip-${g.__archivedTipCount}`;
     Archived<svg class="archived-chip__icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" /></svg>
   </button>
   <span class="archived-tip" role="tooltip" id={id}>
-    <strong>Archived</strong> means kept for reference and no longer updated, so it is not on the
-    site. It is still available: email {ARCHIVE_REQUEST_EMAIL} and ICJIA will send it, in an
+    <strong>Archived</strong> means kept for reference and no longer updated, so it is no longer
+    one of the site's current pages. It is still available: email {ARCHIVE_REQUEST_EMAIL} and ICJIA will send it, in an
     accessible format if you need one. Under the federal ADA rule for government websites,
     content archived this way does not have to meet the web accessibility standard (WCAG 2.1
     AA), which is why it is provided on request.
