@@ -2,13 +2,18 @@
 //
 // The `isArchived` toggle (Week 8). Every collection type in the CMS carries a
 // boolean `isArchived`, default false. An entry switched to true leaves its
-// normal place on the site — its old address and its card in any list show an
-// "archived" notice instead — and is listed, in full, on /archive/.
+// normal place on the site and is kept, in full and dated, on /archive/.
 //
-// WHY A PAGE AND NOT A DELETE: accessibility and continuity. Archived material
-// is still public record. A bookmarked link, a search result or a screen-reader
-// user must still be able to reach every word of it, from one predictable
-// place, without hunting.
+// HOW ARCHIVED MATERIAL IS REACHED (September 24, 2026). The archive is for
+// reference: IDS's workbook defines ARCHIVE as "moved to an archive location
+// and labeled with a dated 'archived content' banner", and the DOJ Title II
+// rule exempts archived web content that is kept only for reference and left
+// unchanged, provided a copy is made available on request. So /archive/ is
+// not linked from anywhere, not in the sitemap, not indexed and not in site
+// search. An archived entry's old address, and its card in a list, say that
+// it is archived, since when, and to ask for it by emailing
+// cja.info@illinois.gov with the page's address — the Contact page's
+// published address.
 
 import { formatDateShort } from './dateFormat';
 
@@ -68,6 +73,32 @@ export function archiveHref(kind: ArchiveKind, slug: string): string {
 export function archivedDate(updatedAt: string | null | undefined): string {
   if (!updatedAt || Number.isNaN(new Date(updatedAt).getTime())) return '';
   return formatDateShort(updatedAt);
+}
+
+/** The live site, for the full address people quote when they ask. */
+export const LIVE_SITE = 'https://i2i.illinois.gov';
+
+/** Where archived material is asked for: the Contact page's published address. */
+export const ARCHIVE_REQUEST_EMAIL = 'cja.info@illinois.gov';
+
+/** A path's full address on the live site. */
+export function liveAddress(path: string): string {
+  return `${LIVE_SITE}${path}`;
+}
+
+/**
+ * A mailto: link asking for an archived page, with the page's full address
+ * already in the message — the one thing the request needs.
+ */
+export function archiveRequestMailto(address: string): string {
+  const subject = 'Request for an archived i2i web page';
+  const body = `Please send me the archived page at this address:\n${address}\n\nFormat I need (optional):`;
+  return `mailto:${ARCHIVE_REQUEST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/** A list is archived as a whole only when it has entries and all are archived. */
+export function allArchived(entries: { data: { archived?: boolean } }[]): boolean {
+  return entries.length > 0 && entries.every((e) => e.data.archived === true);
 }
 
 /**

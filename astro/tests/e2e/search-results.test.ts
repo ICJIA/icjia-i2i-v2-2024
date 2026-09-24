@@ -101,3 +101,75 @@ test.describe('search results', () => {
     await expect(page.locator('.search-result-card')).toHaveCount(0);
   });
 });
+
+// IDS's classification workbook (September 2026), /search/: "Test search with
+// a screen reader; the results count needs a live region and the input needs
+// a visible label." The label and the count's live region were in place. A
+// screen reader then found every result link named by its full web address
+// (the whole card was the link, address first), no list to count or move
+// through, and the results themselves a second live region, read out again on
+// every keystroke.
+test.describe('search results, for a screen reader', () => {
+  const search = async (page: import('@playwright/test').Page, term: string) => {
+    await page.goto('/search/');
+    await page.getByLabel('Search query').fill(term);
+    await expect(page.locator('#search-status')).toHaveText(/\d+ search results? found/);
+    return Number((await page.locator('#search-status').textContent())!.match(/\d+/)![0]);
+  };
+
+  test('the input has a visible label, and the count is a status message', async ({ page }) => {
+    await page.goto('/search/');
+    await expect(page.locator('label[for="search-input"]')).toBeVisible();
+    await expect(page.getByRole('searchbox', { name: 'Search query' })).toBeVisible();
+    await expect(page.getByRole('status')).toHaveAttribute('aria-live', 'polite');
+  });
+
+  test('results are a list, one item per result', async ({ page }) => {
+    const n = await search(page, 'graduation');
+    expect(n).toBeGreaterThan(1);
+    await expect(page.locator('#search-results').getByRole('list')).toHaveCount(1);
+    await expect(page.locator('#search-results').getByRole('listitem')).toHaveCount(n);
+  });
+
+  test('each result link is named by its title, not its web address', async ({ page }) => {
+    const n = await search(page, 'graduation');
+    const links = page.locator('#search-results').getByRole('link');
+    await expect(links).toHaveCount(n);
+    const names = (await links.allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim());
+    const titles = (await page.locator('#search-results .search-result-title').allTextContents()).map((t) =>
+      t.replace(/\s+/g, ' ').trim(),
+    );
+    expect(names).toEqual(titles);
+    expect(names.filter((name) => /https?:|\.gov/.test(name))).toEqual([]);
+    // Each title is a heading, so a screen reader can move result to result.
+    await expect(page.locator('#search-results').getByRole('heading', { level: 2 })).toHaveCount(n);
+  });
+
+  test('only the result count is announced, not the results themselves', async ({ page }) => {
+    await search(page, 'graduation');
+    const live = await page.locator('[aria-live]').evaluateAll((els) => els.map((e) => e.id));
+    expect(live).toEqual(['search-status']);
+  });
+
+  test('the whole card still opens its result', async ({ page }) => {
+    await search(page, 'graduation');
+    const card = page.locator('#search-results .search-result-card').first();
+    const href = (await card.getByRole('link').getAttribute('href'))!;
+    // Where a person would click: on the summary text. The title link's
+    // ::after covers the card, so the click lands on the link.
+    const box = (await card.locator('.search-result-summary').boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page).toHaveURL(new RegExp(`${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+  });
+
+  test('each result says what kind of page it is, in plain words', async ({ page }) => {
+    await search(page, 'i2i');
+    const kinds = new Set(
+      (await page.locator('#search-results .search-result-type').allTextContents()).map((t) => t.trim()),
+    );
+    expect(kinds.size).toBeGreaterThan(1);
+    for (const kind of kinds) {
+      expect(['Page', 'Team member', 'Cohort spotlight', 'Announcement', 'Graduation']).toContain(kind);
+    }
+  });
+});

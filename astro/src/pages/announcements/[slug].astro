@@ -4,7 +4,6 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import ArchivedNotice from '~/components/ArchivedNotice.astro';
-import { archiveHref } from '~/lib/archive';
 import TableOfContents from '~/components/TableOfContents.astro';
 import DetailHero from '~/components/DetailHero.astro';
 import MediaSlider from '~/components/MediaSlider.astro';
@@ -64,7 +63,7 @@ const mediaItems: AnnouncementMediaItem[] = mediaField?.data ?? [];
 >
 
   {data.archived ? (
-    <ArchivedNotice as="h1" title={data.title} href={archiveHref('announcement', data.slug)} archivedOn={data.updatedAt} />
+    <ArchivedNotice as="h1" title={data.title} path={Astro.url.pathname} archivedOn={data.updatedAt} />
   ) : (
   <Fragment>  <DetailHero
     title={data.title}

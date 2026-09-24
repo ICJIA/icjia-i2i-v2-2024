@@ -7,7 +7,6 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import ArchivedNotice from '~/components/ArchivedNotice.astro';
-import { archiveHref } from '~/lib/archive';
 import TableOfContents from '~/components/TableOfContents.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { renderMarkdown } from '~/lib/markdown';
@@ -57,7 +56,7 @@ const showTOC = data.showTableOfContents === true;
 
 <BaseLayout title={data.title} description={data.summary || data.title} noindex={data.archived}>
   {data.archived ? (
-    <ArchivedNotice as="h1" title={data.title} href={archiveHref('page', data.slug)} archivedOn={data.updatedAt} />
+    <ArchivedNotice as="h1" title={data.title} path={Astro.url.pathname} archivedOn={data.updatedAt} />
   ) : (
   <Fragment>
   <div class="pb-12" style="min-height: 80vh;">

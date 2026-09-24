@@ -14,8 +14,10 @@ function archivedPaths(): Set<string> {
   try {
     const manifest = JSON.parse(
       readFileSync(new URL('./dist/archive/manifest.json', import.meta.url), 'utf8'),
-    ) as { archived: { path: string }[] };
-    archivedPathCache = new Set(manifest.archived.map((a) => a.path));
+    ) as { archived: { path: string }[]; vacated?: { path: string }[] };
+    // Archived entries' old addresses, and list pages whose every entry is
+    // archived (src/lib/archiveManifest.ts): each is now a noindex notice.
+    archivedPathCache = new Set([...manifest.archived, ...(manifest.vacated ?? [])].map((a) => a.path));
   } catch {
     archivedPathCache = new Set();
   }
@@ -84,7 +86,10 @@ export default defineConfig({
         !page.includes('/404') &&
         // An archived entry's old address is a noindex placeholder; the words
         // are on /archive/. Listing both would make them compete.
-        !archivedPaths().has(new URL(page).pathname),
+        !archivedPaths().has(new URL(page).pathname) &&
+        // /archive/ itself holds content kept for reference only, and stays
+        // out of search engines (noindex too; tests/unit/build.test.ts).
+        !new URL(page).pathname.startsWith('/archive/'),
       changefreq: 'weekly',
       priority: 0.5,
     }),

@@ -1,51 +1,55 @@
 ---
-// "This content is archived" — what stands at an archived entry's old address.
+// "This page has been archived" — what stands at an archived page's old
+// address (or a list page whose every entry is archived).
 //
-// The entry is not gone: it is on /archive/, in full. Keeping a page at the
-// old address (rather than a 404 or a redirect) means every bookmark, every
-// shared link and every old search result still lands somewhere that says, in
-// plain words, what happened and where to read on. The heading level is the
-// page's, so a placeholder page keeps a proper h1.
+// The words are kept on /archive/ for reference, which nothing links to
+// (lib/archive.ts). Keeping a page at the old address — rather than a 404 or
+// a redirect — means every bookmark, shared link and old search result still
+// lands somewhere that says, in plain words, what happened, since when, and
+// how to ask for a copy: an email to cja.info@illinois.gov naming this page's
+// address, which the link fills in. The heading level is the page's, so a
+// placeholder page keeps a proper h1.
 import ArchivedChip from './ArchivedChip.astro';
 import { toSlug } from '~/lib/slug';
-import { archivedDate } from '~/lib/archive';
+import { ARCHIVE_REQUEST_EMAIL, archiveRequestMailto, archivedDate, liveAddress } from '~/lib/archive';
 
 interface Props {
-  /** The archived entry's title. */
+  /** The archived page's title. */
   title: string;
-  /** Its place on /archive/ (see archiveHref()). */
-  href: string;
-  /** h1 on a placeholder page, h3 inside a list card. */
+  /** Its old address, e.g. /graduations/2023-i2i-graduation/. */
+  path: string;
+  /** h1 on a placeholder page. */
   as?: 'h1' | 'h2' | 'h3';
-  /** The entry's `updatedAt` — the day it was archived (see archivedDate()). */
+  /** The day it was archived (the entry's `updatedAt`; see archivedDate()). */
   archivedOn?: string | null;
   class?: string;
 }
 
-const { title, href, as: Heading = 'h2', archivedOn, class: cls } = Astro.props;
+const { title, path, as: Heading = 'h2', archivedOn, class: cls } = Astro.props;
 const id = `archived-${toSlug(title)}`;
 const date = archivedDate(archivedOn);
+const address = liveAddress(path);
 ---
 
 <section class:list={['archived-notice', cls]} aria-labelledby={id}>
   <p class="archived-notice__chip"><ArchivedChip /></p>
-  <Heading id={id} class="archived-notice__title">This content is archived</Heading>
+  <Heading id={id} class="archived-notice__title">This page has been archived</Heading>
   <p class="archived-notice__text">
+    <strong>{title}</strong>
     {date ? (
-      <>
-        <strong>{title}</strong> moved to the archive on
-        <time datetime={archivedOn}>{date}</time>, where it is still available
-        in full.
-      </>
+      <> was archived on <time datetime={archivedOn}>{date}</time>.</>
     ) : (
-      <>
-        <strong>{title}</strong> has moved to the archive, where it is still
-        available in full.
-      </>
+      <> has been archived.</>
     )}
+    It is kept for reference and is no longer updated. It is available on request.
   </p>
-  <p class="archived-notice__link">
-    <a href={href}>Read “{title}” in the archive</a>
+  <p class="archived-notice__text">
+    To ask for it, email <a href={archiveRequestMailto(address)}>{ARCHIVE_REQUEST_EMAIL}</a> and
+    include the page's address in your email. Say if you need it in an accessible format.
+  </p>
+  <p class="archived-notice__address">
+    <span class="archived-notice__label">Page address:</span>
+    <span class="archived-notice__url">{address}</span>
   </p>
 </section>
 
@@ -72,13 +76,23 @@ const date = archivedDate(archivedOn);
     margin: 0 0 0.75rem;
     line-height: 1.6;
   }
-  .archived-notice__link {
-    margin: 0;
-    font-weight: 700;
-  }
-  .archived-notice__link a {
+  .archived-notice__text a {
     color: var(--color-brand-blue-dark, #0e4474);
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+  /* The address to quote, on a line of its own; a long one wraps on a
+   * phone rather than pushing the page sideways (WCAG 1.4.10). */
+  .archived-notice__address {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .archived-notice__label {
+    font-weight: 700;
+    margin-right: 0.35rem;
+  }
+  .archived-notice__url {
+    overflow-wrap: anywhere;
   }
 </style>

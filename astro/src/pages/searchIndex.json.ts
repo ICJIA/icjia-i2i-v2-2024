@@ -8,7 +8,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { manualPages } from '~/lib/manualPages';
-import { archiveHref } from '~/lib/archive';
+import { archivedAddresses } from '~/lib/archiveManifest';
 
 interface SearchEntry {
   id: string;
@@ -44,15 +44,17 @@ export const GET: APIRoute = async () => {
       getCollection('pages'),
     ]);
 
+  // Archived material is left out of search entirely: it is kept on /archive/
+  // for reference and asked for by email (src/lib/archive.ts), and the
+  // archive page itself is hidden from search in manualPages.ts.
   const index: SearchEntry[] = [];
 
   for (const b of bios) {
-    if (b.data.hideFromSearch) continue;
-    // An archived entry is still findable — its result opens the archive.
-    const path = b.data.archived ? archiveHref('biography', b.data.slug) : `/biographies/${b.data.slug}/`;
+    if (b.data.hideFromSearch || b.data.archived) continue;
+    const path = `/biographies/${b.data.slug}/`;
     index.push({
       id: `bio-${b.data.id}`,
-      title: b.data.archived ? `${b.data.title} (archived)` : b.data.title,
+      title: b.data.title,
       slug: b.data.slug,
       summary: b.data.summary || '',
       searchMeta: b.data.searchMeta || '',
@@ -64,12 +66,11 @@ export const GET: APIRoute = async () => {
   }
 
   for (const a of announcements) {
-    if (a.data.hideFromSearch) continue;
-    // An archived entry is still findable — its result opens the archive.
-    const path = a.data.archived ? archiveHref('announcement', a.data.slug) : `/announcements/${a.data.slug}/`;
+    if (a.data.hideFromSearch || a.data.archived) continue;
+    const path = `/announcements/${a.data.slug}/`;
     index.push({
       id: `announcement-${a.data.id}`,
-      title: a.data.archived ? `${a.data.title} (archived)` : a.data.title,
+      title: a.data.title,
       slug: a.data.slug,
       summary: a.data.summary || '',
       searchMeta: a.data.searchMeta || '',
@@ -81,12 +82,11 @@ export const GET: APIRoute = async () => {
   }
 
   for (const s of spotlights) {
-    if (s.data.hideFromSearch) continue;
-    // An archived entry is still findable — its result opens the archive.
-    const path = s.data.archived ? archiveHref('spotlight', s.data.slug) : `/spotlights/${s.data.slug}/`;
+    if (s.data.hideFromSearch || s.data.archived) continue;
+    const path = `/spotlights/${s.data.slug}/`;
     index.push({
       id: `spotlight-${s.data.id}`,
-      title: s.data.archived ? `${s.data.title} (archived)` : s.data.title,
+      title: s.data.title,
       slug: s.data.slug,
       summary: s.data.summary || s.data.tagline || '',
       searchMeta: s.data.searchMeta || '',
@@ -98,12 +98,11 @@ export const GET: APIRoute = async () => {
   }
 
   for (const g of graduations) {
-    if (g.data.hideFromSearch) continue;
-    // An archived entry is still findable — its result opens the archive.
-    const path = g.data.archived ? archiveHref('graduation', g.data.slug) : `/graduations/${g.data.slug}/`;
+    if (g.data.hideFromSearch || g.data.archived) continue;
+    const path = `/graduations/${g.data.slug}/`;
     index.push({
       id: `graduation-${g.data.id}`,
-      title: g.data.archived ? `${g.data.title} (archived)` : g.data.title,
+      title: g.data.title,
       slug: g.data.slug,
       summary: g.data.summary || '',
       searchMeta: g.data.searchMeta || '',
@@ -115,15 +114,13 @@ export const GET: APIRoute = async () => {
   }
 
   for (const p of pages) {
-    if (p.data.hideFromSearch) continue;
+    if (p.data.hideFromSearch || p.data.archived) continue;
     const livePath = p.data.path || '/';
     if (isRetired(livePath)) continue;
-    const path = p.data.archived
-      ? archiveHref('page', p.data.slug)
-      : livePath.endsWith('/') ? livePath : `${livePath}/`;
+    const path = livePath.endsWith('/') ? livePath : `${livePath}/`;
     index.push({
       id: `page-${p.data.id}`,
-      title: p.data.archived ? `${p.data.title} (archived)` : p.data.title,
+      title: p.data.title,
       slug: p.data.slug,
       summary: p.data.summary || '',
       searchMeta: p.data.searchMeta || '',
@@ -134,8 +131,11 @@ export const GET: APIRoute = async () => {
     });
   }
 
+  // A list page whose every entry is archived (Cohort Graduations, once its
+  // one graduation was) is left out with them.
+  const gone = await archivedAddresses();
   for (const m of manualPages) {
-    if (m.hideFromSearch) continue;
+    if (m.hideFromSearch || gone.has(m.path)) continue;
     index.push({
       id: m.id,
       title: m.title,

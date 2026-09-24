@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  allArchived,
   archiveAnchor,
   archiveHref,
+  archiveRequestMailto,
   archivedDate,
   forcedArchive,
   isArchived,
+  liveAddress,
 } from '../../src/lib/archive';
 
 describe('archive helpers', () => {
@@ -19,6 +22,29 @@ describe('archive helpers', () => {
     expect(isArchived(null)).toBe(false);
     expect(isArchived(undefined)).toBe(false);
     expect(isArchived('true')).toBe(false);
+  });
+
+  // Archived material is kept for reference and asked for by email, quoting
+  // the page's address (the user's instruction, September 24, 2026).
+  it('gives a page its full address on the live site', () => {
+    expect(liveAddress('/graduations/')).toBe('https://i2i.illinois.gov/graduations/');
+  });
+
+  it('asks for an archived page by email, naming its full address', () => {
+    const address = 'https://i2i.illinois.gov/graduations/2023-i2i-graduation/';
+    const href = archiveRequestMailto(address);
+    expect(href.startsWith('mailto:cja.info@illinois.gov?')).toBe(true);
+    const params = new URLSearchParams(href.slice(href.indexOf('?') + 1));
+    expect(params.get('subject')).toBe('Request for an archived i2i web page');
+    expect(params.get('body')).toContain(address);
+  });
+
+  it('treats a list as archived only when it has entries and every one is archived', () => {
+    const entry = (archived: boolean) => ({ data: { archived } });
+    expect(allArchived([])).toBe(false);
+    expect(allArchived([entry(true)])).toBe(true);
+    expect(allArchived([entry(true), entry(true)])).toBe(true);
+    expect(allArchived([entry(true), entry(false)])).toBe(false);
   });
 
   it('dates an archived entry by its last save, and says nothing without a usable date', () => {

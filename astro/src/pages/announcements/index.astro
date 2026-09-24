@@ -7,7 +7,6 @@ import { getCollection } from 'astro:content';
 import { formatDateShort } from '~/lib/dateFormat';
 import ContentNotice from '~/components/ContentNotice.astro';
 import ArchivedCard from '~/components/ArchivedCard.astro';
-import { archiveHref } from '~/lib/archive';
 
 const announcements = (await getCollection('announcements')).sort((a, b) => {
   const ad = new Date(a.data.postDate).getTime();
@@ -87,7 +86,7 @@ const humanAge = (months: number): string => {
           announcements.map((item) => (
             <li>
               {item.data.archived ? (
-                <ArchivedCard title={item.data.title} kind="announcement" href={archiveHref('announcement', item.data.slug)} archivedOn={item.data.updatedAt} />
+                <ArchivedCard title={item.data.title} kind="announcement" path={`/announcements/${item.data.slug}/`} archivedOn={item.data.updatedAt} />
               ) : (
                 <a
                   href={`/announcements/${item.data.slug}/`}

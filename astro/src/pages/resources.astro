@@ -7,6 +7,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import CmsImage from '~/components/CmsImage.astro';
 import { mediaAltForUrl, mediaCaptionForUrl } from '~/lib/mediaAlt';
+import { archivedAddresses } from '~/lib/archiveManifest';
 
 interface ResourceCard {
   title: string;
@@ -63,8 +64,12 @@ const baseCards: ResourceCard[] = [
 
 // The picture's alt text comes from the media library; the card title above is
 // only the fallback for a file that has none.
+// A card whose page is archived leaves with it (Cohort Graduations pointed at
+// the 2023 graduation, archived September 24, 2026): archived material is
+// asked for by email, not linked (src/lib/archive.ts).
+const gone = await archivedAddresses();
 const cards: ResourceCard[] = await Promise.all(
-  baseCards.map(async (c) => {
+  baseCards.filter((c) => !gone.has(c.link)).map(async (c) => {
     const alt = (await mediaAltForUrl(c.img)) ?? c.alt;
     return { ...c, alt, caption: (await mediaCaptionForUrl(c.img)) ?? alt };
   }),

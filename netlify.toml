@@ -195,6 +195,15 @@
   [headers.values]
     Cross-Origin-Resource-Policy = "cross-origin"
 
+# /archive/ holds content kept for reference only (IDS's "Archive"
+# classification). The page carries a noindex meta and is left out of the
+# sitemap; this header covers the rest, such as /archive/manifest.json. No
+# robots.txt Disallow, for the same reason as /docs/ below.
+[[headers]]
+  for = "/archive/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # ---------------------------------------------------------------------------
 # /docs/ — the temporary documentation portal (astro/docs-portal/). Built on
 # the v3 preview only; production builds skip it (docs/v3/MERGE-CHECKLIST.md

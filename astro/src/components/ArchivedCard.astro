@@ -1,21 +1,31 @@
 ---
 // The card an archived entry leaves behind in a list (team, spotlights,
 // announcements, graduations). Same footprint as its neighbours so the grid
-// does not jump; a chip, the title and one link to the archive.
+// does not jump: a chip, the title, the date, and how to ask for it — an
+// email to cja.info@illinois.gov naming the page's address (lib/archive.ts).
 import ArchivedChip from './ArchivedChip.astro';
-import { ARCHIVE_KIND_LABEL, archivedDate, type ArchiveKind } from '~/lib/archive';
+import {
+  ARCHIVE_KIND_LABEL,
+  ARCHIVE_REQUEST_EMAIL,
+  archiveRequestMailto,
+  archivedDate,
+  liveAddress,
+  type ArchiveKind,
+} from '~/lib/archive';
 
 interface Props {
   title: string;
   kind: ArchiveKind;
-  href: string;
-  /** The entry's `updatedAt` — the day it was archived (see archivedDate()). */
+  /** The entry's old address, e.g. /announcements/i2i-team-growth/. */
+  path: string;
+  /** The day it was archived (the entry's `updatedAt`; see archivedDate()). */
   archivedOn?: string | null;
   class?: string;
 }
 
-const { title, kind, href, archivedOn, class: cls } = Astro.props;
+const { title, kind, path, archivedOn, class: cls } = Astro.props;
 const date = archivedDate(archivedOn);
+const address = liveAddress(path);
 ---
 
 <div class:list={['archived-card', cls]}>
@@ -24,13 +34,10 @@ const date = archivedDate(archivedOn);
   </p>
   <h2 class="archived-card__title">{title}</h2>
   <p class="archived-card__text">
-    {date ? (
-      <>Archived on <time datetime={archivedOn}>{date}</time>.</>
-    ) : (
-      'This content is archived.'
-    )}
+    {date ? <>Archived on <time datetime={archivedOn}>{date}</time>.</> : 'Archived.'}
+    Available on request: email <a href={archiveRequestMailto(address)}>{ARCHIVE_REQUEST_EMAIL}</a>
+    with the page's address, <span class="archived-card__url">{address}</span>
   </p>
-  <p class="archived-card__link"><a href={href}>Read it in the archive</a></p>
 </div>
 
 <style>
@@ -57,17 +64,19 @@ const date = archivedDate(archivedOn);
     margin: 0 0 0.5rem;
     font-size: 1.25rem;
     font-weight: 900;
+    border-bottom: 0;
   }
   .archived-card__text {
-    margin: 0 0 0.5rem;
-  }
-  .archived-card__link {
     margin: 0;
-    font-weight: 700;
+    line-height: 1.6;
   }
-  .archived-card__link a {
+  .archived-card__text a {
     color: var(--color-brand-blue-dark, #0e4474);
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+  .archived-card__url {
+    overflow-wrap: anywhere;
   }
 </style>

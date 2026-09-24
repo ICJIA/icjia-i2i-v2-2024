@@ -8,7 +8,6 @@ import { absoluteMediaURL } from '~/lib/strapi';
 import CmsImage from '~/components/CmsImage.astro';
 import { cmsAlt, cmsCaption } from '~/lib/mediaAlt';
 import ArchivedCard from '~/components/ArchivedCard.astro';
-import { archiveHref } from '~/lib/archive';
 
 const spotlights = (await getCollection('spotlights')).sort((a, b) =>
   a.data.title.toLowerCase().localeCompare(b.data.title.toLowerCase()),
@@ -51,7 +50,7 @@ function logoURL(logo: unknown): string | null {
             const logoAttrs = (s.data.logo as LogoData)?.data?.attributes;
             const logoAlt = cmsAlt(logoAttrs, `${s.data.title} logo`);
             return <li>{s.data.archived ? (
-              <ArchivedCard title={s.data.title} kind="spotlight" href={archiveHref('spotlight', s.data.slug)} archivedOn={s.data.updatedAt} />
+              <ArchivedCard title={s.data.title} kind="spotlight" path={`/spotlights/${s.data.slug}/`} archivedOn={s.data.updatedAt} />
             ) : (
               <a href={`/spotlights/${s.data.slug}/`} class="spot-card flexcard">
                 {logo && (

@@ -31,6 +31,10 @@ export const manualPages: ManualPage[] = [
     searchMeta: 'archive archived retired old previous former',
     path: '/archive/',
     url: `${SITE}/archive/`,
+    // Kept for reference and asked for by email: not searchable, not in
+    // the sitemap, not linked (src/lib/archive.ts).
+    hideFromSearch: true,
+    hideFromSitemap: true,
   },
   {
     id: 'manual-graduations',

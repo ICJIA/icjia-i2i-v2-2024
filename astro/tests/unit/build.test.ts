@@ -193,13 +193,15 @@ describe.skipIf(!distExists)('build output', () => {
     const listed = new Set([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]!));
     const built = builtPages().map((p) => SITE + p.route);
 
-    // Archived entries keep a noindex placeholder at their old address, which
-    // is built on purpose and left out of the sitemap on purpose.
-    const archivedPaths = new Set<string>(
-      (JSON.parse(readFileSync(path.join(distPath, 'archive', 'manifest.json'), 'utf8')) as {
-        archived: { path: string }[];
-      }).archived.map((a) => SITE + a.path),
-    );
+    // Archived entries keep a noindex placeholder at their old address, and a
+    // list page whose every entry is archived becomes one too (vacated). Both
+    // are built on purpose and left out of the sitemap on purpose — as is
+    // /archive/ itself (next test).
+    const { archived, vacated } = JSON.parse(
+      readFileSync(path.join(distPath, 'archive', 'manifest.json'), 'utf8'),
+    ) as { archived: { path: string }[]; vacated: { path: string }[] };
+    const archivedPaths = new Set<string>([...archived, ...vacated].map((a) => SITE + a.path));
+    archivedPaths.add(`${SITE}/archive/`);
     expect(
       built.filter((u) => !listed.has(u) && !archivedPaths.has(u)),
       'built but not in the sitemap',
@@ -207,6 +209,20 @@ describe.skipIf(!distExists)('build output', () => {
     expect([...listed].filter((u) => !built.includes(u)), 'in the sitemap but not built').toEqual(
       [],
     );
+  });
+
+  // /archive/ holds content kept for reference only (IDS's "Archive"
+  // classification; the DOJ Title II exception for archived web content). It
+  // stays out of search engines: not in the sitemap, noindex on the page, and
+  // a noindex header for everything under /archive/, which also covers the
+  // manifest.json a meta tag cannot reach.
+  it('the archive is kept out of search engines', () => {
+    const xml = readFileSync(path.join(distPath, 'sitemap-0.xml'), 'utf8');
+    expect(xml, 'the sitemap lists /archive/').not.toContain(`${SITE}/archive/`);
+    const html = readFileSync(path.join(distPath, 'archive', 'index.html'), 'utf8');
+    expect(html).toMatch(/<meta name="robots" content="noindex/);
+    const toml = readFileSync(path.join(distDir, '..', 'netlify.toml'), 'utf8');
+    expect(toml).toMatch(/for = "\/archive\/\*"\s*\n\s*\[headers\.values\]\s*\n\s*X-Robots-Tag = "noindex"/);
   });
 
   it('visitor analytics load on production builds only', () => {
@@ -775,38 +791,96 @@ describe.skipIf(!distExists)('build output', () => {
     }
   });
 
-  // The archive's way in. /archive/ says "Nothing has been archived yet" when
-  // it is empty, and the footer links to it only once that is no longer true.
-  it('the footer links to /archive/ exactly when the archive holds something', () => {
+  // The archive (September 24, 2026): archived material is kept on /archive/
+  // for reference, dated, and asked for by email. The archive itself is not
+  // linked from anywhere, not in the sitemap, not indexed (the test above) and
+  // not in site search. An archived entry's old address, and its card in a
+  // list, say it is archived, since when, and to email cja.info@illinois.gov
+  // with the page's address. IDS's workbook defines ARCHIVE as "moved to an
+  // archive location and labeled with a dated 'archived content' banner".
+  type Manifest = {
+    archived: { kind: string; title: string; path: string; anchor: string }[];
+    vacated: { title: string; path: string }[];
+  };
+  const manifest = (): Manifest =>
+    JSON.parse(readFileSync(path.join(distPath, 'archive', 'manifest.json'), 'utf8')) as Manifest;
+  const decode = (href: string) => decodeURIComponent(href.replace(/&amp;/g, '&'));
+
+  it('nothing on the site links to /archive/', () => {
+    const linking = builtPages()
+      .filter(({ route }) => route !== '/archive/')
+      .filter(({ html }) => /href="\/archive\//.test(html))
+      .map(({ route }) => route);
+    expect(linking).toEqual([]);
+  });
+
+  it('every archived address says it is archived, since when, and how to ask for it', () => {
+    const { archived, vacated } = manifest();
+    // The CMS has archived entries (the i2i Team Growth announcement and the
+    // 2023 graduation, September 24, 2026); a build without any proves nothing.
+    expect(archived.length).toBeGreaterThan(0);
+    for (const row of [...archived, ...vacated]) {
+      const html = readFileSync(path.join(distPath, row.path, 'index.html'), 'utf8');
+      const notice = html.match(/<section class="archived-notice[\s\S]*?<\/section>/)?.[0] ?? '';
+      const address = `${SITE}${row.path}`;
+      expect(notice, `${row.path}: dated`).toMatch(/<time datetime="[^"]+"[^>]*>[A-Z][a-z]{2} \d{1,2}, \d{4}<\/time>/);
+      expect(notice, `${row.path}: the address to quote`).toContain(address);
+      const mailto = notice.match(/href="(mailto:cja\.info@illinois\.gov\?[^"]*)"/)?.[1] ?? '';
+      expect(decode(mailto), `${row.path}: the email names the address`).toContain(address);
+      expect(html, `${row.path}: noindex`).toMatch(/<meta name="robots" content="noindex/);
+    }
     const archive = readFileSync(path.join(distPath, 'archive', 'index.html'), 'utf8');
-    const empty = archive.includes('Nothing has been archived yet.');
-    for (const { route, html } of builtPages()) {
-      // id="footer": the site footer, not a <footer> inside page content (a
-      // quotation's attribution on /program-overview/ is one).
-      const footer = html.match(/<footer id="footer"[\s\S]*?<\/footer>/)?.[0] ?? '';
-      expect(footer.includes('href="/archive/"'), `footer of ${route}`).toBe(!empty);
+    for (const row of archived) {
+      const entry = archive.split(`id="${row.anchor}"`)[1]?.split('</article>')[0] ?? '';
+      expect(entry, `/archive/#${row.anchor}`).toMatch(/Archived on <time datetime="[^"]+"[^>]*>/);
     }
   });
 
-  // IDS's definition of ARCHIVE is "moved to an archive location and labeled
-  // with a dated 'archived content' banner". Only meaningful on a build with
-  // something archived (ARCHIVE_FORCE=… pnpm build, or the CMS toggle).
-  it('every archived entry is dated, at its old address and on /archive/', (ctx) => {
-    const { archived } = JSON.parse(
-      readFileSync(path.join(distPath, 'archive', 'manifest.json'), 'utf8'),
-    ) as { archived: { path: string; anchor: string }[] };
-    if (archived.length === 0) ctx.skip();
-
-    const archive = readFileSync(path.join(distPath, 'archive', 'index.html'), 'utf8');
+  it("an archived entry's card in a list says how to ask for it", () => {
+    const { archived, vacated } = manifest();
+    const LIST: Record<string, string> = {
+      announcement: '/announcements/',
+      spotlight: '/spotlights/',
+      graduation: '/graduations/',
+      biography: '/biographies/',
+    };
     for (const row of archived) {
-      const placeholder = readFileSync(path.join(distPath, row.path, 'index.html'), 'utf8');
-      const notice = placeholder.match(/<section class="archived-notice[\s\S]*?<\/section>/)?.[0] ?? '';
-      expect(notice, `${row.path} notice`).toMatch(
-        /moved to the archive on\s*<time datetime="[^"]+"[^>]*>[A-Z][a-z]{2} \d{1,2}, \d{4}<\/time>/,
-      );
+      const list = LIST[row.kind];
+      if (!list || vacated.some((v) => v.path === list)) continue;
+      const html = readFileSync(path.join(distPath, list, 'index.html'), 'utf8');
+      const cards = html.match(/<div class="archived-card[\s\S]*?<\/div>\s*<\/div>|<div class="archived-card[\s\S]*?(?=<div class="archived-card|<\/main>)/g) ?? [];
+      const card = cards.find((c) => c.includes(row.title)) ?? '';
+      expect(card, `${list}: a card for ${row.title}`).not.toBe('');
+      const mailto = card.match(/href="(mailto:cja\.info@illinois\.gov\?[^"]*)"/)?.[1] ?? '';
+      expect(decode(mailto), `${list}: the card's email names the address`).toContain(`${SITE}${row.path}`);
+    }
+  });
 
-      const entry = archive.split(`id="${row.anchor}"`)[1]?.split('</article>')[0] ?? '';
-      expect(entry, `/archive/#${row.anchor}`).toMatch(/Archived on <time datetime="[^"]+"[^>]*>/);
+  it('site search leaves out the archive and everything in it', () => {
+    const { archived, vacated } = manifest();
+    const gone = new Set([...archived, ...vacated].map((r) => r.path));
+    const index = JSON.parse(readFileSync(path.join(distPath, 'searchIndex.json'), 'utf8')) as {
+      path: string;
+      title: string;
+    }[];
+    const found = index.filter(
+      (e) => e.path.startsWith('/archive/') || gone.has(e.path) || /\(archived\)$/.test(e.title),
+    );
+    expect(found.map((e) => e.path)).toEqual([]);
+  });
+
+  it('when a whole list is archived, the menu and Resources stop pointing at it', () => {
+    const { vacated } = manifest();
+    const home = readFileSync(path.join(distPath, 'index.html'), 'utf8');
+    const header = home.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    const resources = readFileSync(path.join(distPath, 'resources', 'index.html'), 'utf8');
+    const { archived } = manifest();
+    for (const v of vacated) {
+      expect(header.includes(`href="${v.path}"`), `menu links to ${v.path}`).toBe(false);
+      expect(resources.includes(`href="${v.path}"`), `Resources links to ${v.path}`).toBe(false);
+    }
+    for (const a of archived) {
+      expect(resources.includes(`href="${a.path}"`), `Resources links to ${a.path}`).toBe(false);
     }
   });
 

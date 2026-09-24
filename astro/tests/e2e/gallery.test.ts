@@ -6,7 +6,7 @@
 // change it, wherever focus happens to be, and the first press puts focus on
 // the photo that is showing — so no Tab is needed to get there, and a Tab
 // afterwards carries on from the gallery, not from the top of the page. A
-// screen reader hears "Photo 4 of 9: <description>" after each change.
+// screen reader hears "Photo 4 of 8: <description>" after each change.
 //
 // The gallery is ONE Tab stop, for people who move around with Tab: the
 // thumbnail of the photo on show (the WAI-ARIA tabs pattern — ←/→ and
@@ -20,7 +20,11 @@
 
 import { test, expect, type Page } from '@playwright/test';
 
-const GRADUATION = '/graduations/2023-i2i-graduation/';
+// A nine-photo gallery. The 2023 graduation, which the tests used first, was
+// archived on September 24, 2026 and now shows an archived notice instead.
+const GALLERY_PAGE = '/spotlights/true-believers-community-connections/';
+const PHOTOS = 8;
+const LAST = PHOTOS - 1;
 
 const tabs = (page: Page) => page.locator('.media-slider [role="tab"]');
 const selectedIndex = (page: Page) =>
@@ -38,8 +42,8 @@ const focusedIndex = (page: Page) =>
 
 test.describe('Photo gallery keyboard', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(GRADUATION);
-    await expect(tabs(page)).toHaveCount(9);
+    await page.goto(GALLERY_PAGE);
+    await expect(tabs(page)).toHaveCount(PHOTOS);
   });
 
   // Put the large photo on screen the way a mouse wheel would: nothing is
@@ -66,7 +70,7 @@ test.describe('Photo gallery keyboard', () => {
   test('← on the first photo, from anywhere on screen, shows the last', async ({ page }) => {
     await photoOnScreen(page);
     await page.keyboard.press('ArrowLeft');
-    expect(await selectedIndex(page)).toBe(8);
+    expect(await selectedIndex(page)).toBe(LAST);
     await expect(page.locator('.media-slider [role="tabpanel"]')).toBeFocused();
   });
 
@@ -79,7 +83,7 @@ test.describe('Photo gallery keyboard', () => {
     expect(await selectedIndex(page)).toBe(2);
     await expect(panel).toBeFocused();
     const third = (await tabs(page).nth(2).getAttribute('aria-label')) ?? '';
-    await expect(announce).toHaveText(`Photo 3 of 9: ${third}`);
+    await expect(announce).toHaveText(`Photo 3 of ${PHOTOS}: ${third}`);
     await expect(panel, 'the photo is named by the thumbnail on show').toHaveAttribute(
       'aria-labelledby',
       (await tabs(page).nth(2).getAttribute('id'))!,
@@ -176,7 +180,7 @@ test.describe('Photo gallery keyboard', () => {
     await expect(next, 'focus stays on the button, so Enter can be pressed again').toBeFocused();
     await expect(page.locator('[data-counter]')).toHaveText('2');
     const second = (await tabs(page).nth(1).getAttribute('aria-label')) ?? '';
-    await expect(announce).toHaveText(`Photo 2 of 9: ${second}`);
+    await expect(announce).toHaveText(`Photo 2 of ${PHOTOS}: ${second}`);
 
     await page.keyboard.press('Enter');
     expect(await selectedIndex(page)).toBe(2);
@@ -188,7 +192,7 @@ test.describe('Photo gallery keyboard', () => {
 
   test('Previous on the first photo goes to the last, and Next on the last to the first', async ({ page }) => {
     await page.getByRole('button', { name: 'Previous photo' }).click();
-    expect(await selectedIndex(page)).toBe(8);
+    expect(await selectedIndex(page)).toBe(LAST);
     await page.getByRole('button', { name: 'Next photo' }).click();
     expect(await selectedIndex(page)).toBe(0);
   });
@@ -236,14 +240,14 @@ test.describe('Photo gallery keyboard', () => {
   test('Home and End jump to the first and last photo; the arrows wrap', async ({ page }) => {
     await tabs(page).first().focus();
     await page.keyboard.press('End');
-    expect(await focusedIndex(page)).toBe(8);
-    expect(await selectedIndex(page)).toBe(8);
+    expect(await focusedIndex(page)).toBe(LAST);
+    expect(await selectedIndex(page)).toBe(LAST);
 
     await page.keyboard.press('ArrowRight');
     expect(await selectedIndex(page), '→ on the last wraps to the first').toBe(0);
 
     await page.keyboard.press('ArrowLeft');
-    expect(await selectedIndex(page), '← on the first wraps to the last').toBe(8);
+    expect(await selectedIndex(page), '← on the first wraps to the last').toBe(LAST);
 
     await page.keyboard.press('Home');
     expect(await focusedIndex(page)).toBe(0);
@@ -256,7 +260,8 @@ test.describe('Photo gallery keyboard', () => {
     await page.keyboard.press('End');
     const visible = await page.evaluate(() => {
       const track = document.querySelector('.media-slider [role="tablist"]')!.getBoundingClientRect();
-      const tab = document.querySelectorAll('.media-slider [role="tab"]')[8]!.getBoundingClientRect();
+      const all = document.querySelectorAll('.media-slider [role="tab"]');
+      const tab = all[all.length - 1]!.getBoundingClientRect();
       return tab.left >= track.left - 1 && tab.right <= track.right + 1;
     });
     expect(visible).toBe(true);
@@ -281,10 +286,13 @@ test.describe('Photo gallery keyboard', () => {
   });
 
   // The contents box sits top right but used to come AFTER the article in the
-  // page code, so Tab ran down through the gallery and then jumped back up.
+  // page code, so Tab ran down through the article (and a gallery) and then
+  // jumped back up. Fixed in all four detail templates on September 23. Only
+  // /privacy/ has a contents box since the 2023 graduation, which also had a
+  // gallery, was archived.
   test('the contents box comes before the article in the Tab order', async ({ page }) => {
     await page.setViewportSize({ width: 1350, height: 940 });
-    await page.goto(GRADUATION);
+    await page.goto('/privacy/');
     await page.locator('#main-content').focus();
     const order: string[] = [];
     for (let i = 0; i < 12; i++) {
@@ -301,9 +309,8 @@ test.describe('Photo gallery keyboard', () => {
     }
     const firstToc = order.indexOf('toc');
     expect(firstToc, `Tab order: ${order.join(' > ')}`).toBeGreaterThan(-1);
-    expect(firstToc).toBeLessThan(order.indexOf('article'));
-    expect(firstToc).toBeLessThan(order.indexOf('gallery'));
-    expect(order.lastIndexOf('toc')).toBeLessThan(order.indexOf('gallery'));
+    expect(firstToc, `Tab order: ${order.join(' > ')}`).toBeLessThan(order.indexOf('article'));
+    expect(order.lastIndexOf('toc'), `Tab order: ${order.join(' > ')}`).toBeLessThan(order.indexOf('article'));
   });
 
   test('clicking a thumbnail selects it and makes it the Tab stop', async ({ page }) => {

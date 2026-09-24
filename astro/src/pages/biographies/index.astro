@@ -18,7 +18,6 @@
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import ArchivedCard from '~/components/ArchivedCard.astro';
-import { archiveHref } from '~/lib/archive';
 import CmsImage from '~/components/CmsImage.astro';
 import { getCollection } from 'astro:content';
 
@@ -38,7 +37,7 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
         <div class="bio-list">
         {
           bios.map((bio) => bio.data.archived ? (
-            <ArchivedCard title={bio.data.title} kind="biography" href={archiveHref('biography', bio.data.slug)} archivedOn={bio.data.updatedAt} />
+            <ArchivedCard title={bio.data.title} kind="biography" path={`/biographies/${bio.data.slug}/`} archivedOn={bio.data.updatedAt} />
           ) : (
             <div>
               <a href={`/biographies/${bio.data.slug}/`} class="list-card bio-card">

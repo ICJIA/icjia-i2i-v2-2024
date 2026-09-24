@@ -22,6 +22,7 @@ import {
   archiveAnchor,
   archivedDate,
   type ArchiveKind,
+  ARCHIVE_REQUEST_EMAIL,
 } from '~/lib/archive';
 
 interface MediaAttrs {
@@ -172,10 +173,13 @@ entries.sort((a, b) => rank(a.kind) - rank(b.kind) || a.title.localeCompare(b.ti
 const hasGallery = (m: MediaList | undefined) => Boolean(m?.data && m.data.length > 0);
 ---
 
+{/* noindex, and out of the sitemap (astro.config.ts): the archive holds
+    content kept for reference only, which search engines should not offer. */}
 <BaseLayout
   title="Archive"
-  description="Content i2i has archived, kept here in full so it stays available to everyone."
+  description="Content i2i has archived, kept here for reference and available on request."
   pageBackground="#f5e7de"
+  noindex
 >
   <Section title="Archive" as="h1">
     {/* min-height: while the archive is empty the page is short enough for the
@@ -186,9 +190,11 @@ const hasGallery = (m: MediaList | undefined) => Boolean(m?.data && m.data.lengt
     <div class="archive__body-wrap">
     <p class="archive__lede">
       When something on this site is retired, it is not deleted. It is marked
-      <ArchivedChip /> and moved here, in full, so that it stays available to
-      everyone, including people using screen readers and anyone who saved a
-      link. Its old address explains where it went and points to this page.
+      <ArchivedChip /> and kept here, in full and unchanged, for reference.
+      Its old address says it has been archived and how to ask for it. To ask
+      for any of it, including in an accessible format, email
+      <a href={`mailto:${ARCHIVE_REQUEST_EMAIL}?subject=${encodeURIComponent('Request for an archived i2i web page')}`}>{ARCHIVE_REQUEST_EMAIL}</a>
+      with the page's address.
     </p>
 
     {

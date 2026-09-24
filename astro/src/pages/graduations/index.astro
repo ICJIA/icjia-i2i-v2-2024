@@ -9,7 +9,8 @@ import CmsImage from '~/components/CmsImage.astro';
 import { formatDateMonthYear } from '~/lib/dateFormat';
 import { cmsAlt, cmsCaption } from '~/lib/mediaAlt';
 import ArchivedCard from '~/components/ArchivedCard.astro';
-import { archiveHref } from '~/lib/archive';
+import ArchivedNotice from '~/components/ArchivedNotice.astro';
+import { archiveManifest } from '~/lib/archiveManifest';
 
 const graduations = (await getCollection('graduations')).sort((a, b) => {
   const ad = new Date(a.data.postDate).getTime();
@@ -44,6 +45,12 @@ function previewAlt(cardImage: unknown, fallback: string): string {
   return cmsAlt((cardImage as CardImageData)?.data?.attributes, fallback);
 }
 
+// When every graduation is archived, so is this page (src/lib/archiveManifest.ts):
+// it shows the archived notice in place of the list, and leaves the sitemap,
+// site search and the menu. It comes back by itself when a new graduation is
+// published.
+const vacated = (await archiveManifest()).vacated.find((v) => v.path === '/graduations/');
+
 function cohortTitle(cohort: unknown): string {
   return (cohort as CohortData)?.data?.attributes?.title || '';
 }
@@ -52,7 +59,14 @@ function cohortTitle(cohort: unknown): string {
 <BaseLayout
   title="Cohort Graduations"
   description="Celebrating i2i cohorts as they complete their capacity-building training with ICJIA."
+  noindex={!!vacated}
 >
+  {vacated ? (
+    <div class="container mx-auto px-4 pt-6 pb-24">
+      <ArchivedNotice as="h1" title={vacated.title} path={vacated.path} archivedOn={vacated.archivedOn} />
+    </div>
+  ) : (
+  <Fragment>
   <div class="container mx-auto px-4 pt-6">
     <h1 id="graduations" style="text-transform: uppercase">Graduations</h1>
   </div>
@@ -65,7 +79,7 @@ function cohortTitle(cohort: unknown): string {
           const preview = previewURL(g.data.cardImage);
           const cohort = cohortTitle(g.data.cohort);
           return <li>{g.data.archived ? (
-            <ArchivedCard title={g.data.title} kind="graduation" href={archiveHref('graduation', g.data.slug)} archivedOn={g.data.updatedAt} />
+            <ArchivedCard title={g.data.title} kind="graduation" path={`/graduations/${g.data.slug}/`} archivedOn={g.data.updatedAt} />
           ) : (
             <a href={`/graduations/${g.data.slug}/`} class="grad-card flexcard">
               {preview && (
@@ -105,6 +119,8 @@ function cohortTitle(cohort: unknown): string {
       }
     </ul>
   </div>
+  </Fragment>
+  )}
 </BaseLayout>
 
 <style>

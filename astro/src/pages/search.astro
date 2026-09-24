@@ -67,12 +67,11 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
       spotlights, graduations, and program pages.
     </p>
 
-    <div
-      id="search-results"
-      class="search-results mt-8 grid grid-cols-1 gap-4"
-      aria-live="polite"
-    >
-    </div>
+    {/* Not a live region: #search-status says how many results there are.
+        Results render on every keystroke, so a live list was read out again
+        and again as someone typed (IDS workbook: "test search with a screen
+        reader"). */}
+    <div id="search-results" class="search-results mt-8"></div>
   </div>
 </BaseLayout>
 
@@ -240,6 +239,17 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     return `${lead}${text.slice(start, end).trim()}${tail}`;
   }
 
+  // What kind of page a result is, in words. "manual" is the index's name for
+  // a hand-built page, which means nothing to a visitor.
+  const KIND: Record<string, string> = {
+    manual: 'Page',
+    page: 'Page',
+    biography: 'Team member',
+    spotlight: 'Cohort spotlight',
+    announcement: 'Announcement',
+    graduation: 'Graduation',
+  };
+
   function renderResults(query: string) {
     if (!fuse || !query) {
       resultsEl.innerHTML = '';
@@ -257,7 +267,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
       return;
     }
 
-    resultsEl.innerHTML = results
+    resultsEl.innerHTML = `<ul role="list" class="search-result-list">${results
       .map((r) => {
         const item = r.item;
         // Show whichever text actually explains the result: the summary when
@@ -270,14 +280,18 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
         const summary = body
           ? `<p class="search-result-summary">${highlight(body, query)}</p>`
           : '';
-        return `<a href="${escapeHtml(item.path)}" class="search-result-card">
-          <div class="search-result-url">${escapeHtml(item.url)}</div>
-          <h2 class="search-result-title">${highlight(item.title, query)}</h2>
+        // The title is the link, so a screen reader names each result by its
+        // title rather than reading the whole card, web address first; the
+        // link's ::after still makes the whole card clickable. The address
+        // comes after the title in reading order and shows above it.
+        return `<li class="search-result-card">
+          <h2 class="search-result-title"><a href="${escapeHtml(item.path)}" class="search-result-link">${highlight(item.title, query)}</a></h2>
+          <p class="search-result-url">${escapeHtml(item.url)}</p>
           ${summary}
-          <div class="search-result-type">${escapeHtml(item.type)}</div>
-        </a>`;
+          <p class="search-result-type">${escapeHtml(KIND[item.type] ?? item.type)}</p>
+        </li>`;
       })
-      .join('');
+      .join('')}</ul>`;
   }
 
   async function init() {
@@ -378,8 +392,22 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
    * attribute and scoped selectors do not match them. Without it the rules
    * below silently do nothing, which is why results previously rendered as
    * unstyled text despite a card style existing. */
+  .search-results :global(.search-result-list) {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A flex column so the web address can show above the title while coming
+   * after it in reading order (order: -1 below). position: relative anchors
+   * the title link's ::after, which covers the card so all of it is
+   * clickable. */
   .search-results :global(.search-result-card) {
-    display: block;
+    position: relative;
+    display: flex;
+    flex-direction: column;
     background: #fff;
     color: var(--color-i2i-ink);
     text-decoration: none;
@@ -399,7 +427,21 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 
-  .search-results :global(.search-result-card:focus-visible) {
+  .search-results :global(.search-result-link) {
+    color: inherit;
+    text-decoration: none;
+  }
+  .search-results :global(.search-result-link::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+  }
+  /* The ring goes round the whole card, as it did when the card was the link. */
+  .search-results :global(.search-result-link:focus-visible) {
+    outline: none;
+  }
+  .search-results :global(.search-result-link:focus-visible::after) {
     outline: 3px solid var(--color-i2i-navy);
     outline-offset: 2px;
   }
@@ -410,11 +452,12 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 
   /* #5a4636 on white = 7.3:1. */
   .search-results :global(.search-result-url) {
+    order: -1;
     font-size: 0.72rem;
     font-weight: 700;
     color: #5a4636;
     line-height: 1.6;
-    margin-bottom: 0.35rem;
+    margin: 0 0 0.35rem;
     word-break: break-all;
   }
 

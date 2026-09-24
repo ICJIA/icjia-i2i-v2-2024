@@ -3,30 +3,13 @@
 //
 // Single dark-blue (#0e4474) band with the ICJIA logo on top, copyright
 // line + pipe-separated links underneath. Layout, colors, and link order
-// match the live i2i.illinois.gov footer exactly — plus an Archive link once
-// the archive holds something.
+// match the live i2i.illinois.gov footer exactly. No Archive link: archived
+// material is kept for reference and asked for by email (lib/archive.ts).
 
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import icjiaLogo from '~/assets/icjia-logo.png';
 
 const year = new Date().getFullYear();
-
-// The one site-wide way into /archive/, which is how an archived entry stays
-// reachable "from one predictable place" (lib/archive.ts). It appears when
-// there is something to find there: an empty archive only says "Nothing has
-// been archived yet", which is not worth a link on every page. The same six
-// collections /archive/ reads.
-const archiveHasEntries = (
-  await Promise.all([
-    getCollection('pages', ({ data }) => data.archived),
-    getCollection('announcements', ({ data }) => data.archived),
-    getCollection('spotlights', ({ data }) => data.archived),
-    getCollection('graduations', ({ data }) => data.archived),
-    getCollection('biographies', ({ data }) => data.archived),
-    getCollection('cohorts', ({ data }) => data.archived),
-  ])
-).some((list) => list.length > 0);
 ---
 
 <footer
@@ -81,9 +64,6 @@ const archiveHasEntries = (
         </strong>
       </li>
       <li><a href="/contact/" class="footer-link-item">Contact</a></li>
-      {archiveHasEntries && (
-        <li><a href="/archive/" class="footer-link-item">Archive</a></li>
-      )}
       <li>
         <a
           href="https://lp.constantcontactpages.com/su/XY9X6Rb"

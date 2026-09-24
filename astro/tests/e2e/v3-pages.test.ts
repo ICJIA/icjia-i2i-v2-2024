@@ -101,6 +101,40 @@ test.describe('v3 archive', () => {
     expect((await toc.count()) + (await empty.count())).toBeGreaterThan(0);
   });
 
+  // The user's instruction, September 24, 2026: an archived page's old address
+  // says it is archived and available on request from cja.info@illinois.gov,
+  // and asks for the page's address in the email. Nothing links to /archive/.
+  test('an archived page says so, since when, and how to ask for it by email', async ({ page }) => {
+    const { archived, vacated } = (await (await page.request.get('/archive/manifest.json')).json()) as {
+      archived: { path: string }[];
+      vacated: { path: string }[];
+    };
+    const rows = [...archived, ...vacated];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      await page.goto(row.path);
+      const notice = page.locator('.archived-notice');
+      await expect(notice.getByRole('heading', { level: 1, name: 'This page has been archived' })).toBeVisible();
+      await expect(notice.locator('time')).toHaveText(/^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
+      const address = `https://i2i.illinois.gov${row.path}`;
+      await expect(notice.locator('.archived-notice__url')).toHaveText(address);
+      const email = notice.getByRole('link', { name: 'cja.info@illinois.gov' });
+      expect(decodeURIComponent((await email.getAttribute('href'))!)).toContain(address);
+      await expect(page.locator('a[href^="/archive/"]')).toHaveCount(0);
+    }
+  });
+
+  test('an archived notice fits a 320-pixel screen, long address and all', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    const { archived } = (await (await page.request.get('/archive/manifest.json')).json()) as {
+      archived: { path: string }[];
+    };
+    for (const row of archived) {
+      await page.goto(row.path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), row.path).toBeLessThanOrEqual(320);
+    }
+  });
+
   test('the manifest of archived addresses is published', async ({ page }) => {
     const res = await page.goto('/archive/manifest.json');
     expect(res?.status()).toBe(200);

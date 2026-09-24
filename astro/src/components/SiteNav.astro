@@ -10,7 +10,16 @@
 
 import { Image } from 'astro:assets';
 import { navMenu } from '~/lib/navConfig';
+import { archivedAddresses } from '~/lib/archiveManifest';
 import i2iLogo from '~/assets/i2i-logo.png';
+
+// A link to a page archived as a whole (Cohort Graduations, once every
+// graduation is archived) leaves the menu with it; it comes back when the
+// page does (src/lib/archiveManifest.ts).
+const gone = await archivedAddresses();
+const menus = navMenu
+  .filter((m) => !m.link || !gone.has(m.link))
+  .map((m) => (m.children ? { ...m, children: m.children.filter((c) => !c.link || !gone.has(c.link)) } : m));
 
 const currentPath = Astro.url.pathname;
 const isCurrent = (link: string | undefined) =>
@@ -54,7 +63,7 @@ const isCurrent = (link: string | undefined) =>
 
   <nav class="hidden md:flex items-center gap-2" aria-label="Main">
     {
-      navMenu.map((menu) =>
+      menus.map((menu) =>
         menu.children ? (
           <details class="nav-menu relative">
             <summary class="nav-item">
@@ -150,7 +159,7 @@ const isCurrent = (link: string | undefined) =>
     >
       <ul class="py-2">
         {
-          navMenu.map((menu) => (
+          menus.map((menu) => (
             <li>
               <a
                 href={menu.link}

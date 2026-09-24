@@ -59,7 +59,7 @@ Feature: Searching the site
     Examples:
       | typo      | page                |
       | delrise   | /program-overview/  |
-      | graduaton | /graduations/       |
+      | spotlihgts | /spotlights/       |
       | parlour   | /program-approach/  |
 
   Scenario: Temporary content notices do not make a page findable

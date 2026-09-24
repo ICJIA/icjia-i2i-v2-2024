@@ -45,7 +45,7 @@ test.describe('Searching the site', () => {
     // Fuse runs on input with no debounce of its own; this is the render wait.
     await page.waitForTimeout(400);
     return page
-      .locator('#search-results a.search-result-card')
+      .locator('#search-results .search-result-card a')
       .evaluateAll((cards) => cards.map((c) => c.getAttribute('href') ?? ''));
   };
 
@@ -80,7 +80,9 @@ test.describe('Searching the site', () => {
 
   for (const [typo, expected] of [
     ['delrise', '/program-overview/'],
-    ['graduaton', '/graduations/'],
+    // Was graduaton -> /graduations/, until the graduations were archived
+    // (September 24, 2026), which takes them out of search.
+    ['spotlihgts', '/spotlights/'],
     ['parlour', '/program-approach/'],
   ] as Array<[string, string]>) {
     // The reason to run fuzzy search at all. If tightening the threshold ever
@@ -107,7 +109,7 @@ test.describe('Searching the site', () => {
     await page.locator('#search-input').fill('delrice');
     await page.waitForTimeout(400);
 
-    const cards = page.locator('#search-results a.search-result-card');
+    const cards = page.locator('#search-results .search-result-card');
     const count = await cards.count();
     expect(count).toBeGreaterThan(0);
 
@@ -142,6 +144,6 @@ test.describe('Searching the site', () => {
 
     expect(new URL(page.url()).search).toBe('');
     await expect(page.locator('#search-input')).toHaveValue('parlor');
-    await expect(page.locator('#search-results a.search-result-card')).toHaveCount(hits.length);
+    await expect(page.locator('#search-results .search-result-card a')).toHaveCount(hits.length);
   });
 });
