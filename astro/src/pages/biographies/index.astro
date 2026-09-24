@@ -8,10 +8,13 @@
 // 'biographies' content collection (see ../../content.config.ts).
 // No filesystem fixtures, no creators/createMarkdownBiographies.js step.
 //
-// One column, one person per row, at every width. The live site's three
-// columns (from 768 px up) squeezed each full biography into a strip a few
-// words wide — found in the IDS assessment's screenshots, September 2026.
-// The column is as wide as a biography page's card, so the two look alike.
+// One column on a narrow screen, two from 960 px (the site's md breakpoint).
+// The live site's three columns squeezed each full biography into a strip a
+// few words wide — found in the IDS assessment's screenshots, September 2026.
+// The grid sits outside .container, which is only 640 px wide from 640 to
+// 1279 px (Tailwind's container ignores the site's px breakpoints), so two
+// columns would be two 288 px strips there. A card is never wider than a
+// biography page's card (600 px), and the cards in a row share one height.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import ArchivedCard from '~/components/ArchivedCard.astro';
@@ -29,8 +32,7 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
   description="Meet the i2i staff and capacity-building coaches who work directly with Illinois community-based organizations."
 >
   <div class="pb-12">
-    <div class="container mx-auto px-4">
-      <div class="bio-column">
+      <div class="bio-team">
         <h1 style="text-transform: uppercase">Meet the Team</h1>
 
         <div class="bio-list">
@@ -80,25 +82,37 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
         }
         </div>
       </div>
-    </div>
   </div>
 </BaseLayout>
 
 <style>
-  /* The same width as a biography page's card (.bio-detail-card). */
-  .bio-column {
-    max-width: 600px;
+  /* One card as wide as a biography page's card (.bio-detail-card), or two
+   * side by side; the heading lines up with the cards either way. The side
+   * padding is .container px-4's. */
+  .bio-team {
+    max-width: calc(600px + 2rem);
     margin: 0 auto;
+    padding: 0 1rem;
   }
   .bio-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+  /* --breakpoint-md in global.css. */
+  @media (min-width: 960px) {
+    .bio-team {
+      max-width: calc(1200px + 4rem);
+    }
+    .bio-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .list-card {
     display: flex;
     flex-direction: column;
+    height: 100%;
     color: #000;
     border-radius: 12px;
     text-decoration: none;
