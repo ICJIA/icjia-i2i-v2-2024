@@ -41,7 +41,6 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
         placeholder="Enter search term"
         class="search-input flex-1"
         autocomplete="off"
-        autofocus
       />
       {/* A real submit button. Results render as you type, so nothing needs
           "submitting" — but a form with no submit control fails WCAG 3.2.2
@@ -301,7 +300,13 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
       const index: SearchEntry[] = await res.json();
       fuse = new Fuse(index, fuseOptions);
       status.textContent = `Index ready — ${index.length} pages indexed.`;
-      input.focus();
+      // Anything typed while the index was still downloading (a slow
+      // connection) is answered now, not on the next keystroke. Focus is left
+      // where the visitor put it: no autofocus, and no jump into the box when
+      // the index arrives, so the skip links are the first Tab stops here as
+      // on every page, and a slow download never pulls focus away from
+      // wherever someone has tabbed to.
+      if (input.value.trim()) renderResults(input.value.trim());
     } catch (err) {
       status.textContent = 'Could not load the search index.';
       console.error('search index load failed:', err);

@@ -60,6 +60,20 @@ test.describe('Search', () => {
     await expect(page.locator('#search-status')).toContainText(/\d+\s+search\s+result/);
   });
 
+  // On a slow connection someone can type before the index has downloaded.
+  // The query must still be answered once it arrives; it used to wait for
+  // another keystroke (found running the suite against the deployed draft).
+  test('a query typed before the index has loaded is answered when it arrives', async ({ page }) => {
+    await page.route('**/searchIndex.json', async (route) => {
+      await new Promise((r) => setTimeout(r, 1500));
+      await route.continue();
+    });
+    await page.goto('/search/');
+    await page.locator('#search-input').fill('capacity');
+    await expect(page.locator('#search-status')).toHaveText(/\d+ search results? found/, { timeout: 10_000 });
+    await expect(page.locator('#search-results .search-result-card').first()).toBeVisible();
+  });
+
   test('status region uses aria-live', async ({ page }) => {
     await page.goto('/search/');
     const status = page.locator('#search-status');
