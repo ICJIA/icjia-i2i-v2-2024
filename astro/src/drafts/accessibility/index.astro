@@ -1,0 +1,212 @@
+---
+// /accessibility — the site's accessibility statement. A DRAFT, kept out of
+// src/pages/ on purpose: it is not routed, not in the sitemap, not linked and
+// not counted among the site's pages (IDS's classification workbook lists 37).
+// It is written, styled and checked so it can go live the day it is wanted —
+// see src/drafts/README.md for the four steps.
+//
+// Modelled on ICJIA's own statement (icjia.illinois.gov/accessibility/):
+// commitment, the standard and the laws that name it, what the site does,
+// how it is tested, what it is built with, and how to report a barrier.
+// Every claim below is true of the site as built; the testing section says
+// plainly that screen-reader testing has not been done yet. Update that
+// sentence, and REVIEWED_ON, when the page is published.
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Section from '~/components/Section.astro';
+
+// Set to the day the statement is published or next reviewed.
+const REVIEWED_ON = '2026-09-24';
+const REVIEWED_ON_TEXT = 'September 24, 2026';
+const CONTACT_EMAIL = 'cja.info@illinois.gov';
+---
+
+<BaseLayout
+  title="Accessibility Statement"
+  description="How the i2i website meets accessibility standards, how it is tested, and how to tell us about a barrier."
+>
+  <Section title="Accessibility Statement" as="h1">
+    <div class="a11y">
+      <p class="a11y__lede">
+        Institute 2 Innovate (i2i), a program of the Illinois Criminal Justice
+        Information Authority (ICJIA), is committed to making this website
+        usable by everyone, including people with disabilities. We treat
+        accessibility as an ongoing responsibility and work to meet or exceed
+        the standards that apply to State of Illinois websites.
+      </p>
+
+      <h2 id="standard">Accessibility standard</h2>
+      <p>
+        Our goal is for this website to conform fully to the Web Content
+        Accessibility Guidelines (WCAG) 2.1 at Level AA. The site is checked
+        against the WCAG 2.1 Level A and Level AA success criteria, and we
+        correct what the checks find.
+      </p>
+      <p>WCAG 2.1 Level AA is the standard named by:</p>
+      <ul>
+        <li>
+          the Illinois Information Technology Accessibility Act (IITAA) 2.1,
+          the standard for State of Illinois agency websites, which is based on
+          WCAG 2.1 Level AA; and
+        </li>
+        <li>
+          Title II of the Americans with Disabilities Act (ADA), which requires
+          state and local government web content to meet WCAG 2.1 Level AA.
+        </li>
+      </ul>
+      <p>
+        This statement covers the i2i website at i2i.illinois.gov. The
+        newsletter sign-up form is a separate website run by Constant Contact
+        and is not covered by this statement; if you cannot use it, let us know
+        using the contact details below.
+      </p>
+
+      <h2 id="measures">Measures to support accessibility</h2>
+      <p>
+        Accessibility is built into how this site is designed and developed.
+        Among other measures, the site:
+      </p>
+      <ul>
+        <li>
+          marks each page with landmark regions (header, navigation, main
+          content and footer) so assistive technologies can navigate the page
+          structure;
+        </li>
+        <li>
+          begins every page with two skip links — “Skip to main content” and
+          “Skip to navigation” — so keyboard and screen-reader users can bypass
+          repeated navigation;
+        </li>
+        <li>
+          can be used with a keyboard alone, including the drop-down menu, the
+          search, the two forms and the photo galleries, whose photos change
+          with the left and right arrow keys;
+        </li>
+        <li>
+          gives every picture a written description for people who cannot see
+          it;
+        </li>
+        <li>
+          names every form field, says what is missing before a form is sent,
+          and confirms when a message has been sent;
+        </li>
+        <li>
+          announces search results to screen readers as they arrive;
+        </li>
+        <li>
+          keeps text at or above the WCAG contrast minimum and tells links
+          apart from the text around them by more than colour; and
+        </li>
+        <li>
+          reflows to a narrow phone screen without sideways scrolling, can be
+          zoomed, and turns off smooth scrolling when the operating system asks
+          for reduced motion.
+        </li>
+      </ul>
+
+      <h2 id="testing">How this site is tested</h2>
+      <p>
+        We check accessibility ourselves throughout development rather than
+        relying on a single review. Checks include:
+      </p>
+      <ul>
+        <li>
+          automated checks of every page with three engines — axe-core,
+          Lighthouse and Pa11y (HTML_CodeSniffer) — at phone and desktop screen
+          sizes, repeated after every change; and
+        </li>
+        <li>
+          scripted browser checks that read each page the way assistive
+          technologies do: the page structure and landmarks, every picture’s
+          description, the skip links, and the keyboard behaviour of the menu,
+          the galleries and the forms.
+        </li>
+      </ul>
+      <p>
+        This is a self-evaluation and is not a third-party certification. The
+        site has not yet been tested with screen readers; that testing is
+        planned, and this statement will be updated when it has been done.
+        Automated tools cannot catch every barrier, which is why feedback from
+        people who use the site matters to us.
+      </p>
+
+      <h2 id="technical">Technical specifications</h2>
+      <p>
+        Accessibility of this site relies on the following technologies: HTML,
+        WAI-ARIA, CSS and JavaScript. These are used in ways that conform to
+        the standards above.
+      </p>
+      <p>
+        Every page is delivered as complete HTML, so its content, menus and
+        links work with JavaScript turned off. JavaScript is needed for the
+        site search, the photo galleries’ controls, and to send the two forms;
+        the contact page also gives an email address.
+      </p>
+
+      <h2 id="feedback">Feedback and contact</h2>
+      <p>
+        We welcome your feedback on the accessibility of the i2i website. If
+        you encounter a barrier, or need information from this site in a
+        different format, please contact us:
+      </p>
+      {/* Two ways to reach us, as a list: a paragraph with two links reads
+          as a navigation group to HTML_CodeSniffer (H48). */}
+      <ul class="a11y__contact">
+        <li>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        <li>Or use the form on our <a href="/contact/">contact page</a>.</li>
+      </ul>
+      <p>
+        To help us respond quickly, please include the web address (URL) of
+        the page, a description of the problem, and the browser or assistive
+        technology you were using. We aim to respond as quickly as possible.
+      </p>
+
+      <p class="a11y__reviewed">
+        This statement was last reviewed on
+        <time datetime={REVIEWED_ON}>{REVIEWED_ON_TEXT}</time>.
+      </p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .a11y {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 0 0 3rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  .a11y__lede {
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  .a11y h2 {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-brand-blue-dark, #0e4474);
+  }
+  .a11y p {
+    margin: 0 0 1rem;
+  }
+  .a11y ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
+  }
+  .a11y li + li {
+    margin-top: 0.5rem;
+  }
+  .a11y a {
+    color: var(--color-brand-blue-dark, #0e4474);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    font-weight: 700;
+  }
+  .a11y__contact {
+    font-size: 1.15rem;
+  }
+  .a11y__reviewed {
+    margin-top: 2rem;
+    font-style: italic;
+  }
+</style>

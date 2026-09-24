@@ -269,6 +269,10 @@ astro/
     styles/global.css      Tailwind 4 entry + @theme tokens +
                            @fontsource/roboto imports
     assets/                local images optimized via astro:assets
+    drafts/                pages written and checked but not routed —
+                           the accessibility statement (v3); its README
+                           gives the steps to publish; drafts.test.ts
+                           fails if one reaches src/pages/ or a build
   public/                  static assets (favicon, og-template.{png,svg},
                            llms.txt, robots.txt, headshot.png fallback)
   scripts/

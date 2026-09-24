@@ -139,6 +139,22 @@ deployed site. What that turned up, and what changed because of it.
   description; no text sits on a translucent or gradient background. Each
   transform is unit-tested; the card link reads "Read more about <title>".
 
+### Added
+
+- **An accessibility statement, written but not published**
+  (`astro/src/drafts/accessibility/index.astro`). Modelled on ICJIA's own
+  (icjia.illinois.gov/accessibility/): the commitment, WCAG 2.1 Level AA as
+  named by IITAA 2.1 and ADA Title II, what the site does, how it is tested
+  (the three engines and the scripted browser checks — and, plainly, that
+  screen-reader testing has not been done yet), what it is built with, and
+  how to report a barrier. It lives outside `src/pages/`, so it is not
+  routed, not in the sitemap, not linked and not counted among the site's
+  37 pages; `tests/unit/drafts.test.ts` fails if it is copied into
+  `src/pages/`, linked from anywhere under `src/`, or turns up in a build.
+  Checked on a one-off local build: axe-core 0, Lighthouse 100, Pa11y 0
+  errors and 0 warnings, phone and desktop. `src/drafts/README.md` gives the
+  four steps to publish it.
+
 ## [v3 branch] - 2026-09-23 — unreleased (Week 8)
 
 A documentation portal for the v3 reports: public and unindexed on the
