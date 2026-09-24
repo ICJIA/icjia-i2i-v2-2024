@@ -62,7 +62,7 @@ None of these hold up the launch. They are what will bring more people to i2i. T
 
 ## 4. Two questions for Juan Lyle and Webster Vital
 
-1. **The Newsletter sign-up page.** The Newsletter link opens a sign-up page on Constant Contact, which ICJIA Communications runs. It is not accessible. Its three boxes have no labels a screen reader can use, its language code is wrong, its Sign Up button is hard to read, and it limits zoom on phones. Only Communications, working with Constant Contact, can fix it; i2i cannot. The workbook lists it as Active, because the i2i menu links to it, with its status Blocked. (An earlier check said the page reloads itself every six minutes. That check had reached a security page Constant Contact shows to checking tools, not the form.) Is it part of ICJIA's duty under the federal rule?
+1. **The Newsletter sign-up page.** The Newsletter link opens a sign-up page on Constant Contact, which ICJIA Communications runs. It is not accessible. Its three boxes have no labels tied to them in the page's code, its language code is wrong, its Sign Up button is hard to read, and it limits zoom on phones. Only Communications, working with Constant Contact, can fix it; i2i cannot. The workbook lists it as Active, because the i2i menu links to it, with its status Blocked. (An earlier check said the page reloads itself every six minutes. That check had reached a security page Constant Contact shows to checking tools, not the form.) Is it part of ICJIA's duty under the federal rule?
 2. **The current live website.** The workbook marks it as replaced by the new website at launch, at the same web addresses. Please confirm that this is right.
 
 ## 5. What happens next

@@ -8635,8 +8635,8 @@
    "after": 0,
    "whatItAsks": "A run of two or more links that is not marked up as a list, so assistive technology cannot say how many there are or jump between them.",
    "whyAxeCoreDidNotReportIt": "axe-core checks that lists are well-formed; it has no rule that a group of links must be a list. Technique H48 is a recommendation, not a failure.",
-   "whatWasChanged": "The footer line, the home-page Directory, the card grids (announcements, spotlights, graduations, resources), the Contact buttons and the biography back-links are lists, so assistive technology announces \"list, N items\".",
-   "howToCheck": "To confirm with a screen reader, open its list navigation (in VoiceOver: VO+U, then Lists): the footer should be announced as \"list, 4 items\". Or inspect the footer: each link sits in an `<li>` inside a `<ul>`."
+   "whatWasChanged": "The footer line, the home-page Directory, the card grids (announcements, spotlights, graduations, resources), the Contact buttons and the biography back-links are lists, so assistive technology can report \"list, N items\".",
+   "howToCheck": "Inspect the footer: each link sits in an `<li>` inside a `<ul>`."
   },
   {
    "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
@@ -8702,7 +8702,7 @@
    "whatItAsks": "The first heading on the page is an h2 — a red content notice placed above the page title — so a reader who navigates by headings meets it before the title.",
    "whyAxeCoreDidNotReportIt": "axe-core's heading-order rule flags skipped levels, not an h2 that precedes the h1; its page-has-heading-one rule only asks that an h1 exists.",
    "whatWasChanged": "A notice that sits above the page title now carries its title as a paragraph; the panel is still named by it for assistive technology, so nothing is lost.",
-   "howToCheck": "On the Announcements and Contact pages, the first heading element in the source is the `<h1>` (the page title); the notice title is a `<p>`. A screen reader's heading list starts with the page title."
+   "howToCheck": "On the Announcements and Contact pages, the first heading element in the source is the `<h1>` (the page title); the notice title is a `<p>`. The page's heading outline starts with the page title."
   },
   {
    "code": "WCAG2AA.Principle1.Guideline1_1.1_1_1.H67.2",
@@ -24097,7 +24097,7 @@
   "Capped gallery stage images at 1280 px wide",
   "Alternative text written for all 96 media-library images; site reads the field everywhere",
   "Contact hero alt from the library instead of \"Contact Us\"",
-  "Missing-photo placeholder announces itself",
+  "Missing-photo placeholder describes itself",
   "Trimmed CMS titles",
   "Restored /grant-opportunities/ (page, sitemap, search, Resources card)",
   "Built the isArchived archive feature; the CMS field was added to all seven collection types the same day and every entry set to false",
@@ -24344,7 +24344,8 @@
    "ac2c4c1",
    "a374fdc",
    "816afd1",
-   "ee97eca"
+   "ee97eca",
+   "1af107e"
   ],
   "why": "Answering every accessibility note IDS pre-filled in its classification workbook, page by page, and re-checking every page on the deployed draft.",
   "recheck": {
@@ -24420,7 +24421,7 @@
     "what": "Biography pages no longer cap the card at 650 px (long biographies were cut off on phones); Meet the Team is one column on narrow screens and two on wider ones."
    },
    {
-    "what": "Archived at i2i's decision: the i2i Team Growth announcement and the 2023 graduation, and with them the Cohort Graduations page. Old addresses say archived, since when, and available on request by email to i2i's published contact address including the page address; the Archived chip has a WCAG 1.4.13 tooltip; /archive/ is unlinked, out of the sitemap, noindex and out of site search."
+    "what": "Archived, as IDS's workbook proposed: the i2i Team Growth announcement and the 2023 graduation, and with them the Cohort Graduations page. Old addresses say archived, since when, and available on request by email to i2i's published contact address including the page address; the Archived chip has a WCAG 1.4.13 tooltip; /archive/ is unlinked, out of the sitemap, noindex and out of site search."
    },
    {
     "what": "Search: results are a list, each title a link and heading; one live region (the count); plain result types; no autofocus; an early query is answered when the index arrives."
@@ -24432,7 +24433,16 @@
     "what": "Privacy: the page title is the first heading again (Pa11y G141, two warnings in four modes, a side effect of the September 23 contents-box change); a build test checks every page."
    },
    {
-    "what": "Dr. Michelle Martinez's address changed to /biographies/dr-michelle-martinez/; the old address 301-redirects."
+    "what": "Dr. Michelle Martinez's address changed to /biographies/dr-michelle-martinez/; the old address 301-redirects. The shared CMS carried the change to the live site at once (its old address showed 404 for a few hours); the same redirect was added there (main commit 3d456e5)."
+   },
+   {
+    "what": "The Archived label's note says the item is no longer one of the site's current pages (it said \"not on the site\", which is false on /archive/)."
+   },
+   {
+    "what": "The draft-only news notice counts current posts only; with the one post archived, it says there are none."
+   },
+   {
+    "what": "CHM Bible Theatre Productions: the dead in-text link to www.chmbt.org now links to www.chmbibletheatre.org (a CMS edit, so the live site has it too)."
    }
   ],
   "newsletterPage": {
@@ -24503,6 +24513,41 @@
    "fix": "ICJIA Communications, working with Constant Contact; it cannot be fixed from the i2i site",
    "workbook": "Active, status Blocked",
    "replaces": "the September 23 finding (meta refresh every 360 s; axe meta-refresh; Lighthouse 93; Pa11y 1 error, F41), which came from the bot-check page"
+  },
+  "recheckAfterLastChanges": {
+   "pages": [
+    "/announcements/",
+    "/announcements/i2i-team-growth/",
+    "/graduations/",
+    "/graduations/2023-i2i-graduation/",
+    "/archive/",
+    "/spotlights/chm-bible-theatre-productions/"
+   ],
+   "axeCore": {
+    "version": "4.13.0",
+    "runs": 32,
+    "violations": 0,
+    "modes": "desktop 1350 px and phone 412 px, light and dark, plus each gallery page after an arrow-key press"
+   },
+   "pa11y": {
+    "engine": "HTML_CodeSniffer",
+    "standard": "WCAG2AA",
+    "runs": 24,
+    "errors": 0,
+    "warnings": 0
+   },
+   "lighthouse": {
+    "via": "lightcap",
+    "runs": 12,
+    "accessibilityScore": 100,
+    "onEveryPage": true
+   },
+   "browserTests": {
+    "passed": 256,
+    "skipped": 16,
+    "failed": 0
+   },
+   "screenReaderTesting": "none yet: every result is from automated tools; hands-on JAWS and VoiceOver testing is still to come"
   }
  }
 }
