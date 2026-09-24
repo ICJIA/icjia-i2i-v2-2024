@@ -102,6 +102,13 @@ deployed site. What that turned up, and what changed because of it.
 - Tests: unit 302 (301 pass, 1 skips itself outside a live build); browser
   272 (256 pass, 16 skip themselves without the docs password or a production
   build); `astro check` clean.
+- **Netlify builds the preview on documentation-only commits.** Its default
+  check looks at the base directory (`astro/`) only, so four commits that
+  changed `docs/v3/` alone were "Canceled build due to no content change" and
+  the public `/docs/` portal, generated from `docs/v3/` at build time, went
+  stale while the docs site rebuilt. `netlify.toml`'s `[build] ignore` now
+  builds when `astro/`, `docs/v3/` or `netlify.toml` changes, and always when
+  there is no cached commit to compare against.
 
 ## [v3 branch] - 2026-09-23 — unreleased (Week 8)
 

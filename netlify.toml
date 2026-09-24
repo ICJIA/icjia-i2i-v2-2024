@@ -8,6 +8,14 @@
   base = "astro"
   command = "pnpm build"
   publish = "dist"
+  # Build when anything the site is made from changes: astro/ (Netlify's
+  # default, the base directory), docs/v3/ (the /docs/ portal is generated
+  # from it at build time) and this file. Netlify's default check looks at the
+  # base directory only, so on 2026-09-24 four documentation-only commits were
+  # "Canceled build due to no content change" and the public portal went stale
+  # while the docs site (base docs/v3) rebuilt. Exit 0 skips the build; the
+  # guard builds whenever there is no cached commit to compare against.
+  ignore = '[ -n "$CACHED_COMMIT_REF" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../docs/v3 ../netlify.toml'
 
 [build.environment]
   NODE_VERSION = "22.22.2"
