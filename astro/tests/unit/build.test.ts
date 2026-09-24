@@ -99,3 +99,30 @@ describe.skipIf(!distExists)('build output', () => {
     expect(totalCss).toBeLessThan(80_000);
   });
 });
+
+// Old addresses keep working (September 24, 2026). Dr. Michelle Martinez's
+// biography was renamed in the CMS, from /biographies/biography/ to
+// /biographies/dr-michelle-martinez/, and the rename rebuilt this site: with
+// no rule here, the old address, in bookmarks and in IDS's classification
+// workbook, showed "page not found". Checked here because `astro preview`
+// ignores netlify.toml.
+describe('netlify.toml redirects', () => {
+  const toml = readFileSync(path.join(distDir, '..', 'netlify.toml'), 'utf8');
+  const rules = [
+    ...toml.matchAll(/\[\[redirects\]\]\s*\n\s*from\s*=\s*"([^"]+)"\s*\n\s*to\s*=\s*"([^"]+)"\s*\n\s*status\s*=\s*(\d+)/g),
+  ].map((m) => ({ from: m[1], to: m[2], status: Number(m[3]) }));
+
+  it('the old Martinez biography address redirects, permanently, to the new one', () => {
+    expect(rules).toContainEqual({
+      from: '/biographies/biography/',
+      to: '/biographies/dr-michelle-martinez/',
+      status: 301,
+    });
+  });
+
+  it.skipIf(!distExists)('every redirect lands on a page the build emits', () => {
+    for (const r of rules) {
+      expect(existsSync(path.join(distPath, r.to!, 'index.html')), `${r.from} -> ${r.to}`).toBe(true);
+    }
+  });
+});

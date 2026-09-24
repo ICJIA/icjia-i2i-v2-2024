@@ -76,6 +76,17 @@
 # from the ported Vuetify components need it. TODO: migrate those to
 # scoped <style> blocks or CSS custom properties so this can drop too.
 
+# Old addresses. Dr. Michelle Martinez's biography was renamed in the CMS on
+# 2026-09-24, from "biography" to "dr-michelle-martinez", and the CMS rebuilt
+# this site; the old address is bookmarked and in IDS's classification
+# workbook, so it keeps working. Netlify matches the rule with or without the
+# trailing slash. astro/tests/unit/build.test.ts checks the rule and, after a
+# build, that its target exists.
+[[redirects]]
+  from = "/biographies/biography/"
+  to = "/biographies/dr-michelle-martinez/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
