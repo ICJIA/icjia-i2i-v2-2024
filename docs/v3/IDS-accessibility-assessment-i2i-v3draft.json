@@ -8636,7 +8636,7 @@
    "whatItAsks": "A run of two or more links that is not marked up as a list, so assistive technology cannot say how many there are or jump between them.",
    "whyAxeCoreDidNotReportIt": "axe-core checks that lists are well-formed; it has no rule that a group of links must be a list. Technique H48 is a recommendation, not a failure.",
    "whatWasChanged": "The footer line, the home-page Directory, the card grids (announcements, spotlights, graduations, resources), the Contact buttons and the biography back-links are lists, so assistive technology announces \"list, N items\".",
-   "howToCheck": "With a screen reader, list navigation (VoiceOver: VO+U, then Lists) announces \"list, 4 items\" in the footer. Or inspect the footer: each link sits in an `<li>` inside a `<ul>`."
+   "howToCheck": "To confirm with a screen reader, open its list navigation (in VoiceOver: VO+U, then Lists): the footer should be announced as \"list, 4 items\". Or inspect the footer: each link sits in an `<li>` inside a `<ul>`."
   },
   {
    "code": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.BgImage",
