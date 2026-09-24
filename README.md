@@ -88,8 +88,10 @@ so the preview is a faithful copy of what ships.
 
 ## Tests
 
-Every module in `src/lib/` has a unit test (except `captions.ts`, a single
-on/off constant), and every top-level route has browser coverage.
+Every module in `src/lib/` has a unit test, except `captions.ts` (a single
+on/off constant) and `archiveManifest.ts`, which the build and browser tests
+exercise through the manifest it writes (`/archive/manifest.json`). Every
+top-level route has browser coverage.
 `tests/e2e/site-wide.test.ts` loops over a route list
 asserting the invariants that must hold everywhere — 200 status, non-empty
 `<title>`, exactly one `<h1>`, no horizontal overflow at 375 px, an `alt`
@@ -108,8 +110,9 @@ script, both forms stop working, and the page still renders perfectly.
 
 ```bash
 cd astro
-pnpm test         # vitest unit tests (292 tests, ~700 ms)
-pnpm test:e2e     # playwright e2e (243 tests; builds + serves first)
+pnpm test         # vitest unit tests (302 tests, 1 skips itself off a live build; ~700 ms)
+pnpm test:e2e     # playwright e2e (272 tests, 16 skip themselves without the docs
+                  # password or a production build; builds + serves first)
 pnpm test:docs    # live checks against i2i-docs.netlify.app (14; needs a password)
 pnpm test:portal  # the /docs/ portal, including its live deploy checks (10)
 ```
@@ -252,6 +255,8 @@ astro/
       submitForm.ts        dual-POST form submission, Strapi + mail (v3)
       mediaAlt.ts          media-library alt text for every picture (v3)
       archive.ts           the "archived" switch on every content type (v3)
+      archiveManifest.ts   which addresses are archived or vacated (v3)
+      buildContext.ts      draft-only notices stay off production builds (v3)
       captions.ts          one on/off switch for visible captions (v3)
       navConfig.ts         nav menu + footer link config
       manualPages.ts       static routes added to the search index
@@ -294,12 +299,16 @@ docs/
   astro-conversion-checklist.md  v2 canonical migration checklist
                                  (~47 KB, 20 numbered sections)
   MIGRATION_PLAYBOOK.md          two-path Nuxt+Vuetify migration record
-  v3/                            the v3 reports (progress report, IDS
-                                 accessibility assessment, health check),
-                                 their build scripts (build-report.sh,
-                                 build-audit.sh, build-health.sh), the docs
-                                 site's netlify.toml + publish.sh,
-                                 MERGE-CHECKLIST.md
+  v3/                            the v3 documents (progress report, IDS
+                                 accessibility assessment + screenshot
+                                 gallery, health check, "What i2i Needs to
+                                 Do", MERGE-CHECKLIST.md), their build
+                                 scripts (build-report.sh, build-audit.sh,
+                                 build-health.sh, build-checklist.sh), the
+                                 docs site's netlify.toml + publish.sh +
+                                 llms.txt, and two working files that are
+                                 never published: security-review.md and
+                                 CMS-ARCHIVE-FIELD.md
 
 netlify.toml               build + security, cache and robots headers
 start-dev-server           canonical dev launcher (pnpm dev)
@@ -410,6 +419,30 @@ is [`i2i v3 Website Annotations.docx`](./docs/v3/i2i%20v3%20Website%20Annotation
 committed here deliberately so it cannot be lost. It is deployed
 for review at **<https://v3--i2i.netlify.app>** and has not been merged.
 
+What the branch changes, in brief (the root [`CHANGELOG.md`](./CHANGELOG.md)
+has the detail, entry by entry):
+
+- **Every page rebuilt** to the annotations, with two vanilla-JS forms
+  (Contact, Community Spotlight) that post to a test inbox until launch
+  (`TEST_MODE_ROUTE`), a site search that covers the words on each page,
+  photo galleries that work with the arrow keys alone, skip links first on
+  every page, and a 404 page with a way on.
+- **Accessibility**: automated checks pass on all 37 pages — axe-core 0
+  violations, Pa11y 0 errors and 0 warnings, Lighthouse accessibility 100 —
+  on phone and desktop. Every image carries alt text from the CMS media
+  library (`mediaAlt.ts`). No hands-on screen-reader testing (JAWS,
+  VoiceOver) has been done yet; it is still to come.
+- **An archive** for content i2i retires: an `isArchived` switch on every CMS
+  type; a dated notice at the old address offering the page by email; an
+  unlinked, `noindex` `/archive/` page kept out of the sitemap and search;
+  an "Archived" chip whose tooltip explains what that means
+  (`archive.ts`, `archiveManifest.ts`, `Archived*.astro`).
+- **Draft-only scaffolding** (red "content needed" notices, "Logo needed"
+  tiles, the `/docs/` portal) that production builds drop (`buildContext.ts`).
+- **A documentation portal** with five documents, listed below, and a strict
+  CSP with five hashed inline scripts (`netlify.toml`), including one
+  permanent redirect for a renamed biography address.
+
 - [`docs/v3/i2i-v3-progress-report-v1.1.md`](./docs/v3/i2i-v3-progress-report-v1.1.md)
   — plain-language progress report for site owners and managers. Also built
   as `.docx` and single-file `.html` via
@@ -444,6 +477,22 @@ for review at **<https://v3--i2i.netlify.app>** and has not been merged.
   `.llm.md`, and verifies them. One caveat it carries: the v3 draft shares the
   live site's analytics tag, so from August 2026 reviewers of the draft are
   counted as live visitors.
+- [`docs/v3/IDS-accessibility-assessment-i2i-v3draft.md`](./docs/v3/IDS-accessibility-assessment-i2i-v3draft.md)
+  — the accessibility assessment of the draft (first run September 22, 2026;
+  updated in place, last on September 24): every page with Lighthouse,
+  axe-core and Pa11y on phone and desktop, in light and dark mode, the
+  "needs review" items settled one by one, every picture's alt text, the skip
+  links, the screenshot gallery (37 pages, 74 images), the fixes made along
+  the way, and IDS's classification-workbook notes answered note by note.
+  Built by [`docs/v3/build-audit.sh`](./docs/v3/build-audit.sh) (tables become
+  spreadsheets with CSV downloads); also as JSON and a plain-text `.llm.md`.
+  The filename carries no date on purpose: `build-report.sh` fails on any
+  day-level date in the progress report, which links to it.
+- [`docs/v3/i2i-content-checklist.md`](./docs/v3/i2i-content-checklist.md) —
+  **"What i2i Needs to Do"**: every decision, word and picture only i2i can
+  supply, soonest first, the first card on the portal. Built by
+  [`docs/v3/build-checklist.sh`](./docs/v3/build-checklist.sh), which also
+  builds the Merge Checklist.
 - [`docs/v3/MERGE-CHECKLIST.md`](./docs/v3/MERGE-CHECKLIST.md) — **read before
   merging.** Things deliberately wrong on the branch so it can be tested
   safely, chiefly that every form posts to the mailer's `/test` route instead
@@ -451,9 +500,9 @@ for review at **<https://v3--i2i.netlify.app>** and has not been merged.
   `src/lib/submitForm.ts`) switches it, and the test suite is pinned to the
   current mode so the flip cannot happen silently.
 - [`astro/docs-portal/`](./astro/docs-portal/) — the **documentation portal**
-  at <https://v3--i2i.netlify.app/docs/v3/>: the progress report, the
-  accessibility assessment and the health check as cards, each opened inside a
-  dark shell, with the report's last-updated date, headline numbers, download
+  at <https://v3--i2i.netlify.app/docs/v3/>: five cards — What i2i Needs to
+  Do, the Merge Checklist, the progress report, the accessibility assessment
+  and the health check — each opened inside a dark shell, with the report's last-updated date, headline numbers, download
   tiles and a tile for every section. Public and unindexed; generated into
   `public/docs/` before `astro build`, and skipped on production builds so it
   never reaches i2i.illinois.gov. The same portal, behind the password, is what

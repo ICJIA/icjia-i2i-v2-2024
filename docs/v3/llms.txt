@@ -1,22 +1,29 @@
 # i2i v3 website — reports for ICJIA
 
-> Progress report, accessibility audit and website health check for the rebuild of i2i.illinois.gov (the "v3" draft at https://v3--i2i.netlify.app), written for non-technical managers at the Illinois Criminal Justice Information Authority. Each report exists as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition that can be pasted into an AI assistant to check.
+> Progress report, accessibility assessment, website health check, content checklist and merge checklist for the rebuild of i2i.illinois.gov (the "v3" draft at https://v3--i2i.netlify.app), written for non-technical managers at the Illinois Criminal Justice Information Authority. Each exists as a web page, a Word document, its Markdown source, and a plain-text "LLM-ready" edition that can be pasted into an AI assistant to check.
 
 ## What i2i Needs to Do (updated in place)
 
-- [LLM-ready edition](/i2i-content-checklist.llm.md): every decision, word and picture only i2i can supply for the new website, soonest first — three answers for IDS's accessibility workbook, what the launch needs, what will bring people to the site, and two questions for ICJIA's leadership.
+- [LLM-ready edition](/i2i-content-checklist.llm.md): every decision, word and picture only i2i can supply for the new website, soonest first — two answers for IDS's accessibility workbook (whether everyone on Meet the Team is still with i2i, and two phone numbers), what the launch needs, what will bring people to the site, and two questions for ICJIA's leadership.
 - [Markdown source](/i2i-content-checklist.md)
 - [Web page](/i2i-content-checklist.html)
 - [Word document](/i2i-content-checklist.docx)
 
-## IDS Accessibility Assessment of the i2i v3 draft (September 22, 2026; updated September 23, 2026)
+## Merge Checklist (updated in place)
 
-- [LLM-ready edition](/IDS-accessibility-assessment-i2i-v3draft.llm.md): the whole audit as plain text — every page, every mode, every score, times, findings, alt text, remediation. Paste this into an assistant.
+- [LLM-ready edition](/MERGE-CHECKLIST.llm.md): every step to launch the draft as the live site, in order — the one line of code that switches the two forms from the test inbox to i2i staff, the launch-day checks, and what switches itself.
+- [Markdown source](/MERGE-CHECKLIST.md)
+- [Web page](/MERGE-CHECKLIST.html)
+- [Word document](/MERGE-CHECKLIST.docx)
+
+## IDS Accessibility Assessment of the i2i v3 draft (September 22, 2026; updated September 24, 2026)
+
+- [LLM-ready edition](/IDS-accessibility-assessment-i2i-v3draft.llm.md): the whole audit as plain text — every page, every mode, every score, times, findings, alt text, remediation; the September 24 re-check of all 37 pages with all three engines; IDS's classification-workbook notes answered one by one; and the corrected finding on the Constant Contact newsletter page. Paste this into an assistant.
 - [Markdown source](/IDS-accessibility-assessment-i2i-v3draft.md)
-- [Raw results as JSON](/IDS-accessibility-assessment-i2i-v3draft.json): Lighthouse scores, axe-core runs, contrast results, the light/dark comparison, and the alt-text verification, per page.
+- [Raw results as JSON](/IDS-accessibility-assessment-i2i-v3draft.json): Lighthouse scores, axe-core runs, contrast results, the light/dark comparison, the alt-text verification, per page, and the September 23 and 24 updates.
 - [Web page](/IDS-accessibility-assessment-i2i-v3draft.html)
 - [Word document](/IDS-accessibility-assessment-i2i-v3draft.docx)
-- [Screenshot gallery](/IDS-accessibility-assessment-i2i-v3draft-screens.html): full-page captures of every page at phone and desktop width.
+- [Screenshot gallery](/IDS-accessibility-assessment-i2i-v3draft-screens.html): full-page captures of all 37 pages at phone and desktop width (74 images), taken September 24, 2026, each with that day's results.
 - [Every results table as a spreadsheet](/assets/audit/tables/all-tables.zip): a zip of CSV files, one per table in the audit.
 
 ## Progress Report (version 1.1, updated in place)
@@ -36,6 +43,7 @@
 
 ## Context
 
-- The draft site: https://v3--i2i.netlify.app (not the live site; i2i.illinois.gov is unchanged until launch).
-- All three reports, with their downloads, in one place: [the documentation portal](/).
+- The draft site: https://v3--i2i.netlify.app (not the live site; i2i.illinois.gov stays up, with the same design, until launch; the two share one content system, so content edits appear on both).
+- All five documents, with their downloads, in one place: [the documentation portal](/).
 - Tools used, all open source: Lighthouse (Google), axe-core (Deque), Pa11y with HTML_CodeSniffer, and ICJIA's own MCP servers lightcap, axecap, contrastcap and viewcap (https://github.com/ICJIA).
+- Everything so far is automated testing, plus scripted checks of the accessibility tree. No hands-on screen-reader testing (JAWS, VoiceOver) has been done yet; it is still to come.

@@ -4,6 +4,105 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v3 branch] - 2026-09-24 — unreleased (Week 8, continued)
+
+IDS's ADA website-classification workbook finished against the draft, then
+read the way a hostile reviewer would, with every claim in it checked on the
+deployed site. What that turned up, and what changed because of it.
+
+### Fixed
+
+- **Photo galleries work with the arrow keys alone** (supersedes the
+  Previous/Next design below). Once a gallery's photo is on screen, ← and →
+  change the photo wherever focus is (not inside a text box or a control with
+  arrow keys of its own); the first press moves focus onto the photo on show;
+  the buttons stay for the mouse and touch screens, out of the Tab order; the
+  legend names the two keys with SVG arrows. One Tab stop per gallery, and the
+  skip links stay first. New MediaSlider hash in all three `script-src` blocks.
+  `tests/e2e/gallery.test.ts` rewritten for the keys (on a spotlight, since
+  the 2023 graduation is archived).
+- **Long biographies were cut off on phones**: `.bio-detail-card` was capped at
+  650 px, which hid the end of eight of the eleven. Cap removed. **Meet the
+  Team** is one column on narrow screens and two from 960 px (it was three
+  narrow columns); `tests/e2e/biographies.test.ts`.
+- **Search results read properly through the accessibility tree**: a list,
+  each title a link and a heading, the kind of result in plain words, one live
+  region (the count) instead of a second one re-read on every keystroke, no
+  autofocus (so the skip links come first on /search/ too), and a query typed
+  before the index arrives is answered when it does. `search-results.test.ts`,
+  `search.test.ts`, `search-scenarios.test.ts`.
+- **The 404 page** has an h1 ("Page not found") and links to Home, Search and
+  Contact; the "404" is decorative.
+- **The privacy page's first heading is its title again** (HTML_CodeSniffer
+  G141, a side effect of the 09/23 contents-box move); the h1 is the first
+  grid child on the CMS page template, and `build.test.ts` checks every page's
+  first heading is its h1.
+- **Dr. Michelle Martinez's address**: `/biographies/biography/` →
+  `/biographies/dr-michelle-martinez/` in the CMS; a 301 in `netlify.toml`
+  keeps the old address working. The shared CMS rebuilt the **live** site at
+  once, where the old address returned 404 for a few hours, so the same rule
+  went onto `main` (commit `3d456e5`, the only change to `main`; approved).
+- **A dead link**: the CHM Bible Theatre spotlight's text linked to
+  www.chmbt.org, which no longer answers; it now links to
+  www.chmbibletheatre.org (a CMS edit; the page's button already went there).
+- **The Announcements notice** (draft only) counted and dated the one post
+  after it was archived; it now counts current posts only.
+- **The "Archived" tooltip** said an item "is not on the site", false on
+  `/archive/` where the item is shown; it now says the item is no longer one
+  of the site's current pages.
+
+### Changed
+
+- **Archived pages are available on request, and the archive is unlinked**
+  (reverses the 09/23 footer link). The notice at an archived page's old
+  address says it was archived, since when, and offers it by email to ICJIA's
+  published contact address (the mailto fills in the page's address; "say if
+  you need it in an accessible format"), with the address written out; list
+  cards say the same. `/archive/` is `noindex` (meta and `X-Robots-Tag`), out
+  of the sitemap and the search index, and linked from nowhere. New
+  `lib/archiveManifest.ts`: a list page whose every entry is archived (the
+  graduations list) shows the notice itself, and its menu link and Resources
+  card are withdrawn; `/archive/manifest.json` lists archived and vacated
+  paths for the tests. The **Archived chip explains itself**: a WCAG 1.4.13
+  tooltip (hover, focus or tap; Escape; hoverable; placed below the chip when
+  the sticky header leaves no room above; kept on screen at 320 px); its
+  inline script is the fifth `script-src` hash. `archived-tooltip.test.ts`
+  (8), `skip-links.test.ts` (every page, the archived addresses and 404
+  included), archive checks in `build.test.ts`.
+- **Archived in the CMS** (`isArchived` = true): the "i2i Team Growth"
+  announcement and the 2023 graduation, and with it the Cohort Graduations
+  list. `docs/v3/CMS-ARCHIVE-FIELD.md` describes the new behaviour.
+
+### Added
+
+- **The Merge Checklist is published** on the documentation portal, second
+  card after "What i2i Needs to Do", with every staff email address taken out
+  (`build-checklist.sh` builds both checklists).
+- **The screenshot gallery was recaptured**: all 37 pages at phone and desktop
+  width (74 images), viewcap where its capture is exact and Chrome's full-page
+  capture where a long page defeats stitching; each caption names the tool.
+- **The assessment's September 24 sections**: all 37 pages re-checked on the
+  deployed draft with all three engines (axe-core 176 runs, 0; Pa11y 152 runs,
+  0 errors and 0 warnings; Lighthouse accessibility 100 on all 74 audits), the
+  six pages changed after that checked again, IDS's workbook notes answered
+  one by one, and the **Constant Contact finding corrected**: the September 23
+  scan had reached Cloudflare's bot-check page (which carries the meta
+  refresh), not the form; the form itself fails on unlabelled fields, an
+  invalid language code, contrast and zoom, and only ICJIA Communications,
+  working with Constant Contact, can fix it.
+- **Nothing claims a screen-reader test.** Every result is automated
+  (axe-core, Lighthouse, Pa11y, scripted accessibility-tree checks); the
+  workbook, the reports and the checklists say so, and say hands-on JAWS and
+  VoiceOver testing is still to come. Sentences that read as if a screen
+  reader had been used, or as if checks were done "by hand" or "by eye", were
+  reworded to say what was done.
+- The progress report's Week 8 diary, section 6 and section 7 brought up to
+  date (two answers still needed, the live site's two small fixes, 301 unit
+  checks); the content checklist likewise (eight launch items).
+- Tests: unit 302 (301 pass, 1 skips itself outside a live build); browser
+  272 (256 pass, 16 skip themselves without the docs password or a production
+  build); `astro check` clean.
+
 ## [v3 branch] - 2026-09-23 — unreleased (Week 8)
 
 A documentation portal for the v3 reports: public and unindexed on the

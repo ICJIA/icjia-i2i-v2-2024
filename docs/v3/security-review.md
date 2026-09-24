@@ -12,6 +12,19 @@ gate.
 > too until 2026-09-24, when its staff email addresses were taken out and it
 > was published as the portal's Merge Checklist.)
 
+> **Since the second pass (as of 2026-09-24).** The app CSP `script-src` now
+> carries **five** hashes, not four: the gallery bundle's hash changed with the
+> keyboard rebuild, and the "Archived" chip's tooltip script was added. All
+> five were checked against the built pages on 2026-09-24 (five inline scripts,
+> five hashes, none stale or missing), and `build.test.ts` still fails on any
+> drift. `netlify.toml` also gained a permanent redirect for one renamed
+> biography address; the same rule went onto `main` the same day (commit
+> `3d456e5`, the only change to `main`). The archive is now unlinked and
+> `noindex`, with archived pages offered by email, and `/archive/manifest.json`
+> is a public, static list of archived paths and titles (no personal data).
+> Nothing else security-relevant changed. Figures elsewhere in this review
+> ("four hashes", "35 pages") describe the branch as it stood on 2026-08-21.
+
 ## Verdict
 
 **The v3 branch introduces no new security vulnerabilities.** Across every

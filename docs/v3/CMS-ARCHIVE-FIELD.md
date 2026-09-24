@@ -27,12 +27,26 @@ next deploy. The attribute to carry is exactly:
 ## How the site uses it
 
 The site understands the toggle on every collection type. An entry switched
-to **true** leaves its normal place — its old address and its card in any list
-show a "This content is archived" notice with a link — and is listed, in full,
-with an "Archived" chip and a contents list, on **/archive/**. Code:
-`astro/src/lib/archive.ts`, `astro/src/pages/archive.astro`, the
-`ArchivedNotice` / `ArchivedCard` components, and the `ARCHIVE_FORCE` preview
-switch used to verify the flow before the field existed.
+to **true** leaves its normal place: its old address and its card in any list
+say that the page has been archived, since when, and that it is available on
+request by email to ICJIA's published contact address (the email link fills in
+the page's address), in an accessible format if needed. The full entry is kept
+on **/archive/**, which nothing links to and which is left out of the sitemap,
+search engines (`noindex`) and site search, so archived material is never
+presented as current content. Code: `astro/src/lib/archive.ts` and
+`archiveManifest.ts`, `astro/src/pages/archive.astro` (with
+`archive/manifest.json.ts`, a public list of archived paths), the
+`ArchivedNotice` / `ArchivedCard` / `ArchivedChip` components, and the
+`ARCHIVE_FORCE` preview switch used to verify the flow before the field existed.
+
+Until September 24, 2026 the notices linked to the archive, search results for
+an archived entry opened it, and the footer linked to `/archive/` once anything
+was archived. That was reversed by design on September 24: archived pages are
+offered on request instead, and the archive is unlinked.
+
+**Archived so far (September 24, 2026):** the "i2i Team Growth" announcement
+and the 2023 graduation, and with the graduation the Cohort Graduations list,
+which held nothing else.
 
 **To archive something:** open the entry in Strapi, switch `isArchived` on,
 save and publish. The site picks it up on its next build.
@@ -83,22 +97,35 @@ gains the field automatically.
 
 ## What the visitor sees
 
-- **At the old address:** a page headed "This content is archived", naming
-  the entry and the date it was archived ("*Title* moved to the archive on
-  Sep 23, 2026, where it is still available in full"), with one link: "Read
-  *Title* in the archive". The page is marked `noindex` so it does not compete
-  with the archive in search results; the address itself keeps working.
-- **In lists** (team, spotlights, announcements, graduations): a dashed card
-  with the "Archived" chip, the title, "Archived on *date*" and the same link,
-  in the entry's place.
+- **At the old address:** a page headed "This page has been archived", with the
+  "Archived" chip, naming the entry and the date ("*Title* was archived on
+  September 24, 2026. It is kept for reference and is no longer updated. It is
+  available on request."), how to ask for it (an email link to ICJIA's
+  published contact address that fills in the page's address, and "Say if you
+  need it in an accessible format"), and the page's address written out. The
+  page is `noindex`; the address itself keeps working.
+- **In lists** (team, spotlights, announcements, graduations): a card with the
+  "Archived" chip, the kind of item, the title, "Archived on *date*" and
+  "Available on request: email … with the page's address", in the entry's
+  place.
+- **The "Archived" chip explains itself.** A tooltip (WCAG 1.4.13: it opens on
+  hover, focus or tap, the pointer can move onto it, and Escape dismisses it)
+  says the item is no longer one of the site's current pages, that it is still
+  available on request, and that archived content is exempt from the web
+  accessibility standard under the federal rule, which is why it is provided
+  on request. Screen readers get it as the chip's description.
 - **On /archive/:** an explanation, a **Contents** list of every archived
-  title (so a reader can still find a page by name), then each entry in full —
-  chip, title, the date it was archived, its picture, its text and its photo
-  gallery — with an orange divider before the next. Search results for an
-  archived entry open the archive directly.
-- **In the footer:** an "Archive" link on every page, **once anything is
-  archived**. While the archive is empty it only says "Nothing has been
-  archived yet", so it gets no link.
+  title, then each entry in full — chip, title, the date it was archived, its
+  picture, its text and its photo gallery — with an orange divider before the
+  next. The page is `noindex` (meta tag and `X-Robots-Tag` header), left out of
+  the sitemap and the search index, and linked from nowhere; the build's crawl
+  check confirms no page links to it.
+- **A list page whose every entry is archived** (the graduations list, since
+  September 24, 2026) shows the same archived notice at its own address, and
+  its menu link and its card on the Resources page are withdrawn until a new
+  entry is published (`archiveManifest.ts`).
+- **In search:** archived entries are not in the search index.
+- **In the footer:** no archive link.
 
 **The date is the entry's last save in Strapi.** There is no separate
 archive-date field, and none is needed: switching `isArchived` on is itself a
@@ -110,6 +137,4 @@ is archived. To correct archived content, switch it back to active first.
 
 **Cohorts are the exception.** A cohort switched to archived is listed on
 `/archive/`, but `/cohorts/` is built from `astro/src/lib/cohorts.ts`, not from
-the CMS, so that page keeps listing it until the roster in code changes. The
-menu's "Cohort Graduations" link opens the graduations list, so archiving the
-2023 graduation leaves the menu working.
+the CMS, so that page keeps listing it until the roster in code changes.
