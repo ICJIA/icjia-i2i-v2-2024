@@ -7,6 +7,11 @@
 // Data is loaded at build time from the Strapi GraphQL API via the
 // 'biographies' content collection (see ../../content.config.ts).
 // No filesystem fixtures, no creators/createMarkdownBiographies.js step.
+//
+// One column, one person per row, at every width. The live site's three
+// columns (from 768 px up) squeezed each full biography into a strip a few
+// words wide — found in the IDS assessment's screenshots, September 2026.
+// The column is as wide as a biography page's card, so the two look alike.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import ArchivedCard from '~/components/ArchivedCard.astro';
@@ -25,20 +30,15 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
 >
   <div class="pb-12">
     <div class="container mx-auto px-4">
-      <div class="grid grid-cols-12 gap-4">
-        <div class="col-span-12">
-          <h1 style="text-transform: uppercase">Meet the Team</h1>
-        </div>
-      </div>
-    </div>
+      <div class="bio-column">
+        <h1 style="text-transform: uppercase">Meet the Team</h1>
 
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-12 gap-4">
+        <div class="bio-list">
         {
           bios.map((bio) => bio.data.archived ? (
-            <ArchivedCard class="col-span-12 md:col-span-4 mb-8" title={bio.data.title} kind="biography" href={archiveHref('biography', bio.data.slug)} archivedOn={bio.data.updatedAt} />
+            <ArchivedCard title={bio.data.title} kind="biography" href={archiveHref('biography', bio.data.slug)} archivedOn={bio.data.updatedAt} />
           ) : (
-            <div class="col-span-12 md:col-span-4 mb-8">
+            <div>
               <a href={`/biographies/${bio.data.slug}/`} class="list-card bio-card">
                 <div class="bio-card-header text-center pt-5">
                   <CmsImage
@@ -78,18 +78,27 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
             </div>
           ))
         }
+        </div>
       </div>
     </div>
   </div>
 </BaseLayout>
 
 <style>
+  /* The same width as a biography page's card (.bio-detail-card). */
+  .bio-column {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .bio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
   .list-card {
     display: flex;
     flex-direction: column;
-    margin-left: auto;
-    margin-right: auto;
-    height: 100%;
     color: #000;
     border-radius: 12px;
     text-decoration: none;
@@ -127,11 +136,15 @@ const bios = (await getCollection('biographies')).sort((a, b) =>
     display: inline-block;
   }
 
+  /* A card's name, not a section: no divider rule under it (global.css
+   * draws one under every .markdown-body h2, which ran across the card
+   * between the name and the job title). */
   .biography-card-title {
     font-size: 1.25rem;
     font-weight: 900;
     margin: 0.5rem 0 0;
     padding: 0 1rem;
+    border-bottom: 0;
     color: #000000 !important;
   }
 

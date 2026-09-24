@@ -1,18 +1,22 @@
 // Photo gallery (MediaSlider) — keyboard and screen-reader behaviour.
 //
 // Every photo gallery on the site is this one component: graduations,
-// spotlights, announcements and the archive. The way through it for anyone
-// on a keyboard is two ordinary buttons under the large photo, Previous
-// photo and Next photo: Tab to one and press Enter, as on any site, with no
-// special keys to learn and nothing that depends on where focus started. A
-// screen reader hears "Photo 4 of 9: <description>" after each press. The
-// thumbnail strip stays for the mouse, and is also one Tab stop that answers
-// the arrow keys (the WAI-ARIA tabs pattern) for those who know it.
+// spotlights, announcements and the archive. The keyboard way through it is
+// the two arrow keys, and nothing else: once the photo is on screen, ← and →
+// change it, wherever focus happens to be, and the first press puts focus on
+// the photo that is showing — so no Tab is needed to get there, and a Tab
+// afterwards carries on from the gallery, not from the top of the page. A
+// screen reader hears "Photo 4 of 9: <description>" after each change.
 //
-// Why the buttons: the first keyboard version relied on the arrow keys and a
-// legend saying "Tab to the photos". Tab starts from wherever focus happens
-// to be, which after scrolling down with a mouse is the top of the page — the
-// skip link — and Home/End scroll the page unless a thumbnail has focus.
+// The gallery is ONE Tab stop, for people who move around with Tab: the
+// thumbnail of the photo on show (the WAI-ARIA tabs pattern — ←/→ and
+// Home/End work there too). Previous photo, Next photo and the thumbnails
+// stay for the mouse, touch and screen readers, outside the Tab order.
+//
+// Why: the second version told people to "Tab to Previous photo or Next
+// photo". Tab starts from wherever focus happens to be, which after scrolling
+// down with a mouse is the top of the page — the skip links — so the
+// instructions sent people back to the top instead of to the gallery.
 
 import { test, expect, type Page } from '@playwright/test';
 
@@ -38,7 +42,82 @@ test.describe('Photo gallery keyboard', () => {
     await expect(tabs(page)).toHaveCount(9);
   });
 
-  test('Tab goes strip, large photo, Previous, Next, then out', async ({ page }) => {
+  // Put the large photo on screen the way a mouse wheel would: nothing is
+  // clicked and nothing gets focus.
+  async function photoOnScreen(page: Page) {
+    await page.locator('.media-slider [role="tabpanel"]').evaluate((el) =>
+      el.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    );
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  }
+
+  test('with the photo on screen, → shows the next photo and puts focus on it — no Tab first', async ({ page }) => {
+    await photoOnScreen(page);
+    const before = await page.evaluate(() => window.scrollY);
+    const panel = page.locator('.media-slider [role="tabpanel"]');
+
+    await page.keyboard.press('ArrowRight');
+    expect(await selectedIndex(page)).toBe(1);
+    await expect(panel, 'focus lands on the photo that is showing').toBeFocused();
+    expect(await panel.evaluate((el) => el.matches(':focus-visible')), 'with a visible focus ring').toBe(true);
+    expect(await page.evaluate(() => window.scrollY), 'the page stays where it was').toBe(before);
+  });
+
+  test('← on the first photo, from anywhere on screen, shows the last', async ({ page }) => {
+    await photoOnScreen(page);
+    await page.keyboard.press('ArrowLeft');
+    expect(await selectedIndex(page)).toBe(8);
+    await expect(page.locator('.media-slider [role="tabpanel"]')).toBeFocused();
+  });
+
+  test('once focus is on the photo, the arrows carry on and say each photo aloud', async ({ page }) => {
+    await photoOnScreen(page);
+    const panel = page.locator('.media-slider [role="tabpanel"]');
+    const announce = page.locator('.media-slider [data-announce]');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    expect(await selectedIndex(page)).toBe(2);
+    await expect(panel).toBeFocused();
+    const third = (await tabs(page).nth(2).getAttribute('aria-label')) ?? '';
+    await expect(announce).toHaveText(`Photo 3 of 9: ${third}`);
+    await expect(panel, 'the photo is named by the thumbnail on show').toHaveAttribute(
+      'aria-labelledby',
+      (await tabs(page).nth(2).getAttribute('id'))!,
+    );
+    await page.keyboard.press('ArrowLeft');
+    expect(await selectedIndex(page)).toBe(1);
+    await expect(page.locator('[data-counter]')).toHaveText('2');
+  });
+
+  test('the arrow keys leave the page alone while the photo is off screen', async ({ page }) => {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const offScreen = await page
+      .locator('.media-slider [role="tabpanel"]')
+      .evaluate((el) => el.getBoundingClientRect().top >= window.innerHeight);
+    expect(offScreen, 'precondition: the photo starts below the fold').toBe(true);
+    await page.keyboard.press('ArrowRight');
+    expect(await selectedIndex(page)).toBe(0);
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  });
+
+  test('arrow keys pressed in a text box stay in the text box', async ({ page }) => {
+    await page.locator('.media-slider').evaluate((el) => {
+      const box = document.createElement('input');
+      box.id = 'gallery-probe-input';
+      box.setAttribute('aria-label', 'probe');
+      el.before(box);
+    });
+    await photoOnScreen(page);
+    const box = page.locator('#gallery-probe-input');
+    await box.focus();
+    await box.fill('ab');
+    await page.keyboard.press('ArrowLeft');
+    expect(await selectedIndex(page)).toBe(0);
+    await expect(box).toBeFocused();
+    expect(await box.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(1);
+  });
+
+  test('the gallery is one Tab stop: in at the thumbnail on show, out on the next Tab', async ({ page }) => {
     // Start from the last focusable element before the gallery.
     await page.locator('.media-slider').evaluate((el) => {
       const probe = document.createElement('button');
@@ -52,19 +131,37 @@ test.describe('Photo gallery keyboard', () => {
     expect(await focusedIndex(page), 'first Tab lands on the selected thumbnail').toBe(0);
 
     await page.keyboard.press('Tab');
-    await expect(page.locator('.media-slider [role="tabpanel"]')).toBeFocused();
-
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Previous photo' })).toBeFocused();
-
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Next photo' })).toBeFocused();
-
-    await page.keyboard.press('Tab');
     const stillInside = await page.evaluate(
       () => !!document.activeElement?.closest('.media-slider'),
     );
-    expect(stillInside, 'the fifth Tab leaves the gallery').toBe(false);
+    expect(stillInside, 'the second Tab leaves the gallery').toBe(false);
+  });
+
+  test('after the arrows, Tab carries on from the gallery — not from the top of the page', async ({ page }) => {
+    await photoOnScreen(page);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Tab');
+    const where = await page.evaluate(() => {
+      const a = document.activeElement!;
+      const gallery = document.querySelector('.media-slider')!;
+      return {
+        inGallery: !!a.closest('.media-slider'),
+        skipLink: a.classList.contains('skip-link'),
+        after: !!(gallery.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING),
+      };
+    });
+    expect(where).toEqual({ inGallery: false, skipLink: false, after: true });
+  });
+
+  test('the skip links are still the first Tab stop, and the arrows do not touch them', async ({ page }) => {
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to main content' });
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    expect(await selectedIndex(page), 'the photo is off screen, so nothing moves').toBe(0);
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#main-content')).toBeFocused();
   });
 
   test('Next and Previous step through the photos and say which one', async ({ page }) => {
@@ -165,22 +262,22 @@ test.describe('Photo gallery keyboard', () => {
     expect(visible).toBe(true);
   });
 
-  test('the scroll arrows are mouse helpers, not Tab stops', async ({ page }) => {
-    for (const arrow of await page.locator('.media-slider .thumbs-arrow').all()) {
-      await expect(arrow).toHaveAttribute('tabindex', '-1');
+  test('Previous, Next, the large photo and the scroll arrows are not Tab stops', async ({ page }) => {
+    for (const el of await page
+      .locator('.media-slider [data-step], .media-slider [role="tabpanel"], .media-slider .thumbs-arrow')
+      .all()) {
+      await expect(el).toHaveAttribute('tabindex', '-1');
     }
   });
 
-  test('a one-line legend names the buttons and the keys', async ({ page }) => {
+  test('a one-line legend names the two arrow keys, and nothing about Tab', async ({ page }) => {
     const legend = page.locator('.media-slider-legend');
     await expect(legend).toBeVisible();
-    await expect(legend).toContainText(/Previous photo/);
-    await expect(legend).toContainText(/Next photo/);
-    for (const key of ['Tab', 'Enter']) {
-      await expect(legend.locator('kbd', { hasText: key })).toBeVisible();
+    for (const key of ['Left arrow', 'Right arrow']) {
+      await expect(legend.locator('kbd').getByRole('img', { name: key })).toBeVisible();
     }
     // It must not send people hunting from wherever focus happens to be.
-    await expect(legend).not.toContainText(/Tab to the photos|Home|End/);
+    await expect(legend).not.toContainText(/Tab|Enter|Home|End|Previous photo|Next photo/);
   });
 
   // The contents box sits top right but used to come AFTER the article in the

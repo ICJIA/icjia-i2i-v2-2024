@@ -546,6 +546,27 @@ describe.skipIf(!distExists)('build output', () => {
     expect(orphaned).toEqual([]);
   });
 
+  // A page whose CMS slug changes keeps its old address working. Dr. Michelle
+  // Martinez's biography moved from /biographies/biography/ to
+  // /biographies/dr-michelle-martinez/ in the CMS on 2026-09-24; the old
+  // address is in IDS's classification workbook and the September audit.
+  // Checked here because `astro preview`, which the e2e suite runs, ignores
+  // netlify.toml.
+  it.skipIf(!existsSync(netlifyToml))('old addresses redirect, permanently, to pages that exist', () => {
+    const toml = readFileSync(netlifyToml, 'utf8');
+    const rules = [
+      ...toml.matchAll(/\[\[redirects\]\]\s*\n\s*from\s*=\s*"([^"]+)"\s*\n\s*to\s*=\s*"([^"]+)"\s*\n\s*status\s*=\s*(\d+)/g),
+    ].map((m) => ({ from: m[1], to: m[2], status: Number(m[3]) }));
+    expect(rules).toContainEqual({
+      from: '/biographies/biography/',
+      to: '/biographies/dr-michelle-martinez/',
+      status: 301,
+    });
+    for (const r of rules) {
+      expect(existsSync(path.join(distPath, r.to!, "index.html")), `${r.from} -> ${r.to}`).toBe(true);
+    }
+  });
+
   it('no built page carries an inline event-handler attribute', () => {
     // script-src has no 'unsafe-inline', so an onclick="…" / onsubmit="…"
     // attribute is dead code on the deployed site: the browser refuses to run
@@ -721,12 +742,13 @@ describe.skipIf(!distExists)('build output', () => {
     expect(header).not.toMatch(/role="(menu|menuitem|none)"/);
   });
 
-  // Every photo gallery (tests/e2e/gallery.test.ts covers the keys): Previous
-  // and Next buttons with a live announcement, a one-line legend, and the
-  // thumbnail strip as one Tab stop with the large photo as its panel.
-  // Checked on every built page that has a gallery, so a spotlight or an
-  // announcement cannot quietly keep older markup.
-  it('every photo gallery has Previous/Next buttons, an announcement and a legend', () => {
+  // Every photo gallery (tests/e2e/gallery.test.ts covers the keys): the
+  // arrow keys, named in a one-line legend, and ONE Tab stop — the thumbnail
+  // strip, with the large photo as its panel. Previous/Next buttons stay for
+  // the mouse and screen readers, outside the Tab order, with a live
+  // announcement. Checked on every built page that has a gallery, so a
+  // spotlight or an announcement cannot quietly keep older markup.
+  it('every photo gallery is one Tab stop, driven by the arrow keys its legend names', () => {
     const galleries = builtPages().filter(({ html }) => /class="media-slider[" ]/.test(html));
     expect(galleries.length).toBeGreaterThan(0);
     for (const { route, html } of galleries) {
@@ -735,11 +757,21 @@ describe.skipIf(!distExists)('build output', () => {
       expect(tabs.filter((t) => /tabindex="0"/.test(t)).length, `${route}: Tab stops in the strip`).toBe(1);
       expect(tabs.every((t) => !/aria-pressed/.test(t)), `${route}: no toggle-button semantics`).toBe(true);
 
-      expect(html, `${route}: the large photo is the panel`).toMatch(/role="tabpanel"/);
+      const panel = html.match(/<div[^>]*role="tabpanel"[^>]*>/)?.[0] ?? '';
+      expect(panel, `${route}: the large photo is the panel`).not.toBe('');
+      expect(panel, `${route}: the panel takes focus from the arrows, not from Tab`).toMatch(/tabindex="-1"/);
+      const prev = html.match(/<button[^>]*data-step="-1"[^>]*>/)?.[0] ?? '';
+      const next = html.match(/<button[^>]*data-step="1"[^>]*>/)?.[0] ?? '';
       expect(html, `${route}: a Previous photo button`).toMatch(/<button[^>]*data-step="-1"[^>]*>[\s\S]*?Previous photo/);
       expect(html, `${route}: a Next photo button`).toMatch(/<button[^>]*data-step="1"[^>]*>[\s\S]*?Next photo/);
+      expect(prev, `${route}: Previous is not a Tab stop`).toMatch(/tabindex="-1"/);
+      expect(next, `${route}: Next is not a Tab stop`).toMatch(/tabindex="-1"/);
       expect(html, `${route}: a polite announcement`).toMatch(/data-announce[^>]*aria-live="polite"|aria-live="polite"[^>]*data-announce/);
-      expect(html, `${route}: the legend`).toMatch(/class="media-slider-legend[^"]*"[^>]*>[\s\S]*?<kbd/);
+
+      const legend = html.match(/<p[^>]*class="media-slider-legend[^"]*"[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
+      expect(legend, `${route}: the legend names ←`).toMatch(/<kbd[^>]*>\s*<svg[^>]*role="img"[^>]*aria-label="Left arrow"/);
+      expect(legend, `${route}: the legend names →`).toMatch(/<kbd[^>]*>\s*<svg[^>]*role="img"[^>]*aria-label="Right arrow"/);
+      expect(legend, `${route}: the legend says nothing about Tab`).not.toMatch(/Tab|Enter/);
     }
   });
 

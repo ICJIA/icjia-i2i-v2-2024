@@ -90,10 +90,12 @@ const data = bio.data;
 </BaseLayout>
 
 <style>
+  /* No height cap. The live site's max-height: 650px hid the rest of any
+   * longer biography, which on a phone was most of them (IDS assessment
+   * screenshots, September 2026). overflow: hidden only rounds the corners. */
   .bio-detail-card {
     background: #fff;
     box-shadow: var(--i2i-shadow-card);
-    max-height: 650px;
     max-width: 600px;
     overflow: hidden;
   }

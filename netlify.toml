@@ -94,6 +94,16 @@
 # from the ported Vuetify components need it. TODO: migrate those to
 # scoped <style> blocks or CSS custom properties so this can drop too.
 
+# Old addresses. Dr. Michelle Martinez's biography was re-slugged in the CMS
+# on 2026-09-24, from "biography" to "dr-michelle-martinez"; the old address is
+# in IDS's classification workbook and the September audit, so it keeps
+# working. Netlify matches the rule with or without the trailing slash.
+# tests/unit/build.test.ts checks every target exists in the build.
+[[redirects]]
+  from = "/biographies/biography/"
+  to = "/biographies/dr-michelle-martinez/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -116,7 +126,7 @@
     Cross-Origin-Resource-Policy = "same-origin"
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-+0pqI0NZh/7B45ewhAyey9CSBFxQ0Wj+aAqhAwBFUMk=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -137,7 +147,7 @@
   [context.deploy-preview.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-+0pqI0NZh/7B45ewhAyey9CSBFxQ0Wj+aAqhAwBFUMk=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -154,7 +164,7 @@
   [context.branch-deploy.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-+0pqI0NZh/7B45ewhAyey9CSBFxQ0Wj+aAqhAwBFUMk=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \

@@ -5,24 +5,27 @@
 // photo full size below. Every gallery on the site is this component
 // (graduations, spotlights, announcements, the archive).
 //
-// KEYBOARD AND SCREEN READERS. The way through for anyone on a keyboard is two
-// ordinary buttons under the large photo, Previous photo and Next photo: Tab
-// to one and press Enter, as on any site, with focus staying on the button so
-// Enter can be pressed again. A polite live region then says "Photo 4 of 9:
-// <description>". A one-line legend under the buttons says so.
+// KEYBOARD AND SCREEN READERS. The keyboard way through is the two arrow
+// keys, and nothing else to learn: once the large photo is on screen, ← and →
+// change it wherever focus happens to be (unless the key belongs to something
+// else — a text box, or a widget with arrow keys of its own), wrapping at the
+// ends. The first press puts focus on the photo that is showing, so its focus
+// ring shows which gallery the keys drive and a Tab afterwards carries on from
+// here, not from the top of the page. From then on a polite live region says
+// "Photo 4 of 9: <description>". A one-line legend names the two keys.
 //
-// The thumbnail strip stays for the mouse, and is also the WAI-ARIA tabs
-// pattern for anyone who knows it: ONE Tab stop (roving tabindex), ←/→ move
-// focus and photo together and wrap, Home/End jump to the ends, the large
-// photo is the tab panel. Tab order is strip, photo, Previous, Next — the same
-// order as on screen.
+// For people who move around with Tab, the gallery is ONE Tab stop: the
+// thumbnail strip, as the WAI-ARIA tabs pattern (roving tabindex; ←/→ move
+// focus and photo together and wrap, Home/End jump to the ends; the large
+// photo is the tab panel). Previous photo, Next photo and the thumbnails stay
+// for the mouse, touch and screen readers, outside the Tab order.
 //
-// History (IDS assessment, September 23, 2026): the original took 12 Tab
-// presses and its arrow keys moved the photo without moving focus. The first
-// fix relied on the arrow keys plus a legend saying "Tab to the photos", which
-// failed in use: Tab starts from wherever focus is — after scrolling down with
-// a mouse, the top of the page and its skip link — and Home/End scroll the
-// whole page unless a thumbnail already has focus. Buttons need neither.
+// History (IDS assessment, September 2026): the original took 12 Tab presses
+// and its arrow keys moved the photo without moving focus. Two fixes on
+// September 23 both told people to Tab — first "Tab to the photos", then "Tab
+// to Previous photo or Next photo" — and both failed in use: Tab starts from
+// wherever focus is, which after scrolling down with a mouse is the top of
+// the page and its skip links. Arrow keys that work on sight need no Tab.
 //
 // Vanilla-JS island — no Vue/React. The full-size <img> is server-rendered
 // for the first photo so the page paints instantly with valid content; JS
@@ -204,7 +207,7 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
         role="tabpanel"
         id={panelId}
         aria-labelledby={tabId(0)}
-        tabindex="0"
+        tabindex="-1"
       >
         {/* The photo and its caption are one figure, so the caption sits under
             the photo and wraps at its edges (global .cms-figure rules). */}
@@ -235,28 +238,33 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
         </figure>
       </div>
 
-      {/* The keyboard path through the gallery: two ordinary buttons. The
-          counter between them is not a live region; the announcement below
-          speaks for the buttons, and the tab list announces its own place. */}
+      {/* For the mouse, touch and screen readers; the keyboard has the arrow
+          keys, so these stay out of the Tab order. The counter between them is
+          not a live region; the announcement below speaks for them, and the
+          tab list announces its own place. */}
       <div class="media-slider-controls">
-        <button type="button" class="ms-step ms-step--prev" data-step="-1" aria-controls={panelId}>
+        <button type="button" class="ms-step ms-step--prev" data-step="-1" aria-controls={panelId} tabindex="-1">
           <svg class="ms-step__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" /></svg> Previous photo
         </button>
         <p class="media-slider-counter">
           Photo <span data-counter>1</span> of {total}
         </p>
-        <button type="button" class="ms-step ms-step--next" data-step="1" aria-controls={panelId}>
+        <button type="button" class="ms-step ms-step--next" data-step="1" aria-controls={panelId} tabindex="-1">
           Next photo <svg class="ms-step__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
         </button>
       </div>
 
+      {/* The keys are drawn, not typed: a checker cannot measure the contrast
+          of a ← character and lists every one as "needs review". */}
       <p class="media-slider-legend">
-        <strong>Keyboard:</strong> <kbd>Tab</kbd> to <strong>Previous photo</strong> or
-        <strong>Next photo</strong> and press <kbd>Enter</kbd>.
+        <strong>Keyboard:</strong> press <kbd><svg role="img" aria-label="Left arrow" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" focusable="false"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" /></svg></kbd>
+        or <kbd><svg role="img" aria-label="Right arrow" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" focusable="false"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" /></svg></kbd>
+        to change the photo.
       </p>
 
-      {/* What a screen reader hears after Previous or Next: which photo, and
-          what it shows. Filled by the script, never on page load. */}
+      {/* What a screen reader hears when the photo changes and focus does not
+          move with it: which photo, and what it shows. Filled by the script,
+          never on page load. */}
       <p class="sr-only" data-announce aria-live="polite"></p>
     </div>
   )
@@ -275,6 +283,13 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
     width: number;
     height: number;
   }
+
+  // Every gallery on the page, for the page-wide arrow keys below.
+  interface Gallery {
+    panel: HTMLElement;
+    step: (by: 1 | -1) => void;
+  }
+  const galleries: Gallery[] = [];
 
   function initSliders() {
     const sliders = document.querySelectorAll<HTMLElement>('.media-slider');
@@ -312,9 +327,11 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
       // Show photo `index`. From the thumbnails ('tab'), focus moves to the
       // chosen thumbnail — the one in the Tab order (roving tabindex) — so the
       // arrow keys carry on from there. From Previous/Next ('step'), focus
-      // stays on the button so Enter can be pressed again, and the live region
-      // says which photo is on show and what it is.
-      function select(index: number, from: 'tab' | 'step') {
+      // stays on the button, and the live region says which photo is on show
+      // and what it is. From the page-wide arrow keys ('page'), the first press
+      // puts focus on the photo, which a screen reader then names; after that
+      // focus stays there and the live region speaks.
+      function select(index: number, from: 'tab' | 'step' | 'page') {
         const s = slides[index];
         const tab = tabs[index];
         if (!s || !tab || !panel || !fullImg || !captionEl || !counterEl || !announceEl) return;
@@ -339,6 +356,7 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
         panel.setAttribute('aria-labelledby', tab.id);
         reveal(tab);
         if (from === 'tab') tab.focus({ preventScroll: true });
+        else if (from === 'page' && document.activeElement !== panel) panel.focus({ preventScroll: true });
         else announceEl.textContent = `Photo ${index + 1} of ${slides.length}: ${s.tabLabel}`;
       }
 
@@ -351,6 +369,10 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
           const n = tabs.length;
           select((current() + Number(button.dataset['step']) + n) % n, 'step');
         });
+      });
+      galleries.push({
+        panel,
+        step: (by) => select((current() + by + tabs.length) % tabs.length, 'page'),
       });
 
       // The tabs pattern's keys, counted from the focused thumbnail. The arrows
@@ -385,6 +407,51 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
     });
   }
 
+  // Whatever has focus keeps ← and → when they already mean something there:
+  // text entry, widgets with arrow keys of their own (the thumbnail strip is a
+  // tab list), and anything inside a box that scrolls sideways, which ← and →
+  // scroll.
+  const OWN_ARROWS =
+    'input, textarea, select, [contenteditable]:not([contenteditable="false"]), audio, video, ' +
+    '[role="tablist"], [role="menu"], [role="menubar"], [role="listbox"], [role="radiogroup"], ' +
+    '[role="slider"], [role="spinbutton"], [role="combobox"], [role="grid"], [role="tree"], ' +
+    '[role="treegrid"], [role="toolbar"]';
+  function ownsArrows(target: EventTarget | null): boolean {
+    for (let el = target instanceof Element ? target : null; el && el !== document.body; el = el.parentElement) {
+      if (el.matches(OWN_ARROWS)) return true;
+      if (el.scrollWidth > el.clientWidth && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+    }
+    return false;
+  }
+
+  // The gallery whose photo is on screen: at least half of it, or half the
+  // window when the photo is taller than the window. The most visible wins.
+  function galleryOnScreen(): Gallery | undefined {
+    let best: Gallery | undefined;
+    let bestShown = 0;
+    for (const g of galleries) {
+      const box = g.panel.getBoundingClientRect();
+      const shown = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+      if (shown > 0 && shown >= Math.min(box.height, window.innerHeight) / 2 && shown > bestShown) {
+        best = g;
+        bestShown = shown;
+      }
+    }
+    return best;
+  }
+
+  // ← and → anywhere on the page drive the gallery in view. No modifier keys:
+  // Alt+← and ⌘+← are the browser's Back.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (ownsArrows(e.target)) return;
+    const gallery = galleryOnScreen();
+    if (!gallery) return;
+    e.preventDefault();
+    gallery.step(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initSliders);
   } else {
@@ -410,8 +477,12 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
     text-align: center;
   }
   .media-slider-legend kbd {
-    display: inline-block;
-    min-width: 1.75em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    min-width: 2em;
+    min-height: 1.6em;
     margin: 0 0.15em;
     padding: 0 0.4em;
     border: 1px solid #767676;
@@ -425,6 +496,11 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
     line-height: 1.5;
     text-align: center;
     white-space: nowrap;
+  }
+  .media-slider-legend kbd svg {
+    display: block;
+    width: 1.1em;
+    height: 1.1em;
   }
 
   /* Thumbnail row — elevated card with scroll arrows on each side
@@ -576,10 +652,13 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
     border-radius: 4px;
     text-align: center;
   }
-  /* The panel is the Tab stop after the strip, so it shows where focus is. */
-  .media-slider-stage:focus-visible {
-    outline: 2px solid #1976d2;
-    outline-offset: 2px;
+  /* The photo the arrow keys drive. It rings when it has focus (the first
+   * arrow press puts it there) and while a thumbnail does, so whichever way
+   * the keyboard came in, the photo on show is marked. */
+  .media-slider-stage:focus-visible,
+  .media-slider:has(.slide-button:focus-visible) .media-slider-stage {
+    outline: 3px solid #1976d2;
+    outline-offset: 3px;
   }
 
   /* Active image — capped at 100% of the stage card so high-res source
