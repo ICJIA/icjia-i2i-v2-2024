@@ -1,4 +1,4 @@
-﻿Result,Page,"contrastcap (pass / measured, time)","axe colour-contrast rule, 4 modes","Dark vs light (pixels that differ, mobile · desktop)",Read by eye (mobile · desktop),Issue(s),Remediation
+﻿Result,Page,"contrastcap (pass / measured, time)","axe colour-contrast rule, 4 modes","Dark vs light (pixels that differ, mobile · desktop)",Screenshot review (mobile · desktop),Issue(s),Remediation
 ✅ Pass,Institute 2 Innovate (i2i) | Illinois Capacity Building,"36 / 36, 09:31:00",0 violations; needs-review items settled in section 9,0 · 0 of 412×1891 · 1072×1591,OK · OK (captured 10:27:12 · 10:30:23),Splash and Directory text sits on a gradient; the rule engine could not read the background,Settled by pixel sampling: 36 of 36 pass
 ✅ Pass,Announcements,"23 / 23, 10:27:13",0 violations,0 · 0 of 412×1243 · 1072×1059,OK · OK (captured 10:30:20 · 10:30:25),None,No action needed
 ✅ Pass,i2i Team Growth,"20 / 20, 10:27:15",0 violations,0 · 0 of 412×1220 · 1072×1235,OK · OK (captured 10:30:27 · 10:30:30),None,No action needed

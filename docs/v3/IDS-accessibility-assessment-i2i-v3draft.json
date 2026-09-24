@@ -3251,7 +3251,7 @@
     "pass": 67,
     "fail": 0,
     "warning": 1,
-    "note": "\"Next: The PARLOR Process\" line over a gradient: 6.73:1 measured (4.5:1 required). Warning only because a gradient can vary at other positions; passes at the sampled position and by eye."
+    "note": "\"Next: The PARLOR Process\" line over a gradient: 6.73:1 measured (4.5:1 required). Warning only because a gradient can vary at other positions; passes at the sampled position and in the screenshot review."
    },
    "lightDarkPixelDiff": [
     {

@@ -7,7 +7,7 @@ Colour modes,"Light and dark (the operating system's ""prefers dark"" setting), 
 Google Lighthouse,"Version 13.4.0, run through ICJIA's lightcap MCP server v0.2.0. Four categories: performance, accessibility, best practices, SEO. 70 runs."
 axe-core (Deque),"Version 4.13.0. Run two ways: through ICJIA's axecap MCP server v0.2.0 (70 runs, WCAG 2.2 A + AA rules plus best-practice rules, ""needs review"" items included), and through a Playwright 1.60.0 script in Chrome 148.0.7778.96 so the browser could be switched between light and dark mode (140 runs, same rule set)."
 contrastcap,"ICJIA's contrast MCP server v0.1.7, run on all 35 pages: 957 text elements measured by sampling the actual pixels behind the text."
-viewcap,"ICJIA's screenshot MCP server v0.1.4: 70 full-page captures (every page at mobile and desktop width), read by eye for contrast and stitched into a gallery."
+viewcap,"ICJIA's screenshot MCP server v0.1.4: 70 full-page captures (every page at mobile and desktop width), reviewed one by one for contrast and stitched into a gallery."
 Playwright checks,"Scripts that opened every page and listed every picture, icon and background image with its alt text; tested the skip links from the keyboard; captured every page in light and dark mode and compared the two pixel for pixel."
 Content system,"Strapi v4 at i2i.icjia-api.cloud: the picture library was read, every image was given alternative text, and the result was read back and verified."
 Standard,"WCAG 2.2, Level AA — the level ADA Title II and the Illinois Information Technology Accessibility Act point to."
