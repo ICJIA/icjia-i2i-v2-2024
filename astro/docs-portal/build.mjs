@@ -86,9 +86,11 @@ function sectionFiles(section, sourceDir) {
  * The last check before the portal can ship to a public, unauthenticated
  * audience. No published HTML may contain a script: the site's CSP would
  * block it anyway, and this says so at build time instead of in a browser
- * console. No published text may contain an email address: docs/v3 holds
- * MERGE-CHECKLIST.md, which names state employees by address, and this is the
- * backstop behind the manifest's allowlist.
+ * console. No published text may contain an email address: the portal is
+ * public, and this is the backstop behind the manifest's allowlist, which
+ * keeps docs/v3's working files unpublished. MERGE-CHECKLIST.md named state
+ * employees by address until 2026-09-24, when they were taken out so that it
+ * could be published.
  */
 function guard(outDir, files) {
   const problems = [];

@@ -87,5 +87,5 @@ None of these hold up the launch. They are what will bring more people to i2i. T
 
 - Chris Schweda puts each answer into IDS's workbook and onto the draft site.
 - Every change shows on the draft at [v3--i2i.netlify.app](https://v3--i2i.netlify.app) before it goes live.
-- At launch, the two forms switch from the test inbox to i2i staff, and the test messages are deleted.
+- At launch, the two forms switch from the test inbox to i2i staff, and the test messages are deleted. The Merge Checklist, next in this documentation, lists every launch step.
 - The Progress Report's work diary records each change, week by week.

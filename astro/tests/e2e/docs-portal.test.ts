@@ -14,6 +14,18 @@ const LIVE_SITE = 'https://i2i.illinois.gov';
 
 const REPORTS = [
   {
+    card: 'What i2i Needs to Do',
+    file: 'i2i-content-checklist.html',
+    title: 'What i2i Needs to Do',
+    word: 'i2i-content-checklist.docx',
+  },
+  {
+    card: 'Merge Checklist',
+    file: 'MERGE-CHECKLIST.html',
+    title: 'Merge Checklist',
+    word: 'MERGE-CHECKLIST.docx',
+  },
+  {
     card: 'Progress Report',
     file: 'i2i-v3-progress-report-v1.1.html',
     title: 'The New i2i Website — Progress Report',
@@ -43,7 +55,7 @@ test.describe('The documentation portal — local build', () => {
     await expect(card.locator('.doc-card__cta')).toHaveAttribute('href', '/docs/v3/');
   });
 
-  test('The v3 landing page shows the three reports in reading order', async ({ page }) => {
+  test('The v3 landing page shows the five documents in reading order', async ({ page }) => {
     await page.goto('/docs/v3/');
     await expect(page.locator('.doc-card__title')).toHaveText(REPORTS.map((r) => r.card));
   });
@@ -89,7 +101,8 @@ test.describe('The documentation portal — local build', () => {
   });
 
   test("The assessment's companion files are published beside it", async ({ page }) => {
-    await page.goto(`/docs/v3/${REPORTS[1]!.file}`);
+    const assessment = REPORTS.find((r) => r.card === 'IDS Accessibility Assessment')!;
+    await page.goto(`/docs/v3/${assessment.file}`);
     const hrefs = await page
       .locator('.prose-doc a[href]')
       .evaluateAll((links) =>
@@ -109,7 +122,7 @@ test.describe('The documentation portal — local build', () => {
 
   test('Internal working documents are not published by the portal', async ({ request }) => {
     for (const file of [
-      'MERGE-CHECKLIST.md',
+      'CMS-ARCHIVE-FIELD.md',
       'publish.sh',
       'build-report.sh',
       'build-audit.sh',

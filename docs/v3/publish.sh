@@ -12,8 +12,11 @@
 # THE PORTAL PUBLISHES AN ALLOWLIST (astro/docs-portal/docs.json), NOT THIS
 # DIRECTORY. docs/v3 also holds:
 #
-#   MERGE-CHECKLIST.md            staff email addresses, mailer endpoints
+#   security-review.md            the site's defences, in detail
 #   assets/, report.css, *.sh     working files and design comps
+#
+# (MERGE-CHECKLIST.md was on this list until 2026-09-24, when its addresses
+# were taken out and docs.json began publishing it as the Merge Checklist.)
 #
 # None of that becomes a URL. The portal's build fails if anything it would
 # publish contains an email address or a script. If a future report does, fix

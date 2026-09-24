@@ -103,7 +103,13 @@ test.describe('Publishing the reports behind the password', () => {
 
     const body = await res.text();
     const cards = [...body.matchAll(/class="doc-card__title"[^>]*>([^<]+)</g)].map((m) => m[1]!.trim());
-    expect(cards).toEqual(['Progress Report', 'IDS Accessibility Assessment', 'Website Health Check']);
+    expect(cards).toEqual([
+      'What i2i Needs to Do',
+      'Merge Checklist',
+      'Progress Report',
+      'IDS Accessibility Assessment',
+      'Website Health Check',
+    ]);
   });
 
   test('The portal is the one built from this repository', async () => {
@@ -156,13 +162,15 @@ test.describe('Publishing the reports behind the password', () => {
   });
 
   test('Internal working documents are never published', async () => {
-    // The one that matters. MERGE-CHECKLIST.md names two state employees by
-    // email address; the portal publishes an allowlist for that reason alone.
-    // If someone turns it into a directory copy, this is what says so. Both
-    // at the root, where this site used to publish, and beside the reports.
+    // The one that matters is security-review.md, which describes the site's
+    // defences in detail; the portal publishes an allowlist for files like it.
+    // (The merge checklist was the reason until 2026-09-24, when it was
+    // published with every address taken out.) If someone turns the allowlist
+    // into a directory copy, this is what says so. Both at the root, where
+    // this site used to publish, and beside the reports.
     const internal = [
-      'MERGE-CHECKLIST.md',
       'security-review.md',
+      'CMS-ARCHIVE-FIELD.md',
       'report.css',
       'publish.sh',
       'build-report.sh',

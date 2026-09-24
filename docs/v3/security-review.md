@@ -6,9 +6,11 @@ report going to the site's owner and curator (see "Second pass" below). Pairs
 with `MERGE-CHECKLIST.md`: this is the security gate, that is the correctness
 gate.
 
-> **Internal working document.** Like `MERGE-CHECKLIST.md`, this file is **not**
-> in `publish.sh`'s allowlist and is never served by the docs site. It names no
-> passwords and no staff email addresses.
+> **Internal working document.** This file is **not** in the portal's
+> allowlist and is never served by either docs address. It names no
+> passwords and no staff email addresses. (`MERGE-CHECKLIST.md` was internal
+> too until 2026-09-24, when its staff email addresses were taken out and it
+> was published as the portal's Merge Checklist.)
 
 ## Verdict
 

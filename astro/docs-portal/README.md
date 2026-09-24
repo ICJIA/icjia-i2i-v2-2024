@@ -8,9 +8,10 @@ the password, the light theme, or Tailwind. The same portal, behind a
 password, is what **<https://i2i-docs.netlify.app>** serves (below).
 
 - `/docs/` — the portal home: one card per section.
-- `/docs/v3/` — the four cards, first to last: What i2i Needs to Do (the
-  content checklist, built by `docs/v3/build-checklist.sh`), Progress Report,
-  IDS Accessibility Assessment, Website Health Check.
+- `/docs/v3/` — the five cards, first to last: What i2i Needs to Do (the
+  content checklist) and the Merge Checklist (`docs/v3/MERGE-CHECKLIST.md`),
+  both built by `docs/v3/build-checklist.sh`; Progress Report; IDS
+  Accessibility Assessment; Website Health Check.
 - `/docs/v3/<report file>` — each report inside the portal: when it was last
   updated, its headline numbers ("At a glance"), big download tiles ("Take it
   with you": Word, AI-ready text, raw data, tables, screenshots), a tile for
@@ -73,7 +74,8 @@ its report, and **its `updated` date in `docs.json` moves with it** — that
 date is what the card and the page show as "Updated" / "Last updated".
 
 1. Rebuild the report as usual (`docs/v3/build-report.sh`,
-   `docs/v3/build-audit.sh`, `docs/v3/build-health.sh`), keeping its `.md`,
+   `docs/v3/build-audit.sh`, `docs/v3/build-health.sh`,
+   `docs/v3/build-checklist.sh`), keeping its `.md`,
    `.llm.md`, `.docx` and `.html` in step. (The health check's numbers live in
    its `.json`; its build redraws the charts from them.)
 2. Set that page's `updated` in `docs.json` to today.
@@ -120,8 +122,10 @@ Cards appear in manifest order.
 
 Only what the manifest names: the pages, their `downloads`, their
 `companions`, and the portal's own `assets/`. Never a directory copy —
-`docs/v3/` also holds `MERGE-CHECKLIST.md`, which names state employees by
-email address. The build **fails** if any published HTML contains a `<script>`
+`docs/v3/` also holds working files, among them `security-review.md`, which
+describes the site's defences. (`MERGE-CHECKLIST.md` was kept out because it
+named state employees by email address, until those were taken out on
+2026-09-24 so it could be published.) The build **fails** if any published HTML contains a `<script>`
 or any published `.html`/`.md`/`.json`/`.csv`/`.txt` contains an email
 address, and deletes the half-built output.
 

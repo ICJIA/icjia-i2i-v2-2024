@@ -11,7 +11,7 @@
       "slug": "v3",
       "title": "i2i v3 website rebuild",
       "url": "https://v3--i2i.netlify.app",
-      "description": "The rebuild of i2i.illinois.gov: what i2i needs to do, where the work stands, how accessible the draft is, and how the live site is doing.",
+      "description": "The rebuild of i2i.illinois.gov: what i2i needs to do, what launch takes, where the work stands, how accessible the draft is, and how the live site is doing.",
       "category": "Websites",
       "source": "../../docs/v3",
       "image": "/docs/assets/og/v3.png",
@@ -21,7 +21,7 @@
           "title": "What i2i Needs to Do",
           "description": "Every decision, word and picture only i2i can supply, soonest first: three answers for IDS's accessibility workbook, what the launch needs, and what will bring people to the site.",
           "file": "i2i-content-checklist.html",
-          "updated": "2026-09-23",
+          "updated": "2026-09-24",
           "image": "/docs/assets/og/v3-content-checklist.png",
           "downloads": [
             { "kind": "docx", "file": "i2i-content-checklist.docx" },
@@ -32,6 +32,24 @@
             { "value": "3", "label": "answers needed by Friday, September 25, for IDS's workbook" },
             { "value": "10", "label": "decisions and items the launch needs" },
             { "value": "2", "label": "questions for Juan Lyle and Webster Vital" }
+          ]
+        },
+        {
+          "slug": "merge-checklist",
+          "title": "Merge Checklist",
+          "description": "Every step from the draft to the live site: the one code change that sends the forms to i2i staff, the launch-day clean-up, and what switches itself.",
+          "file": "MERGE-CHECKLIST.html",
+          "updated": "2026-09-24",
+          "image": "/docs/assets/og/v3-merge-checklist.png",
+          "downloads": [
+            { "kind": "docx", "file": "MERGE-CHECKLIST.docx" },
+            { "kind": "llm", "file": "MERGE-CHECKLIST.llm.md" },
+            { "kind": "md", "file": "MERGE-CHECKLIST.md" }
+          ],
+          "highlights": [
+            { "value": "1", "label": "line of code to change at launch: where the two forms send mail" },
+            { "value": "6", "label": "launch-day checks, one of them optional" },
+            { "value": "6", "label": "steps already done or that switch themselves at launch" }
           ]
         },
         {

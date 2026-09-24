@@ -1,15 +1,38 @@
-# v3 → main merge checklist
-
-Things that are deliberately wrong on the `v3` branch so it can be tested
-safely, and **must** be corrected before this branch merges to `main`.
-
+---
+title: "Merge Checklist"
+subtitle: "Every step from the draft to the live i2i website · September 2026"
 ---
 
-## 1. ⚠ Forms post to the mailer's `/test` route, not the real ones
+> ## If you read one thing, read this
+>
+> **Launch takes one code change and some clean-up.** While the new site is a draft, its two forms send every message to a test mailbox, so nothing reaches i2i staff during review. At launch, Chris Schweda changes one line so the forms go to i2i staff again (section 1).
+>
+> **Before launch day:** delete the test messages from the CMS, confirm who should receive Community Spotlight requests, and update the software the site is built with (section 4).
+>
+> **Everything else is done or switches itself.** The spotlight form's mail route is live, and visitor counting, the documentation pages, the archive, the draft's "content needed" notices and old web addresses all look after themselves (sections 2, 3 and 6 to 9).
 
-**This is the one that matters.** Every form on `v3` sends to
-`https://mail.icjia.cloud/test`, which delivers to `admin@icjia.cloud` with no
-cc — so the forms can be exercised end to end without emailing i2i staff.
+## Contents
+
+1. [The one change that matters: send the forms to i2i staff](#the-one-change-that-matters-send-the-forms-to-i2i-staff)
+2. [The Community Spotlight mail route is live (done)](#the-community-spotlight-mail-route-is-live-done)
+3. [The test route no longer copies the developer (done)](#the-test-route-no-longer-copies-the-developer-done)
+4. [Launch-day housekeeping](#launch-day-housekeeping)
+5. [Content decisions still open (not blockers)](#content-decisions-still-open-not-blockers)
+6. [The archive switch is in the CMS (nothing to do at merge)](#the-archive-switch-is-in-the-cms-nothing-to-do-at-merge)
+7. [The documentation portal stays off the live site (nothing to do at merge)](#the-documentation-portal-stays-off-the-live-site-nothing-to-do-at-merge)
+8. [Draft-only notices hide themselves on the live site (nothing to do at merge)](#draft-only-notices-hide-themselves-on-the-live-site-nothing-to-do-at-merge)
+9. [Old addresses keep working (nothing to do at merge)](#old-addresses-keep-working-nothing-to-do-at-merge)
+
+Things that are deliberately wrong on the `v3` branch so it can be tested
+safely, and **must** be corrected before this branch merges to `main` — and
+the things that look after themselves, so nobody has to remember them.
+
+## 1. The one change that matters: send the forms to i2i staff
+
+**This is the one that matters.** Every form on `v3` sends to the mail
+server's `/test` route (`https://mail.icjia.cloud/test`), which delivers only
+to ICJIA's admin mailbox, with no copies — so the forms can be exercised end to
+end without emailing i2i staff.
 
 The redirect is unconditional and applies to **every** form that uses
 `submitForm()`, including any added later, regardless of the `mailRoute` prop
@@ -27,8 +50,8 @@ That restores the real per-form routing:
 
 | Page | Live route | Recipients |
 |---|---|---|
-| `/contact/` | `POST /internet/i2i` | `admin@icjia.cloud`, cc `andrea.gatewood@illinois.gov`, `webster.vital@illinois.gov` |
-| `/spotlight-submission/` | `POST /internet/i2i-spotlight` | same (see §2 — **this route must be deployed first**) |
+| `/contact/` | `POST /internet/i2i` | ICJIA's admin mailbox, copied to Andrea Gatewood and Webster Vital |
+| `/spotlight-submission/` | `POST /internet/i2i-spotlight` | The same, for now: see section 4, "Confirm the spotlight recipients" |
 
 ### Then update the tests, which are pinned to test mode on purpose
 
@@ -68,85 +91,66 @@ grep -c "Test mode" dist/contact/index.html            # must be 0
 grep -o "mail.icjia.cloud/[a-z/-]*" dist/_astro/*.js | sort -u   # must show /internet/…
 ```
 
----
+The switch moves the form script's CSP hash — see section 4, "Re-check the
+CSP script hashes".
 
-## 2. ✅ RESOLVED — the `internet/i2i-spotlight` route is live
+## 2. The Community Spotlight mail route is live (done)
 
-**This is no longer a blocker.** The route was pushed and deployed; verified
-live 2026-08-11:
-
-```
-$ curl -X POST https://mail.icjia.cloud/internet/i2i-spotlight -d '{...}'
-HTTP 200  {"status":"200","msg":"Thanks! The form was successfully submitted."}
-```
-
-Deployed configuration (`icjia-nodemailer/app.js`):
+**No longer a blocker.** The `internet/i2i-spotlight` route was added to the
+mail server (`icjia-nodemailer/app.js`), deployed, and verified live on
+August 11, 2026:
 
 | Field | Value |
 |---|---|
-| `to` | `admin@icjia.cloud` |
-| `cc` | `andrea.gatewood@illinois.gov`, `webster.vital@illinois.gov` |
+| `to` | ICJIA's admin mailbox |
+| `cc` | Andrea Gatewood and Webster Vital |
 | `subject` | `i2i Community Spotlight Submission` |
 
-So §1 can be flipped to live routes without waiting on anything here. The
-recipient list is still worth confirming — see §4.
+So section 1 can be flipped to live routes without waiting on anything here.
+The recipient list is still worth confirming — see section 4.
 
-> ### ⚠ Every POST to this route sends a real email
+> ### Every message sent to a live form route is a real email
 >
-> There is no dry-run mode. A `curl` against `/internet/i2i-spotlight` — or any
-> `/internet/*` route — delivers to the real recipients above, immediately.
+> The mail server has no dry-run mode. Anything sent to an `/internet/…`
+> route is delivered to i2i staff at once. To check whether a route exists,
+> read the mail server's configuration or its `/status` page — never send to
+> the route to find out.
 >
-> **This already happened once.** On 2026-08-11 at 7:57 PM CDT a route-existence
-> probe was POSTed to this endpoint on the assumption it would validate without
-> sending. It sent. Andrea Gatewood and Webster Vital received a message titled
-> "i2i Community Spotlight Submission" whose entire body was:
->
-> ```
-> __probe: route-existence check, no send intended
-> ```
->
-> No Strapi row exists for it — the probe went straight to the mailer and
-> bypassed the site, so it will not appear alongside the test rows in §4.
->
-> To check whether a route *exists* without sending, read `app.js` or use
-> `/status`. Do not POST to `/internet/*` to find out.
+> This happened once. On August 11, 2026 a check meant only to confirm that the
+> spotlight route existed was sent to it, and Andrea Gatewood and Webster Vital
+> received an empty "i2i Community Spotlight Submission" email. It went
+> straight to the mail server, bypassing the site, so no CMS record exists for
+> it (it will not appear among the test records in section 4).
 
-## 3. Remove the developer cc from the mailer's `/test` route
+## 3. The test route no longer copies the developer (done)
 
-**✅ DONE — nothing to do at merge.** Removed and deployed ahead of the merge,
-in `icjia-nodemailer` commit `1d12fa0`. `/test` is shared by the whole ICJIA
-fleet, so the temporary cc was receiving every developer's test send, not just
+**Nothing to do at merge.** The temporary copy to the developer on the mail
+server's `/test` route was removed and deployed ahead of the merge
+(`icjia-nodemailer` commit `1d12fa0`). `/test` is shared by the whole ICJIA
+fleet, so the copy was receiving every developer's test messages, not just
 i2i's; there was no reason to leave it in place until merge day.
 
-That commit also stopped the mailer sending `cc: null`. `obj.cc =
-config[entity].cc || null` was harmless while every route had a cc — `test` is
-now the only one that does not, so that branch had never actually run, and a
-live shared mailer is a poor place to discover how the transport serializes a
-null recipient. It now omits the field entirely.
+That commit also stopped the mail server sending an empty `cc` field.
+`obj.cc = config[entity].cc || null` was harmless while every route had a cc —
+`/test` is now the only one that does not, so that branch had never actually
+run, and a live shared mail server is a poor place to discover how the
+transport handles a null recipient. It now omits the field entirely.
 
-Verified by running the app locally against deliberately invalid Mailgun
-credentials and reading `logs/mail.log`, so nothing was sent:
+Verified by running the mail server locally against deliberately invalid
+Mailgun credentials and reading `logs/mail.log`, so nothing was sent: the
+`/test` route logged no `cc=`, and the control route, `/internet/i2i`, kept its
+own. After deploying, the mail server's `/status` page reported Mailgun
+healthy, with no failures.
 
-```
-FAILURE route=/test          to=admin@icjia.cloud   replyTo=… error="Unauthorized"
-FAILURE route=/internet/i2i  to=admin@icjia.cloud   cc=andrea.gatewood@illinois.gov,
-                             webster.vital@illinois.gov … error="Unauthorized"
-```
+> **The `intranet/web` route copies the developer too, and that is correct.
+> Leave it.** Confirmed by the site owner. It is the ICJIA web-support route,
+> so the web developer is a genuine recipient there — unlike `/test`, where the
+> copy was a temporary debugging aid on a route the whole fleet shares. Noted
+> here because the two look identical in a search of the mail server's
+> configuration, and the next person to find them should not "finish the job"
+> by removing this one too.
 
-No `cc=` on `/test`; the control route kept its own. After deploying,
-`https://mail.icjia.cloud/status` returned `mailgun.ok: true` and
-`last_failure: null`.
-
-> **`intranet/web` cc's the same address, and that is correct. Leave it.**
-> Confirmed by the site owner. It is the ICJIA web-support route, so the web
-> developer is a genuine recipient there — unlike `/test`, where the address was
-> a temporary debugging aid on a route the whole fleet shares. Noted here
-> because the two look identical in a grep for that address, and the next person
-> to find them should not "finish the job" by removing this one too.
-
----
-
-## 4. Housekeeping
+## 4. Launch-day housekeeping
 
 - **Check that visitor analytics came back.** Nothing to change: since
   2026-09-23 `BaseLayout.astro` adds the Plausible tag only when Netlify's
@@ -155,35 +159,36 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
   Plausible dashboard for i2i.illinois.gov and confirm live visits appear
   within the hour; view the source of any live page and look for
   `plausible.icjia.cloud`.
-- **Delete the Strapi test rows.** Connectivity checks during development
-  created entries in the `forms` collection (at least id **26**,
-  `type: "connectivity check"`), plus whatever test-mode submissions get made
-  while reviewing the branch. Public role has `create` only, so these must be
-  removed from the Strapi admin.
+- **Delete the test records from the CMS.** Connectivity checks during
+  development created entries in Strapi's `forms` collection (at least id
+  **26**, `type: "connectivity check"`), plus whatever test-mode submissions
+  get made while reviewing the branch. The public role can only `create`, so
+  these must be removed from the Strapi admin.
 
-  Known rows created while testing the deployed branch (2026-08-11), all
-  identifiable by the sender `cschweda@gmail.com`:
+  Known records created while testing the deployed branch (2026-08-11), all
+  sent from Chris Schweda's own address:
 
   | Form | Subject / Organization | Note |
   |---|---|---|
   | `i2i Contact Form` | "v3 branch deploy test" | Emailed to the test inbox. |
   | `i2i Community Spotlight` | "v3 Branch Deploy Check" | Emailed to the test inbox. |
-  | `i2i Contact Form` | "failure path check" | **No email** — the mail response was forced to 500 in the browser to confirm the form reports failure rather than success. The archive row still exists. |
-- **Confirm the spotlight recipients.** §2's cc list is copied from the
-  existing `internet/i2i` route as a starting point. Spotlight requests may
-  belong to whoever curates that section instead.
-- **Re-check the CSP script hash.** If `SiteForm.astro` changes *or any module
-  it imports does* — `src/lib/submitForm.ts` in particular — Astro re-bundles
-  the inline script and its hash changes, so `script-src` needs updating in
-  **all three** blocks of `netlify.toml`. Current hash:
-  `sha256-Zed3grlCCk+mKeYJ48zQZnnT7isJwBXY+IeisxYVnM0=`. Recipe is in
-  `netlify.toml`'s header comment.
+  | `i2i Contact Form` | "failure path check" | **No email** — the mail response was forced to fail in the browser to confirm the form reports failure rather than success. The CMS record still exists. |
+- **Confirm the spotlight recipients.** Section 2's copy list is taken from
+  the contact form's route as a starting point. Spotlight requests may belong
+  to whoever curates that section instead — a question for i2i, listed in
+  *What i2i Needs to Do*.
+- **Re-check the CSP script hashes.** Every inline script is allowed by its
+  SHA-256 hash in **all three** `script-src` blocks of `netlify.toml` (the
+  recipe is in its header comment). If `SiteForm.astro` changes *or any module
+  it imports does* — `src/lib/submitForm.ts` in particular, which the section
+  1 switch edits — Astro re-bundles the inline script and its hash changes;
+  the same goes for the photo gallery's script in `MediaSlider.astro`.
 
   This is no longer a manual watch item: `tests/unit/build.test.ts` compares
-  every inline script in `dist/` against the allow-list and fails on drift.
-  It is listed here anyway because the failure mode is severe and silent —
-  a stale hash disables both forms in production while every page still
-  renders perfectly.
+  every inline script in `dist/` against the allow-list, fails on drift, and
+  prints the new hash. It is listed here anyway because the failure mode is
+  severe and silent — a stale hash disables both forms in production while
+  every page still renders perfectly.
 
   Since 2026-08-21 the same test file also fails on any inline `on*=""`
   attribute anywhere in `dist/`. Those are refused by the CSP just like an
@@ -193,11 +198,10 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
 
 - **Update the dependencies.** `pnpm audit` on 2026-08-21 listed 22 advisories
   (13 high, 7 moderate, 2 low). None is reachable by a visitor — the deploy is
-  static HTML and the flagged code runs at build time or in dev tooling — but
-  a state site should not ship with a red audit, and the `sharp`/libvips one
-  is real for a malicious image uploaded to the CMS. The classification is in
-  `security-review.md` ("Dependency advisories, classified"). To clear most of
-  it without a major upgrade:
+  static HTML, and the flagged code runs at build time or in development
+  tools — but a state site should not ship with a red audit. The advisories
+  are classified in `security-review.md`, kept in the repository. To clear
+  most of them without a major upgrade:
 
   ```bash
   cd astro
@@ -218,14 +222,12 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
   `pnpm test`; Netlify's command is `pnpm build` alone. Changing it to
   `pnpm build && pnpm vitest run tests/unit/build.test.ts` makes a stale hash
   fail the deploy instead of the forms. Optional, but cheap — and the flip in
-  §1 is exactly the kind of edit that moves the form bundle's hash.
-
----
+  section 1 is exactly the kind of edit that moves the form bundle's hash.
 
 ## 5. Content decisions still open (not blockers)
 
 - `program-overview.astro` keeps the live site's "Strategic relationships" as
-  the last capacity-building service; the docs/v3 comp says "Strategic
+  the last capacity-building service; the design comp says "Strategic
   Management". Left alone deliberately — that is i2i's call, not a build
   decision.
 - The home splash uses CSS gradients where the comp shows a washed-out
@@ -233,26 +235,46 @@ No `cc=` on `/test`; the control route kept its own. After deploying,
   into a flattened PNG). Dropping a real photo in is a one-line change
   documented at the top of `HomeSplash.astro`.
 
----
+Everything else i2i still has to decide or supply is in *What i2i Needs to
+Do*, the first document in this portal.
 
-## 6. The archive switch: CMS field in place (nothing to do at merge)
+## 6. The archive switch is in the CMS (nothing to do at merge)
 
 Week 8 added an `isArchived` toggle to the site: every collection type can be
-switched to archived, its old address and list card show an "archived" notice,
-and the entry is listed in full on `/archive/`. **The Strapi content types
-have the field** (added 2026-09-22 on all seven types, every entry set to
-`false`; see `docs/v3/CMS-ARCHIVE-FIELD.md`). Nothing is archived yet, so the
-Archive page says so. One thing to check with whoever keeps the CMS: if the
-Strapi project is deployed from git, the seven `schema.json` changes the
-Content-Type Builder wrote on the server need to be committed there.
+switched to archived, and the entry is then kept in full, dated, on `/archive/`.
+**The Strapi content types have the field** (added 2026-09-22 on all seven
+types; see `docs/v3/CMS-ARCHIVE-FIELD.md`).
 
-## 7. The `/docs/` portal stays off the live site (nothing to do at merge)
+**First use, 2026-09-24:** the "i2i Team Growth" announcement and the 2023
+graduation were switched to archived, and with them the Cohort Graduations
+page, which holds nothing else and comes back by itself when a new graduation
+is published. How archived material is reached, by the user's instruction:
 
-`astro/docs-portal/` publishes a documentation portal at `/docs/`: the progress
-report, the IDS accessibility assessment and the health check as cards at
-`/docs/v3/`, each report wrapped in a dark shell. It is **public and
-unindexed** — a `noindex, nofollow` meta tag on every page, plus an
-`X-Robots-Tag` header for `/docs/*` in `netlify.toml` — and **temporary**.
+- An archived page's old address, and its card in any list, say it has been
+  archived, since when, and that it is available on request by email to
+  i2i's published contact address (the one on the Contact page), including the
+  page's address (the email link fills it in).
+- `/archive/` is not linked from anywhere, not in the sitemap, carries
+  `noindex` (plus an `X-Robots-Tag` header for everything under `/archive/`),
+  and is left out of site search, as is everything archived.
+- The Cohort Graduations menu link and the Resources card for the 2023
+  graduation leave the site while the graduations are archived.
+
+The live site's code predates the switch and ignores it, so both pages stay
+on i2i.illinois.gov, unchanged, until launch. One thing to check with whoever
+keeps the CMS: if the Strapi project is deployed from git, the seven
+`schema.json` changes the Content-Type Builder wrote on the server need to be
+committed there.
+
+## 7. The documentation portal stays off the live site (nothing to do at merge)
+
+`astro/docs-portal/` publishes a documentation portal at `/docs/`: this
+checklist, *What i2i Needs to Do*, the progress report, the IDS accessibility
+assessment and the health check, as cards at `/docs/v3/`, each wrapped in a
+dark shell. It is **public and unindexed** — a `noindex, nofollow` meta tag on
+every page, plus an `X-Robots-Tag` header for `/docs/*` in `netlify.toml` —
+and **temporary**. It publishes an allowlist (`docs.json`), and its build
+fails if anything it would publish contains an email address.
 
 It cannot reach i2i.illinois.gov: `astro/docs-portal/build.mjs` runs before
 `astro build` and, when Netlify's `CONTEXT` is `production` (the `main`
@@ -278,7 +300,7 @@ build), deletes `public/docs/` and writes nothing. After the merge,
   early return in `generate()` — and decide first whether these reports should
   be public on the state site.
 
-## 8. Draft-only scaffolding hides itself on the live build (nothing to do at merge)
+## 8. Draft-only notices hide themselves on the live site (nothing to do at merge)
 
 The red "content needed" notices (the stale-news panel on `/announcements/`,
 the status panel and the Cohort III roster warning on `/cohorts/`) and the
@@ -292,3 +314,18 @@ merge that left the forms on the test route would say so on the live page.
 - To see the live look before merging: `CONTEXT=production pnpm build && pnpm preview`.
 - `tests/unit/build.test.ts` checks the build it is given: the notices on a
   draft build, none of them on a production one.
+
+## 9. Old addresses keep working (nothing to do at merge)
+
+Dr. Michelle Martinez's biography was re-slugged in the CMS on 2026-09-24,
+from `biography` to `dr-michelle-martinez`. The CMS is shared, so the live
+site moved with it the same morning, and its old address,
+`/biographies/biography/`, has returned 404 there since. On `v3`, `netlify.toml`
+redirects the old address to the new one (301), so the launch brings the old
+address back to life; `tests/unit/build.test.ts` checks that every redirect
+lands on a page that exists.
+
+- **Until launch**, the live site (`main`) has no such redirect. Adding the
+  same `[[redirects]]` block to `main`'s `netlify.toml` would fix it now.
+- **Any future re-slug** needs the same: one `[[redirects]]` block, old
+  address to new.

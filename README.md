@@ -149,12 +149,15 @@ and it makes shipping the branch with form mail still pointed at a test inbox
 impossible to do quietly.
 
 The scenario worth keeping is *"Internal working documents are never
-published"*. `docs/v3` holds `MERGE-CHECKLIST.md`, which names two state
-employees by email address. The portal's manifest,
+published"*. `docs/v3` holds working files, among them `security-review.md`,
+which describes the site's defences. The portal's manifest,
 [`astro/docs-portal/docs.json`](./astro/docs-portal/docs.json), is an allowlist
-for that reason alone, and the portal's build fails if any HTML, Markdown,
-JSON, CSV or text file it would publish contains an email address. The day it
-becomes a directory copy, those addresses become a URL.
+for that reason, and the portal's build fails if any HTML, Markdown, JSON, CSV
+or text file it would publish contains an email address. The day it becomes a
+directory copy, every working file becomes a URL. (`MERGE-CHECKLIST.md` was
+kept out because it named two state employees by email address; since
+2026-09-24 it is published as the portal's Merge Checklist, with every address
+taken out.)
 
 ## Tooling & scripts
 
@@ -427,8 +430,8 @@ for review at **<https://v3--i2i.netlify.app>** and has not been merged.
   [`docs/v3/publish.sh`](./docs/v3/publish.sh). That site opens the portal
   (`/` → `/docs/v3/`), sends every address it served before the portal to the
   portal's copy, and keeps the annotations `.docx` at its root. Neither copies
-  the directory: `docs/v3` also holds `MERGE-CHECKLIST.md` with staff email
-  addresses, so the portal publishes only what its manifest names, and
+  the directory: `docs/v3` also holds working files (`security-review.md`
+  among them), so the portal publishes only what its manifest names, and
   `publish.sh` adds only the files it names itself.
 - [`docs/v3/i2i-website-health-check.md`](./docs/v3/i2i-website-health-check.md)
   — the health check of the **live** site, for the same managers: traffic,

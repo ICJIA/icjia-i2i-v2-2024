@@ -20,9 +20,9 @@ Feature: The documentation portal
     When I open "/docs/"
     Then I see a card for "i2i v3 website rebuild" that opens "/docs/v3/"
 
-  Scenario: The v3 landing page shows the three reports in reading order
+  Scenario: The v3 landing page shows the five documents in reading order
     When I open "/docs/v3/"
-    Then I see cards for the Progress Report, the IDS Accessibility Assessment and the Website Health Check, in that order
+    Then I see cards for What i2i Needs to Do, the Merge Checklist, the Progress Report, the IDS Accessibility Assessment and the Website Health Check, in that order
 
   Scenario: Each report opens inside the portal with its Word version
     When I open each report from its card

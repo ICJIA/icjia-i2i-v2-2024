@@ -33,7 +33,7 @@ Feature: Publishing the reports behind the password
   Scenario: The landing page opens the documentation portal
     When I open "/"
     Then I land on "/docs/v3/"
-    And it shows the three reports, the progress report first
+    And it shows the five documents, What i2i Needs to Do first
 
   Scenario: The portal is the one built from this repository
     When I open each page of the portal
@@ -61,7 +61,7 @@ Feature: Publishing the reports behind the password
   Scenario: Internal working documents are never published
     When I request each of the files that live beside the reports, at the root and under "/docs/v3/"
       | path                                   |
-      | MERGE-CHECKLIST.md                     |
+      | CMS-ARCHIVE-FIELD.md                   |
       | security-review.md                     |
       | report.css                             |
       | publish.sh                             |

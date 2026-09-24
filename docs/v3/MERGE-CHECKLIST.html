@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Merge Checklist</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root{--navy:#041f60;--orange:#fea517;--pastel:#ffde88;--cream:#f5e7de;--ink:#1a1a1a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{scroll-margin-top:1.5rem}
+html{background:var(--cream)}
+body{max-width:min(84rem,96vw);margin:0 auto;padding:2.5rem 1.5rem 5rem;background:var(--cream);color:var(--ink);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1.title{background:var(--navy);color:#fff;margin:-2.5rem -1.5rem 0;padding:2.25rem 1.5rem 1.5rem;
+text-align:center;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.25;border-bottom:0}
+p.subtitle{background:var(--navy);color:var(--pastel);margin:0 -1.5rem 2.5rem;
+padding:0 1.5rem 2rem;text-align:center;font-weight:700;border-bottom:4px solid var(--orange)}
+h1,h2,h3{color:var(--navy);line-height:1.25}
+h1{font-size:clamp(1.3rem,3vw,1.8rem);margin:2.75rem 0 1rem;border-bottom:3px solid var(--orange);padding-bottom:.4rem}
+h2{font-size:clamp(1.2rem,2.8vw,1.55rem);margin:2.5rem 0 1rem;border-bottom:3px solid var(--orange);padding-bottom:.35rem}
+h3{font-size:1.1rem;margin:1.75rem 0 .6rem}
+p,li{line-height:1.65}
+a{color:#0e4474;text-decoration:underline}
+a:hover{text-decoration:none}
+
+blockquote h3{margin:.3rem 0;font-size:clamp(1rem,2.4vw,1.35rem);word-break:break-all}
+blockquote h3 a{color:#fff;background:var(--navy);display:inline-block;
+padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:900}
+blockquote h3 a:hover{background:#072a80;text-decoration:none}
+
+a[href^="https://v3--i2i.netlify.app"]:not(:has(img))::after {
+content: "draft";
+display: inline-block;
+margin-left: .35em;
+padding: .1em .45em;
+border-radius: 4px;
+background: #b3261e; 
+color: #fff;
+font-size: .62em;
+font-weight: 700;
+letter-spacing: .06em;
+text-transform: uppercase;
+text-decoration: none;
+vertical-align: .12em;
+white-space: nowrap;
+}
+
+p a img{display:block;width:100%;height:auto;border-radius:12px;margin:1.75rem 0}
+p a:hover img{filter:brightness(1.12)}
+a:focus-visible img{outline:4px solid #0e4474;outline-offset:4px}
+
+.table-scroll{overflow-x:auto;margin:1.25rem 0;background:#fff;border-radius:8px;
+box-shadow:0 1px 3px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse;margin:0;background:#fff;
+border-radius:8px;overflow:hidden}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid #e6dcd2;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:700}
+thead tr{background:var(--navy)} 
+tr:last-child td{border-bottom:0}
+blockquote{background:#fff;border-left:8px solid var(--orange);margin:1.5rem 0;
+padding:1rem 1.25rem;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+blockquote p{margin:.4rem 0}
+code{background:#fff;padding:.15em .4em;border-radius:4px;font-size:.95em;font-weight:700}
+hr{border:0;border-top:2px solid var(--orange);margin:2.75rem 0}
+strong{color:var(--navy)}
+ul,ol{padding-left:1.5rem}
+@media print{html,body{background:#fff}
+h1.title,p.subtitle{background:#041f60 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+th{background:#041f60 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+td:has(> strong) strong { color: var(--navy); }
+table td { line-height: 1.6; }
+</style>
+  <meta name="robots" content="noindex, nofollow"><link href="data:text/markdown,%2D%2D%2D%0Atitle%3A%20%22Merge%20Checklist%22%0Asubtitle%3A%20%22Every%20step%20from%20the%20draft%20to%20the%20live%20i2i%20website%20%C2%B7%20September%202026%22%0A%2D%2D%2D%0A%0A%3E%20%23%23%20If%20you%20read%20one%20thing%2C%20read%20this%0A%3E%0A%3E%20%2A%2ALaunch%20takes%20one%20code%20change%20and%20some%20clean%2Dup%2E%2A%2A%20While%20the%20new%20site%20is%20a%20draft%2C%20its%20two%20forms%20send%20every%20message%20to%20a%20test%20mailbox%2C%20so%20nothing%20reaches%20i2i%20staff%20during%20review%2E%20At%20launch%2C%20Chris%20Schweda%20changes%20one%20line%20so%20the%20forms%20go%20to%20i2i%20staff%20again%20%28section%201%29%2E%0A%3E%0A%3E%20%2A%2ABefore%20launch%20day%3A%2A%2A%20delete%20the%20test%20messages%20from%20the%20CMS%2C%20confirm%20who%20should%20receive%20Community%20Spotlight%20requests%2C%20and%20update%20the%20software%20the%20site%20is%20built%20with%20%28section%204%29%2E%0A%3E%0A%3E%20%2A%2AEverything%20else%20is%20done%20or%20switches%20itself%2E%2A%2A%20The%20spotlight%20form%27s%20mail%20route%20is%20live%2C%20and%20visitor%20counting%2C%20the%20documentation%20pages%2C%20the%20archive%2C%20the%20draft%27s%20%22content%20needed%22%20notices%20and%20old%20web%20addresses%20all%20look%20after%20themselves%20%28sections%202%2C%203%20and%206%20to%209%29%2E%0A%0A%23%23%20Contents%0A%0A1%2E%20%5BThe%20one%20change%20that%20matters%3A%20send%20the%20forms%20to%20i2i%20staff%5D%28%23the%2Done%2Dchange%2Dthat%2Dmatters%2Dsend%2Dthe%2Dforms%2Dto%2Di2i%2Dstaff%29%0A2%2E%20%5BThe%20Community%20Spotlight%20mail%20route%20is%20live%20%28done%29%5D%28%23the%2Dcommunity%2Dspotlight%2Dmail%2Droute%2Dis%2Dlive%2Ddone%29%0A3%2E%20%5BThe%20test%20route%20no%20longer%20copies%20the%20developer%20%28done%29%5D%28%23the%2Dtest%2Droute%2Dno%2Dlonger%2Dcopies%2Dthe%2Ddeveloper%2Ddone%29%0A4%2E%20%5BLaunch%2Dday%20housekeeping%5D%28%23launch%2Dday%2Dhousekeeping%29%0A5%2E%20%5BContent%20decisions%20still%20open%20%28not%20blockers%29%5D%28%23content%2Ddecisions%2Dstill%2Dopen%2Dnot%2Dblockers%29%0A6%2E%20%5BThe%20archive%20switch%20is%20in%20the%20CMS%20%28nothing%20to%20do%20at%20merge%29%5D%28%23the%2Darchive%2Dswitch%2Dis%2Din%2Dthe%2Dcms%2Dnothing%2Dto%2Ddo%2Dat%2Dmerge%29%0A7%2E%20%5BThe%20documentation%20portal%20stays%20off%20the%20live%20site%20%28nothing%20to%20do%20at%20merge%29%5D%28%23the%2Ddocumentation%2Dportal%2Dstays%2Doff%2Dthe%2Dlive%2Dsite%2Dnothing%2Dto%2Ddo%2Dat%2Dmerge%29%0A8%2E%20%5BDraft%2Donly%20notices%20hide%20themselves%20on%20the%20live%20site%20%28nothing%20to%20do%20at%20merge%29%5D%28%23draft%2Donly%2Dnotices%2Dhide%2Dthemselves%2Don%2Dthe%2Dlive%2Dsite%2Dnothing%2Dto%2Ddo%2Dat%2Dmerge%29%0A9%2E%20%5BOld%20addresses%20keep%20working%20%28nothing%20to%20do%20at%20merge%29%5D%28%23old%2Daddresses%2Dkeep%2Dworking%2Dnothing%2Dto%2Ddo%2Dat%2Dmerge%29%0A%0AThings%20that%20are%20deliberately%20wrong%20on%20the%20%60v3%60%20branch%20so%20it%20can%20be%20tested%0Asafely%2C%20and%20%2A%2Amust%2A%2A%20be%20corrected%20before%20this%20branch%20merges%20to%20%60main%60%20%E2%80%94%20and%0Athe%20things%20that%20look%20after%20themselves%2C%20so%20nobody%20has%20to%20remember%20them%2E%0A%0A%23%23%201%2E%20The%20one%20change%20that%20matters%3A%20send%20the%20forms%20to%20i2i%20staff%0A%0A%2A%2AThis%20is%20the%20one%20that%20matters%2E%2A%2A%20Every%20form%20on%20%60v3%60%20sends%20to%20the%20mail%0Aserver%27s%20%60%2Ftest%60%20route%20%28%60https%3A%2F%2Fmail%2Eicjia%2Ecloud%2Ftest%60%29%2C%20which%20delivers%20only%0Ato%20ICJIA%27s%20admin%20mailbox%2C%20with%20no%20copies%20%E2%80%94%20so%20the%20forms%20can%20be%20exercised%20end%20to%0Aend%20without%20emailing%20i2i%20staff%2E%0A%0AThe%20redirect%20is%20unconditional%20and%20applies%20to%20%2A%2Aevery%2A%2A%20form%20that%20uses%0A%60submitForm%28%29%60%2C%20including%20any%20added%20later%2C%20regardless%20of%20the%20%60mailRoute%60%20prop%0Aits%20page%20passes%2E%0A%0A%23%23%23%20To%20switch%20to%20live%20routes%0A%0AEdit%20%2A%2Aone%20line%2A%2A%20in%20%60astro%2Fsrc%2Flib%2FsubmitForm%2Ets%60%3A%0A%0A%60%60%60ts%0Aconst%20TEST%5FMODE%5FROUTE%3A%20string%20%7C%20null%20%3D%20%27test%27%3B%20%20%20%2F%2F%20%E2%86%90%20change%20to%20null%0A%60%60%60%0A%0AThat%20restores%20the%20real%20per%2Dform%20routing%3A%0A%0A%7C%20Page%20%7C%20Live%20route%20%7C%20Recipients%20%7C%0A%7C%2D%2D%2D%7C%2D%2D%2D%7C%2D%2D%2D%7C%0A%7C%20%60%2Fcontact%2F%60%20%7C%20%60POST%20%2Finternet%2Fi2i%60%20%7C%20ICJIA%27s%20admin%20mailbox%2C%20copied%20to%20Andrea%20Gatewood%20and%20Webster%20Vital%20%7C%0A%7C%20%60%2Fspotlight%2Dsubmission%2F%60%20%7C%20%60POST%20%2Finternet%2Fi2i%2Dspotlight%60%20%7C%20The%20same%2C%20for%20now%3A%20see%20section%204%2C%20%22Confirm%20the%20spotlight%20recipients%22%20%7C%0A%0A%23%23%23%20Then%20update%20the%20tests%2C%20which%20are%20pinned%20to%20test%20mode%20on%20purpose%0A%0ASetting%20%60TEST%5FMODE%5FROUTE%60%20to%20%60null%60%20%2A%2Aturns%20the%20suite%20red%2A%2A%2E%20That%20is%0Adeliberate%20%E2%80%94%20it%20makes%20a%20silent%20flip%20impossible%20in%20either%20direction%2E%0A%0A%2D%20%60astro%2Ftests%2Funit%2FsubmitForm%2Etest%2Ets%60%20%E2%80%94%20change%20%60MAIL%60%20to%0A%20%20%60https%3A%2F%2Fmail%2Eicjia%2Ecloud%2Finternet%2Fi2i%60%2C%20and%20replace%20the%20two%0A%20%20%60TEST%20MODE%3A%60%20tests%20with%20an%20assertion%20that%20%60mailRoute%60%20reaches%0A%20%20%60%2Finternet%2F%3Croute%3E%60%2E%0A%2D%20%60astro%2Ftests%2Fe2e%2Fv3%2Dforms%2Etest%2Ets%60%20%E2%80%94%20change%20%60MAIL%60%20back%20to%0A%20%20%60%27%2A%2A%2Finternet%2Fi2i%27%60%2C%20and%20the%20spotlight%20route%20expectation%20from%20%60%5B%27%2Ftest%27%5D%60%0A%20%20to%20%60%5B%27%2Finternet%2Fi2i%2Dspotlight%27%5D%60%2E%0A%2D%20%60astro%2Ftests%2Fe2e%2Fforms%2Dscenarios%2Etest%2Ets%60%20%E2%80%94%20the%20scenario%20%2A%2A%22Submissions%20go%0A%20%20to%20the%20test%20mailbox%20while%20the%20site%20is%20in%20preview%22%2A%2A%20exists%20to%20fail%20here%2E%0A%20%20Rewrite%20it%20as%20%2A%22Submissions%20go%20to%20i2i%20staff%22%2A%2C%20asserting%20%60state%2Epaths%60%0A%20%20equals%20%60%5B%27%2Finternet%2Fi2i%27%5D%60%2C%20and%20drop%20the%20assertion%20that%20the%20red%20%22Test%20mode%22%0A%20%20notice%20is%20on%20the%20page%2E%20Change%20%60MAIL%5FTEST%60%20to%20%60%27%2A%2A%2Finternet%2F%2A%2A%27%60%2E%0A%2D%20%60astro%2Ftests%2Ffeatures%2Fforms%2Efeature%60%20%E2%80%94%20rename%20the%20matching%20scenario%20to%20the%0A%20%20same%20new%20wording%2E%20%60astro%2Ftests%2Funit%2Ffeatures%2Etest%2Ets%60%20fails%20if%20the%20feature%0A%20%20file%20and%20the%20test%20drift%20apart%2C%20so%20this%20cannot%20be%20skipped%3B%20that%20check%20is%0A%20%20why%20renaming%20one%20without%20the%20other%20is%20caught%20immediately%2E%0A%0A%23%23%23%20The%20on%2Dpage%20notice%20disappears%20by%20itself%0A%0A%60TestModeNotice%2Eastro%60%20renders%20a%20red%20%22Test%20mode%22%20panel%20at%20the%20top%20of%20both%20form%0Apages%20while%20%60TEST%5FMODE%5FROUTE%60%20is%20set%2C%20driven%20by%20the%20exported%20%60IS%5FTEST%5FMODE%60%2E%0AIt%20vanishes%20when%20the%20constant%20goes%20to%20%60null%60%20%E2%80%94%20nothing%20to%20remember%20to%20remove%2E%0A%28It%20used%20to%20live%20inside%20%60SiteForm%2Eastro%60%20as%20an%20amber%20strip%3B%20it%20moved%20out%20so%20it%0Acould%20sit%20at%20the%20top%20of%20the%20page%20rather%20than%20wherever%20the%20form%20happens%20to%20be%2E%29%0A%0A%23%23%23%20Verify%20after%20switching%0A%0A%60%60%60bash%0Acd%20astro%20%26%26%20pnpm%20build%0Agrep%20%2Dc%20%22Test%20mode%22%20dist%2Fcontact%2Findex%2Ehtml%20%20%20%20%20%20%20%20%20%20%20%20%23%20must%20be%200%0Agrep%20%2Do%20%22mail%2Eicjia%2Ecloud%2F%5Ba%2Dz%2F%2D%5D%2A%22%20dist%2F%5Fastro%2F%2A%2Ejs%20%7C%20sort%20%2Du%20%20%20%23%20must%20show%20%2Finternet%2F%E2%80%A6%0A%60%60%60%0A%0AThe%20switch%20moves%20the%20form%20script%27s%20CSP%20hash%20%E2%80%94%20see%20section%204%2C%20%22Re%2Dcheck%20the%0ACSP%20script%20hashes%22%2E%0A%0A%23%23%202%2E%20The%20Community%20Spotlight%20mail%20route%20is%20live%20%28done%29%0A%0A%2A%2ANo%20longer%20a%20blocker%2E%2A%2A%20The%20%60internet%2Fi2i%2Dspotlight%60%20route%20was%20added%20to%20the%0Amail%20server%20%28%60icjia%2Dnodemailer%2Fapp%2Ejs%60%29%2C%20deployed%2C%20and%20verified%20live%20on%0AAugust%2011%2C%202026%3A%0A%0A%7C%20Field%20%7C%20Value%20%7C%0A%7C%2D%2D%2D%7C%2D%2D%2D%7C%0A%7C%20%60to%60%20%7C%20ICJIA%27s%20admin%20mailbox%20%7C%0A%7C%20%60cc%60%20%7C%20Andrea%20Gatewood%20and%20Webster%20Vital%20%7C%0A%7C%20%60subject%60%20%7C%20%60i2i%20Community%20Spotlight%20Submission%60%20%7C%0A%0ASo%20section%201%20can%20be%20flipped%20to%20live%20routes%20without%20waiting%20on%20anything%20here%2E%0AThe%20recipient%20list%20is%20still%20worth%20confirming%20%E2%80%94%20see%20section%204%2E%0A%0A%3E%20%23%23%23%20Every%20message%20sent%20to%20a%20live%20form%20route%20is%20a%20real%20email%0A%3E%0A%3E%20The%20mail%20server%20has%20no%20dry%2Drun%20mode%2E%20Anything%20sent%20to%20an%20%60%2Finternet%2F%E2%80%A6%60%0A%3E%20route%20is%20delivered%20to%20i2i%20staff%20at%20once%2E%20To%20check%20whether%20a%20route%20exists%2C%0A%3E%20read%20the%20mail%20server%27s%20configuration%20or%20its%20%60%2Fstatus%60%20page%20%E2%80%94%20never%20send%20to%0A%3E%20the%20route%20to%20find%20out%2E%0A%3E%0A%3E%20This%20happened%20once%2E%20On%20August%2011%2C%202026%20a%20check%20meant%20only%20to%20confirm%20that%20the%0A%3E%20spotlight%20route%20existed%20was%20sent%20to%20it%2C%20and%20Andrea%20Gatewood%20and%20Webster%20Vital%0A%3E%20received%20an%20empty%20%22i2i%20Community%20Spotlight%20Submission%22%20email%2E%20It%20went%0A%3E%20straight%20to%20the%20mail%20server%2C%20bypassing%20the%20site%2C%20so%20no%20CMS%20record%20exists%20for%0A%3E%20it%20%28it%20will%20not%20appear%20among%20the%20test%20records%20in%20section%204%29%2E%0A%0A%23%23%203%2E%20The%20test%20route%20no%20longer%20copies%20the%20developer%20%28done%29%0A%0A%2A%2ANothing%20to%20do%20at%20merge%2E%2A%2A%20The%20temporary%20copy%20to%20the%20developer%20on%20the%20mail%0Aserver%27s%20%60%2Ftest%60%20route%20was%20removed%20and%20deployed%20ahead%20of%20the%20merge%0A%28%60icjia%2Dnodemailer%60%20commit%20%601d12fa0%60%29%2E%20%60%2Ftest%60%20is%20shared%20by%20the%20whole%20ICJIA%0Afleet%2C%20so%20the%20copy%20was%20receiving%20every%20developer%27s%20test%20messages%2C%20not%20just%0Ai2i%27s%3B%20there%20was%20no%20reason%20to%20leave%20it%20in%20place%20until%20merge%20day%2E%0A%0AThat%20commit%20also%20stopped%20the%20mail%20server%20sending%20an%20empty%20%60cc%60%20field%2E%0A%60obj%2Ecc%20%3D%20config%5Bentity%5D%2Ecc%20%7C%7C%20null%60%20was%20harmless%20while%20every%20route%20had%20a%20cc%20%E2%80%94%0A%60%2Ftest%60%20is%20now%20the%20only%20one%20that%20does%20not%2C%20so%20that%20branch%20had%20never%20actually%0Arun%2C%20and%20a%20live%20shared%20mail%20server%20is%20a%20poor%20place%20to%20discover%20how%20the%0Atransport%20handles%20a%20null%20recipient%2E%20It%20now%20omits%20the%20field%20entirely%2E%0A%0AVerified%20by%20running%20the%20mail%20server%20locally%20against%20deliberately%20invalid%0AMailgun%20credentials%20and%20reading%20%60logs%2Fmail%2Elog%60%2C%20so%20nothing%20was%20sent%3A%20the%0A%60%2Ftest%60%20route%20logged%20no%20%60cc%3D%60%2C%20and%20the%20control%20route%2C%20%60%2Finternet%2Fi2i%60%2C%20kept%20its%0Aown%2E%20After%20deploying%2C%20the%20mail%20server%27s%20%60%2Fstatus%60%20page%20reported%20Mailgun%0Ahealthy%2C%20with%20no%20failures%2E%0A%0A%3E%20%2A%2AThe%20%60intranet%2Fweb%60%20route%20copies%20the%20developer%20too%2C%20and%20that%20is%20correct%2E%0A%3E%20Leave%20it%2E%2A%2A%20Confirmed%20by%20the%20site%20owner%2E%20It%20is%20the%20ICJIA%20web%2Dsupport%20route%2C%0A%3E%20so%20the%20web%20developer%20is%20a%20genuine%20recipient%20there%20%E2%80%94%20unlike%20%60%2Ftest%60%2C%20where%20the%0A%3E%20copy%20was%20a%20temporary%20debugging%20aid%20on%20a%20route%20the%20whole%20fleet%20shares%2E%20Noted%0A%3E%20here%20because%20the%20two%20look%20identical%20in%20a%20search%20of%20the%20mail%20server%27s%0A%3E%20configuration%2C%20and%20the%20next%20person%20to%20find%20them%20should%20not%20%22finish%20the%20job%22%0A%3E%20by%20removing%20this%20one%20too%2E%0A%0A%23%23%204%2E%20Launch%2Dday%20housekeeping%0A%0A%2D%20%2A%2ACheck%20that%20visitor%20analytics%20came%20back%2E%2A%2A%20Nothing%20to%20change%3A%20since%0A%20%202026%2D09%2D23%20%60BaseLayout%2Eastro%60%20adds%20the%20Plausible%20tag%20only%20when%20Netlify%27s%0A%20%20%60CONTEXT%60%20is%20%60production%60%2C%20so%20the%20draft%20stopped%20counting%20as%20the%20live%20site%0A%20%20and%20the%20launch%20build%20brings%20the%20tag%20back%2E%20After%20the%20launch%20deploy%2C%20open%20the%0A%20%20Plausible%20dashboard%20for%20i2i%2Eillinois%2Egov%20and%20confirm%20live%20visits%20appear%0A%20%20within%20the%20hour%3B%20view%20the%20source%20of%20any%20live%20page%20and%20look%20for%0A%20%20%60plausible%2Eicjia%2Ecloud%60%2E%0A%2D%20%2A%2ADelete%20the%20test%20records%20from%20the%20CMS%2E%2A%2A%20Connectivity%20checks%20during%0A%20%20development%20created%20entries%20in%20Strapi%27s%20%60forms%60%20collection%20%28at%20least%20id%0A%20%20%2A%2A26%2A%2A%2C%20%60type%3A%20%22connectivity%20check%22%60%29%2C%20plus%20whatever%20test%2Dmode%20submissions%0A%20%20get%20made%20while%20reviewing%20the%20branch%2E%20The%20public%20role%20can%20only%20%60create%60%2C%20so%0A%20%20these%20must%20be%20removed%20from%20the%20Strapi%20admin%2E%0A%0A%20%20Known%20records%20created%20while%20testing%20the%20deployed%20branch%20%282026%2D08%2D11%29%2C%20all%0A%20%20sent%20from%20Chris%20Schweda%27s%20own%20address%3A%0A%0A%20%20%7C%20Form%20%7C%20Subject%20%2F%20Organization%20%7C%20Note%20%7C%0A%20%20%7C%2D%2D%2D%7C%2D%2D%2D%7C%2D%2D%2D%7C%0A%20%20%7C%20%60i2i%20Contact%20Form%60%20%7C%20%22v3%20branch%20deploy%20test%22%20%7C%20Emailed%20to%20the%20test%20inbox%2E%20%7C%0A%20%20%7C%20%60i2i%20Community%20Spotlight%60%20%7C%20%22v3%20Branch%20Deploy%20Check%22%20%7C%20Emailed%20to%20the%20test%20inbox%2E%20%7C%0A%20%20%7C%20%60i2i%20Contact%20Form%60%20%7C%20%22failure%20path%20check%22%20%7C%20%2A%2ANo%20email%2A%2A%20%E2%80%94%20the%20mail%20response%20was%20forced%20to%20fail%20in%20the%20browser%20to%20confirm%20the%20form%20reports%20failure%20rather%20than%20success%2E%20The%20CMS%20record%20still%20exists%2E%20%7C%0A%2D%20%2A%2AConfirm%20the%20spotlight%20recipients%2E%2A%2A%20Section%202%27s%20copy%20list%20is%20taken%20from%0A%20%20the%20contact%20form%27s%20route%20as%20a%20starting%20point%2E%20Spotlight%20requests%20may%20belong%0A%20%20to%20whoever%20curates%20that%20section%20instead%20%E2%80%94%20a%20question%20for%20i2i%2C%20listed%20in%0A%20%20%2AWhat%20i2i%20Needs%20to%20Do%2A%2E%0A%2D%20%2A%2ARe%2Dcheck%20the%20CSP%20script%20hashes%2E%2A%2A%20Every%20inline%20script%20is%20allowed%20by%20its%0A%20%20SHA%2D256%20hash%20in%20%2A%2Aall%20three%2A%2A%20%60script%2Dsrc%60%20blocks%20of%20%60netlify%2Etoml%60%20%28the%0A%20%20recipe%20is%20in%20its%20header%20comment%29%2E%20If%20%60SiteForm%2Eastro%60%20changes%20%2Aor%20any%20module%0A%20%20it%20imports%20does%2A%20%E2%80%94%20%60src%2Flib%2FsubmitForm%2Ets%60%20in%20particular%2C%20which%20the%20section%0A%20%201%20switch%20edits%20%E2%80%94%20Astro%20re%2Dbundles%20the%20inline%20script%20and%20its%20hash%20changes%3B%0A%20%20the%20same%20goes%20for%20the%20photo%20gallery%27s%20script%20in%20%60MediaSlider%2Eastro%60%2E%0A%0A%20%20This%20is%20no%20longer%20a%20manual%20watch%20item%3A%20%60tests%2Funit%2Fbuild%2Etest%2Ets%60%20compares%0A%20%20every%20inline%20script%20in%20%60dist%2F%60%20against%20the%20allow%2Dlist%2C%20fails%20on%20drift%2C%20and%0A%20%20prints%20the%20new%20hash%2E%20It%20is%20listed%20here%20anyway%20because%20the%20failure%20mode%20is%0A%20%20severe%20and%20silent%20%E2%80%94%20a%20stale%20hash%20disables%20both%20forms%20in%20production%20while%0A%20%20every%20page%20still%20renders%20perfectly%2E%0A%0A%20%20Since%202026%2D08%2D21%20the%20same%20test%20file%20also%20fails%20on%20any%20inline%20%60on%2A%3D%22%22%60%0A%20%20attribute%20anywhere%20in%20%60dist%2F%60%2E%20Those%20are%20refused%20by%20the%20CSP%20just%20like%20an%0A%20%20unlisted%20script%2C%20and%20the%20search%20page%20shipped%20with%20one%20for%20months%0A%20%20%28%60onsubmit%3D%22event%2EpreventDefault%28%29%3B%22%60%20%E2%80%94%20so%20Enter%20reloaded%20the%20page%20and%0A%20%20wiped%20the%20results%2C%20on%20the%20live%20site%29%2E%20Handlers%20go%20in%20the%20bundled%20scripts%2E%0A%0A%2D%20%2A%2AUpdate%20the%20dependencies%2E%2A%2A%20%60pnpm%20audit%60%20on%202026%2D08%2D21%20listed%2022%20advisories%0A%20%20%2813%20high%2C%207%20moderate%2C%202%20low%29%2E%20None%20is%20reachable%20by%20a%20visitor%20%E2%80%94%20the%20deploy%20is%0A%20%20static%20HTML%2C%20and%20the%20flagged%20code%20runs%20at%20build%20time%20or%20in%20development%0A%20%20tools%20%E2%80%94%20but%20a%20state%20site%20should%20not%20ship%20with%20a%20red%20audit%2E%20The%20advisories%0A%20%20are%20classified%20in%20%60security%2Dreview%2Emd%60%2C%20kept%20in%20the%20repository%2E%20To%20clear%0A%20%20most%20of%20them%20without%20a%20major%20upgrade%3A%0A%0A%20%20%60%60%60bash%0A%20%20cd%20astro%0A%20%20pnpm%20update%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20in%2Drange%3A%20astro%206%2E4%2Ex%2C%20js%2Dyaml%2C%20linkify%2Dit%2C%20svgo%2C%20vite%2C%20postcss%2C%20%E2%80%A6%0A%20%20pnpm%20add%20sharp%40%5E0%2E35%2E3%20%20%20%20%20%20%20%20%20%20%20%23%20out%20of%20range%2C%20so%20explicit%0A%20%20pnpm%20audit%0A%20%20pnpm%20build%20%26%26%20pnpm%20test%20%20%20%20%20%20%20%20%20%20%23%20the%20CSP%2Dhash%20test%20says%20whether%20a%20re%2Dbundle%20moved%20a%20hash%0A%20%20pnpm%20test%3Ae2e%0A%20%20%60%60%60%0A%0A%20%20The%20three%20advisories%20that%20remain%20need%20Astro%207%20and%20concern%20features%20this%0A%20%20site%20does%20not%20use%20%28View%20Transitions%2C%20hydrated%20islands%2C%20spread%20attributes%29%2E%0A%20%20Take%20them%20with%20the%20Astro%207%20upgrade%20when%20that%20is%20planned%2C%20not%20the%20week%20of%0A%20%20the%20merge%2E%20%2A%2AWhatever%20moves%20a%20hash%3A%20update%20all%20three%20%60script%2Dsrc%60%20blocks%2E%2A%2A%0A%0A%2D%20%2A%2AConsider%20running%20the%20build%20guards%20on%20Netlify%2E%2A%2A%20Today%20the%20CSP%2Dhash%20and%0A%20%20inline%2Dhandler%20tests%20in%20%60tests%2Funit%2Fbuild%2Etest%2Ets%60%20run%20only%20when%20someone%20runs%0A%20%20%60pnpm%20test%60%3B%20Netlify%27s%20command%20is%20%60pnpm%20build%60%20alone%2E%20Changing%20it%20to%0A%20%20%60pnpm%20build%20%26%26%20pnpm%20vitest%20run%20tests%2Funit%2Fbuild%2Etest%2Ets%60%20makes%20a%20stale%20hash%0A%20%20fail%20the%20deploy%20instead%20of%20the%20forms%2E%20Optional%2C%20but%20cheap%20%E2%80%94%20and%20the%20flip%20in%0A%20%20section%201%20is%20exactly%20the%20kind%20of%20edit%20that%20moves%20the%20form%20bundle%27s%20hash%2E%0A%0A%23%23%205%2E%20Content%20decisions%20still%20open%20%28not%20blockers%29%0A%0A%2D%20%60program%2Doverview%2Eastro%60%20keeps%20the%20live%20site%27s%20%22Strategic%20relationships%22%20as%0A%20%20the%20last%20capacity%2Dbuilding%20service%3B%20the%20design%20comp%20says%20%22Strategic%0A%20%20Management%22%2E%20Left%20alone%20deliberately%20%E2%80%94%20that%20is%20i2i%27s%20call%2C%20not%20a%20build%0A%20%20decision%2E%0A%2D%20The%20home%20splash%20uses%20CSS%20gradients%20where%20the%20comp%20shows%20a%20washed%2Dout%0A%20%20photograph%2E%20No%20clean%20copy%20of%20that%20photo%20exists%20in%20%60docs%2Fv3%60%20%28it%20is%20composited%0A%20%20into%20a%20flattened%20PNG%29%2E%20Dropping%20a%20real%20photo%20in%20is%20a%20one%2Dline%20change%0A%20%20documented%20at%20the%20top%20of%20%60HomeSplash%2Eastro%60%2E%0A%0AEverything%20else%20i2i%20still%20has%20to%20decide%20or%20supply%20is%20in%20%2AWhat%20i2i%20Needs%20to%0ADo%2A%2C%20the%20first%20document%20in%20this%20portal%2E%0A%0A%23%23%206%2E%20The%20archive%20switch%20is%20in%20the%20CMS%20%28nothing%20to%20do%20at%20merge%29%0A%0AWeek%208%20added%20an%20%60isArchived%60%20toggle%20to%20the%20site%3A%20every%20collection%20type%20can%20be%0Aswitched%20to%20archived%2C%20and%20the%20entry%20is%20then%20kept%20in%20full%2C%20dated%2C%20on%20%60%2Farchive%2F%60%2E%0A%2A%2AThe%20Strapi%20content%20types%20have%20the%20field%2A%2A%20%28added%202026%2D09%2D22%20on%20all%20seven%0Atypes%3B%20see%20%60docs%2Fv3%2FCMS%2DARCHIVE%2DFIELD%2Emd%60%29%2E%0A%0A%2A%2AFirst%20use%2C%202026%2D09%2D24%3A%2A%2A%20the%20%22i2i%20Team%20Growth%22%20announcement%20and%20the%202023%0Agraduation%20were%20switched%20to%20archived%2C%20and%20with%20them%20the%20Cohort%20Graduations%0Apage%2C%20which%20holds%20nothing%20else%20and%20comes%20back%20by%20itself%20when%20a%20new%20graduation%0Ais%20published%2E%20How%20archived%20material%20is%20reached%2C%20by%20the%20user%27s%20instruction%3A%0A%0A%2D%20An%20archived%20page%27s%20old%20address%2C%20and%20its%20card%20in%20any%20list%2C%20say%20it%20has%20been%0A%20%20archived%2C%20since%20when%2C%20and%20that%20it%20is%20available%20on%20request%20by%20email%20to%0A%20%20i2i%27s%20published%20contact%20address%20%28the%20one%20on%20the%20Contact%20page%29%2C%20including%20the%0A%20%20page%27s%20address%20%28the%20email%20link%20fills%20it%20in%29%2E%0A%2D%20%60%2Farchive%2F%60%20is%20not%20linked%20from%20anywhere%2C%20not%20in%20the%20sitemap%2C%20carries%0A%20%20%60noindex%60%20%28plus%20an%20%60X%2DRobots%2DTag%60%20header%20for%20everything%20under%20%60%2Farchive%2F%60%29%2C%0A%20%20and%20is%20left%20out%20of%20site%20search%2C%20as%20is%20everything%20archived%2E%0A%2D%20The%20Cohort%20Graduations%20menu%20link%20and%20the%20Resources%20card%20for%20the%202023%0A%20%20graduation%20leave%20the%20site%20while%20the%20graduations%20are%20archived%2E%0A%0AThe%20live%20site%27s%20code%20predates%20the%20switch%20and%20ignores%20it%2C%20so%20both%20pages%20stay%0Aon%20i2i%2Eillinois%2Egov%2C%20unchanged%2C%20until%20launch%2E%20One%20thing%20to%20check%20with%20whoever%0Akeeps%20the%20CMS%3A%20if%20the%20Strapi%20project%20is%20deployed%20from%20git%2C%20the%20seven%0A%60schema%2Ejson%60%20changes%20the%20Content%2DType%20Builder%20wrote%20on%20the%20server%20need%20to%20be%0Acommitted%20there%2E%0A%0A%23%23%207%2E%20The%20documentation%20portal%20stays%20off%20the%20live%20site%20%28nothing%20to%20do%20at%20merge%29%0A%0A%60astro%2Fdocs%2Dportal%2F%60%20publishes%20a%20documentation%20portal%20at%20%60%2Fdocs%2F%60%3A%20this%0Achecklist%2C%20%2AWhat%20i2i%20Needs%20to%20Do%2A%2C%20the%20progress%20report%2C%20the%20IDS%20accessibility%0Aassessment%20and%20the%20health%20check%2C%20as%20cards%20at%20%60%2Fdocs%2Fv3%2F%60%2C%20each%20wrapped%20in%20a%0Adark%20shell%2E%20It%20is%20%2A%2Apublic%20and%20unindexed%2A%2A%20%E2%80%94%20a%20%60noindex%2C%20nofollow%60%20meta%20tag%20on%0Aevery%20page%2C%20plus%20an%20%60X%2DRobots%2DTag%60%20header%20for%20%60%2Fdocs%2F%2A%60%20in%20%60netlify%2Etoml%60%20%E2%80%94%0Aand%20%2A%2Atemporary%2A%2A%2E%20It%20publishes%20an%20allowlist%20%28%60docs%2Ejson%60%29%2C%20and%20its%20build%0Afails%20if%20anything%20it%20would%20publish%20contains%20an%20email%20address%2E%0A%0AIt%20cannot%20reach%20i2i%2Eillinois%2Egov%3A%20%60astro%2Fdocs%2Dportal%2Fbuild%2Emjs%60%20runs%20before%0A%60astro%20build%60%20and%2C%20when%20Netlify%27s%20%60CONTEXT%60%20is%20%60production%60%20%28the%20%60main%60%0Abuild%29%2C%20deletes%20%60public%2Fdocs%2F%60%20and%20writes%20nothing%2E%20After%20the%20merge%2C%0A%60https%3A%2F%2Fi2i%2Eillinois%2Egov%2Fdocs%2F%60%20stays%20a%20404%20with%20nothing%20to%20remember%2C%20and%0A%60pnpm%20test%3Aportal%60%20checks%20exactly%20that%2E%0A%0A%2D%20%2A%2AThe%20docs%20site%20builds%20it%20too%2E%2A%2A%20i2i%2Ddocs%2Enetlify%2Eapp%20%28password%2Dprotected%2C%0A%20%20production%20branch%20%60v3%60%29%20runs%20the%20same%20generator%20from%20%60docs%2Fv3%2Fpublish%2Esh%60%2C%0A%20%20with%20%60%2D%2Dignore%2Dcontext%60%2C%20and%20serves%20the%20portal%20as%20its%20whole%20site%2E%20Merging%0A%20%20%60v3%60%20into%20%60main%60%20does%20not%20affect%20it%2E%20Retiring%20the%20portal%20does%3A%20retire%20or%0A%20%20re%2Dpoint%20that%20site%20first%2C%20or%20its%20next%20build%20fails%20and%20Netlify%20keeps%20serving%0A%20%20the%20last%20good%20deploy%20without%20saying%20so%2E%0A%2D%20%2A%2ATo%20retire%20it%20entirely%3A%2A%2A%20delete%20%60astro%2Fdocs%2Dportal%2F%60%3B%20the%0A%20%20%60node%20docs%2Dportal%2Fbuild%2Emjs%20%26%26%20%60%20prefix%20and%20the%20%60docs%3Aportal%60%20%2F%20%60test%3Aportal%60%0A%20%20scripts%20in%20%60astro%2Fpackage%2Ejson%60%3B%20%60%2Fpublic%2Fdocs%2F%60%20in%20%60astro%2F%2Egitignore%60%3B%20the%0A%20%20two%20%60%2Fdocs%2F%60%20header%20blocks%20in%20%60netlify%2Etoml%60%3B%20the%20%60%40source%20not%60%20line%20in%0A%20%20%60astro%2Fsrc%2Fstyles%2Fglobal%2Ecss%60%3B%20the%20%60dist%2Fdocs%60%20skip%20in%0A%20%20%60astro%2Ftests%2Funit%2Fbuild%2Etest%2Ets%60%3B%20and%20the%20portal%27s%20tests%0A%20%20%28%60astro%2Ftests%2Funit%2FdocsPortal%2A%2Etest%2Ets%60%2C%20%60astro%2Ftests%2Ffeatures%2Fdocs%2Dportal%2Efeature%60%2C%0A%20%20%60astro%2Ftests%2Fe2e%2Fdocs%2Dportal%2Etest%2Ets%60%29%2E%0A%2D%20%2A%2ATo%20ship%20it%20to%20production%20after%20all%3A%2A%2A%20remove%20the%20%60CONTEXT%20%3D%3D%3D%20%27production%27%60%0A%20%20early%20return%20in%20%60generate%28%29%60%20%E2%80%94%20and%20decide%20first%20whether%20these%20reports%20should%0A%20%20be%20public%20on%20the%20state%20site%2E%0A%0A%23%23%208%2E%20Draft%2Donly%20notices%20hide%20themselves%20on%20the%20live%20site%20%28nothing%20to%20do%20at%20merge%29%0A%0AThe%20red%20%22content%20needed%22%20notices%20%28the%20stale%2Dnews%20panel%20on%20%60%2Fannouncements%2F%60%2C%0Athe%20status%20panel%20and%20the%20Cohort%20III%20roster%20warning%20on%20%60%2Fcohorts%2F%60%29%20and%20the%0Adashed%20%22Logo%20needed%22%20tiles%20are%20requests%20to%20i2i%2C%20shown%20so%20reviewers%20can%20see%20what%0Ais%20outstanding%2E%20They%20render%20on%20every%20build%20%2A%2Aexcept%2A%2A%20Netlify%27s%0A%60CONTEXT%3Dproduction%60%20one%20%28%60astro%2Fsrc%2Flib%2FbuildContext%2Ets%60%29%3A%20the%20live%20site%20gets%0Athe%20finished%20page%2C%20and%20a%20logo%2Dless%20organization%20gets%20a%20plain%20white%20tile%2E%20The%0A%2A%2ATest%20mode%2A%2A%20notice%20is%20the%20one%20exception%20and%20shows%20on%20production%20too%2C%20so%20a%0Amerge%20that%20left%20the%20forms%20on%20the%20test%20route%20would%20say%20so%20on%20the%20live%20page%2E%0A%0A%2D%20To%20see%20the%20live%20look%20before%20merging%3A%20%60CONTEXT%3Dproduction%20pnpm%20build%20%26%26%20pnpm%20preview%60%2E%0A%2D%20%60tests%2Funit%2Fbuild%2Etest%2Ets%60%20checks%20the%20build%20it%20is%20given%3A%20the%20notices%20on%20a%0A%20%20draft%20build%2C%20none%20of%20them%20on%20a%20production%20one%2E%0A%0A%23%23%209%2E%20Old%20addresses%20keep%20working%20%28nothing%20to%20do%20at%20merge%29%0A%0ADr%2E%20Michelle%20Martinez%27s%20biography%20was%20re%2Dslugged%20in%20the%20CMS%20on%202026%2D09%2D24%2C%0Afrom%20%60biography%60%20to%20%60dr%2Dmichelle%2Dmartinez%60%2E%20The%20CMS%20is%20shared%2C%20so%20the%20live%0Asite%20moved%20with%20it%20the%20same%20morning%2C%20and%20its%20old%20address%2C%0A%60%2Fbiographies%2Fbiography%2F%60%2C%20has%20returned%20404%20there%20since%2E%20On%20%60v3%60%2C%20%60netlify%2Etoml%60%0Aredirects%20the%20old%20address%20to%20the%20new%20one%20%28301%29%2C%20so%20the%20launch%20brings%20the%20old%0Aaddress%20back%20to%20life%3B%20%60tests%2Funit%2Fbuild%2Etest%2Ets%60%20checks%20that%20every%20redirect%0Alands%20on%20a%20page%20that%20exists%2E%0A%0A%2D%20%2A%2AUntil%20launch%2A%2A%2C%20the%20live%20site%20%28%60main%60%29%20has%20no%20such%20redirect%2E%20Adding%20the%0A%20%20same%20%60%5B%5Bredirects%5D%5D%60%20block%20to%20%60main%60%27s%20%60netlify%2Etoml%60%20would%20fix%20it%20now%2E%0A%2D%20%2A%2AAny%20future%20re%2Dslug%2A%2A%20needs%20the%20same%3A%20one%20%60%5B%5Bredirects%5D%5D%60%20block%2C%20old%0A%20%20address%20to%20new%2E%0A" rel="alternate" type="text/markdown" title="Markdown source"><link href="data:text/markdown,%23%20Merge%20Checklist%20%E2%80%94%20LLM%2Dready%20edition%0A%0AEvery%20step%20from%20the%20draft%20to%20the%20live%20i2i%20website%20%C2%B7%20September%202026%0A%0A%3E%20%2A%2AWhat%20this%20file%20is%2E%2A%2A%20A%20plain%2Dtext%20copy%20of%20the%20report%20at%20https%3A%2F%2Fi2i%2Ddocs%2Enetlify%2Eapp%2FMERGE%2DCHECKLIST%2Ehtml%2C%20prepared%20so%20that%20anyone%20%E2%80%94%20a%20manager%2C%20an%20accessibility%20advocate%2C%20an%20auditor%20%E2%80%94%20can%20paste%20it%20into%20an%20AI%20assistant%20%28Claude%2C%20ChatGPT%2C%20Gemini%20or%20any%20other%29%20and%20ask%20it%20to%20check%20the%20document%2E%20Pictures%20are%20replaced%20with%20their%20written%20descriptions%20in%20square%20brackets%3B%20nothing%20else%20is%20changed%2E%20The%20Markdown%20source%20and%2C%20for%20the%20audit%2C%20the%20raw%20results%20as%20JSON%20are%20published%20beside%20it%2E%0A%3E%0A%3E%20%2A%2AHow%20to%20use%20it%2E%2A%2A%20Paste%20the%20whole%20file%20into%20the%20assistant%2C%20then%20ask%2C%20for%20example%3A%20%22Summarise%20what%20was%20checked%20and%20what%20was%20found%2E%22%20%22List%20every%20claim%20in%20this%20document%20that%20could%20be%20verified%20against%20the%20live%20site%2C%20and%20say%20how%2E%22%20%22Is%20anything%20here%20internally%20inconsistent%3F%22%20%22What%20would%20a%20screen%2Dreader%20user%20still%20struggle%20with%3F%22%20%22Re%2Drun%20the%20checks%3A%20which%20free%20tools%20were%20used%2C%20on%20which%20pages%2C%20and%20with%20what%20settings%3F%22%0A%3E%0A%3E%20%2A%2AA%20note%20on%20scale%2E%2A%2A%20Numbers%20in%20the%20document%20are%20exact%20counts%20from%20the%20tools%20named%20beside%20them%3B%20times%20are%20Central%20Time%20on%20the%20date%20given%2E%20Where%20a%20tool%20could%20not%20decide%20something%2C%20the%20document%20says%20so%20and%20records%20the%20hand%20check%20that%20settled%20it%2E%0A%3E%0A%3E%20What%20i2i%20still%20has%20to%20supply%2C%20in%20the%20same%20plain%2Dtext%20form%2C%20is%20at%20https%3A%2F%2Fi2i%2Ddocs%2Enetlify%2Eapp%2Fi2i%2Dcontent%2Dchecklist%2Ellm%2Emd%2E%0A%3E%0A%3E%20%2A%2AIf%20you%20are%20checking%20this%20site%20yourself%20and%20do%20not%20have%20ICJIA%27s%20MCP%20servers%20%E2%80%94%20you%20do%20not%20need%20them%2E%2A%2A%20The%20four%20servers%20named%20in%20these%20reports%20%28lightcap%2C%20axecap%2C%20contrastcap%2C%20viewcap%29%20are%20thin%20wrappers%20that%20let%20an%20AI%20assistant%20drive%20four%20ordinary%2C%20free%20tools%2E%20The%20tools%20themselves%20produced%20every%20number%20in%20this%20document%2C%20and%20all%20four%20can%20be%20run%20without%20any%20assistant%20or%20server%3A%0A%3E%0A%3E%20%2D%20%2A%2ALighthouse%20%28Google%29%2A%2A%20is%20built%20into%20the%20Chrome%20browser%3A%20open%20the%20page%2C%20press%20F12%2C%20choose%20the%20%2ALighthouse%2A%20tab%2C%20tick%20all%20four%20categories%2C%20choose%20%2AMobile%2A%20or%20%2ADesktop%2A%2C%20and%20click%20%2AAnalyze%20page%20load%2A%2E%20Or%20paste%20the%20address%20into%20https%3A%2F%2Fpagespeed%2Eweb%2Edev%2F%2E%20Or%20on%20a%20command%20line%3A%20%60npx%20lighthouse%20%3Caddress%3E%20%2D%2Dview%60%20%28add%20%60%2D%2Dpreset%3Ddesktop%60%20for%20the%20desktop%20profile%29%2E%0A%3E%20%2D%20%2A%2Aaxe%2Dcore%20%28Deque%29%2A%2A%20is%20the%20free%20axe%20DevTools%20browser%20extension%20for%20Chrome%2C%20Edge%20or%20Firefox%3A%20open%20the%20page%2C%20press%20F12%2C%20choose%20the%20%2Aaxe%20DevTools%2A%20tab%20and%20click%20%2AScan%20all%20of%20my%20page%2A%20%28tick%20%2ABest%20practices%2A%20to%20match%20these%20reports%29%2E%20Or%20on%20a%20command%20line%3A%20%60npx%20%40axe%2Dcore%2Fcli%20%3Caddress%3E%60%2E%20For%20dark%20mode%2C%20first%20set%20the%20browser%27s%20%2ARendering%2A%20panel%20%28or%20the%20device%20itself%29%20to%20prefer%20a%20dark%20colour%20scheme%2E%0A%3E%20%2D%20%2A%2AColour%20contrast%2A%2A%3A%20the%20axe%20scan%20above%20measures%20text%20on%20plain%20backgrounds%3B%20for%20text%20over%20a%20gradient%20or%20a%20photograph%2C%20select%20the%20text%20in%20Chrome%20DevTools%20and%20read%20the%20contrast%20ratio%20shown%20on%20its%20colour%20swatch%2C%20or%20use%20https%3A%2F%2Fwebaim%2Eorg%2Fresources%2Fcontrastchecker%2F%20or%20https%3A%2F%2Fwave%2Ewebaim%2Eorg%2F%2E%0A%3E%20%2D%20%2A%2AScreenshots%2A%2A%3A%20Chrome%20DevTools%20%3E%20%2ARun%20command%2A%20%3E%20%2ACapture%20full%20size%20screenshot%2A%2C%20in%20a%20phone%2Dsized%20and%20a%20desktop%2Dsized%20window%2E%0A%3E%0A%3E%20Expect%20the%20same%20Accessibility%2C%20Best%20Practices%20and%20SEO%20scores%20to%20the%20point%2C%200%20axe%2Dcore%20violations%2C%20and%20a%20Performance%20score%20within%20a%20few%20points%20%28it%20is%20a%20timing%20measurement%20and%20moves%20a%20little%20between%20runs%29%2E%20The%20pages%2C%20the%20settings%20and%20the%20exact%20figures%20to%20compare%20against%20are%20all%20in%20this%20document%2E%20The%20accessibility%20audit%20also%20contains%20an%20independent%20audit%20made%20with%20exactly%20these%20official%20packages%2C%20with%20no%20MCP%20server%20involved%2C%20placed%20beside%20the%20MCP%20results%20page%20by%20page%2E%0A%2D%2D%2D%0A%0A%0A%3E%20%23%23%20If%20you%20read%20one%20thing%2C%20read%20this%0A%3E%0A%3E%20%2A%2ALaunch%20takes%20one%20code%20change%20and%20some%20clean%2Dup%2E%2A%2A%20While%20the%20new%20site%20is%20a%20draft%2C%20its%20two%20forms%20send%20every%20message%20to%20a%20test%20mailbox%2C%20so%20nothing%20reaches%20i2i%20staff%20during%20review%2E%20At%20launch%2C%20Chris%20Schweda%20changes%20one%20line%20so%20the%20forms%20go%20to%20i2i%20staff%20again%20%28section%201%29%2E%0A%3E%0A%3E%20%2A%2ABefore%20launch%20day%3A%2A%2A%20delete%20the%20test%20messages%20from%20the%20CMS%2C%20confirm%20who%20should%20receive%20Community%20Spotlight%20requests%2C%20and%20update%20the%20software%20the%20site%20is%20built%20with%20%28section%204%29%2E%0A%3E%0A%3E%20%2A%2AEverything%20else%20is%20done%20or%20switches%20itself%2E%2A%2A%20The%20spotlight%20form%27s%20mail%20route%20is%20live%2C%20and%20visitor%20counting%2C%20the%20documentation%20pages%2C%20the%20draft%27s%20%22content%20needed%22%20notices%20and%20old%20web%20addresses%20all%20look%20after%20themselves%20%28sections%202%2C%203%20and%206%20to%209%29%2E%0A%0A%23%23%20Contents%0A%0A1%2E%20%5BThe%20one%20change%20that%20matters%3A%20send%20the%20forms%20to%20i2i%20staff%5D%28%23the%2Done%2Dchange%2Dthat%2Dmatters%2Dsend%2Dthe%2Dforms%2Dto%2Di2i%2Dstaff%29%0A2%2E%20%5BThe%20Community%20Spotlight%20mail%20route%20is%20live%20%28done%29%5D%28%23the%2Dcommunity%2Dspotlight%2Dmail%2Droute%2Dis%2Dlive%2Ddone%29%0A3%2E%20%5BThe%20test%20route%20no%20longer%20copies%20the%20developer%20%28done%29%5D%28%23the%2Dtest%2Droute%2Dno%2Dlonger%2Dcopies%2Dthe%2Ddeveloper%2Ddone%29%0A4%2E%20%5BLaunch%2Dday%20housekeeping%5D%28%23launch%2Dday%2Dhousekeeping%29%0A5%2E%20%5BContent%20decisions%20still%20open%20%28not%20blockers%29%5D%28%23content%2Ddecisions%2Dstill%2Dopen%2Dnot%2Dblockers%29%0A6%2E%20%5BThe%20archive%20switch%20is%20in%20the%20CMS%20%28nothing%20to%20do%20at%20merge%29%5D%28%23the%2Darchive%2Dswitch%2Dis%2Din%2Dthe%2Dcms%2Dnothing%2Dto%2Ddo%2Dat%2Dmerge%29%0A7%2E%20%5BThe%20documentation%20portal%20stays%20off%20the%20live%20site%20%28nothing%20to%20do%20at%20merge%29%5D%28%23the%2Ddocumentation%2Dportal%2Dstays%2Doff%2Dthe%2Dlive%2Dsite%2Dnothing%2Dto%2Ddo%2Dat%2Dmerge%29%0A8%2E%20%5BDraft%2Donly%20notices%20hide%20themselves%20on%20the%20live%20site%20%28nothing%20to%20do%20at%20merge%29%5D%28%23draft%2Donly%2Dnotices%2Dhide%2Dthemselves%2Don%2Dthe%2Dlive%2Dsite%2Dnothing%2Dto%2Ddo%2Dat%2Dmerge%29%0A9%2E%20%5BOld%20addresses%20keep%20working%20%28nothing%20to%20do%20at%20merge%29%5D%28%23old%2Daddresses%2Dkeep%2Dworking%2Dnothing%2Dto%2Ddo%2Dat%2Dmerge%29%0A%0AThings%20that%20are%20deliberately%20wrong%20on%20the%20%60v3%60%20branch%20so%20it%20can%20be%20tested%0Asafely%2C%20and%20%2A%2Amust%2A%2A%20be%20corrected%20before%20this%20branch%20merges%20to%20%60main%60%20%E2%80%94%20and%0Athe%20things%20that%20look%20after%20themselves%2C%20so%20nobody%20has%20to%20remember%20them%2E%0A%0A%23%23%201%2E%20The%20one%20change%20that%20matters%3A%20send%20the%20forms%20to%20i2i%20staff%0A%0A%2A%2AThis%20is%20the%20one%20that%20matters%2E%2A%2A%20Every%20form%20on%20%60v3%60%20sends%20to%20the%20mail%0Aserver%27s%20%60%2Ftest%60%20route%20%28%60https%3A%2F%2Fmail%2Eicjia%2Ecloud%2Ftest%60%29%2C%20which%20delivers%20only%0Ato%20ICJIA%27s%20admin%20mailbox%2C%20with%20no%20copies%20%E2%80%94%20so%20the%20forms%20can%20be%20exercised%20end%20to%0Aend%20without%20emailing%20i2i%20staff%2E%0A%0AThe%20redirect%20is%20unconditional%20and%20applies%20to%20%2A%2Aevery%2A%2A%20form%20that%20uses%0A%60submitForm%28%29%60%2C%20including%20any%20added%20later%2C%20regardless%20of%20the%20%60mailRoute%60%20prop%0Aits%20page%20passes%2E%0A%0A%23%23%23%20To%20switch%20to%20live%20routes%0A%0AEdit%20%2A%2Aone%20line%2A%2A%20in%20%60astro%2Fsrc%2Flib%2FsubmitForm%2Ets%60%3A%0A%0A%60%60%60ts%0Aconst%20TEST%5FMODE%5FROUTE%3A%20string%20%7C%20null%20%3D%20%27test%27%3B%20%20%20%2F%2F%20%E2%86%90%20change%20to%20null%0A%60%60%60%0A%0AThat%20restores%20the%20real%20per%2Dform%20routing%3A%0A%0A%7C%20Page%20%7C%20Live%20route%20%7C%20Recipients%20%7C%0A%7C%2D%2D%2D%7C%2D%2D%2D%7C%2D%2D%2D%7C%0A%7C%20%60%2Fcontact%2F%60%20%7C%20%60POST%20%2Finternet%2Fi2i%60%20%7C%20ICJIA%27s%20admin%20mailbox%2C%20copied%20to%20Andrea%20Gatewood%20and%20Webster%20Vital%20%7C%0A%7C%20%60%2Fspotlight%2Dsubmission%2F%60%20%7C%20%60POST%20%2Finternet%2Fi2i%2Dspotlight%60%20%7C%20The%20same%2C%20for%20now%3A%20see%20section%204%2C%20%22Confirm%20the%20spotlight%20recipients%22%20%7C%0A%0A%23%23%23%20Then%20update%20the%20tests%2C%20which%20are%20pinned%20to%20test%20mode%20on%20purpose%0A%0ASetting%20%60TEST%5FMODE%5FROUTE%60%20to%20%60null%60%20%2A%2Aturns%20the%20suite%20red%2A%2A%2E%20That%20is%0Adeliberate%20%E2%80%94%20it%20makes%20a%20silent%20flip%20impossible%20in%20either%20direction%2E%0A%0A%2D%20%60astro%2Ftests%2Funit%2FsubmitForm%2Etest%2Ets%60%20%E2%80%94%20change%20%60MAIL%60%20to%0A%20%20%60https%3A%2F%2Fmail%2Eicjia%2Ecloud%2Finternet%2Fi2i%60%2C%20and%20replace%20the%20two%0A%20%20%60TEST%20MODE%3A%60%20tests%20with%20an%20assertion%20that%20%60mailRoute%60%20reaches%0A%20%20%60%2Finternet%2F%3Croute%3E%60%2E%0A%2D%20%60astro%2Ftests%2Fe2e%2Fv3%2Dforms%2Etest%2Ets%60%20%E2%80%94%20change%20%60MAIL%60%20back%20to%0A%20%20%60%27%2A%2A%2Finternet%2Fi2i%27%60%2C%20and%20the%20spotlight%20route%20expectation%20from%20%60%5B%27%2Ftest%27%5D%60%0A%20%20to%20%60%5B%27%2Finternet%2Fi2i%2Dspotlight%27%5D%60%2E%0A%2D%20%60astro%2Ftests%2Fe2e%2Fforms%2Dscenarios%2Etest%2Ets%60%20%E2%80%94%20the%20scenario%20%2A%2A%22Submissions%20go%0A%20%20to%20the%20test%20mailbox%20while%20the%20site%20is%20in%20preview%22%2A%2A%20exists%20to%20fail%20here%2E%0A%20%20Rewrite%20it%20as%20%2A%22Submissions%20go%20to%20i2i%20staff%22%2A%2C%20asserting%20%60state%2Epaths%60%0A%20%20equals%20%60%5B%27%2Finternet%2Fi2i%27%5D%60%2C%20and%20drop%20the%20assertion%20that%20the%20red%20%22Test%20mode%22%0A%20%20notice%20is%20on%20the%20page%2E%20Change%20%60MAIL%5FTEST%60%20to%20%60%27%2A%2A%2Finternet%2F%2A%2A%27%60%2E%0A%2D%20%60astro%2Ftests%2Ffeatures%2Fforms%2Efeature%60%20%E2%80%94%20rename%20the%20matching%20scenario%20to%20the%0A%20%20same%20new%20wording%2E%20%60astro%2Ftests%2Funit%2Ffeatures%2Etest%2Ets%60%20fails%20if%20the%20feature%0A%20%20file%20and%20the%20test%20drift%20apart%2C%20so%20this%20cannot%20be%20skipped%3B%20that%20check%20is%0A%20%20why%20renaming%20one%20without%20the%20other%20is%20caught%20immediately%2E%0A%0A%23%23%23%20The%20on%2Dpage%20notice%20disappears%20by%20itself%0A%0A%60TestModeNotice%2Eastro%60%20renders%20a%20red%20%22Test%20mode%22%20panel%20at%20the%20top%20of%20both%20form%0Apages%20while%20%60TEST%5FMODE%5FROUTE%60%20is%20set%2C%20driven%20by%20the%20exported%20%60IS%5FTEST%5FMODE%60%2E%0AIt%20vanishes%20when%20the%20constant%20goes%20to%20%60null%60%20%E2%80%94%20nothing%20to%20remember%20to%20remove%2E%0A%28It%20used%20to%20live%20inside%20%60SiteForm%2Eastro%60%20as%20an%20amber%20strip%3B%20it%20moved%20out%20so%20it%0Acould%20sit%20at%20the%20top%20of%20the%20page%20rather%20than%20wherever%20the%20form%20happens%20to%20be%2E%29%0A%0A%23%23%23%20Verify%20after%20switching%0A%0A%60%60%60bash%0Acd%20astro%20%26%26%20pnpm%20build%0Agrep%20%2Dc%20%22Test%20mode%22%20dist%2Fcontact%2Findex%2Ehtml%20%20%20%20%20%20%20%20%20%20%20%20%23%20must%20be%200%0Agrep%20%2Do%20%22mail%2Eicjia%2Ecloud%2F%5Ba%2Dz%2F%2D%5D%2A%22%20dist%2F%5Fastro%2F%2A%2Ejs%20%7C%20sort%20%2Du%20%20%20%23%20must%20show%20%2Finternet%2F%E2%80%A6%0A%60%60%60%0A%0AThe%20switch%20moves%20the%20form%20script%27s%20CSP%20hash%20%E2%80%94%20see%20section%204%2C%20%22Re%2Dcheck%20the%0ACSP%20script%20hashes%22%2E%0A%0A%23%23%202%2E%20The%20Community%20Spotlight%20mail%20route%20is%20live%20%28done%29%0A%0A%2A%2ANo%20longer%20a%20blocker%2E%2A%2A%20The%20%60internet%2Fi2i%2Dspotlight%60%20route%20was%20added%20to%20the%0Amail%20server%20%28%60icjia%2Dnodemailer%2Fapp%2Ejs%60%29%2C%20deployed%2C%20and%20verified%20live%20on%0AAugust%2011%2C%202026%3A%0A%0A%7C%20Field%20%7C%20Value%20%7C%0A%7C%2D%2D%2D%7C%2D%2D%2D%7C%0A%7C%20%60to%60%20%7C%20ICJIA%27s%20admin%20mailbox%20%7C%0A%7C%20%60cc%60%20%7C%20Andrea%20Gatewood%20and%20Webster%20Vital%20%7C%0A%7C%20%60subject%60%20%7C%20%60i2i%20Community%20Spotlight%20Submission%60%20%7C%0A%0ASo%20section%201%20can%20be%20flipped%20to%20live%20routes%20without%20waiting%20on%20anything%20here%2E%0AThe%20recipient%20list%20is%20still%20worth%20confirming%20%E2%80%94%20see%20section%204%2E%0A%0A%3E%20%23%23%23%20Every%20message%20sent%20to%20a%20live%20form%20route%20is%20a%20real%20email%0A%3E%0A%3E%20The%20mail%20server%20has%20no%20dry%2Drun%20mode%2E%20Anything%20sent%20to%20an%20%60%2Finternet%2F%E2%80%A6%60%0A%3E%20route%20is%20delivered%20to%20i2i%20staff%20at%20once%2E%20To%20check%20whether%20a%20route%20exists%2C%0A%3E%20read%20the%20mail%20server%27s%20configuration%20or%20its%20%60%2Fstatus%60%20page%20%E2%80%94%20never%20send%20to%0A%3E%20the%20route%20to%20find%20out%2E%0A%3E%0A%3E%20This%20happened%20once%2E%20On%20August%2011%2C%202026%20a%20check%20meant%20only%20to%20confirm%20that%20the%0A%3E%20spotlight%20route%20existed%20was%20sent%20to%20it%2C%20and%20Andrea%20Gatewood%20and%20Webster%20Vital%0A%3E%20received%20an%20empty%20%22i2i%20Community%20Spotlight%20Submission%22%20email%2E%20It%20went%0A%3E%20straight%20to%20the%20mail%20server%2C%20bypassing%20the%20site%2C%20so%20no%20CMS%20record%20exists%20for%0A%3E%20it%20%28it%20will%20not%20appear%20among%20the%20test%20records%20in%20section%204%29%2E%0A%0A%23%23%203%2E%20The%20test%20route%20no%20longer%20copies%20the%20developer%20%28done%29%0A%0A%2A%2ANothing%20to%20do%20at%20merge%2E%2A%2A%20The%20temporary%20copy%20to%20the%20developer%20on%20the%20mail%0Aserver%27s%20%60%2Ftest%60%20route%20was%20removed%20and%20deployed%20ahead%20of%20the%20merge%0A%28%60icjia%2Dnodemailer%60%20commit%20%601d12fa0%60%29%2E%20%60%2Ftest%60%20is%20shared%20by%20the%20whole%20ICJIA%0Afleet%2C%20so%20the%20copy%20was%20receiving%20every%20developer%27s%20test%20messages%2C%20not%20just%0Ai2i%27s%3B%20there%20was%20no%20reason%20to%20leave%20it%20in%20place%20until%20merge%20day%2E%0A%0AThat%20commit%20also%20stopped%20the%20mail%20server%20sending%20an%20empty%20%60cc%60%20field%2E%0A%60obj%2Ecc%20%3D%20config%5Bentity%5D%2Ecc%20%7C%7C%20null%60%20was%20harmless%20while%20every%20route%20had%20a%20cc%20%E2%80%94%0A%60%2Ftest%60%20is%20now%20the%20only%20one%20that%20does%20not%2C%20so%20that%20branch%20had%20never%20actually%0Arun%2C%20and%20a%20live%20shared%20mail%20server%20is%20a%20poor%20place%20to%20discover%20how%20the%0Atransport%20handles%20a%20null%20recipient%2E%20It%20now%20omits%20the%20field%20entirely%2E%0A%0AVerified%20by%20running%20the%20mail%20server%20locally%20against%20deliberately%20invalid%0AMailgun%20credentials%20and%20reading%20%60logs%2Fmail%2Elog%60%2C%20so%20nothing%20was%20sent%3A%20the%0A%60%2Ftest%60%20route%20logged%20no%20%60cc%3D%60%2C%20and%20the%20control%20route%2C%20%60%2Finternet%2Fi2i%60%2C%20kept%20its%0Aown%2E%20After%20deploying%2C%20the%20mail%20server%27s%20%60%2Fstatus%60%20page%20reported%20Mailgun%0Ahealthy%2C%20with%20no%20failures%2E%0A%0A%3E%20%2A%2AThe%20%60intranet%2Fweb%60%20route%20copies%20the%20developer%20too%2C%20and%20that%20is%20correct%2E%0A%3E%20Leave%20it%2E%2A%2A%20Confirmed%20by%20the%20site%20owner%2E%20It%20is%20the%20ICJIA%20web%2Dsupport%20route%2C%0A%3E%20so%20the%20web%20developer%20is%20a%20genuine%20recipient%20there%20%E2%80%94%20unlike%20%60%2Ftest%60%2C%20where%20the%0A%3E%20copy%20was%20a%20temporary%20debugging%20aid%20on%20a%20route%20the%20whole%20fleet%20shares%2E%20Noted%0A%3E%20here%20because%20the%20two%20look%20identical%20in%20a%20search%20of%20the%20mail%20server%27s%0A%3E%20configuration%2C%20and%20the%20next%20person%20to%20find%20them%20should%20not%20%22finish%20the%20job%22%0A%3E%20by%20removing%20this%20one%20too%2E%0A%0A%23%23%204%2E%20Launch%2Dday%20housekeeping%0A%0A%2D%20%2A%2ACheck%20that%20visitor%20analytics%20came%20back%2E%2A%2A%20Nothing%20to%20change%3A%20since%0A%20%202026%2D09%2D23%20%60BaseLayout%2Eastro%60%20adds%20the%20Plausible%20tag%20only%20when%20Netlify%27s%0A%20%20%60CONTEXT%60%20is%20%60production%60%2C%20so%20the%20draft%20stopped%20counting%20as%20the%20live%20site%0A%20%20and%20the%20launch%20build%20brings%20the%20tag%20back%2E%20After%20the%20launch%20deploy%2C%20open%20the%0A%20%20Plausible%20dashboard%20for%20i2i%2Eillinois%2Egov%20and%20confirm%20live%20visits%20appear%0A%20%20within%20the%20hour%3B%20view%20the%20source%20of%20any%20live%20page%20and%20look%20for%0A%20%20%60plausible%2Eicjia%2Ecloud%60%2E%0A%2D%20%2A%2ADelete%20the%20test%20records%20from%20the%20CMS%2E%2A%2A%20Connectivity%20checks%20during%0A%20%20development%20created%20entries%20in%20Strapi%27s%20%60forms%60%20collection%20%28at%20least%20id%0A%20%20%2A%2A26%2A%2A%2C%20%60type%3A%20%22connectivity%20check%22%60%29%2C%20plus%20whatever%20test%2Dmode%20submissions%0A%20%20get%20made%20while%20reviewing%20the%20branch%2E%20The%20public%20role%20can%20only%20%60create%60%2C%20so%0A%20%20these%20must%20be%20removed%20from%20the%20Strapi%20admin%2E%0A%0A%20%20Known%20records%20created%20while%20testing%20the%20deployed%20branch%20%282026%2D08%2D11%29%2C%20all%0A%20%20sent%20from%20Chris%20Schweda%27s%20own%20address%3A%0A%0A%20%20%7C%20Form%20%7C%20Subject%20%2F%20Organization%20%7C%20Note%20%7C%0A%20%20%7C%2D%2D%2D%7C%2D%2D%2D%7C%2D%2D%2D%7C%0A%20%20%7C%20%60i2i%20Contact%20Form%60%20%7C%20%22v3%20branch%20deploy%20test%22%20%7C%20Emailed%20to%20the%20test%20inbox%2E%20%7C%0A%20%20%7C%20%60i2i%20Community%20Spotlight%60%20%7C%20%22v3%20Branch%20Deploy%20Check%22%20%7C%20Emailed%20to%20the%20test%20inbox%2E%20%7C%0A%20%20%7C%20%60i2i%20Contact%20Form%60%20%7C%20%22failure%20path%20check%22%20%7C%20%2A%2ANo%20email%2A%2A%20%E2%80%94%20the%20mail%20response%20was%20forced%20to%20fail%20in%20the%20browser%20to%20confirm%20the%20form%20reports%20failure%20rather%20than%20success%2E%20The%20CMS%20record%20still%20exists%2E%20%7C%0A%2D%20%2A%2AConfirm%20the%20spotlight%20recipients%2E%2A%2A%20Section%202%27s%20copy%20list%20is%20taken%20from%0A%20%20the%20contact%20form%27s%20route%20as%20a%20starting%20point%2E%20Spotlight%20requests%20may%20belong%0A%20%20to%20whoever%20curates%20that%20section%20instead%20%E2%80%94%20a%20question%20for%20i2i%2C%20listed%20in%0A%20%20%2AWhat%20i2i%20Needs%20to%20Do%2A%2E%0A%2D%20%2A%2ARe%2Dcheck%20the%20CSP%20script%20hashes%2E%2A%2A%20Every%20inline%20script%20is%20allowed%20by%20its%0A%20%20SHA%2D256%20hash%20in%20%2A%2Aall%20three%2A%2A%20%60script%2Dsrc%60%20blocks%20of%20%60netlify%2Etoml%60%20%28the%0A%20%20recipe%20is%20in%20its%20header%20comment%29%2E%20If%20%60SiteForm%2Eastro%60%20changes%20%2Aor%20any%20module%0A%20%20it%20imports%20does%2A%20%E2%80%94%20%60src%2Flib%2FsubmitForm%2Ets%60%20in%20particular%2C%20which%20the%20section%0A%20%201%20switch%20edits%20%E2%80%94%20Astro%20re%2Dbundles%20the%20inline%20script%20and%20its%20hash%20changes%3B%0A%20%20the%20same%20goes%20for%20the%20photo%20gallery%27s%20script%20in%20%60MediaSlider%2Eastro%60%2E%0A%0A%20%20This%20is%20no%20longer%20a%20manual%20watch%20item%3A%20%60tests%2Funit%2Fbuild%2Etest%2Ets%60%20compares%0A%20%20every%20inline%20script%20in%20%60dist%2F%60%20against%20the%20allow%2Dlist%2C%20fails%20on%20drift%2C%20and%0A%20%20prints%20the%20new%20hash%2E%20It%20is%20listed%20here%20anyway%20because%20the%20failure%20mode%20is%0A%20%20severe%20and%20silent%20%E2%80%94%20a%20stale%20hash%20disables%20both%20forms%20in%20production%20while%0A%20%20every%20page%20still%20renders%20perfectly%2E%0A%0A%20%20Since%202026%2D08%2D21%20the%20same%20test%20file%20also%20fails%20on%20any%20inline%20%60on%2A%3D%22%22%60%0A%20%20attribute%20anywhere%20in%20%60dist%2F%60%2E%20Those%20are%20refused%20by%20the%20CSP%20just%20like%20an%0A%20%20unlisted%20script%2C%20and%20the%20search%20page%20shipped%20with%20one%20for%20months%0A%20%20%28%60onsubmit%3D%22event%2EpreventDefault%28%29%3B%22%60%20%E2%80%94%20so%20Enter%20reloaded%20the%20page%20and%0A%20%20wiped%20the%20results%2C%20on%20the%20live%20site%29%2E%20Handlers%20go%20in%20the%20bundled%20scripts%2E%0A%0A%2D%20%2A%2AUpdate%20the%20dependencies%2E%2A%2A%20%60pnpm%20audit%60%20on%202026%2D08%2D21%20listed%2022%20advisories%0A%20%20%2813%20high%2C%207%20moderate%2C%202%20low%29%2E%20None%20is%20reachable%20by%20a%20visitor%20%E2%80%94%20the%20deploy%20is%0A%20%20static%20HTML%2C%20and%20the%20flagged%20code%20runs%20at%20build%20time%20or%20in%20development%0A%20%20tools%20%E2%80%94%20but%20a%20state%20site%20should%20not%20ship%20with%20a%20red%20audit%2E%20The%20advisories%0A%20%20are%20classified%20in%20%60security%2Dreview%2Emd%60%2C%20kept%20in%20the%20repository%2E%20To%20clear%0A%20%20most%20of%20them%20without%20a%20major%20upgrade%3A%0A%0A%20%20%60%60%60bash%0A%20%20cd%20astro%0A%20%20pnpm%20update%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%23%20in%2Drange%3A%20astro%206%2E4%2Ex%2C%20js%2Dyaml%2C%20linkify%2Dit%2C%20svgo%2C%20vite%2C%20postcss%2C%20%E2%80%A6%0A%20%20pnpm%20add%20sharp%40%5E0%2E35%2E3%20%20%20%20%20%20%20%20%20%20%20%23%20out%20of%20range%2C%20so%20explicit%0A%20%20pnpm%20audit%0A%20%20pnpm%20build%20%26%26%20pnpm%20test%20%20%20%20%20%20%20%20%20%20%23%20the%20CSP%2Dhash%20test%20says%20whether%20a%20re%2Dbundle%20moved%20a%20hash%0A%20%20pnpm%20test%3Ae2e%0A%20%20%60%60%60%0A%0A%20%20The%20three%20advisories%20that%20remain%20need%20Astro%207%20and%20concern%20features%20this%0A%20%20site%20does%20not%20use%20%28View%20Transitions%2C%20hydrated%20islands%2C%20spread%20attributes%29%2E%0A%20%20Take%20them%20with%20the%20Astro%207%20upgrade%20when%20that%20is%20planned%2C%20not%20the%20week%20of%0A%20%20the%20merge%2E%20%2A%2AWhatever%20moves%20a%20hash%3A%20update%20all%20three%20%60script%2Dsrc%60%20blocks%2E%2A%2A%0A%0A%2D%20%2A%2AConsider%20running%20the%20build%20guards%20on%20Netlify%2E%2A%2A%20Today%20the%20CSP%2Dhash%20and%0A%20%20inline%2Dhandler%20tests%20in%20%60tests%2Funit%2Fbuild%2Etest%2Ets%60%20run%20only%20when%20someone%20runs%0A%20%20%60pnpm%20test%60%3B%20Netlify%27s%20command%20is%20%60pnpm%20build%60%20alone%2E%20Changing%20it%20to%0A%20%20%60pnpm%20build%20%26%26%20pnpm%20vitest%20run%20tests%2Funit%2Fbuild%2Etest%2Ets%60%20makes%20a%20stale%20hash%0A%20%20fail%20the%20deploy%20instead%20of%20the%20forms%2E%20Optional%2C%20but%20cheap%20%E2%80%94%20and%20the%20flip%20in%0A%20%20section%201%20is%20exactly%20the%20kind%20of%20edit%20that%20moves%20the%20form%20bundle%27s%20hash%2E%0A%0A%23%23%205%2E%20Content%20decisions%20still%20open%20%28not%20blockers%29%0A%0A%2D%20%60program%2Doverview%2Eastro%60%20keeps%20the%20live%20site%27s%20%22Strategic%20relationships%22%20as%0A%20%20the%20last%20capacity%2Dbuilding%20service%3B%20the%20design%20comp%20says%20%22Strategic%0A%20%20Management%22%2E%20Left%20alone%20deliberately%20%E2%80%94%20that%20is%20i2i%27s%20call%2C%20not%20a%20build%0A%20%20decision%2E%0A%2D%20The%20home%20splash%20uses%20CSS%20gradients%20where%20the%20comp%20shows%20a%20washed%2Dout%0A%20%20photograph%2E%20No%20clean%20copy%20of%20that%20photo%20exists%20in%20%60docs%2Fv3%60%20%28it%20is%20composited%0A%20%20into%20a%20flattened%20PNG%29%2E%20Dropping%20a%20real%20photo%20in%20is%20a%20one%2Dline%20change%0A%20%20documented%20at%20the%20top%20of%20%60HomeSplash%2Eastro%60%2E%0A%0AEverything%20else%20i2i%20still%20has%20to%20decide%20or%20supply%20is%20in%20%2AWhat%20i2i%20Needs%20to%0ADo%2A%2C%20the%20first%20document%20in%20this%20portal%2E%0A%0A%23%23%206%2E%20The%20archive%20switch%20is%20in%20the%20CMS%20%28nothing%20to%20do%20at%20merge%29%0A%0AWeek%208%20added%20an%20%60isArchived%60%20toggle%20to%20the%20site%3A%20every%20collection%20type%20can%20be%0Aswitched%20to%20archived%2C%20its%20old%20address%20and%20list%20card%20show%20a%20dated%20%22archived%22%0Anotice%2C%20and%20the%20entry%20is%20listed%20in%20full%20on%20%60%2Farchive%2F%60%2E%20%2A%2AThe%20Strapi%20content%0Atypes%20have%20the%20field%2A%2A%20%28added%202026%2D09%2D22%20on%20all%20seven%20types%2C%20every%20entry%20set%0Ato%20%60false%60%3B%20see%20%60docs%2Fv3%2FCMS%2DARCHIVE%2DFIELD%2Emd%60%29%2E%20Nothing%20is%20archived%20yet%2C%20so%0Athe%20Archive%20page%20says%20so%2E%20One%20thing%20to%20check%20with%20whoever%20keeps%20the%20CMS%3A%20if%0Athe%20Strapi%20project%20is%20deployed%20from%20git%2C%20the%20seven%20%60schema%2Ejson%60%20changes%20the%0AContent%2DType%20Builder%20wrote%20on%20the%20server%20need%20to%20be%20committed%20there%2E%0A%0A%23%23%207%2E%20The%20documentation%20portal%20stays%20off%20the%20live%20site%20%28nothing%20to%20do%20at%20merge%29%0A%0A%60astro%2Fdocs%2Dportal%2F%60%20publishes%20a%20documentation%20portal%20at%20%60%2Fdocs%2F%60%3A%20this%0Achecklist%2C%20%2AWhat%20i2i%20Needs%20to%20Do%2A%2C%20the%20progress%20report%2C%20the%20IDS%20accessibility%0Aassessment%20and%20the%20health%20check%2C%20as%20cards%20at%20%60%2Fdocs%2Fv3%2F%60%2C%20each%20wrapped%20in%20a%0Adark%20shell%2E%20It%20is%20%2A%2Apublic%20and%20unindexed%2A%2A%20%E2%80%94%20a%20%60noindex%2C%20nofollow%60%20meta%20tag%20on%0Aevery%20page%2C%20plus%20an%20%60X%2DRobots%2DTag%60%20header%20for%20%60%2Fdocs%2F%2A%60%20in%20%60netlify%2Etoml%60%20%E2%80%94%0Aand%20%2A%2Atemporary%2A%2A%2E%20It%20publishes%20an%20allowlist%20%28%60docs%2Ejson%60%29%2C%20and%20its%20build%0Afails%20if%20anything%20it%20would%20publish%20contains%20an%20email%20address%2E%0A%0AIt%20cannot%20reach%20i2i%2Eillinois%2Egov%3A%20%60astro%2Fdocs%2Dportal%2Fbuild%2Emjs%60%20runs%20before%0A%60astro%20build%60%20and%2C%20when%20Netlify%27s%20%60CONTEXT%60%20is%20%60production%60%20%28the%20%60main%60%0Abuild%29%2C%20deletes%20%60public%2Fdocs%2F%60%20and%20writes%20nothing%2E%20After%20the%20merge%2C%0A%60https%3A%2F%2Fi2i%2Eillinois%2Egov%2Fdocs%2F%60%20stays%20a%20404%20with%20nothing%20to%20remember%2C%20and%0A%60pnpm%20test%3Aportal%60%20checks%20exactly%20that%2E%0A%0A%2D%20%2A%2AThe%20docs%20site%20builds%20it%20too%2E%2A%2A%20i2i%2Ddocs%2Enetlify%2Eapp%20%28password%2Dprotected%2C%0A%20%20production%20branch%20%60v3%60%29%20runs%20the%20same%20generator%20from%20%60docs%2Fv3%2Fpublish%2Esh%60%2C%0A%20%20with%20%60%2D%2Dignore%2Dcontext%60%2C%20and%20serves%20the%20portal%20as%20its%20whole%20site%2E%20Merging%0A%20%20%60v3%60%20into%20%60main%60%20does%20not%20affect%20it%2E%20Retiring%20the%20portal%20does%3A%20retire%20or%0A%20%20re%2Dpoint%20that%20site%20first%2C%20or%20its%20next%20build%20fails%20and%20Netlify%20keeps%20serving%0A%20%20the%20last%20good%20deploy%20without%20saying%20so%2E%0A%2D%20%2A%2ATo%20retire%20it%20entirely%3A%2A%2A%20delete%20%60astro%2Fdocs%2Dportal%2F%60%3B%20the%0A%20%20%60node%20docs%2Dportal%2Fbuild%2Emjs%20%26%26%20%60%20prefix%20and%20the%20%60docs%3Aportal%60%20%2F%20%60test%3Aportal%60%0A%20%20scripts%20in%20%60astro%2Fpackage%2Ejson%60%3B%20%60%2Fpublic%2Fdocs%2F%60%20in%20%60astro%2F%2Egitignore%60%3B%20the%0A%20%20two%20%60%2Fdocs%2F%60%20header%20blocks%20in%20%60netlify%2Etoml%60%3B%20the%20%60%40source%20not%60%20line%20in%0A%20%20%60astro%2Fsrc%2Fstyles%2Fglobal%2Ecss%60%3B%20the%20%60dist%2Fdocs%60%20skip%20in%0A%20%20%60astro%2Ftests%2Funit%2Fbuild%2Etest%2Ets%60%3B%20and%20the%20portal%27s%20tests%0A%20%20%28%60astro%2Ftests%2Funit%2FdocsPortal%2A%2Etest%2Ets%60%2C%20%60astro%2Ftests%2Ffeatures%2Fdocs%2Dportal%2Efeature%60%2C%0A%20%20%60astro%2Ftests%2Fe2e%2Fdocs%2Dportal%2Etest%2Ets%60%29%2E%0A%2D%20%2A%2ATo%20ship%20it%20to%20production%20after%20all%3A%2A%2A%20remove%20the%20%60CONTEXT%20%3D%3D%3D%20%27production%27%60%0A%20%20early%20return%20in%20%60generate%28%29%60%20%E2%80%94%20and%20decide%20first%20whether%20these%20reports%20should%0A%20%20be%20public%20on%20the%20state%20site%2E%0A%0A%23%23%208%2E%20Draft%2Donly%20notices%20hide%20themselves%20on%20the%20live%20site%20%28nothing%20to%20do%20at%20merge%29%0A%0AThe%20red%20%22content%20needed%22%20notices%20%28the%20stale%2Dnews%20panel%20on%20%60%2Fannouncements%2F%60%2C%0Athe%20status%20panel%20and%20the%20Cohort%20III%20roster%20warning%20on%20%60%2Fcohorts%2F%60%29%20and%20the%0Adashed%20%22Logo%20needed%22%20tiles%20are%20requests%20to%20i2i%2C%20shown%20so%20reviewers%20can%20see%20what%0Ais%20outstanding%2E%20They%20render%20on%20every%20build%20%2A%2Aexcept%2A%2A%20Netlify%27s%0A%60CONTEXT%3Dproduction%60%20one%20%28%60astro%2Fsrc%2Flib%2FbuildContext%2Ets%60%29%3A%20the%20live%20site%20gets%0Athe%20finished%20page%2C%20and%20a%20logo%2Dless%20organization%20gets%20a%20plain%20white%20tile%2E%20The%0A%2A%2ATest%20mode%2A%2A%20notice%20is%20the%20one%20exception%20and%20shows%20on%20production%20too%2C%20so%20a%0Amerge%20that%20left%20the%20forms%20on%20the%20test%20route%20would%20say%20so%20on%20the%20live%20page%2E%0A%0A%2D%20To%20see%20the%20live%20look%20before%20merging%3A%20%60CONTEXT%3Dproduction%20pnpm%20build%20%26%26%20pnpm%20preview%60%2E%0A%2D%20%60tests%2Funit%2Fbuild%2Etest%2Ets%60%20checks%20the%20build%20it%20is%20given%3A%20the%20notices%20on%20a%0A%20%20draft%20build%2C%20none%20of%20them%20on%20a%20production%20one%2E%0A%0A%23%23%209%2E%20Old%20addresses%20keep%20working%20%28nothing%20to%20do%20at%20merge%29%0A%0ADr%2E%20Michelle%20Martinez%27s%20biography%20was%20re%2Dslugged%20in%20the%20CMS%20on%202026%2D09%2D24%2C%0Afrom%20%60biography%60%20to%20%60dr%2Dmichelle%2Dmartinez%60%2E%20The%20CMS%20is%20shared%2C%20so%20the%20live%0Asite%20moved%20with%20it%20the%20same%20morning%2C%20and%20its%20old%20address%2C%0A%60%2Fbiographies%2Fbiography%2F%60%2C%20has%20returned%20404%20there%20since%2E%20On%20%60v3%60%2C%20%60netlify%2Etoml%60%0Aredirects%20the%20old%20address%20to%20the%20new%20one%20%28301%29%2C%20so%20the%20launch%20brings%20the%20old%0Aaddress%20back%20to%20life%3B%20%60tests%2Funit%2Fbuild%2Etest%2Ets%60%20checks%20that%20every%20redirect%0Alands%20on%20a%20page%20that%20exists%2E%0A%0A%2D%20%2A%2AUntil%20launch%2A%2A%2C%20the%20live%20site%20%28%60main%60%29%20has%20no%20such%20redirect%2E%20Adding%20the%0A%20%20same%20%60%5B%5Bredirects%5D%5D%60%20block%20to%20%60main%60%27s%20%60netlify%2Etoml%60%20would%20fix%20it%20now%2E%0A%2D%20%2A%2AAny%20future%20re%2Dslug%2A%2A%20needs%20the%20same%3A%20one%20%60%5B%5Bredirects%5D%5D%60%20block%2C%20old%0A%20%20address%20to%20new%2E%0A" rel="alternate" type="text/markdown" title="LLM-ready edition">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Merge Checklist</h1>
+<p class="subtitle">Every step from the draft to the live i2i website ·
+September 2026</p>
+</header>
+<blockquote>
+<h2 id="if-you-read-one-thing-read-this">If you read one thing, read
+this</h2>
+<p><strong>Launch takes one code change and some clean-up.</strong>
+While the new site is a draft, its two forms send every message to a
+test mailbox, so nothing reaches i2i staff during review. At launch,
+Chris Schweda changes one line so the forms go to i2i staff again
+(section 1).</p>
+<p><strong>Before launch day:</strong> delete the test messages from the
+CMS, confirm who should receive Community Spotlight requests, and update
+the software the site is built with (section 4).</p>
+<p><strong>Everything else is done or switches itself.</strong> The
+spotlight form&#39;s mail route is live, and visitor counting, the
+documentation pages, the archive, the draft&#39;s &quot;content needed&quot; notices
+and old web addresses all look after themselves (sections 2, 3 and 6 to
+9).</p>
+</blockquote>
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#the-one-change-that-matters-send-the-forms-to-i2i-staff">The one
+change that matters: send the forms to i2i staff</a></li>
+<li><a href="#the-community-spotlight-mail-route-is-live-done">The
+Community Spotlight mail route is live (done)</a></li>
+<li><a href="#the-test-route-no-longer-copies-the-developer-done">The
+test route no longer copies the developer (done)</a></li>
+<li><a href="#launch-day-housekeeping">Launch-day housekeeping</a></li>
+<li><a href="#content-decisions-still-open-not-blockers">Content
+decisions still open (not blockers)</a></li>
+<li><a href="#the-archive-switch-is-in-the-cms-nothing-to-do-at-merge">The
+archive switch is in the CMS (nothing to do at merge)</a></li>
+<li><a href="#the-documentation-portal-stays-off-the-live-site-nothing-to-do-at-merge">The
+documentation portal stays off the live site (nothing to do at
+merge)</a></li>
+<li><a href="#draft-only-notices-hide-themselves-on-the-live-site-nothing-to-do-at-merge">Draft-only
+notices hide themselves on the live site (nothing to do at
+merge)</a></li>
+<li><a href="#old-addresses-keep-working-nothing-to-do-at-merge">Old
+addresses keep working (nothing to do at merge)</a></li>
+</ol>
+<p>Things that are deliberately wrong on the <code>v3</code> branch so
+it can be tested safely, and <strong>must</strong> be corrected before
+this branch merges to <code>main</code> — and the things that look after
+themselves, so nobody has to remember them.</p>
+<h2 id="the-one-change-that-matters-send-the-forms-to-i2i-staff">1. The
+one change that matters: send the forms to i2i staff</h2>
+<p><strong>This is the one that matters.</strong> Every form on
+<code>v3</code> sends to the mail server&#39;s <code>/test</code> route
+(<code>https://mail.icjia.cloud/test</code>), which delivers only to
+ICJIA&#39;s admin mailbox, with no copies — so the forms can be exercised
+end to end without emailing i2i staff.</p>
+<p>The redirect is unconditional and applies to <strong>every</strong>
+form that uses <code>submitForm()</code>, including any added later,
+regardless of the <code>mailRoute</code> prop its page passes.</p>
+<h3 id="to-switch-to-live-routes">To switch to live routes</h3>
+<p>Edit <strong>one line</strong> in
+<code>astro/src/lib/submitForm.ts</code>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> TEST_MODE_ROUTE<span class="op">:</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">null</span> <span class="op">=</span> <span class="st">&#39;test&#39;</span><span class="op">;</span>   <span class="co">// ← change to null</span></span></code></pre></div>
+<p>That restores the real per-form routing:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Page</th>
+<th>Live route</th>
+<th>Recipients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/contact/</code></td>
+<td><code>POST /internet/i2i</code></td>
+<td>ICJIA&#39;s admin mailbox, copied to Andrea Gatewood and Webster
+Vital</td>
+</tr>
+<tr>
+<td><code>/spotlight-submission/</code></td>
+<td><code>POST /internet/i2i-spotlight</code></td>
+<td>The same, for now: see section 4, &quot;Confirm the spotlight
+recipients&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="then-update-the-tests-which-are-pinned-to-test-mode-on-purpose">Then
+update the tests, which are pinned to test mode on purpose</h3>
+<p>Setting <code>TEST_MODE_ROUTE</code> to <code>null</code>
+<strong>turns the suite red</strong>. That is deliberate — it makes a
+silent flip impossible in either direction.</p>
+<ul>
+<li><code>astro/tests/unit/submitForm.test.ts</code> — change
+<code>MAIL</code> to <code>https://mail.icjia.cloud/internet/i2i</code>,
+and replace the two <code>TEST MODE:</code> tests with an assertion that
+<code>mailRoute</code> reaches
+<code>/internet/&lt;route&gt;</code>.</li>
+<li><code>astro/tests/e2e/v3-forms.test.ts</code> — change
+<code>MAIL</code> back to <code>&#39;**/internet/i2i&#39;</code>, and the
+spotlight route expectation from <code>[&#39;/test&#39;]</code> to
+<code>[&#39;/internet/i2i-spotlight&#39;]</code>.</li>
+<li><code>astro/tests/e2e/forms-scenarios.test.ts</code> — the scenario
+<strong>&quot;Submissions go to the test mailbox while the site is in
+preview&quot;</strong> exists to fail here. Rewrite it as <em>&quot;Submissions go
+to i2i staff&quot;</em>, asserting <code>state.paths</code> equals
+<code>[&#39;/internet/i2i&#39;]</code>, and drop the assertion that the red
+&quot;Test mode&quot; notice is on the page. Change <code>MAIL_TEST</code> to
+<code>&#39;**/internet/**&#39;</code>.</li>
+<li><code>astro/tests/features/forms.feature</code> — rename the
+matching scenario to the same new wording.
+<code>astro/tests/unit/features.test.ts</code> fails if the feature file
+and the test drift apart, so this cannot be skipped; that check is why
+renaming one without the other is caught immediately.</li>
+</ul>
+<h3 id="the-on-page-notice-disappears-by-itself">The on-page notice
+disappears by itself</h3>
+<p><code>TestModeNotice.astro</code> renders a red &quot;Test mode&quot; panel at
+the top of both form pages while <code>TEST_MODE_ROUTE</code> is set,
+driven by the exported <code>IS_TEST_MODE</code>. It vanishes when the
+constant goes to <code>null</code> — nothing to remember to remove. (It
+used to live inside <code>SiteForm.astro</code> as an amber strip; it
+moved out so it could sit at the top of the page rather than wherever
+the form happens to be.)</p>
+<h3 id="verify-after-switching">Verify after switching</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> astro <span class="kw">&amp;&amp;</span> <span class="ex">pnpm</span> build</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">&quot;Test mode&quot;</span> dist/contact/index.html            <span class="co"># must be 0</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&quot;mail.icjia.cloud/[a-z/-]*&quot;</span> dist/_astro/<span class="pp">*</span>.js <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span>   <span class="co"># must show /internet/…</span></span></code></pre></div>
+<p>The switch moves the form script&#39;s CSP hash — see section 4,
+&quot;Re-check the CSP script hashes&quot;.</p>
+<h2 id="the-community-spotlight-mail-route-is-live-done">2. The
+Community Spotlight mail route is live (done)</h2>
+<p><strong>No longer a blocker.</strong> The
+<code>internet/i2i-spotlight</code> route was added to the mail server
+(<code>icjia-nodemailer/app.js</code>), deployed, and verified live on
+August 11, 2026:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>to</code></td>
+<td>ICJIA&#39;s admin mailbox</td>
+</tr>
+<tr>
+<td><code>cc</code></td>
+<td>Andrea Gatewood and Webster Vital</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td><code>i2i Community Spotlight Submission</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>So section 1 can be flipped to live routes without waiting on
+anything here. The recipient list is still worth confirming — see
+section 4.</p>
+<blockquote>
+<h3 id="every-message-sent-to-a-live-form-route-is-a-real-email">Every
+message sent to a live form route is a real email</h3>
+<p>The mail server has no dry-run mode. Anything sent to an
+<code>/internet/…</code> route is delivered to i2i staff at once. To
+check whether a route exists, read the mail server&#39;s configuration or
+its <code>/status</code> page — never send to the route to find out.</p>
+<p>This happened once. On August 11, 2026 a check meant only to confirm
+that the spotlight route existed was sent to it, and Andrea Gatewood and
+Webster Vital received an empty &quot;i2i Community Spotlight Submission&quot;
+email. It went straight to the mail server, bypassing the site, so no
+CMS record exists for it (it will not appear among the test records in
+section 4).</p>
+</blockquote>
+<h2 id="the-test-route-no-longer-copies-the-developer-done">3. The test
+route no longer copies the developer (done)</h2>
+<p><strong>Nothing to do at merge.</strong> The temporary copy to the
+developer on the mail server&#39;s <code>/test</code> route was removed and
+deployed ahead of the merge (<code>icjia-nodemailer</code> commit
+<code>1d12fa0</code>). <code>/test</code> is shared by the whole ICJIA
+fleet, so the copy was receiving every developer&#39;s test messages, not
+just i2i&#39;s; there was no reason to leave it in place until merge
+day.</p>
+<p>That commit also stopped the mail server sending an empty
+<code>cc</code> field. <code>obj.cc = config[entity].cc || null</code>
+was harmless while every route had a cc — <code>/test</code> is now the
+only one that does not, so that branch had never actually run, and a
+live shared mail server is a poor place to discover how the transport
+handles a null recipient. It now omits the field entirely.</p>
+<p>Verified by running the mail server locally against deliberately
+invalid Mailgun credentials and reading <code>logs/mail.log</code>, so
+nothing was sent: the <code>/test</code> route logged no
+<code>cc=</code>, and the control route, <code>/internet/i2i</code>,
+kept its own. After deploying, the mail server&#39;s <code>/status</code>
+page reported Mailgun healthy, with no failures.</p>
+<blockquote>
+<p><strong>The <code>intranet/web</code> route copies the developer too,
+and that is correct. Leave it.</strong> Confirmed by the site owner. It
+is the ICJIA web-support route, so the web developer is a genuine
+recipient there — unlike <code>/test</code>, where the copy was a
+temporary debugging aid on a route the whole fleet shares. Noted here
+because the two look identical in a search of the mail server&#39;s
+configuration, and the next person to find them should not &quot;finish the
+job&quot; by removing this one too.</p>
+</blockquote>
+<h2 id="launch-day-housekeeping">4. Launch-day housekeeping</h2>
+<ul>
+<li><p><strong>Check that visitor analytics came back.</strong> Nothing
+to change: since 2026-09-23 <code>BaseLayout.astro</code> adds the
+Plausible tag only when Netlify&#39;s <code>CONTEXT</code> is
+<code>production</code>, so the draft stopped counting as the live site
+and the launch build brings the tag back. After the launch deploy, open
+the Plausible dashboard for i2i.illinois.gov and confirm live visits
+appear within the hour; view the source of any live page and look for
+<code>plausible.icjia.cloud</code>.</p></li>
+<li><p><strong>Delete the test records from the CMS.</strong>
+Connectivity checks during development created entries in Strapi&#39;s
+<code>forms</code> collection (at least id <strong>26</strong>,
+<code>type: &quot;connectivity check&quot;</code>), plus whatever test-mode
+submissions get made while reviewing the branch. The public role can
+only <code>create</code>, so these must be removed from the Strapi
+admin.</p>
+<p>Known records created while testing the deployed branch (2026-08-11),
+all sent from Chris Schweda&#39;s own address:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Form</th>
+<th>Subject / Organization</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i2i Contact Form</code></td>
+<td>&quot;v3 branch deploy test&quot;</td>
+<td>Emailed to the test inbox.</td>
+</tr>
+<tr>
+<td><code>i2i Community Spotlight</code></td>
+<td>&quot;v3 Branch Deploy Check&quot;</td>
+<td>Emailed to the test inbox.</td>
+</tr>
+<tr>
+<td><code>i2i Contact Form</code></td>
+<td>&quot;failure path check&quot;</td>
+<td><strong>No email</strong> — the mail response was forced to fail in
+the browser to confirm the form reports failure rather than success. The
+CMS record still exists.</td>
+</tr>
+</tbody>
+</table></div></li>
+<li><p><strong>Confirm the spotlight recipients.</strong> Section 2&#39;s
+copy list is taken from the contact form&#39;s route as a starting point.
+Spotlight requests may belong to whoever curates that section instead —
+a question for i2i, listed in <em>What i2i Needs to Do</em>.</p></li>
+<li><p><strong>Re-check the CSP script hashes.</strong> Every inline
+script is allowed by its SHA-256 hash in <strong>all three</strong>
+<code>script-src</code> blocks of <code>netlify.toml</code> (the recipe
+is in its header comment). If <code>SiteForm.astro</code> changes <em>or
+any module it imports does</em> — <code>src/lib/submitForm.ts</code> in
+particular, which the section 1 switch edits — Astro re-bundles the
+inline script and its hash changes; the same goes for the photo
+gallery&#39;s script in <code>MediaSlider.astro</code>.</p>
+<p>This is no longer a manual watch item:
+<code>tests/unit/build.test.ts</code> compares every inline script in
+<code>dist/</code> against the allow-list, fails on drift, and prints
+the new hash. It is listed here anyway because the failure mode is
+severe and silent — a stale hash disables both forms in production while
+every page still renders perfectly.</p>
+<p>Since 2026-08-21 the same test file also fails on any inline
+<code>on*=&quot;&quot;</code> attribute anywhere in <code>dist/</code>. Those are
+refused by the CSP just like an unlisted script, and the search page
+shipped with one for months
+(<code>onsubmit=&quot;event.preventDefault();&quot;</code> — so Enter reloaded the
+page and wiped the results, on the live site). Handlers go in the
+bundled scripts.</p></li>
+<li><p><strong>Update the dependencies.</strong> <code>pnpm audit</code>
+on 2026-08-21 listed 22 advisories (13 high, 7 moderate, 2 low). None is
+reachable by a visitor — the deploy is static HTML, and the flagged code
+runs at build time or in development tools — but a state site should not
+ship with a red audit. The advisories are classified in
+<code>security-review.md</code>, kept in the repository. To clear most
+of them without a major upgrade:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> astro</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> update                      <span class="co"># in-range: astro 6.4.x, js-yaml, linkify-it, svgo, vite, postcss, …</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> add sharp@^0.35.3           <span class="co"># out of range, so explicit</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> audit</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> build <span class="kw">&amp;&amp;</span> <span class="ex">pnpm</span> test          <span class="co"># the CSP-hash test says whether a re-bundle moved a hash</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> test:e2e</span></code></pre></div>
+<p>The three advisories that remain need Astro 7 and concern features
+this site does not use (View Transitions, hydrated islands, spread
+attributes). Take them with the Astro 7 upgrade when that is planned,
+not the week of the merge. <strong>Whatever moves a hash: update all
+three <code>script-src</code> blocks.</strong></p></li>
+<li><p><strong>Consider running the build guards on Netlify.</strong>
+Today the CSP-hash and inline-handler tests in
+<code>tests/unit/build.test.ts</code> run only when someone runs
+<code>pnpm test</code>; Netlify&#39;s command is <code>pnpm build</code>
+alone. Changing it to
+<code>pnpm build &amp;&amp; pnpm vitest run tests/unit/build.test.ts</code>
+makes a stale hash fail the deploy instead of the forms. Optional, but
+cheap — and the flip in section 1 is exactly the kind of edit that moves
+the form bundle&#39;s hash.</p></li>
+</ul>
+<h2 id="content-decisions-still-open-not-blockers">5. Content decisions
+still open (not blockers)</h2>
+<ul>
+<li><code>program-overview.astro</code> keeps the live site&#39;s &quot;Strategic
+relationships&quot; as the last capacity-building service; the design comp
+says &quot;Strategic Management&quot;. Left alone deliberately — that is i2i&#39;s
+call, not a build decision.</li>
+<li>The home splash uses CSS gradients where the comp shows a washed-out
+photograph. No clean copy of that photo exists in <code>docs/v3</code>
+(it is composited into a flattened PNG). Dropping a real photo in is a
+one-line change documented at the top of
+<code>HomeSplash.astro</code>.</li>
+</ul>
+<p>Everything else i2i still has to decide or supply is in <em>What i2i
+Needs to Do</em>, the first document in this portal.</p>
+<h2 id="the-archive-switch-is-in-the-cms-nothing-to-do-at-merge">6. The
+archive switch is in the CMS (nothing to do at merge)</h2>
+<p>Week 8 added an <code>isArchived</code> toggle to the site: every
+collection type can be switched to archived, and the entry is then kept
+in full, dated, on <code>/archive/</code>. <strong>The Strapi content
+types have the field</strong> (added 2026-09-22 on all seven types; see
+<code>docs/v3/CMS-ARCHIVE-FIELD.md</code>).</p>
+<p><strong>First use, 2026-09-24:</strong> the &quot;i2i Team Growth&quot;
+announcement and the 2023 graduation were switched to archived, and with
+them the Cohort Graduations page, which holds nothing else and comes
+back by itself when a new graduation is published. How archived material
+is reached, by the user&#39;s instruction:</p>
+<ul>
+<li>An archived page&#39;s old address, and its card in any list, say it has
+been archived, since when, and that it is available on request by email
+to i2i&#39;s published contact address (the one on the Contact page),
+including the page&#39;s address (the email link fills it in).</li>
+<li><code>/archive/</code> is not linked from anywhere, not in the
+sitemap, carries <code>noindex</code> (plus an <code>X-Robots-Tag</code>
+header for everything under <code>/archive/</code>), and is left out of
+site search, as is everything archived.</li>
+<li>The Cohort Graduations menu link and the Resources card for the 2023
+graduation leave the site while the graduations are archived.</li>
+</ul>
+<p>The live site&#39;s code predates the switch and ignores it, so both
+pages stay on i2i.illinois.gov, unchanged, until launch. One thing to
+check with whoever keeps the CMS: if the Strapi project is deployed from
+git, the seven <code>schema.json</code> changes the Content-Type Builder
+wrote on the server need to be committed there.</p>
+<h2 id="the-documentation-portal-stays-off-the-live-site-nothing-to-do-at-merge">7.
+The documentation portal stays off the live site (nothing to do at
+merge)</h2>
+<p><code>astro/docs-portal/</code> publishes a documentation portal at
+<code>/docs/</code>: this checklist, <em>What i2i Needs to Do</em>, the
+progress report, the IDS accessibility assessment and the health check,
+as cards at <code>/docs/v3/</code>, each wrapped in a dark shell. It is
+<strong>public and unindexed</strong> — a <code>noindex, nofollow</code>
+meta tag on every page, plus an <code>X-Robots-Tag</code> header for
+<code>/docs/*</code> in <code>netlify.toml</code> — and
+<strong>temporary</strong>. It publishes an allowlist
+(<code>docs.json</code>), and its build fails if anything it would
+publish contains an email address.</p>
+<p>It cannot reach i2i.illinois.gov:
+<code>astro/docs-portal/build.mjs</code> runs before
+<code>astro build</code> and, when Netlify&#39;s <code>CONTEXT</code> is
+<code>production</code> (the <code>main</code> build), deletes
+<code>public/docs/</code> and writes nothing. After the merge,
+<code>https://i2i.illinois.gov/docs/</code> stays a 404 with nothing to
+remember, and <code>pnpm test:portal</code> checks exactly that.</p>
+<ul>
+<li><strong>The docs site builds it too.</strong> i2i-docs.netlify.app
+(password-protected, production branch <code>v3</code>) runs the same
+generator from <code>docs/v3/publish.sh</code>, with
+<code>--ignore-context</code>, and serves the portal as its whole site.
+Merging <code>v3</code> into <code>main</code> does not affect it.
+Retiring the portal does: retire or re-point that site first, or its
+next build fails and Netlify keeps serving the last good deploy without
+saying so.</li>
+<li><strong>To retire it entirely:</strong> delete
+<code>astro/docs-portal/</code>; the
+<code>node docs-portal/build.mjs &amp;&amp;</code> prefix and the
+<code>docs:portal</code> / <code>test:portal</code> scripts in
+<code>astro/package.json</code>; <code>/public/docs/</code> in
+<code>astro/.gitignore</code>; the two <code>/docs/</code> header blocks
+in <code>netlify.toml</code>; the <code>@source not</code> line in
+<code>astro/src/styles/global.css</code>; the <code>dist/docs</code>
+skip in <code>astro/tests/unit/build.test.ts</code>; and the portal&#39;s
+tests (<code>astro/tests/unit/docsPortal*.test.ts</code>,
+<code>astro/tests/features/docs-portal.feature</code>,
+<code>astro/tests/e2e/docs-portal.test.ts</code>).</li>
+<li><strong>To ship it to production after all:</strong> remove the
+<code>CONTEXT === &#39;production&#39;</code> early return in
+<code>generate()</code> — and decide first whether these reports should
+be public on the state site.</li>
+</ul>
+<h2 id="draft-only-notices-hide-themselves-on-the-live-site-nothing-to-do-at-merge">8.
+Draft-only notices hide themselves on the live site (nothing to do at
+merge)</h2>
+<p>The red &quot;content needed&quot; notices (the stale-news panel on
+<code>/announcements/</code>, the status panel and the Cohort III roster
+warning on <code>/cohorts/</code>) and the dashed &quot;Logo needed&quot; tiles
+are requests to i2i, shown so reviewers can see what is outstanding.
+They render on every build <strong>except</strong> Netlify&#39;s
+<code>CONTEXT=production</code> one
+(<code>astro/src/lib/buildContext.ts</code>): the live site gets the
+finished page, and a logo-less organization gets a plain white tile. The
+<strong>Test mode</strong> notice is the one exception and shows on
+production too, so a merge that left the forms on the test route would
+say so on the live page.</p>
+<ul>
+<li>To see the live look before merging:
+<code>CONTEXT=production pnpm build &amp;&amp; pnpm preview</code>.</li>
+<li><code>tests/unit/build.test.ts</code> checks the build it is given:
+the notices on a draft build, none of them on a production one.</li>
+</ul>
+<h2 id="old-addresses-keep-working-nothing-to-do-at-merge">9. Old
+addresses keep working (nothing to do at merge)</h2>
+<p>Dr. Michelle Martinez&#39;s biography was re-slugged in the CMS on
+2026-09-24, from <code>biography</code> to
+<code>dr-michelle-martinez</code>. The CMS is shared, so the live site
+moved with it the same morning, and its old address,
+<code>/biographies/biography/</code>, has returned 404 there since. On
+<code>v3</code>, <code>netlify.toml</code> redirects the old address to
+the new one (301), so the launch brings the old address back to life;
+<code>tests/unit/build.test.ts</code> checks that every redirect lands
+on a page that exists.</p>
+<ul>
+<li><strong>Until launch</strong>, the live site (<code>main</code>) has
+no such redirect. Adding the same <code>[[redirects]]</code> block to
+<code>main</code>&#39;s <code>netlify.toml</code> would fix it now.</li>
+<li><strong>Any future re-slug</strong> needs the same: one
+<code>[[redirects]]</code> block, old address to new.</li>
+</ul>
+</body>
+</html>

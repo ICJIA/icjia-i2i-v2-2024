@@ -199,6 +199,11 @@ describe('docs portal: generator', () => {
       'v3/i2i-content-checklist.docx',
       'v3/i2i-content-checklist.llm.md',
       'assets/og/v3-content-checklist.png',
+      'v3/MERGE-CHECKLIST.html',
+      'v3/MERGE-CHECKLIST.docx',
+      'v3/MERGE-CHECKLIST.llm.md',
+      'v3/MERGE-CHECKLIST.md',
+      'assets/og/v3-merge-checklist.png',
       'v3/i2i-v3-progress-report-v1.1.html',
       'v3/i2i-v3-progress-report-v1.1.docx',
       'v3/IDS-accessibility-assessment-i2i-v3draft.html',
@@ -211,13 +216,18 @@ describe('docs portal: generator', () => {
     ]) {
       expect(files).toContain(f);
     }
-    expect(files.some((f) => /MERGE-CHECKLIST|annotations|publish\.sh|report\.css/i.test(f))).toBe(false);
+    // The working files beside the reports stay out: the security review, the
+    // annotations, the scripts and styles, and any local email draft. The merge checklist is published
+    // since 2026-09-24, with every address taken out of it.
+    expect(files.some((f) => /-email\.|annotations|publish\.sh|report\.css|security-review/i.test(f))).toBe(false);
     const landing = fs.readFileSync(path.join(real, 'v3/index.html'), 'utf8');
     const titles = [...landing.matchAll(/<h2 class="doc-card__title">([^<]*)<\/h2>/g)].map((m) => m[1]);
     // The content checklist leads: it is where people are sent to see what i2i
-    // still has to supply.
+    // still has to supply. The merge checklist follows: the two to-do lists
+    // first, then the reports.
     expect(titles).toEqual([
       'What i2i Needs to Do',
+      'Merge Checklist',
       'Progress Report',
       'IDS Accessibility Assessment',
       'Website Health Check',
