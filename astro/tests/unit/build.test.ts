@@ -57,6 +57,34 @@ describe.skipIf(!distExists)('build output', () => {
     expect(existsSync(path.join(distPath, relPath))).toBe(true);
   });
 
+  // The page's h1 must be its first heading. Moving the contents box ahead
+  // of the article (for Tab order, September 23) put its "Contents" h2 before
+  // the h1 on /privacy/, and Pa11y (HTML_CodeSniffer G141, WCAG 1.3.1) warned
+  // that the heading structure was not logically nested.
+  it('on every page the first heading is the h1', () => {
+    const offenders = builtPages()
+      .map(({ route, html }) => {
+        const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+        const first = main.match(/<h([1-6])[\s>]/)?.[1];
+        return first === '1' ? null : `${route}: first heading is h${first ?? '(none)'}`;
+      })
+      .filter(Boolean);
+    expect(offenders).toEqual([]);
+  });
+
+  // A missing page offers the ways on (the user's request, September 24,
+  // 2026): Home, Search and Contact, as a list, under a heading that says what
+  // happened rather than a bare "404" (WCAG 2.4.6).
+  it('the 404 page names itself and offers Home, Search and Contact', () => {
+    const html = readFileSync(path.join(distPath, '404.html'), 'utf8');
+    const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+    expect(main).toMatch(/<h1[^>]*>\s*Page not found\s*<\/h1>/);
+    const list = main.match(/<ul[^>]*class="nf-links[^"]*"[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
+    for (const href of ['/', '/search/', '/contact/']) {
+      expect(list, `a link to ${href}`).toContain(`href="${href}"`);
+    }
+  });
+
   it('homepage has zero <script type="module"> tags (no JS shipped to homepage)', () => {
     const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
     expect(/<script\s+type="module"/.test(html)).toBe(false);

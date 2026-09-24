@@ -1,18 +1,106 @@
 ---
-// The "Archived" chip. One look, one word: this is the mark that tells a
-// reader an item has been retired to /archive/. Used in the archive itself,
-// in the placeholder notices, and on list cards.
+// The "Archived" chip. One look, one word: the mark that tells a reader an
+// item has been archived. Used in the archive itself, in the notices at an
+// archived page's old address, and on list cards.
+//
+// It explains itself (September 2026): a tooltip above the chip says the item
+// is not on the site but is still available on request, and what "archived"
+// means for accessibility. The chip is a button so it can take keyboard focus
+// and a tap; the tooltip is its accessible description (aria-describedby), so
+// a screen reader hears it on focus. WCAG 1.4.13, content on hover or focus:
+// the tooltip opens on hover, focus or tap; the pointer can move onto it
+// (a transparent bridge fills the gap to the chip); it stays until the
+// pointer or focus leaves; Escape dismisses it without moving focus. On a
+// narrow screen it is shifted to stay inside the window, and it opens below
+// the chip when there is no room above.
+//
+// The script is inline and allow-listed by hash in netlify.toml's CSP (three
+// script-src blocks); tests/unit/build.test.ts fails when the hash goes stale.
+import { ARCHIVE_REQUEST_EMAIL } from '~/lib/archive';
+
 interface Props {
   class?: string;
 }
 const { class: cls } = Astro.props;
+
+// Unique within a page: the archive page carries several chips.
+const g = globalThis as { __archivedTipCount?: number };
+g.__archivedTipCount = (g.__archivedTipCount ?? 0) + 1;
+const id = `archived-tip-${g.__archivedTipCount}`;
 ---
 
-<span class:list={['archived-chip', cls]}>Archived</span>
+<span class="archived-chip-wrap" data-archived-tip>
+  <button type="button" class:list={['archived-chip', cls]} aria-describedby={id}>
+    Archived<svg class="archived-chip__icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" /></svg>
+  </button>
+  <span class="archived-tip" role="tooltip" id={id}>
+    <strong>Archived</strong> means kept for reference and no longer updated, so it is not on the
+    site. It is still available: email {ARCHIVE_REQUEST_EMAIL} and ICJIA will send it, in an
+    accessible format if you need one. Under the federal ADA rule for government websites,
+    content archived this way does not have to meet the web accessibility standard (WCAG 2.1
+    AA), which is why it is provided on request.
+  </span>
+</span>
+
+<script>
+  // Tap to toggle, Escape to dismiss, and keep the tooltip on screen.
+  function place(wrap: HTMLElement) {
+    const tip = wrap.querySelector<HTMLElement>('.archived-tip');
+    if (!tip) return;
+    tip.style.removeProperty('--tip-shift');
+    wrap.classList.remove('is-below');
+    const chip = wrap.getBoundingClientRect();
+    const box = tip.getBoundingClientRect();
+    // Room above means room below the sticky site header, not just the window.
+    const ceiling = document.getElementById('main-navigation')?.getBoundingClientRect().bottom ?? 0;
+    if (chip.top - box.height - 12 < Math.max(ceiling, 0)) wrap.classList.add('is-below');
+    const overflow = chip.left + box.width - (document.documentElement.clientWidth - 8);
+    if (overflow > 0) tip.style.setProperty('--tip-shift', `${-Math.min(overflow, chip.left - 8)}px`);
+  }
+  const wraps = Array.from(document.querySelectorAll<HTMLElement>('[data-archived-tip]'));
+  for (const wrap of wraps) {
+    const show = () => {
+      wrap.classList.remove('is-dismissed');
+      place(wrap);
+    };
+    wrap.addEventListener('mouseenter', show);
+    wrap.addEventListener('focusin', show);
+    wrap.querySelector('button')?.addEventListener('click', () => {
+      const open = !wrap.classList.contains('is-open');
+      show();
+      wrap.classList.toggle('is-open', open);
+    });
+    wrap.addEventListener('mouseleave', () => wrap.classList.remove('is-open'));
+    wrap.addEventListener('focusout', (e) => {
+      if (!wrap.contains(e.relatedTarget as Node | null)) wrap.classList.remove('is-open');
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const wrap of wraps) {
+      wrap.classList.remove('is-open');
+      wrap.classList.add('is-dismissed');
+    }
+  });
+  document.addEventListener('click', (e) => {
+    for (const wrap of wraps) if (!wrap.contains(e.target as Node)) wrap.classList.remove('is-open');
+  });
+</script>
 
 <style>
-  .archived-chip {
+  .archived-chip-wrap {
+    position: relative;
     display: inline-block;
+    vertical-align: middle;
+  }
+  /* Navy #0e4474 with white text: 10:1. */
+  .archived-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    margin: 0;
+    border: 0;
+    font: inherit;
     font-size: 0.72rem;
     font-weight: 900;
     letter-spacing: 0.08em;
@@ -22,6 +110,62 @@ const { class: cls } = Astro.props;
     background: var(--color-i2i-navy, #0e4474);
     border-radius: 999px;
     padding: 0.42em 0.8em 0.38em;
-    vertical-align: middle;
+    cursor: help;
+  }
+  .archived-chip:focus-visible {
+    outline: 3px solid var(--color-i2i-navy, #0e4474);
+    outline-offset: 2px;
+  }
+  .archived-chip__icon {
+    flex: 0 0 auto;
+  }
+
+  /* Ink on white: 16:1. Plain text, whatever surrounds the chip. */
+  .archived-tip {
+    position: absolute;
+    left: var(--tip-shift, 0px);
+    bottom: calc(100% + 0.5rem);
+    z-index: 30;
+    width: max-content;
+    max-width: min(24rem, calc(100vw - 1rem));
+    padding: 0.7rem 0.9rem;
+    background: #fff;
+    color: var(--color-i2i-ink, #1a1a1a);
+    border: 2px solid var(--color-i2i-navy, #0e4474);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.5;
+    text-transform: none;
+    text-align: left;
+    white-space: normal;
+    visibility: hidden;
+  }
+  /* The bridge between tooltip and chip, so the pointer can cross the gap. */
+  .archived-tip::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: calc(0.5rem + 4px);
+  }
+  .archived-chip-wrap.is-below .archived-tip {
+    bottom: auto;
+    top: calc(100% + 0.5rem);
+  }
+  .archived-chip-wrap.is-below .archived-tip::after {
+    top: auto;
+    bottom: 100%;
+  }
+  .archived-chip-wrap:hover .archived-tip,
+  .archived-chip-wrap:focus-within .archived-tip,
+  .archived-chip-wrap.is-open .archived-tip {
+    visibility: visible;
+  }
+  .archived-chip-wrap.is-dismissed .archived-tip {
+    visibility: hidden;
   }
 </style>

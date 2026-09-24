@@ -1,35 +1,81 @@
 ---
 // 404 — Page not found.
 // Port of app/pages/404.vue.
+//
+// The heading says what happened in words; the big "404" above it is a
+// visual label only. Three ways on, as a list: Home, Search and Contact
+// (September 2026).
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page Not Found" description="Page not found">
   <div class="container mx-auto px-4 py-24 text-center" style="min-height: 60vh;">
-    <h1 class="nf-code">
-      404
-    </h1>
-    <h2 class="mt-4" style="font-size: 1.5rem; font-weight: 700;">
-      Page Not Found
-    </h2>
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1 class="nf-title">Page not found</h1>
     <p class="mt-4 text-base nf-text">
-      The page you're looking for doesn't exist or has moved.
+      The page you're looking for doesn't exist or has moved. Try one of these:
     </p>
-    <div class="mt-8">
-      <a
-        href="/"
-        class="inline-block px-6 py-3 rounded-lg font-bold text-white nf-home"
-      >
-        Back to Home
-      </a>
-    </div>
+    <ul class="nf-links mt-8">
+      <li><a href="/" class="nf-link nf-link--home">Back to Home</a></li>
+      <li><a href="/search/" class="nf-link">Search the site</a></li>
+      <li><a href="/contact/" class="nf-link">Contact i2i</a></li>
+    </ul>
   </div>
 </BaseLayout>
 
 <style>
-  /* Colours by rule, not inline (HTML_CodeSniffer F24). */
-  .nf-code { font-size: 6rem; font-weight: 900; color: var(--color-brand-blue); }
+  /* Colours by rule, not inline (HTML_CodeSniffer F24). #1976d2 on white is
+   * 4.6:1, and 6rem bold is large text, which needs 3:1. */
+  .nf-code {
+    margin: 0;
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--color-brand-blue);
+  }
+  /* Looks as the "Page Not Found" subheading did; it is now the page's h1. */
+  .nf-title {
+    margin: 1rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-bottom: 0;
+  }
   .nf-text { color: #555; }
-  .nf-home { background: var(--color-brand-blue); }
+  .nf-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-left: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* White on #1976d2 is 4.6:1; navy #0e4474 on white is 10:1 for the text and
+   * the edge. At least 44px tall. */
+  .nf-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1.5rem;
+    border: 2px solid var(--color-i2i-navy, #0e4474);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--color-i2i-navy, #0e4474);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nf-link:hover {
+    background: var(--color-i2i-navy, #0e4474);
+    color: #fff;
+  }
+  .nf-link--home {
+    border-color: var(--color-brand-blue);
+    background: var(--color-brand-blue);
+    color: #fff;
+  }
+  .nf-link:focus-visible {
+    outline: 3px solid var(--color-i2i-navy, #0e4474);
+    outline-offset: 2px;
+  }
 </style>
