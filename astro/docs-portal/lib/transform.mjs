@@ -1,8 +1,7 @@
 // transform.mjs — what happens to a report's HTML before it is wrapped in the
 // portal shell. Pure string in, string out; unit-tested in
-// tests/unit/docsPortalTransform.test.ts. extractBody, focusableCodeBlocks and
-// colorTrends are ICJIA/icjia-docs build.js unchanged; the rest are new to this
-// portal.
+// tests/unit/docsPortalTransform.test.ts. extractBody and colorTrends are
+// ICJIA/icjia-docs build.js unchanged; the rest are new to this portal.
 
 /**
  * The contents of <body> in a standalone pandoc document. Its <head> and
@@ -133,13 +132,18 @@ export function keepPassTogether(html) {
 }
 
 /**
- * Code blocks scroll sideways too (`.prose-doc pre` has overflow-x: auto), so
- * they need the same tabindex. Skips any <pre> that already declares one.
+ * A code block that wraps instead of scrolling. HTML_CodeSniffer warns on
+ * every <pre>, since preformatted text may need scrolling in two directions
+ * (WCAG 1.4.10, C32); `.code-block` keeps the line breaks with white-space:
+ * pre-wrap and so needs neither the scrolling nor a tabindex to reach it.
  */
-export function focusableCodeBlocks(html) {
-  return html.replace(/<pre\b([^>]*)>/gi, (tag, attrs) =>
-    /\btabindex\s*=/i.test(attrs) ? tag : `<pre tabindex="0"${attrs}>`,
-  );
+export function wrappingCodeBlocks(html) {
+  return html
+    .replace(/<pre\b([^>]*)>/gi, (tag, attrs) => {
+      const rest = attrs.replace(/\s*\btabindex\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i, '');
+      return `<div${withClass(rest, 'code-block')}>`;
+    })
+    .replace(/<\/pre>/gi, '</div>');
 }
 
 /**
@@ -228,10 +232,74 @@ export function outlineSections(html) {
   return { html: out, sections };
 }
 
+const HEADING_TEXT = /<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/gi;
+
+/**
+ * Every table gets a caption: the heading above it, visually hidden, and
+ * numbered when one heading has several tables. pandoc writes none for a
+ * Markdown table, and HTML_CodeSniffer asks for one on every data table
+ * (H39.3). A table that brings its own caption is left alone.
+ */
+export function addCaptions(html) {
+  let lastHeading = '', count = 0;
+  const heads = [...html.matchAll(HEADING_TEXT)].map((m) => ({ at: m.index, text: plainText(m[1]) }));
+  let h = 0, n = 0;
+  return html.replace(/<table\b([^>]*)>/gi, (tag, attrs, offset) => {
+    while (h < heads.length && heads[h].at < offset) { lastHeading = heads[h].text; count = 0; h++; }
+    n++; count++;
+    const after = html.slice(offset + tag.length, offset + tag.length + 120);
+    if (/^\s*<caption\b/i.test(after)) return tag;
+    const name = lastHeading ? (count > 1 ? `${lastHeading} (table ${count})` : lastHeading) : `Table ${n}`;
+    return `${tag}<caption class="u-visually-hidden">${name}</caption>`;
+  });
+}
+
+/**
+ * A paragraph that is nothing but one emphasis element keeps its look through
+ * a class: bold summary lines become .p-lead, italic asides .p-note. HTML_
+ * CodeSniffer reads a paragraph whose only child is strong, em, b, i or u as
+ * a heading in disguise (H42). Each paragraph is judged on its own, and one
+ * wrapped in both kinds is unwrapped all the way; text with emphasis inside
+ * it is untouched.
+ */
+const EMPHASIS_CLASS = { strong: 'p-lead', b: 'p-lead', em: 'p-note', i: 'p-note', u: 'p-note' };
+export function emphasisOnlyParagraphs(html) {
+  return html.replace(/<p\b([^>]*)>((?:(?!<\/p>)[\s\S])*)<\/p>/gi, (p, attrs, inner) => {
+    const classes = [];
+    let body = inner;
+    for (;;) {
+      const m = /^\s*<(strong|em|b|i|u)\b[^>]*>([\s\S]*)<\/\1>\s*$/i.exec(body);
+      if (!m || new RegExp(`</${m[1]}\\b`, 'i').test(m[2])) break;
+      classes.unshift(EMPHASIS_CLASS[m[1].toLowerCase()]);
+      body = m[2];
+    }
+    if (!classes.length) return p;
+    return `<p${withClass(attrs, [...new Set(classes)].join(' '))}>${body}</p>`;
+  });
+}
+
+/**
+ * A sentence with two links in it is not a navigation list, but
+ * HTML_CodeSniffer counts the link children of a paragraph and asks for a list
+ * when it finds more than one (H48). Each link in such a paragraph is wrapped,
+ * which changes nothing for a reader or a screen reader. Table cells and list
+ * items are not paragraphs and are left alone.
+ */
+export function separateProseLinks(html) {
+  return html.replace(/<p\b[^>]*>[\s\S]*?<\/p>/gi, (p) => {
+    const links = p.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) || [];
+    if (links.length < 2) return p;
+    return p.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, (a) => `<span class="prose-link">${a}</span>`);
+  });
+}
+
 /** Every transform, in order, for one standalone report. */
 export function prepareReport(html, { origins = [], published = new Set() } = {}) {
   const cells = markChangeCells(
     markLongCells(emptyHeadersToCells(dropColgroups(repointLinks(extractBody(html), origins, published)))),
   );
-  return keepPassTogether(iconTips(colorTrends(focusableCodeBlocks(wrapTables(cells)))));
+  const tables = addCaptions(wrapTables(cells));
+  return separateProseLinks(
+    emphasisOnlyParagraphs(keepPassTogether(iconTips(colorTrends(wrappingCodeBlocks(tables))))),
+  );
 }

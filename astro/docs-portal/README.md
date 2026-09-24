@@ -155,6 +155,35 @@ with negative margins alone made axe unable to tell what was behind their
 cells, and every contrast checker built on it reported them as "needs review"
 or guessed from pixels.
 
+## What the checkers ask for
+
+The portal's pages are held to the same bar as the site's: axe-core 0
+violations, Lighthouse accessibility 100, Pa11y 0 errors *and* 0 warnings, on
+desktop and phone. The warnings are HTML_CodeSniffer's manual-check items, and
+the generator answers each one in markup or CSS, so no report needs editing
+for them:
+
+- every data table gets a visually hidden `<caption>` from the heading above
+  it, numbered when one heading has several tables (H39.3);
+- a paragraph that is only bold or only italic keeps its look through
+  `.p-lead` / `.p-note`: a paragraph whose only child is an emphasis element
+  reads as a heading in disguise (H42);
+- a sentence with two links has each wrapped in `.prose-link`, so the
+  paragraph is not asked to become a list (H48);
+- `<pre>` becomes `.code-block`, which keeps the line breaks and wraps instead
+  of scrolling in two directions (1.4.10, C32);
+- text only screen readers get (`.u-visually-hidden`) and the cards' date
+  chips stay in flow — a 1px clipped box, a grid cell shared with the cover —
+  because a contrast checker cannot tell what is behind absolutely positioned
+  text (G18.Abs). Inside a flex container, put the hidden span inside the
+  text's own element, or it costs a gap; and start it with a word, not
+  punctuation, because Chrome puts a space before it when naming the link;
+- nothing sits on a translucent or gradient background, every cover has a
+  description, and the header's two links are a list.
+
+The transforms are unit-tested in `tests/unit/docsPortalTransform.test.ts`
+("HTML_CodeSniffer patterns in report markup").
+
 ## Covers
 
 `design/cover.html` renders each 1072×563 cover (card cover and `og:image`):

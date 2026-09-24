@@ -111,7 +111,8 @@ deployed site. What that turned up, and what changed because of it.
   there is no cached commit to compare against.
 - **The published documents pass all three engines.** On the deployed portal:
   axe-core 0 violations on all 8 pages (desktop and phone), Lighthouse
-  accessibility 100 on all 16 audits, Pa11y 0 errors. Two things it found are
+  accessibility 100 on all 16 audits, Pa11y 0 errors and — after the scrub in
+  the next item — 0 warnings. Two things it found are
   fixed: the assessment's Contents link to section 8 dropped the underscore
   pandoc keeps in `HTML_CodeSniffer` (a dead in-page link; `build-audit.sh`
   now checks every in-page link has a target), and seven tables had a blank
@@ -119,6 +120,24 @@ deployed site. What that turned up, and what changed because of it.
   fix turned blank headers into plain cells (Lighthouse `td-has-header`);
   every header cell is now named. The content checklist card's description
   says two answers, not three.
+- **Every HTML_CodeSniffer (Pa11y) warning on the portal, 446 → 0**, across
+  the 16 runs (8 pages, desktop and phone) — the portal now meets the bar the
+  site's own pages met on 09/22, so a check run on the documentation reads
+  the same as one run on the site. The warnings are the engine's manual-check
+  items, each answered in the generator (`docs-portal/lib/transform.mjs`,
+  `render.mjs`, `layout.html`, `styles.css`) rather than by hand in every
+  report: every data table gets a visually hidden caption from the heading
+  above it (H39.3); a paragraph that is only bold or only italic keeps its
+  look through `.p-lead` / `.p-note`, since a paragraph whose only child is an
+  emphasis element reads as a heading in disguise (H42); a sentence with two
+  links has each wrapped, so the paragraph is not asked to be a list (H48);
+  `<pre>` becomes a code block that wraps instead of scrolling in two
+  directions (1.4.10); screen-reader-only text and the cards' date chips are
+  laid out in flow (a 1px clipped box, a grid cell shared with the cover)
+  instead of absolutely positioned, which a contrast checker cannot see behind
+  (G18.Abs); the header's two links are a list; every cover has a
+  description; no text sits on a translucent or gradient background. Each
+  transform is unit-tested; the card link reads "Read more about <title>".
 
 ## [v3 branch] - 2026-09-23 — unreleased (Week 8)
 

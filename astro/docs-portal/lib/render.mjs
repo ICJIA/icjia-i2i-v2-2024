@@ -94,7 +94,9 @@ const KIND_ORDER = ['docx', 'llm', 'json', 'zip', 'gallery', 'md'];
 const byKind = (downloads) =>
   [...downloads].sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
 
-const SEP = '<span class="breadcrumb__sep" aria-hidden="true">/</span>';
+// Breadcrumb items are a list; the "/" between them is drawn by CSS.
+const crumbs = (items) =>
+  `<ol class="breadcrumb__list">${items.map((i) => `<li${i.current ? ' class="breadcrumb__current" aria-current="page"' : ''}>${i.href ? `<a href="${escAttr(i.href)}">${esc(i.text)}</a>` : esc(i.text)}</li>`).join('')}</ol>`;
 const updatedBadge = (iso) => ({ iso, text: `Updated ${formatDate(iso)}` });
 
 /**
@@ -110,11 +112,16 @@ export function siteTitleLink(url, title, className) {
   );
 }
 
-/** A card cover: the manifest's image, or a generated placeholder. */
-export function coverHtml({ imageSrc, monogramText, stampText, seed }) {
+/**
+ * A card cover: the manifest's image, or a generated placeholder. A designed
+ * cover shows the report's title, so it is described as that rather than
+ * marked decorative: every picture on the portal has a description, as on
+ * the site (HTML_CodeSniffer H67.2 notes each empty alt).
+ */
+export function coverHtml({ imageSrc, monogramText, stampText, seed, title = '' }) {
   if (imageSrc) {
     return (
-      `<div class="doc-card__cover"><img src="${escAttr(imageSrc)}" alt="" width="1072" height="563" ` +
+      `<div class="doc-card__cover"><img src="${escAttr(imageSrc)}" alt="${escAttr(title ? `Cover of ${title}` : 'Cover')}" width="1072" height="563" ` +
       `decoding="async" /></div>`
     );
   }
@@ -149,7 +156,7 @@ export function cardHtml({ href, cover, eyebrow, badge, title, summary, titleHre
   <div class="doc-card__body">
     ${eb}<h${level} class="doc-card__title">${name}</h${level}>
     <p class="doc-card__summary">${esc(summary)}</p>
-    ${chips}<a class="doc-card__cta" href="${escAttr(href)}">Read more<span class="u-visually-hidden">: ${esc(title)}</span>${ARROW}</a>
+    ${chips}<a class="doc-card__cta" href="${escAttr(href)}"><span class="doc-card__cta-label">Read more<span class="u-visually-hidden"> about ${esc(title)}</span></span>${ARROW}</a>
   </div>
 </article>`;
 }
@@ -190,7 +197,7 @@ export function homeMain(site, sections) {
   const cards = sections.map((s) => ({
     category: s.category,
     href: `/docs/${s.slug}/`,
-    cover: coverHtml({ imageSrc: s.image || null, monogramText: monogram(s.slug), stampText: 'Section', seed: s.slug }),
+    cover: coverHtml({ imageSrc: s.image || null, monogramText: monogram(s.slug), stampText: 'Section', seed: s.slug, title: s.title }),
     eyebrow: `${s.pages.length} ${s.pages.length === 1 ? 'document' : 'documents'}`,
     badge: updatedBadge(s.date),
     title: s.title,
@@ -229,6 +236,7 @@ export function sectionMain(section) {
       monogramText: monogram(p.title),
       stampText: 'Document',
       seed: `${section.slug}/${p.slug}`,
+      title: p.title,
     }),
     eyebrow: p.week ? `Latest: ${p.week}` : '',
     badge: updatedBadge(p.updated),
@@ -246,7 +254,7 @@ export function sectionMain(section) {
       `<li class="how-to__item"><span class="how-to__icon">${svg(22, icon)}</span><span><b>${what}</b> — ${how}</span></li>`,
   ).join('');
   return `<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/docs/">Docs</a>${SEP}<span class="breadcrumb__current" aria-current="page">${esc(section.title)}</span>
+  ${crumbs([{ href: '/docs/', text: 'Docs' }, { text: section.title, current: true }])}
 </nav>
 <div class="section-head">
   <p class="eyebrow">${esc(section.category)}</p>
@@ -339,11 +347,13 @@ export function docMain(section, page, { titleBlock = '', body, sections = [] })
     .filter(Boolean)
     .join('\n');
   const title = titleBlock ? `<div class="prose-doc report__title">\n${titleBlock}\n</div>\n` : '';
+  // The button rides the bottom of the window while the report is on screen:
+  // sticky, not fixed, so it stays part of the page's flow (WCAG 1.4.10).
   const toContents = sections.length
-    ? `\n<a class="to-contents" href="#portal-contents"><span aria-hidden="true">↑</span> Contents</a>`
+    ? `\n<div class="to-contents-bar"><a class="to-contents" href="#portal-contents"><span aria-hidden="true">↑</span> Contents</a></div>`
     : '';
   return `<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/docs/">Docs</a>${SEP}<a href="/docs/${section.slug}/">${esc(section.title)}</a>${SEP}<span class="breadcrumb__current" aria-current="page">${esc(page.title)}</span>
+  ${crumbs([{ href: '/docs/', text: 'Docs' }, { href: `/docs/${section.slug}/`, text: section.title }, { text: page.title, current: true }])}
 </nav>
 <article class="report">
 ${title}<div class="report__panels">

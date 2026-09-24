@@ -76,7 +76,9 @@ describe('docs portal: markup', () => {
     expect(html).toContain('<p class="doc-card__date"><time datetime="2026-09-22">Updated September 22, 2026</time></p>');
     expect(html).toContain('<h2 class="doc-card__title">Report &amp; more</h2>');
     expect(html).toContain(
-      '<a class="doc-card__cta" href="/docs/v3/a.html">Read more<span class="u-visually-hidden">: Report &amp; more</span>',
+      // "about", not ":": Chrome puts a space before an inline-block span's
+      // text when it names the link, so a colon would come out as "more : ".
+      '<a class="doc-card__cta" href="/docs/v3/a.html"><span class="doc-card__cta-label">Read more<span class="u-visually-hidden"> about Report &amp; more</span></span>',
     );
     expect(html.match(/<a /g)).toHaveLength(1);
     expect(html).not.toContain('doc-card__formats');

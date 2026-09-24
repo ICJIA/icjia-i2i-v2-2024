@@ -503,7 +503,9 @@ has the detail, entry by entry):
   at <https://v3--i2i.netlify.app/docs/v3/>: five cards — What i2i Needs to
   Do, the Merge Checklist, the progress report, the accessibility assessment
   and the health check — each opened inside a dark shell, with the report's last-updated date, headline numbers, download
-  tiles and a tile for every section. Public and unindexed; generated into
+  tiles and a tile for every section. Public and unindexed; held to the bar
+  the site's own pages meet (axe-core 0 violations, Lighthouse accessibility
+  100, Pa11y 0 errors and 0 warnings, desktop and phone); generated into
   `public/docs/` before `astro build`, and skipped on production builds so it
   never reaches i2i.illinois.gov. The same portal, behind the password, is what
   i2i-docs.netlify.app serves: `publish.sh` runs the generator with
