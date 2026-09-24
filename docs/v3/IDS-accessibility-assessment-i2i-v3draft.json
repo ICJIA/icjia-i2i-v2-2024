@@ -24208,7 +24208,12 @@
     ]
    },
    "fixableInSiteCode": false,
-   "decision": "IDS Content Governance Meeting: is it within ICJIA's Title II scope (28 CFR 35.200(a)(1): content provided 'directly or through contractual, licensing, or other arrangements')?"
+   "decision": "IDS Content Governance Meeting: is it within ICJIA's Title II scope (28 CFR 35.200(a)(1): content provided 'directly or through contractual, licensing, or other arrangements')?",
+   "measuredPage": "Cloudflare's bot-check page ('Just a moment...'), not the sign-up form",
+   "correction": {
+    "date": "2026-09-24",
+    "note": "The September 23 scan reached the Cloudflare bot-check page that Constant Contact shows automated tools; that page carries the meta refresh (360 s). The meta-refresh violation and the Lighthouse score of 93 belong to it, not to the form. The form, checked in an ordinary browser, is in updateSeptember24.newsletterPage."
+   }
   },
   "galleryKeyboard": {
    "component": "astro/src/components/MediaSlider.astro",
@@ -24330,6 +24335,174 @@
     "spotlights"
    ],
    "test": "tests/e2e/gallery.test.ts: the contents box comes before the article in the Tab order"
+  }
+ },
+ "updateSeptember24": {
+  "date": "2026-09-24",
+  "commits": [
+   "8a54e13",
+   "ac2c4c1",
+   "a374fdc",
+   "816afd1",
+   "ee97eca"
+  ],
+  "why": "Answering every accessibility note IDS pre-filled in its classification workbook, page by page, and re-checking every page on the deployed draft.",
+  "recheck": {
+   "pages": 37,
+   "plus": [
+    "404 page"
+   ],
+   "axeCore": {
+    "version": "4.13.0",
+    "runs": 176,
+    "violations": 0,
+    "modes": "desktop 1350 px and phone 412 px, light and dark, plus each gallery page after an arrow-key press"
+   },
+   "pa11y": {
+    "engine": "HTML_CodeSniffer",
+    "standard": "WCAG2AA",
+    "runs": 152,
+    "errors": 0,
+    "warnings": 0
+   },
+   "lighthouse": {
+    "version": "13.4.0",
+    "via": "lightcap 0.2.0",
+    "runs": 74,
+    "accessibilityScore": 100,
+    "onEveryPage": true
+   },
+   "forms": {
+    "pages": [
+     "/contact/",
+     "/spotlight-submission/"
+    ],
+    "states": [
+     "empty",
+     "errors showing",
+     "after sending (answered in the browser; nothing emailed)"
+    ],
+    "axeRuns": 24,
+    "axeViolations": 0,
+    "pa11yRuns": 16,
+    "pa11yErrors": 0,
+    "pa11yWarnings": 0
+   },
+   "searchWithResults": {
+    "axeRuns": 6,
+    "axeViolations": 0,
+    "pa11yRuns": 8,
+    "pa11yErrors": 0,
+    "pa11yWarnings": 0,
+    "reflow320px": "no horizontal scroll"
+   },
+   "archivedTooltipOpen": {
+    "axeRuns": 28,
+    "violations": 0
+   },
+   "images": {
+    "count": 167,
+    "withTextAlternative": 167
+   },
+   "headings": {
+    "pagesWithOneH1": 37,
+    "skippedLevels": 0,
+    "emptyHeadings": 0
+   },
+   "skipLinks": "first two Tab stops, shown when focused, and working on every page, every archived address and the 404 page (browser test on every build)"
+  },
+  "changes": [
+   {
+    "what": "Photo galleries work with the left and right arrow keys once the photo is on screen, with no Tab needed; one Tab stop; the first press focuses the photo on show; the legend names the two keys.",
+    "supersedes": "the September 23 Previous/Next \"Tab to\" design, which failed in use"
+   },
+   {
+    "what": "Biography pages no longer cap the card at 650 px (long biographies were cut off on phones); Meet the Team is one column on narrow screens and two on wider ones."
+   },
+   {
+    "what": "Archived at i2i's decision: the i2i Team Growth announcement and the 2023 graduation, and with them the Cohort Graduations page. Old addresses say archived, since when, and available on request by email to i2i's published contact address including the page address; the Archived chip has a WCAG 1.4.13 tooltip; /archive/ is unlinked, out of the sitemap, noindex and out of site search."
+   },
+   {
+    "what": "Search: results are a list, each title a link and heading; one live region (the count); plain result types; no autofocus; an early query is answered when the index arrives."
+   },
+   {
+    "what": "404 page: heading \"Page not found\" and links to Home, Search and Contact."
+   },
+   {
+    "what": "Privacy: the page title is the first heading again (Pa11y G141, two warnings in four modes, a side effect of the September 23 contents-box change); a build test checks every page."
+   },
+   {
+    "what": "Dr. Michelle Martinez's address changed to /biographies/dr-michelle-martinez/; the old address 301-redirects."
+   }
+  ],
+  "newsletterPage": {
+   "url": "https://lp.constantcontactpages.com/su/XY9X6Rb",
+   "owner": "ICJIA Communications",
+   "accessible": false,
+   "checkedIn": "Google Chrome, on the page as a visitor receives it; tools that load the page themselves are shown Cloudflare's bot check instead",
+   "axeCore": {
+    "version": "4.13.0",
+    "violations": [
+     {
+      "id": "label",
+      "impact": "critical",
+      "wcag": "1.3.1 and 4.1.2 (Level A)",
+      "nodes": 3,
+      "what": "the Email, First Name and Last Name fields have no programmatic label"
+     },
+     {
+      "id": "html-lang-valid",
+      "impact": "serious",
+      "wcag": "3.1.1 (Level A)",
+      "nodes": 1,
+      "what": "lang=\"en_US\" is not a valid language code"
+     },
+     {
+      "id": "valid-lang",
+      "impact": "serious",
+      "wcag": "3.1.2 (Level AA)",
+      "nodes": 1
+     },
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": "1.4.3 (Level AA)",
+      "nodes": 3,
+      "what": "the Sign Up button (white on #7cb9c0) and two links (#7cb9c0 on white): 2.19 to 1"
+     },
+     {
+      "id": "meta-viewport",
+      "impact": "moderate",
+      "wcag": "1.4.4 (Level AA)",
+      "nodes": 1,
+      "what": "maximum-scale=1 limits zooming on phones"
+     }
+    ],
+    "bestPractice": [
+     "landmark-one-main",
+     "page-has-heading-one",
+     "region"
+    ]
+   },
+   "pa11y": {
+    "engine": "HTML_CodeSniffer",
+    "standard": "WCAG2AA",
+    "errors": 36,
+    "warnings": 8,
+    "includes": [
+     "the unlabelled fields (F68, H91)",
+     "the language code (H57, H58)",
+     "contrast (G18)",
+     "an image with no text alternative (H37)",
+     "a frame with no title (H64)",
+     "a fieldset with no legend (H71)",
+     "presentational align attributes (H49)"
+    ]
+   },
+   "lighthouse": "not run on the form: it loads the page itself and is shown Cloudflare's bot check",
+   "fix": "ICJIA Communications, working with Constant Contact; it cannot be fixed from the i2i site",
+   "workbook": "Active, status Blocked",
+   "replaces": "the September 23 finding (meta refresh every 360 s; axe meta-refresh; Lighthouse 93; Pa11y 1 error, F41), which came from the bot-check page"
   }
  }
 }

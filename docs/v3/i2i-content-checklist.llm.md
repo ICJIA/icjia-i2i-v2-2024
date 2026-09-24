@@ -29,7 +29,7 @@ The decisions and material only i2i can supply · September 2026
 >
 > **How:** send answers and material to Chris Schweda, the webmaster. Chris Schweda puts them on the site and in IDS's workbook.
 >
-> **First: three answers by Friday, September 25, 2026,** for IDS's accessibility workbook (section 1).
+> **First: two answers by Friday, September 25, 2026,** for IDS's accessibility workbook (section 1).
 
 ## Contents
 
@@ -41,11 +41,11 @@ The decisions and material only i2i can supply · September 2026
 
 ## 1. Needed by Friday, September 25
 
-IDS asked every unit to sort its web pages into three groups before the federal accessibility deadline in April 2027: **Active** (stays up), **Archive** (kept for the record and marked as archived) or **Remove**. The i2i workbook is filled in, except for these three answers.
+IDS asked every unit to sort its web pages into three groups before the federal accessibility deadline in April 2027: **Active** (stays up), **Archive** (kept for the record and marked as archived) or **Remove**. The i2i workbook is filled in. Two answers are still needed, and the archive question is settled.
 
 | # | What we need | Where to look |
 |---|---|---|
-| 1 | **Which 2023 items go to the archive?** The workbook suggests the "i2i Team Growth" announcement and the 2023 graduation. We suggest the Cohort Graduations list itself stays current, because future graduations will appear there. An archived page stays readable, in full, on the Archive page. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) · [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) |
+| 1 | **Done: which 2023 items go to the archive.** The "i2i Team Growth" announcement and the 2023 graduation were archived on September 24, 2026, and with them the Cohort Graduations list, which held only that graduation; it comes back when a new graduation is published. Each old address says the page is archived and can be asked for by email. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) · [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) |
 | 2 | **Is everyone on Meet the Team still with i2i?** Eleven people are listed. A page for anyone who has left can be archived or removed. | [Meet the Team](https://v3--i2i.netlify.app/biographies/) |
 | 3 | **Two phone numbers** for the workbook's contact section: Chandrea Chaiyarat's and Aaliyah Gaston's. | The workbook |
 
@@ -56,10 +56,10 @@ IDS asked every unit to sort its web pages into three groups before the federal 
 | **Who should receive Community Spotlight requests?** | Today they go to the same people as general messages. | [Spotlight form](https://v3--i2i.netlify.app/spotlight-submission/) |
 | **The full Cohort III list.** The list we have stops at "One for One". | The page warns that the list may be incomplete until i2i checks it. | [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) |
 | **Keep the eight Cohort I spotlights, or archive them?** They were written in January 2024. | A page that stays up should be current. A page that is history can go to the archive. | [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) |
-| **Will i2i post news?** The news section has one post, from December 2023. | If not, the section can come out of the menu. | [Announcements](https://v3--i2i.netlify.app/announcements/) |
-| **A new web address for CHM Bible Theatre Productions**, or the go-ahead to remove the button. | Its old website no longer exists. | [CHM Bible Theatre](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) |
+| **Will i2i post news?** The news section's only post, from December 2023, has been archived, so it has no current posts. | If not, the section can come out of the menu. | [Announcements](https://v3--i2i.netlify.app/announcements/) |
+| **Done: a working web address for CHM Bible Theatre Productions.** The dead link to its old website, www.chmbt.org, now goes to its current one, www.chmbibletheatre.org. | Fixed on September 24, 2026. The page's button already went there. | [CHM Bible Theatre](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) |
 | **A photo of Andrea Gatewood.** | The page shows a grey placeholder. | [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) |
-| **The coaches' names** in the "i2i Team Growth" photo. | So the photo's description can name them. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) |
+| **No longer needed: the coaches' names in the "i2i Team Growth" photo.** | The post was archived on September 24, 2026, and archived pages are kept as they were. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) |
 | **A check of the picture descriptions.** Every picture has a short written description for people who cannot see it. We wrote them from the pictures alone. | Staff know the names and places a description should include. | Any page with pictures |
 | **Is the privacy policy still current?** It was last changed in December 2022. This is a legal check. | It is the State of Illinois policy the site shows. | [Privacy](https://v3--i2i.netlify.app/privacy/) |
 | **Is the Grant Opportunities text still current?** | It is one of the most-visited pages. | [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/) |
@@ -80,7 +80,7 @@ None of these hold up the launch. They are what will bring more people to i2i. T
 
 ## 4. Two questions for Juan Lyle and Webster Vital
 
-1. **The Newsletter sign-up page.** The Newsletter link opens a sign-up page that Constant Contact runs. It fails one accessibility rule, because it reloads itself on a timer, and only Constant Contact can change it. Is it part of ICJIA's duty under the federal rule? The choices are to ask Constant Contact to fix it, to move the sign-up onto the i2i website, or to accept it as it is. This is the one "Undecided" item left in the workbook.
+1. **The Newsletter sign-up page.** The Newsletter link opens a sign-up page on Constant Contact, which ICJIA Communications runs. It is not accessible. Its three boxes have no labels a screen reader can use, its language code is wrong, its Sign Up button is hard to read, and it limits zoom on phones. Only Communications, working with Constant Contact, can fix it; i2i cannot. The workbook lists it as Active, because the i2i menu links to it, with its status Blocked. (An earlier check said the page reloads itself every six minutes. That check had reached a security page Constant Contact shows to checking tools, not the form.) Is it part of ICJIA's duty under the federal rule?
 2. **The current live website.** The workbook marks it as replaced by the new website at launch, at the same web addresses. Please confirm that this is right.
 
 ## 5. What happens next

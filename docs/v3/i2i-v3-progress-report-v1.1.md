@@ -9,8 +9,10 @@ subtitle: "Version 1.1 · September 2026"
 > **[i2i Website Annotations](https://i2i-docs.netlify.app/i2i-v3-website-annotations.docx)** document — click that to open your copy
 > again.
 >
-> **The website people use today has not changed.** The new one sits at its own
-> address. Only people we send the link to can see it.
+> **The website people use today looks the same.** The new one sits at its own
+> address. Only people we send the link to can see it. Two small fixes reached
+> the live site in Week 8: a renamed page's old address now forwards, and a
+> dead link was mended.
 >
 > **We did not change your words.** Not one. We only changed how things look and
 > how they work.
@@ -31,11 +33,13 @@ subtitle: "Version 1.1 · September 2026"
 > label each of its web pages Active, Archive or Remove ahead of the April 2027
 > federal accessibility deadline. Checking the draft page by page turned up four
 > more fixes, all made and re-checked, and one question for IDS: the newsletter
-> sign-up page, which Constant Contact runs, fails one accessibility rule that
-> only Constant Contact can fix.
+> sign-up page. Constant Contact hosts it for ICJIA Communications. It is not
+> accessible, and only Communications, working with Constant Contact, can fix
+> it. Every note IDS wrote in the workbook now has an answer, and three 2023
+> pages are archived.
 >
 > **Everything i2i needs to do is on one page now, soonest first:
-> [What i2i Needs to Do](https://i2i-docs.netlify.app/i2i-content-checklist.html).** Three answers are needed this week.
+> [What i2i Needs to Do](https://i2i-docs.netlify.app/i2i-content-checklist.html).** Two answers are needed this week: is everyone on Meet the Team still with i2i, and two phone numbers.
 >
 > **We need writing from you — that is the whole ask.** New announcements (the
 > last one is nearly 3 years old). Graduation photos and write-ups from past
@@ -162,7 +166,7 @@ Nothing below changed your words. See section 4.
 
 ### Week 8 · September 20–26, 2026
 
-**A full accessibility audit of the draft: every page, on phone and desktop, in light and dark mode. No failures. A description written for every picture. Two faults fixed, every question a second checking engine raised answered in the site's code, and three requests from i2i built the same day, the content-system switch included. Then IDS's ADA classification workbook, checked against the draft page by page: four more fixes, and one question for IDS about the newsletter sign-up page.**
+**A full accessibility audit of the draft: every page, on phone and desktop, in light and dark mode. No failures. A description written for every picture. Two faults fixed, every question a second checking engine raised answered in the site's code, and three requests from i2i built the same day, the content-system switch included. Then IDS's ADA classification workbook, checked against the draft page by page: four more fixes, and one question for IDS about the newsletter sign-up page. Then every note IDS wrote in the workbook answered, three 2023 pages archived, and a last check of all 37 pages with all three tools: no failures.**
 
 #### Checked
 
@@ -179,7 +183,9 @@ Nothing below changed your words. See section 4.
 | **All the automatic checks, again** | **All passing.** After the changes below the checks were run again in full: 202 unit checks and 196 browser checks pass. (11 more test this report's own website and only run when pointed at it.) |
 | **IDS's ADA website-classification workbook** | **Filled in against the draft.** IDS asked every unit to label each of its web pages Active (stays, and must meet the accessibility rules), Archive (kept for the record, marked as archived) or Remove, ahead of the April 2027 federal deadline. The draft's 37 pages were checked one by one: 34 stay as they are, and 3 from 2023 are proposed for the archive, for you to confirm (section 6). The live site is marked as replaced by the draft at launch. Four more things turned up, none of which a checking tool reports; all four are fixed below. |
 | **The two forms, checked by hand** | **They pass every checking tool, and most of what matters by hand.** Every box has a label. Tab moves through them in order. Sending an empty form sends nothing and moves you to the first empty box. We found four things to improve in how the forms report mistakes. One was a message that pointed the wrong way. Another said an email was wrong without saying why. All four are fixed below. |
-| **The newsletter sign-up page** | **One failure, and it is not ours to fix.** The Newsletter link opens a sign-up page that Constant Contact hosts. Checked with the same tools: it reloads itself on a timer, which fails a Level A accessibility rule (people who read or type slowly can lose their place), and Google's Lighthouse scores it 93. Nothing in the site can change that page, so whether it counts under the federal rule is a question for IDS's Content Governance Meeting. |
+| **The newsletter sign-up page** | **Not accessible, and it is not ours to fix.** The Newsletter link opens a sign-up page that Constant Contact hosts. Our first check reached the wrong page. Constant Contact shows checking tools a "Just a moment" security page instead of the form, and it was that page that reloads itself on a timer. Checked again in an ordinary browser, the form fails on its own. Its three boxes have no labels a screen reader can use. Its language code is wrong. Its Sign Up button is hard to read, and it limits zoom on phones. ICJIA Communications runs the page, so only Communications, working with Constant Contact, can fix it. Whether it counts under the federal rule is a question for IDS's Content Governance Meeting. |
+| **Every page again, with all three tools** | **No failures.** Late in the week, all 37 pages were checked again, on a phone and a desktop, in light and dark mode. axe-core found no problems in 176 runs. Pa11y found no errors or warnings in 152. Lighthouse scored every page 100 for accessibility. All 167 pictures have a description, and every page's skip links work. The pages we changed after that were checked again too. |
+| **IDS's workbook, read the way a hard critic would** | **Every rule met, and our own notes tightened.** We read the whole workbook again, looking for mistakes the way a strict reviewer would, and checked each claim on the draft. Every cell follows IDS's rules. Some of our notes said too much or were out of date, so we fixed them. IDS's own notes now stay word for word, with our answer under each one. |
 
 #### Fixed
 
@@ -197,19 +203,29 @@ Nothing below changed your words. See section 4.
 | **The draft was counted as the live site.** Both carried the same visitor counter, so every visit to the draft — ours, and yours while reviewing it — was added to i2i.illinois.gov's numbers. The new health check found it. | The draft no longer loads the counter. Only the live site does, and the finished site will too. | The live site's numbers are its own again from Week 8 on. The health check marks the two months it affected. |
 | **The Resources menu told screen readers it was a different kind of menu.** It announced itself as the kind of menu you work with the arrow keys, but the arrow keys did nothing. Checking tools do not test for this; the workbook review did. | It is now a plain list of links, which is what a website's menu is. | Nothing looks different. Keyboard and screen-reader users get the menu they are told about. |
 | **Notices meant for you would have gone live.** The red "content needed" panels and the "Logo needed" squares on the Cohorts page are requests to i2i, shown on the draft. Nothing stopped them reaching the live site at launch — including the one on Announcements that argues about search rankings. | They now appear on the draft only. On the live site, an organisation without a logo gets a plain white square. | You still see every request on the draft. The public will not. |
-| **Archived items did not say when they were archived.** IDS's own definition of an archive asks for a dated notice. | Every archived item now shows the date it was archived: at its old address, on its card in any list, and on the Archive page. | Ready for the first thing you archive. |
-| **The photo galleries were hard to use with a keyboard.** It took 12 presses of the Tab key to get past the graduation photos. The arrow keys changed the photo but left the keyboard focus behind. Our first fix leaned on the arrow keys and a short key guide. It did not work in use: the Tab key starts from wherever you are, often the top of the page. | Each gallery now has **Previous photo** and **Next photo** buttons under the big photo. Press Tab to reach them and Enter to move, as on any website. Screen readers say which photo is showing and what it shows. A one-line guide under each gallery says so. On those pages, the Tab key now reaches the contents box first, not after the gallery. | It looks almost the same for mouse users, and the thumbnails still work. |
+| **Archived items did not say when they were archived.** IDS's own definition of an archive asks for a dated notice. | Every archived item now shows the date it was archived: at its old address, on its card in any list, and on the Archive page. | In use: three 2023 items were archived later in the week. |
+| **The photo galleries were hard to use with a keyboard.** It took 12 presses of the Tab key to get past the graduation photos. The arrow keys changed the photo but left the keyboard focus behind. Our first fix leaned on the arrow keys and a short key guide. It did not work in use: the Tab key starts from wherever you are, often the top of the page. | Each gallery first got **Previous photo** and **Next photo** buttons. Those still needed the Tab key. So now the left and right arrow keys change the photo as soon as a gallery is on the screen, with no Tab needed. The buttons stay, for a mouse or a finger. Screen readers say which photo is showing and what it shows. On those pages, the Tab key reaches the contents box first. | One Tab stop per gallery, and the skip links still come first. It looks almost the same for mouse users. |
 | **The forms were unclear about mistakes.** A message said the missing boxes were "below" when they were above it. A mistyped email was called "empty". Screen readers heard seven warnings at once. A fixed box still said it was wrong. A Clear button could wipe the whole form with one press. | The message now names each box to check. A wrong email says what a right one looks like. Screen readers hear one short summary. A box stops saying it is wrong as soon as it is right. The Clear button is gone. | Both forms. Every checking tool still finds no failures. |
-| **Nothing linked to the Archive page.** | The footer links to it as soon as anything is archived. The menu's "Cohort Graduations" now opens the list of graduations rather than the 2023 page, so archiving that page leaves the menu working. | Nothing is archived yet, so the footer link is not showing yet. |
+| **Nothing linked to the Archive page.** | The footer links to it as soon as anything is archived. The menu's "Cohort Graduations" now opens the list of graduations rather than the 2023 page, so archiving that page leaves the menu working. | Changed later in the week: the Archive page is not linked at all now, and archived pages are offered by email instead (see below). The Cohort Graduations link is gone until a new graduation is published. |
+| **Long biographies were cut off on phones.** The box that held each biography had a fixed height, so the end of eight of the eleven did not show. | The box no longer has a fixed height. | Every biography shows in full, on any screen. |
+| **Meet the Team was squeezed into three narrow columns.** | One column on a narrow screen, two on a wider one. | Easy to read on a phone and a desktop. |
+| **Search results were hard to follow with a screen reader.** | Results are now a list. Each result is named by its title, and only the number of results is read out. The search box no longer takes the keyboard when the page opens, so the skip links come first there too. A search typed before the page is ready is still answered. | Checked in what screen readers receive. A hands-on test with a screen reader is still to do. |
+| **The "page not found" page was a dead end.** | It now offers three ways on: Home, Search and Contact. | No one is left stuck. |
+| **The Privacy page's first heading was not its title.** A checking tool flagged it. | The title now comes first. | The tool no longer flags it. |
+| **An old address broke on the live site.** Dr. Michelle Martinez's page was renamed in the content system, which the live site shares. Her old address then showed "page not found" there for a few hours. | Her old address now forwards to the new one, on the live site and the draft. | No saved link to her page breaks. |
+| **A dead link on the CHM Bible Theatre spotlight.** It went to the group's old website, which no longer exists. | It now goes to the group's current website. | The live site has the fix too. |
+| **The news notice counted an archived post.** | It now says the section has no current posts. | The notice shows on the draft only. |
 
 #### Built at your request
 
 | What you asked for | What we did | Where that leaves it |
 |---|---|---|
 | **Grant Opportunities back in the site map.** A manager checked the site map and found the page missing. It was: the rebuild had folded it into Training & Technical Assistance and forwarded the old address there. | The page is back at its old address, built from its entry in the content system. The forwarding is removed, its card is back on the Resources page, and it is in the site map and in site search. The combined copy on Training & Technical Assistance stays as it was. | In the site map. Both pages carry the same grant text, which is how the live site has it today. |
-| **An "archived" switch for every kind of content.** | Every kind of content — pages, announcements, spotlights, graduations, team members, cohorts — gets an *archived* switch, off by default. Switched on, the item's old address and its card in any list show "This content is archived" with a link, and the item appears in full on a new Archive page: an "Archived" tag, the title, the pictures and text, a divider, and a contents list of every archived title so a reader can still find it by name. Search results for an archived item open the archive. The footer links to it once anything is archived, and every archived item shows the date it was archived. | **Live, end to end.** The switch was added to the content system the same afternoon, to every kind of content, and every existing item was set to "not archived". Nothing is archived yet, so the Archive page says so. One small job for whoever keeps the content system is in section 6. |
+| **An "archived" switch for every kind of content.** | Every kind of content — pages, announcements, spotlights, graduations, team members, cohorts — gets an *archived* switch, off by default. Switched on, the item's old address and its card in any list show "This content is archived" with a link, and the item appears in full on a new Archive page: an "Archived" tag, the title, the pictures and text, a divider, and a contents list of every archived title so a reader can still find it by name. Search results for an archived item open the archive. The footer links to it once anything is archived, and every archived item shows the date it was archived. | **Live, end to end.** The switch was added to the content system the same afternoon, to every kind of content, and every existing item was set to "not archived". One small job for whoever keeps the content system is in section 6. Changed later in the week: archived pages are now offered by email, and the Archive page is left out of links, the site map and search (below). |
 | **A caption under every photo — built, then switched off at your request.** Every picture on the site can carry its description underneath, in words: the gallery photo (not the thumbnails), the headshots, the logos, the card pictures, the Contact photo and pictures inside articles. The words come from the content system's *caption* field when someone has written one, otherwise the picture's alt text. | Built and checked on every page, then hidden the same afternoon when you asked for the captions to come off for now. Nothing in the content system was removed: the caption field and every alt text are exactly as they were. | Off. One setting in the site's code turns the captions back on for every picture; the alt text, which is what screen readers use, is unaffected either way. |
 | **Reports an AI assistant can check.** | Both reports now come as plain-text editions that anyone can paste into Claude, ChatGPT or any other assistant and ask it to check the claims. The audit also comes as data. The web pages are wider on large screens. | Linked below and from every report. |
+| **Three 2023 pages archived.** IDS's workbook proposed it. | The "i2i Team Growth" post, the 2023 graduation and the list of graduations are archived. Each old address now says so, with the date. It says how to ask for the page by email, in an accessible format if needed. The Archive page is not linked, and it is left out of the site map, search engines and site search. | Done, and checked on the draft. |
+| **An "Archived" label that explains itself.** | Point to it, tap it or move to it with the Tab key, and a short note says what archived means and how to ask for the page. | It works with a mouse, a keyboard, a finger and a screen reader. |
 
 #### Also new
 
@@ -223,7 +239,8 @@ Nothing below changed your words. See section 4.
 
 | What | Where |
 |---|---|
-| **What i2i needs to do, on one page.** Every decision, word and picture only i2i can supply, soonest first: three answers for IDS's workbook, what the launch needs, and what will bring people to the site. | [What i2i Needs to Do](https://i2i-docs.netlify.app/i2i-content-checklist.html), also as a [Word document](https://i2i-docs.netlify.app/i2i-content-checklist.docx) and a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/i2i-content-checklist.llm.md). |
+| **What i2i needs to do, on one page.** Every decision, word and picture only i2i can supply, soonest first: the answers IDS's workbook still needs, what the launch needs, and what will bring people to the site. | [What i2i Needs to Do](https://i2i-docs.netlify.app/i2i-content-checklist.html), also as a [Word document](https://i2i-docs.netlify.app/i2i-content-checklist.docx) and a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/i2i-content-checklist.llm.md). |
+| **Every step to launch, on one page.** What must happen when the draft becomes the live site, in order, from switching the forms to i2i staff to the last check. | [Merge Checklist](https://i2i-docs.netlify.app/MERGE-CHECKLIST.html), also as a [Word document](https://i2i-docs.netlify.app/MERGE-CHECKLIST.docx) and a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/MERGE-CHECKLIST.llm.md). |
 | **The full audit, page by page.** Every score, every run and the time of each. What each tool is, in plain English. Colour contrast on every page in every mode. The skip-link check. Every picture in the content system with its description and proof it shows on the page. How to get a second opinion. | [The IDS Accessibility Assessment](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.html), also as a [Word document](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.docx), a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft.llm.md), and a [screenshot gallery](https://i2i-docs.netlify.app/IDS-accessibility-assessment-i2i-v3draft-screens.html). This report's own plain-text edition is [here](https://i2i-docs.netlify.app/i2i-v3-progress-report-v1.1.llm.md). |
 | **A new health check of the live site.** The July numbers measured again: how many people visit, how many leave at once, which pages lose them, speed and accessibility. What changed since July. Where each step of July's plan stands. | [The Website Health Check](https://i2i-docs.netlify.app/i2i-website-health-check.html), also as a [Word document](https://i2i-docs.netlify.app/i2i-website-health-check.docx), a [plain-text edition for an AI assistant](https://i2i-docs.netlify.app/i2i-website-health-check.llm.md) and [the numbers](https://i2i-docs.netlify.app/i2i-website-health-check.json). |
 
@@ -244,7 +261,7 @@ Nothing below changed your words. See section 4.
 | **A second safety review, by a fresh pair of eyes** | **Nothing to fix in the new work.** A second reviewer went over everything again, without being told what the first one found. Every part that handles what a visitor types — both forms and the search — and every part that keeps private things private. We also checked the live systems directly. The store of form messages cannot be read by the public. The report site turns away anyone without the password. And the draft on the web is exactly what the code produces, byte for byte. One precaution was added to the forms, and two earlier notes were corrected — both under "Fixed" below. The verdict is unchanged. |
 | **The draft's two forms, under real conditions** | **Working.** On the draft itself, not a test copy: an empty form is refused with the red notice, every missing box is named, and nothing is sent. The form's code runs under the site's own safety rules. |
 | **The software building blocks the site is made from** | **22 security notices, none of which affect visitors.** Like any software, the libraries a site is built from get security notices from time to time. We read the full list. Every one concerns code that runs while the site is being built or tested — never in a visitor's browser, because the finished site is plain pages with no program running behind them. Two of the main blocks, and a few smaller ones, are still due an update before launch. That is routine, and it is now on our list of jobs. It should not wait. |
-| **Every link on the site** | **One partner's website has gone.** Every link between our own pages works. Of the links out to other websites, one no longer answers: www.chmbt.org, the website of CHM Bible Theatre Productions, reached from the button on its spotlight page. The address has lapsed; our link is not at fault. This is a content question for i2i — see section 6. |
+| **Every link on the site** | **One partner's website has gone.** Every link between our own pages works. Of the links out to other websites, one no longer answers: www.chmbt.org, the old website of CHM Bible Theatre Productions, linked from the text of its spotlight page. (The page's button goes to the group's newer website.) The address has lapsed; our link is not at fault. It was fixed in Week 8. |
 | **The content system's picture library** | **All public, all already on the site.** The library of pictures behind the site can be listed by anyone, which is normal for this kind of system. We checked all 98 files in it. Every one is either a picture already on the site or a public document. Worth knowing for the future: anything uploaded there is public from the moment it is uploaded, published or not. |
 
 #### Fixed
@@ -707,22 +724,19 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 
 | What | Does it move search? | What we need |
 |---|---|---|
-| **New announcements — the big one** | 🔍 **MOVES GOOGLE** | **The newest post is nearly 3 years old, and it is the only one.** A news page that has not changed in years tells search engines nobody is looking after the site, and they mark **every** page down for it — not just that one. Short posts count. A cohort milestone, a training date, a graduation, a partner's good news. **Four a year would be enough to change this.** |
-| **Graduation photographs and write-ups** | 🔍 **MOVES GOOGLE** | Cohorts 2 and 3: who graduated, what they did, what changed for them. Photographs and any video from the ceremonies. Each graduation is a page people can find by searching a cohort or an organisation's name. Right now there is one graduation page, from 2023. |
+| **New announcements — the big one** | 🔍 **MOVES GOOGLE** | **The only post, from December 2023, has been archived, so there is no current news at all.** A news page that has not changed in years tells search engines nobody is looking after the site, and they mark **every** page down for it — not just that one. Short posts count. A cohort milestone, a training date, a graduation, a partner's good news. **Four a year would be enough to change this.** |
+| **Graduation photographs and write-ups** | 🔍 **MOVES GOOGLE** | Cohorts 2 and 3: who graduated, what they did, what changed for them. Photographs and any video from the ceremonies. Each graduation is a page people can find by searching a cohort or an organisation's name. The one graduation page, from 2023, has been archived. |
 | **Who the 43 cohort partners are** | 🔍 **MOVES GOOGLE** | Three or four sentences each. See above. |
 | **Impact section** | 🔍 **MOVES GOOGLE** | Quotes and success stories from past cohort members, ideally with a sense of what they could do before i2i and after. Also any findings from the UIC Evaluation. The annotations put this well: *"Demonstrating impact matters in attracting future cohort members!!"* |
 | **FAQ section** | 🔍 **MOVES GOOGLE** | The existing i2i FAQ sheet, plus updated figures for Cohorts 2 and 3. **Probably the quickest win — the document already exists.** Questions and answers are exactly what people type into a search box. |
 | **2026 NOFO announcement** | 🔍 **MOVES GOOGLE** | The announcement itself and its timeline. |
 | **Partner Spotlights** | 🔍 **MOVES GOOGLE** | The Free Lunch Academy Detention event, items from TA98's newsletter, and the Roseland Ceasefire Project event. |
-| **"i2i Team Growth" announcement** | 🔍 **MOVES GOOGLE** | The names of the Capacity Building Coaches, to make it feel more personal as the annotations suggested. Also a better description of the team photograph for screen readers; the audit report has suggested wording. |
 | **Captions for the photographs (optional, currently off)** | 🔍 **MOVES GOOGLE** | The site can show a caption under every picture; the display is switched off for now at your request. If you want them, say so and they come back with one change. A caption typed into a picture's caption field in the content system will then replace the written description under that photo. |
 | **Keep the "archived" switch in the content system's source code** | — | The switch was added on the running content system in Week 8. If that system is ever rebuilt from its source code, the change must be in there too, or the switch vanishes. A one-page note (`docs/v3/CMS-ARCHIVE-FIELD.md`) gives whoever keeps the system the exact lines. |
 | **A photograph of Andrea Gatewood** | 🖼️ *looks only* | Her page shows a grey placeholder. Upload a photograph to the content system and attach it to her entry. |
-| **A proper web address for Dr. Michelle Martinez's biography** | 🔍 **MOVES GOOGLE** — a little | Her page lives at "/biographies/biography/", because the address was never set in the content system. Change it to her name there and tell us, so we can forward the old address. |
 | **Meet the Team** | 🔍 **MOVES GOOGLE** | Updated biographies, and a way to contact each team member. Individual staff pages already bring people to the site — three of them brought 105 visitors last year — so a fuller biography is a bigger door. Better photographs are 🖼️ *looks only*. |
 | **A larger photograph of the Executive Director** | 🖼️ *looks only* | **The only copy anywhere is postage-stamp sized.** It sits beside her quotation on the [Overview](https://v3--i2i.netlify.app/program-overview/) page and looks perfectly sharp at that size, but cannot be made bigger without going blurry. If the original exists somewhere, we can show it larger. |
 | **34 cohort logos** | 🖼️ *looks only* | Makes the Cohorts page look finished. No effect on search. |
-| **A working web address for CHM Bible Theatre Productions** | 🖼️ *looks only* | The button on its spotlight page goes to www.chmbt.org, and that website no longer exists. If CHMBT has a new address, we will point the button there. If not, we will remove the button. |
 
 ### Four questions for you
 
@@ -735,12 +749,11 @@ with its gap marked, so **you can use that page itself as the shopping list**.
    that is what we built. Giving all 43 their own page would mean writing a
    mission, vision and impact summary for every one of them.
 
-3. **Which items from 2023 go to the archive?** IDS's ADA workbook proposes
-   archiving the 2023 "i2i Team Growth" announcement and the 2023 graduation,
-   with the Graduations page that lists it, and asks whether the eight Cohort I
-   partner spotlights stay as they are or go to the archive too. Archiving
-   keeps every word readable on the Archive page; it is one switch per item in
-   the content system.
+3. **Do the eight Cohort I spotlights stay, or go to the archive?** The 2023
+   "i2i Team Growth" announcement and the 2023 graduation are archived now,
+   with the Graduations page that lists it. The spotlights are still up. An
+   archived page is offered by email on request; archiving is one switch per
+   item in the content system.
 
 4. **Is everyone on Meet the Team still with i2i?** IDS's workbook needs each
    biography confirmed as current. Anyone who has moved on can be archived or
@@ -769,7 +782,7 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **All passing** — 289 unit checks, and the browser checks for the menus and every page, run again after the last Week 8 changes |
+| Automatic checks that catch broken pages | **All passing** — 301 unit checks, and the browser checks for the menus and every page, run again after the last Week 8 changes |
 | Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again after the last Week 8 changes: 148 scans, 0 violations |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **97–100 out of 100** — all 35 pages, Week 8 |
@@ -1055,7 +1068,16 @@ Traced a Siteimprove contrast report on the footer links to a defect in that
 checker's engine and changed the build so it reads the site's styling correctly.
 Published the full audit as its own report, with a screenshot gallery, and
 both reports in plain-text editions an AI assistant can check. Ran all the
-automatic checks again. Added three items to section 6.
+automatic checks again. Added three items to section 6. Filled in IDS's ADA
+workbook, answered every note in it, and read it again the way a hard critic
+would. Archived three 2023 items, each old address offering the page by email.
+Made the galleries work with the arrow keys alone. Showed long biographies in
+full on phones, and put Meet the Team in one or two columns. Made search
+results easier to follow with a screen reader. Gave the "page not found" page
+three ways on. Forwarded Dr. Michelle Martinez's old address on the live site.
+Mended a dead link. Found that our first check of the newsletter page had
+reached a security page, not the form, and checked the form again. Checked all
+37 pages again with all three tools: no failures.
 
 **Week 3 · August 16–22, 2026.** Checked the whole draft again from the top
 before it goes to you. All 399 automatic checks. The accessibility scan of all

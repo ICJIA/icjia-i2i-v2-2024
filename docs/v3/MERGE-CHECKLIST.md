@@ -21,7 +21,7 @@ subtitle: "Every step from the draft to the live i2i website · September 2026"
 6. [The archive switch is in the CMS (nothing to do at merge)](#the-archive-switch-is-in-the-cms-nothing-to-do-at-merge)
 7. [The documentation portal stays off the live site (nothing to do at merge)](#the-documentation-portal-stays-off-the-live-site-nothing-to-do-at-merge)
 8. [Draft-only notices hide themselves on the live site (nothing to do at merge)](#draft-only-notices-hide-themselves-on-the-live-site-nothing-to-do-at-merge)
-9. [Old addresses keep working (nothing to do at merge)](#old-addresses-keep-working-nothing-to-do-at-merge)
+9. [Old addresses keep working (nothing to add at merge)](#old-addresses-keep-working-nothing-to-add-at-merge)
 
 Things that are deliberately wrong on the `v3` branch so it can be tested
 safely, and **must** be corrected before this branch merges to `main` — and
@@ -315,17 +315,20 @@ merge that left the forms on the test route would say so on the live page.
 - `tests/unit/build.test.ts` checks the build it is given: the notices on a
   draft build, none of them on a production one.
 
-## 9. Old addresses keep working (nothing to do at merge)
+## 9. Old addresses keep working (nothing to add at merge)
 
 Dr. Michelle Martinez's biography was re-slugged in the CMS on 2026-09-24,
 from `biography` to `dr-michelle-martinez`. The CMS is shared, so the live
 site moved with it the same morning, and its old address,
-`/biographies/biography/`, has returned 404 there since. On `v3`, `netlify.toml`
-redirects the old address to the new one (301), so the launch brings the old
-address back to life; `tests/unit/build.test.ts` checks that every redirect
-lands on a page that exists.
+`/biographies/biography/`, returned 404 there for a few hours, until the same
+`[[redirects]]` block went onto `main` later that morning (commit `3d456e5`). Both
+branches now send the old address to the new one (301), and each branch's
+`tests/unit/build.test.ts` checks the rule and, after a build, that every
+redirect lands on a page that exists.
 
-- **Until launch**, the live site (`main`) has no such redirect. Adding the
-  same `[[redirects]]` block to `main`'s `netlify.toml` would fix it now.
+- **At merge**, `netlify.toml` will conflict, because the two branches differ
+  throughout (the CSP hashes included). Take `v3`'s file whole: it already
+  carries the redirect, so afterwards there is exactly one `[[redirects]]`
+  block for `/biographies/biography/`.
 - **Any future re-slug** needs the same: one `[[redirects]]` block, old
-  address to new.
+  address to new, on the branch that is live.

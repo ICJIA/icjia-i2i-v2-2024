@@ -1,0 +1,10 @@
+﻿Check,Runs,Result
+"axe-core 4.13.0 (Playwright, installed Google Chrome)","176: all 37 pages and the 404 page, at desktop (1350 px) and phone (412 px) width, in light and dark mode, plus each gallery page again after an arrow-key press",0 violations
+"Pa11y (HTML_CodeSniffer), WCAG2AA, errors and warnings kept","152: the same 38 pages, desktop and phone, light and dark","0 errors, 0 warnings"
+"Google Lighthouse 13.4.0 (lightcap 0.2.0), accessibility","74: all 37 pages, desktop and phone (the 404 page too, as /404.html)",100 on every page
+"Both forms, in every state","axe-core 24 runs and Pa11y 16 runs: empty, with every error showing, and after sending (each send answered inside the browser, so nothing was emailed)","0 violations; 0 errors, 0 warnings"
+"Search, with results showing","axe-core 6 runs (desktop, phone and 320 px; light and dark) and Pa11y 8 runs, after the last change to the page","0 violations; 0 errors, 0 warnings; nothing wider than a 320 px screen"
+"The ""Archived"" tooltip, open","axe-core 28 runs, with each tooltip on the archived pages open",0 violations
+Pictures,167 images on the 37 pages,every one has a text alternative; none is a file name or a single word
+Headings,37 pages,one h1 on each; no heading level skipped; none empty
+Skip links,"every page: the 37, each archived address and the 404 page",the first two Tab stops; shown when focused; each takes focus where it says

@@ -29,8 +29,8 @@
             { "kind": "md", "file": "i2i-content-checklist.md" }
           ],
           "highlights": [
-            { "value": "3", "label": "answers needed by Friday, September 25, for IDS's workbook" },
-            { "value": "10", "label": "decisions and items the launch needs" },
+            { "value": "2", "label": "answers still needed by Friday, September 25, for IDS's workbook" },
+            { "value": "8", "label": "decisions and items the launch needs" },
             { "value": "2", "label": "questions for Juan Lyle and Webster Vital" }
           ]
         },
@@ -57,7 +57,7 @@
           "title": "Progress Report",
           "description": "Where the rebuild stands — what is done, what comes next, and what i2i still needs to provide. Written for managers, updated in place.",
           "file": "i2i-v3-progress-report-v1.1.html",
-          "updated": "2026-09-23",
+          "updated": "2026-09-24",
           "badge": "latest-week",
           "image": "/docs/assets/og/v3-progress-report.png",
           "downloads": [
@@ -69,7 +69,7 @@
             { "value": "0", "label": "accessibility failures left after the Week 8 audit" },
             { "value": "96", "label": "pictures given a written description" },
             { "value": "Unchanged", "label": "your words — we changed only how things look and work" },
-            { "value": "Untouched", "label": "the live site, until launch" }
+            { "value": "Same look", "label": "on the live site until launch; two small fixes reached it in Week 8" }
           ],
           "companions": [
             "assets/report/preview-banner.png",
@@ -84,7 +84,7 @@
           "title": "IDS Accessibility Assessment",
           "description": "The official accessibility assessment of the draft site — every page checked with Lighthouse, axe-core and Pa11y, in plain language.",
           "file": "IDS-accessibility-assessment-i2i-v3draft.html",
-          "updated": "2026-09-23",
+          "updated": "2026-09-24",
           "image": "/docs/assets/og/v3-accessibility.png",
           "downloads": [
             { "kind": "docx", "file": "IDS-accessibility-assessment-i2i-v3draft.docx" },
@@ -96,9 +96,9 @@
           ],
           "highlights": [
             { "value": "37", "label": "pages, each checked on mobile and desktop, in light and dark mode" },
-            { "value": "0", "label": "violations in 210 axe-core scans" },
+            { "value": "0", "label": "axe-core violations in 176 scans on September 24" },
             { "value": "100", "label": "Lighthouse accessibility score on every page" },
-            { "value": "0 · 0", "label": "Pa11y errors · warnings on the final check" }
+            { "value": "0 · 0", "label": "Pa11y errors · warnings in 152 scans on September 24" }
           ],
           "companions": [
             "assets/audit/tables",
