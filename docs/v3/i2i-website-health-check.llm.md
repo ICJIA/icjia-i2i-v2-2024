@@ -121,7 +121,7 @@ Two things about this edition's data are new, and a reader deserves to know them
 
 **What the May rebuild changed, measured cleanly.** The site moved to its new technology on May 24, 2026, keeping its content. Comparing its first ten weeks with the same weeks a year earlier, on the old site (and before any reviewers):
 
-| May 24 – July 31 | 2025 (old site) | 2026 (new site) | |
+| May 24 – July 31 | 2025 (old site) | 2026 (new site) | Change |
 |----|----|----|----|
 | Visitors | 314 | 394 | ▲ 25% — more people arrived |
 | Bounce rate | 54% | 64% | ▲ 10 pts — more left at once |

@@ -109,6 +109,16 @@ deployed site. What that turned up, and what changed because of it.
   stale while the docs site rebuilt. `netlify.toml`'s `[build] ignore` now
   builds when `astro/`, `docs/v3/` or `netlify.toml` changes, and always when
   there is no cached commit to compare against.
+- **The published documents pass all three engines.** On the deployed portal:
+  axe-core 0 violations on all 8 pages (desktop and phone), Lighthouse
+  accessibility 100 on all 16 audits, Pa11y 0 errors. Two things it found are
+  fixed: the assessment's Contents link to section 8 dropped the underscore
+  pandoc keeps in `HTML_CodeSniffer` (a dead in-page link; `build-audit.sh`
+  now checks every in-page link has a target), and seven tables had a blank
+  header cell, which left their data cells without a header once the 09/23
+  fix turned blank headers into plain cells (Lighthouse `td-has-header`);
+  every header cell is now named. The content checklist card's description
+  says two answers, not three.
 
 ## [v3 branch] - 2026-09-23 — unreleased (Week 8)
 

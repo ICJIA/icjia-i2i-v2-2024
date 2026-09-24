@@ -34,7 +34,7 @@ subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify
 5. [axe-core — every page, mobile and desktop](#axe-core-every-page-mobile-and-desktop)
 6. [axe-core — light mode and dark mode](#axe-core-light-mode-and-dark-mode)
 7. [A second, independent audit — the same checks without the MCP servers, side by side](#a-second-independent-audit-the-same-checks-without-the-mcp-servers-side-by-side)
-8. [A third engine: Pa11y and HTML_CodeSniffer, every page, every mode](#a-third-engine-pa11y-and-htmlcodesniffer-every-page-every-mode)
+8. [A third engine: Pa11y and HTML_CodeSniffer, every page, every mode](#a-third-engine-pa11y-and-html_codesniffer-every-page-every-mode)
 9. [The "needs review" items, checked one by one](#the-needs-review-items-checked-one-by-one)
 10. [Colour contrast, page by page, in every mode](#colour-contrast-page-by-page-in-every-mode)
 11. [Skip links](#skip-links)
@@ -50,7 +50,7 @@ subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify
 
 ## 1. What was audited, when, and with what
 
-| | |
+| What | Detail |
 |---|---|
 | **Website** | The draft, at [https://v3--i2i.netlify.app](https://v3--i2i.netlify.app). The live site, i2i.illinois.gov, was not part of this audit. |
 | **Version audited** | The `v3` branch at commit `cdfe9d6`, which is exactly what the draft address was serving during the morning audit. The fixes in section 14 were made on top of it the same day and deployed as commit `c452360`; section 7 and section 8 also carry the re-run of the official engines against that deployed version, and section 14 the final verification. |
@@ -294,7 +294,7 @@ The same axe-core engine and rule set, driven directly in Chrome so that each pa
 
 The MCP servers used in sections 4 to 6 were written at ICJIA. A reader who does not want to take them on trust can compare their results with the official tools run directly, which is what this section does. **Nothing in it touches an MCP server.** The official `lighthouse` package and the official `axe-core` package were downloaded from the npm registry (their version numbers and cryptographic integrity hashes are below, so anyone can confirm they are the published packages), and both were driven inside the copy of Google Chrome installed on the audit machine — not the browser bundled with the MCP servers.
 
-| | The MCP audit (sections 4–6) | The independent audit (this section) |
+| Check | The MCP audit (sections 4–6) | The independent audit (this section) |
 |---|---|---|
 | Lighthouse | lightcap v0.2.0 wrapping Lighthouse 13.4.0; 70 runs (35 pages × mobile/desktop, light) | `lighthouse` 13.4.0 from registry.npmjs.org (integrity `sha512-QumN5pLuQvLLGWpIeUe7+LBH7oHgd0BdD3wIIncVTXe+5wiLBiO2E7pQjNDUWu1si1r0iPKtXOPTZ0sUPXHivA==`), driven through `puppeteer-core` 24.43.1 in Chrome/153.0.0.0 (installed on the Mac); 140 runs (35 pages × mobile/desktop × light/dark). The colour scheme is emulated on the page before Lighthouse navigates and confirmed afterwards: 70 of 70 dark runs confirmed dark. |
 | axe-core | axecap v0.2.0 wrapping axe-core 4.13.0 (70 runs), plus the 140-run Playwright matrix using the axe-core copy that ships with axecap | `axe-core` 4.13.0 from registry.npmjs.org (integrity `sha512-UzGt8zg7Ny8djbYMhxl2zuEevVa7r2gJjYY5Lwr1xM7+XU2nd6CkIWFTVcCIbAP63vSz71NaVyyuSk9lHKcy0A==`; `axe.min.js` SHA-256 `c24f097bd2f451d4f933e8bc7d8d539f8672a2ebcb5cc9f9f3eec8ca9470a0c1`), injected by Playwright into the installed Google Chrome 153.0.8010.53; 140 runs (35 pages × desktop/mobile × light/dark), same rule tags |

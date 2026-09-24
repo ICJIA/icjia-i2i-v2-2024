@@ -133,7 +133,7 @@ you never have to hunt back for the address.
 
 **You do not have to read all of this.** Here is what each part is for.
 
-| | Section | What it is | How long |
+| Start here | Section | What it is | How long |
 |---|---|---|---|
 | ⭐ | [**What actually brings people to the site**](#what-actually-brings-people-to-the-site) | The one thing to take away. | **30 seconds** |
 | ⭐ | [**Why only new content will move the numbers**](#why-only-new-content-will-move-the-numbers-with-your-visitor-figures) | The same thing, with your visitor figures behind it. | **5 minutes** |
@@ -224,7 +224,7 @@ Nothing below changed your words. See section 4.
 | **Archived items did not say when they were archived.** IDS's own definition of an archive asks for a dated notice. | Every archived item now shows the date it was archived: at its old address, on its card in any list, and on the Archive page. | In use: three 2023 items were archived later in the week. |
 | **The photo galleries were hard to use with a keyboard.** It took 12 presses of the Tab key to get past the graduation photos. The arrow keys changed the photo but left the keyboard focus behind. Our first fix leaned on the arrow keys and a short key guide. It did not work in use: the Tab key starts from wherever you are, often the top of the page. | Each gallery first got **Previous photo** and **Next photo** buttons. Those still needed the Tab key. So now the left and right arrow keys change the photo as soon as a gallery is on the screen, with no Tab needed. The buttons stay, for a mouse or a finger. The page's code says which photo is showing and what it shows, for screen readers. On those pages, the Tab key reaches the contents box first. | One Tab stop per gallery, and the skip links still come first. It looks almost the same for mouse users. |
 | **The forms were unclear about mistakes.** A message said the missing boxes were "below" when they were above it. A mistyped email was called "empty". The form raised seven warnings at once. A fixed box still said it was wrong. A Clear button could wipe the whole form with one press. | The message now names each box to check. A wrong email says what a right one looks like. It now raises one short summary. A box stops saying it is wrong as soon as it is right. The Clear button is gone. | Both forms. Every checking tool still finds no failures. |
-| **Nothing linked to the Archive page.** | The footer links to it as soon as anything is archived. The menu's "Cohort Graduations" now opens the list of graduations rather than the 2023 page, so archiving that page leaves the menu working. | Changed later in the week: the Archive page is not linked at all now, and archived pages are offered by email instead (see below). The Cohort Graduations link is gone until a new graduation is published. |
+| **Nothing linked to the Archive page.** | The footer linked to it as soon as anything was archived, and the menu's "Cohort Graduations" opened the list of graduations rather than the 2023 page, so archiving that page would leave the menu working. | Changed later in the week: the Archive page is not linked at all now, and archived pages are offered by email instead (see below). The Cohort Graduations link is gone until a new graduation is published. |
 | **Long biographies were cut off on phones.** The box that held each biography had a fixed height, so the end of eight of the eleven did not show. | The box no longer has a fixed height. | Every biography shows in full, on any screen. |
 | **Meet the Team was squeezed into three narrow columns.** | One column on a narrow screen, two on a wider one. | Easy to read on a phone and a desktop. |
 | **Search results were poorly built in the code.** They were not a list, each one was named by its whole card, and every key press repeated them. | Results are now a list. Each result is named by its title, and only the number of results goes in the status message. The search box no longer takes the keyboard when the page opens, so the skip links come first there too. A search typed before the page is ready is still answered. | Checked by automated tests. No screen-reader test has been done yet. |
@@ -709,7 +709,7 @@ Most of what follows is easier to judge with the draft open beside you:
 
 **🔍 MOVES GOOGLE.** This is the single biggest opportunity on the site.
 
-| | | |
+| What | How many | Does it move search? |
 |---|---|---|
 | Organisations listed across all cohorts | **43** | |
 | **Short write-ups we have** | **0** | 🔍 **MOVES GOOGLE** |
@@ -858,7 +858,7 @@ the site reads.
 This is not a theory. Here is what i2i.illinois.gov did over the twelve months
 to August 2026, from the site's own visitor counter:
 
-| | Last 12 months |
+| Measure | Last 12 months |
 |---|---|
 | People who visited | **1,500** — up 10% |
 | Pages they looked at | **4,900** — **almost no change** |
@@ -941,7 +941,7 @@ and it is 43 new doors instead of 43 pictures.
 
 So the ask has two halves, and they are not the same size:
 
-| | What it does |
+| The ask | What it does |
 |---|---|
 | **34 logos** | Makes the page look finished. **No effect on search.** |
 | **43 short write-ups** | 43 new ways for people to find i2i. **This is the SEO.** |

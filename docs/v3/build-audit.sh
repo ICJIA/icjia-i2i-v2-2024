@@ -60,6 +60,12 @@ check "no email addresses" "0" "$(grep -cE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a
 # Both sites publish the audit through the documentation portal: its manifest
 # must name the audit, and the docs site's publish.sh must run the portal.
 check "the portal publishes the audit" "ok" "$(grep -q '"file": "IDS-accessibility-assessment-i2i-v3draft.html"' ../../astro/docs-portal/docs.json && grep -q 'docs-portal/build.mjs' publish.sh && echo ok || echo missing)"
+# Every "#…" link in the document (its Contents above all) lands on an id.
+# pandoc keeps the underscore in HTML_CodeSniffer's heading id; the hand-written
+# Contents link once dropped it, and Pa11y reported the dead link (2.4.1).
+check "html: every in-page link has a target" "" \
+  "$(for id in $(grep -oE 'href="#[^"]+"' "$BASE.html" | sed 's/href="#//; s/"$//' | sort -u); do
+       grep -q "id=\"$id\"" "$BASE.html" || printf '%s ' "$id"; done)"
 echo
 if [ "$fail" -ne 0 ]; then echo "One or more checks FAILED — do not hand this out."; exit 1; fi
 echo "All checks passed. $BASE.docx and $BASE.html are ready."
