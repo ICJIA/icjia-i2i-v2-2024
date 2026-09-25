@@ -222,13 +222,14 @@ describe.skipIf(!distExists)('build output', () => {
     const built = builtPages().map((p) => SITE + p.route);
 
     // Archived entries keep a noindex placeholder at their old address, and a
-    // list page whose every entry is archived becomes one too (vacated). Both
+    // list page whose every entry is archived becomes one too (vacated); a
+    // list with no current entry stays as it is but noindex (unlisted). All
     // are built on purpose and left out of the sitemap on purpose — as is
     // /archive/ itself (next test).
-    const { archived, vacated } = JSON.parse(
+    const { archived, vacated, unlisted } = JSON.parse(
       readFileSync(path.join(distPath, 'archive', 'manifest.json'), 'utf8'),
-    ) as { archived: { path: string }[]; vacated: { path: string }[] };
-    const archivedPaths = new Set<string>([...archived, ...vacated].map((a) => SITE + a.path));
+    ) as { archived: { path: string }[]; vacated: { path: string }[]; unlisted: { path: string }[] };
+    const archivedPaths = new Set<string>([...archived, ...vacated, ...unlisted].map((a) => SITE + a.path));
     archivedPaths.add(`${SITE}/archive/`);
     expect(
       built.filter((u) => !listed.has(u) && !archivedPaths.has(u)),
@@ -839,6 +840,7 @@ describe.skipIf(!distExists)('build output', () => {
   type Manifest = {
     archived: { kind: string; title: string; path: string; anchor: string }[];
     vacated: { title: string; path: string }[];
+    unlisted: { title: string; path: string }[];
   };
   const manifest = (): Manifest =>
     JSON.parse(readFileSync(path.join(distPath, 'archive', 'manifest.json'), 'utf8')) as Manifest;
@@ -919,6 +921,39 @@ describe.skipIf(!distExists)('build output', () => {
     }
     for (const a of archived) {
       expect(resources.includes(`href="${a.path}"`), `Resources links to ${a.path}`).toBe(false);
+    }
+  });
+
+  // Announcements keeps its address for new posts, but with no current post it
+  // has nothing to show, so it is taken out of view (September 25, 2026, once
+  // its one post, from December 2023, was archived). The page still opens, as
+  // it was; it is noindex, out of the sitemap and site search, and nothing
+  // links to it. It comes back by itself when a post is published.
+  it('a list with no current entry still opens, but nothing points at it', () => {
+    const { unlisted } = manifest();
+    const current = builtPages()
+      .filter(({ route }) => /^\/announcements\/.+\//.test(route))
+      .filter(({ html }) => !/class="archived-notice/.test(html));
+    expect(
+      unlisted.some((u) => u.path === '/announcements/'),
+      'Announcements is unlisted exactly when it has no current post',
+    ).toBe(current.length === 0);
+
+    const xml = readFileSync(path.join(distPath, 'sitemap-0.xml'), 'utf8');
+    const index = JSON.parse(readFileSync(path.join(distPath, 'searchIndex.json'), 'utf8')) as {
+      path: string;
+    }[];
+    for (const u of unlisted) {
+      const html = readFileSync(path.join(distPath, u.path, 'index.html'), 'utf8');
+      expect(html, `${u.path}: still built`).toMatch(/<h1\b/);
+      expect(html, `${u.path}: noindex`).toMatch(/<meta name="robots" content="noindex/);
+      expect(xml, `${u.path}: in the sitemap`).not.toContain(`<loc>${SITE}${u.path}</loc>`);
+      expect(index.map((e) => e.path), `${u.path}: in site search`).not.toContain(u.path);
+      const linking = builtPages()
+        .filter(({ route }) => route !== u.path)
+        .filter(({ html: page }) => page.includes(`href="${u.path}"`))
+        .map(({ route }) => route);
+      expect(linking, `pages linking to ${u.path}`).toEqual([]);
     }
   });
 

@@ -5,23 +5,30 @@ import searchFullText from './src/integrations/searchFullText';
 import checkerFriendlyCss from './src/integrations/checkerFriendlyCss';
 import { readFileSync } from 'node:fs';
 
-// The addresses archived entries vacated, from the manifest the build writes at
+// The addresses kept out of the sitemap, from the manifest the build writes at
 // /archive/manifest.json (src/pages/archive/manifest.json.ts). The sitemap
 // filter runs at build:done, after that file exists. Read once, lazily.
-let archivedPathCache: Set<string> | null = null;
-function archivedPaths(): Set<string> {
-  if (archivedPathCache) return archivedPathCache;
+let hiddenPathCache: Set<string> | null = null;
+function hiddenPaths(): Set<string> {
+  if (hiddenPathCache) return hiddenPathCache;
   try {
     const manifest = JSON.parse(
       readFileSync(new URL('./dist/archive/manifest.json', import.meta.url), 'utf8'),
-    ) as { archived: { path: string }[]; vacated?: { path: string }[] };
+    ) as {
+      archived: { path: string }[];
+      vacated?: { path: string }[];
+      unlisted?: { path: string }[];
+    };
     // Archived entries' old addresses, and list pages whose every entry is
     // archived (src/lib/archiveManifest.ts): each is now a noindex notice.
-    archivedPathCache = new Set([...manifest.archived, ...(manifest.vacated ?? [])].map((a) => a.path));
+    // Plus list pages with no current entry (unlisted): still served, noindex.
+    hiddenPathCache = new Set(
+      [...manifest.archived, ...(manifest.vacated ?? []), ...(manifest.unlisted ?? [])].map((a) => a.path),
+    );
   } catch {
-    archivedPathCache = new Set();
+    hiddenPathCache = new Set();
   }
-  return archivedPathCache;
+  return hiddenPathCache;
 }
 
 // Static-first, zero-JS build for i2i.illinois.gov — Astro 6.3.x.
@@ -85,8 +92,9 @@ export default defineConfig({
         !page.includes('/translate') &&
         !page.includes('/404') &&
         // An archived entry's old address is a noindex placeholder; the words
-        // are on /archive/. Listing both would make them compete.
-        !archivedPaths().has(new URL(page).pathname) &&
+        // are on /archive/. Listing both would make them compete. A list with
+        // no current entry (unlisted) is noindex too, until it has one.
+        !hiddenPaths().has(new URL(page).pathname) &&
         // /archive/ itself holds content kept for reference only, and stays
         // out of search engines (noindex too; tests/unit/build.test.ts).
         !new URL(page).pathname.startsWith('/archive/'),

@@ -166,7 +166,7 @@ Nothing below changed your words. See section 4.
 
 ### Week 8 · September 20–26, 2026
 
-**A full accessibility audit of the draft: every page, on phone and desktop, in light and dark mode. No failures. A description written for every picture. Two faults fixed, every question a second checking engine raised answered in the site's code, and three requests from i2i built the same day, the content-system switch included. Then IDS's ADA classification workbook, checked against the draft page by page: four more fixes, and one question for IDS about the newsletter sign-up page. Then every note IDS wrote in the workbook answered, three 2023 pages archived, and a last check of all 37 pages with all three tools: no failures.**
+**A full accessibility audit of the draft: every page, on phone and desktop, in light and dark mode. No failures. A description written for every picture. Two faults fixed, every question a second checking engine raised answered in the site's code, and three requests from i2i built the same day, the content-system switch included. Then IDS's ADA classification workbook, checked against the draft page by page: four more fixes, and one question for IDS about the newsletter sign-up page. Then every note IDS wrote in the workbook answered, three 2023 pages archived, and a last check of all 37 pages with all three tools: no failures. Last, the empty Announcements section taken out of view until there is news to post, and the workbook checked once more before it went back.**
 
 #### Checked
 
@@ -186,6 +186,7 @@ Nothing below changed your words. See section 4.
 | **The newsletter sign-up page** | **Not accessible, and it is not ours to fix.** The Newsletter link opens a sign-up page that Constant Contact hosts. Our first check reached the wrong page. Constant Contact shows checking tools a "Just a moment" security page instead of the form, and it was that page that reloads itself on a timer. Checked again in an ordinary browser, the form fails on its own. Its three boxes have no labels a screen reader can use. Its language code is wrong. Its Sign Up button is hard to read, and it limits zoom on phones. ICJIA Communications runs the page, so only Communications, working with Constant Contact, can fix it. Whether it counts under the federal rule is a question for IDS's Content Governance Meeting. |
 | **Every page again, with all three tools** | **No failures.** Late in the week, all 37 pages were checked again, on a phone and a desktop, in light and dark mode. axe-core found no problems in 176 runs. Pa11y found no errors or warnings in 152. Lighthouse scored every page 100 for accessibility. All 167 pictures have a description, and every page's skip links work. The six pages we changed after that were checked again with all three tools: no failures. |
 | **IDS's workbook, read the way a hard critic would** | **Every rule met, and our own notes tightened.** We read the whole workbook again, looking for mistakes the way a strict reviewer would, and checked each claim on the draft. Every cell follows IDS's rules. Some of our notes said too much or were out of date, so we fixed them. IDS's own notes now stay word for word, with our answer under each one. |
+| **IDS's workbook, checked once more before it went back** | **Seven small slips found and corrected.** Every claim in the workbook was checked again, from scratch, against the draft: every page with all three accessibility tools, on a phone and a desktop (no failures), every date and visitor figure, the newsletter page and the live site. Seven details were off, such as a date one day early and a link's wording, and all seven are corrected. The visitor figures now say plainly that they come from the live site, since the draft is not live yet. |
 
 #### Fixed
 
@@ -226,6 +227,7 @@ Nothing below changed your words. See section 4.
 | **Reports an AI assistant can check.** | Both reports now come as plain-text editions that anyone can paste into Claude, ChatGPT or any other assistant and ask it to check the claims. The audit also comes as data. The web pages are wider on large screens. | Linked below and from every report. |
 | **Three 2023 pages archived.** IDS's workbook proposed it. | The "i2i Team Growth" post, the 2023 graduation and the list of graduations are archived. Each old address now says so, with the date. It says how to ask for the page by email, in an accessible format if needed. The Archive page is not linked, and it is left out of the site map, search engines and site search. | Done, and checked on the draft. |
 | **An "Archived" label that explains itself.** | Point to it, tap it or move to it with the Tab key, and a short note says what archived means and how to ask for the page. | It opens with a mouse, a keyboard or a finger. In the code, the note is tied to the label for screen readers. No screen-reader test has been done yet. |
+| **Announcements out of view until there is news.** Its only post, from December 2023, was archived, so the section had nothing current to show. | [Announcements](https://v3--i2i.netlify.app/announcements/) is out of the Resources menu and off the Resources page, and it is left out of the site map, search engines and site search. The page itself still opens at its address. The search page no longer offers announcements or graduations, which it cannot find now. | It comes back by itself, into the menu and everywhere else, as soon as a new post is published. |
 
 #### Also new
 
@@ -724,7 +726,7 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 
 | What | Does it move search? | What we need |
 |---|---|---|
-| **New announcements — the big one** | 🔍 **MOVES GOOGLE** | **The only post, from December 2023, has been archived, so there is no current news at all.** A news page that has not changed in years tells search engines nobody is looking after the site, and they mark **every** page down for it — not just that one. Short posts count. A cohort milestone, a training date, a graduation, a partner's good news. **Four a year would be enough to change this.** |
+| **New announcements — the big one** | 🔍 **MOVES GOOGLE** | **The only post, from December 2023, has been archived, so there is no current news at all.** A news page that has not changed in years tells search engines nobody is looking after the site, and they mark **every** page down for it — not just that one. Short posts count. A cohort milestone, a training date, a graduation, a partner's good news. **Four a year would be enough to change this.** Until then the Announcements section is out of view; the first new post brings it back by itself. |
 | **Graduation photographs and write-ups** | 🔍 **MOVES GOOGLE** | Cohorts 2 and 3: who graduated, what they did, what changed for them. Photographs and any video from the ceremonies. Each graduation is a page people can find by searching a cohort or an organisation's name. The one graduation page, from 2023, has been archived. |
 | **Who the 43 cohort partners are** | 🔍 **MOVES GOOGLE** | Three or four sentences each. See above. |
 | **Impact section** | 🔍 **MOVES GOOGLE** | Quotes and success stories from past cohort members, ideally with a sense of what they could do before i2i and after. Also any findings from the UIC Evaluation. The annotations put this well: *"Demonstrating impact matters in attracting future cohort members!!"* |
@@ -782,7 +784,7 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **All passing** — 301 unit checks, and the browser checks for the menus and every page, run again after the last Week 8 changes |
+| Automatic checks that catch broken pages | **All passing** — 316 unit checks and 256 browser checks, run again after the last Week 8 changes |
 | Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again late in Week 8: axe-core 176 scans, 0 violations, and Pa11y 152 scans, 0 errors and 0 warnings |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **97–100 out of 100** — all 35 pages, Week 8 |

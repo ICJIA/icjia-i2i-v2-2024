@@ -4,6 +4,25 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v3 branch] - 2026-09-25 — unreleased (Week 8, continued)
+
+### Changed
+
+- **Announcements is out of view while it has no current post** (at i2i's
+  request). Its one post, from December 2023, was archived on September 24,
+  so the section had nothing current to show. It leaves the Resources menu,
+  the Resources page (card and description), the sitemap and site search, and
+  the page is noindex; `/announcements/` itself still opens, with its archived
+  card. It comes back by itself when a new post is published. A new
+  `unlisted` list in `src/lib/archiveManifest.ts` (published in
+  `/archive/manifest.json` and read by the sitemap filter);
+  `hiddenAddresses()` replaces `archivedAddresses()` for the menu, the
+  Resources page and site search. `build.test.ts`: "a list with no current
+  entry still opens, but nothing points at it".
+- **The search page names only what it can find**: its hint and description
+  leave out announcements while that list is out of view, and graduations
+  while every graduation is archived.
+
 ## [v3 branch] - 2026-09-24 — unreleased (Week 8, continued)
 
 IDS's ADA website-classification workbook finished against the draft, then

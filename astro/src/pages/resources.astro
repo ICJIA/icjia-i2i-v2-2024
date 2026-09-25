@@ -7,7 +7,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import CmsImage from '~/components/CmsImage.astro';
 import { mediaAltForUrl, mediaCaptionForUrl } from '~/lib/mediaAlt';
-import { archivedAddresses } from '~/lib/archiveManifest';
+import { hiddenAddresses } from '~/lib/archiveManifest';
 
 interface ResourceCard {
   title: string;
@@ -66,19 +66,22 @@ const baseCards: ResourceCard[] = [
 // only the fallback for a file that has none.
 // A card whose page is archived leaves with it (Cohort Graduations pointed at
 // the 2023 graduation, archived September 24, 2026): archived material is
-// asked for by email, not linked (src/lib/archive.ts).
-const gone = await archivedAddresses();
+// asked for by email, not linked (src/lib/archive.ts). So does the card for a
+// list with no current entry (Announcements, from September 25, 2026), until
+// it has one again (src/lib/archiveManifest.ts).
+const gone = await hiddenAddresses();
 const cards: ResourceCard[] = await Promise.all(
   baseCards.filter((c) => !gone.has(c.link)).map(async (c) => {
     const alt = (await mediaAltForUrl(c.img)) ?? c.alt;
     return { ...c, alt, caption: (await mediaCaptionForUrl(c.img)) ?? alt };
   }),
 );
+const hasAnnouncements = cards.some((c) => c.link === '/announcements/');
 ---
 
 <BaseLayout
   title="Resources"
-  description="Training materials, technical assistance, announcements, and team contacts for Illinois community-based organizations."
+  description={`Training materials, technical assistance, ${hasAnnouncements ? 'announcements, ' : ''}and team contacts for Illinois community-based organizations.`}
   pageBackground="#f5e7de"
 >
   <div id="resources" class="pb-12" style="background-color: #f5e7de; min-height: 200px;">

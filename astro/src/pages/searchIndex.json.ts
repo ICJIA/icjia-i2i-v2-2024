@@ -8,7 +8,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { manualPages } from '~/lib/manualPages';
-import { archivedAddresses } from '~/lib/archiveManifest';
+import { hiddenAddresses } from '~/lib/archiveManifest';
 
 interface SearchEntry {
   id: string;
@@ -132,8 +132,9 @@ export const GET: APIRoute = async () => {
   }
 
   // A list page whose every entry is archived (Cohort Graduations, once its
-  // one graduation was) is left out with them.
-  const gone = await archivedAddresses();
+  // one graduation was) is left out with them, and so is a list with no
+  // current entry (Announcements, once its one post was archived).
+  const gone = await hiddenAddresses();
   for (const m of manualPages) {
     if (m.hideFromSearch || gone.has(m.path)) continue;
     index.push({

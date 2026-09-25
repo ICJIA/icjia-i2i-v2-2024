@@ -10,13 +10,14 @@
 
 import { Image } from 'astro:assets';
 import { navMenu } from '~/lib/navConfig';
-import { archivedAddresses } from '~/lib/archiveManifest';
+import { hiddenAddresses } from '~/lib/archiveManifest';
 import i2iLogo from '~/assets/i2i-logo.png';
 
 // A link to a page archived as a whole (Cohort Graduations, once every
-// graduation is archived) leaves the menu with it; it comes back when the
-// page does (src/lib/archiveManifest.ts).
-const gone = await archivedAddresses();
+// graduation is archived), or to a list with no current entry (Announcements,
+// once its one post was archived), leaves the menu; it comes back when the
+// page has something to show again (src/lib/archiveManifest.ts).
+const gone = await hiddenAddresses();
 const menus = navMenu
   .filter((m) => !m.link || !gone.has(m.link))
   .map((m) => (m.children ? { ...m, children: m.children.filter((c) => !c.link || !gone.has(c.link)) } : m));

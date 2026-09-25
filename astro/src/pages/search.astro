@@ -9,11 +9,26 @@
 // for parity in result quality.
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { hiddenAddresses } from '~/lib/archiveManifest';
+
+// Name only what the index can find: announcements drop out of site search
+// while the list has no current post, and graduations while every one is
+// archived (src/lib/archiveManifest.ts).
+const gone = await hiddenAddresses();
+const withAnnouncements = !gone.has('/announcements/');
+const kinds = [
+  'team biographies',
+  ...(withAnnouncements ? ['announcements'] : []),
+  'cohort spotlights',
+  ...(gone.has('/graduations/') ? [] : ['graduations']),
+  'program pages',
+];
+const kindList = `${kinds.slice(0, -1).join(', ')}, and ${kinds.at(-1)}`;
 ---
 
 <BaseLayout
   title="Search i2i"
-  description="Search Institute 2 Innovate — program pages, announcements, cohort spotlights, and team biographies."
+  description={`Search Institute 2 Innovate — program pages, ${withAnnouncements ? 'announcements, ' : ''}cohort spotlights, and team biographies.`}
 >
   <div class="container mx-auto px-4 py-8">
     <h1>Search</h1>
@@ -62,8 +77,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     </form>
 
     <p id="search-empty" class="mt-4 text-sm leading-normal search-hint">
-      Type to search across team biographies, announcements, cohort
-      spotlights, graduations, and program pages.
+      Type to search across {kindList}.
     </p>
 
     {/* Not a live region: #search-status says how many results there are.

@@ -38,7 +38,7 @@ IDS asked every unit to sort its web pages into three groups before the federal 
 | **Who should receive Community Spotlight requests?** | Today they go to the same people as general messages. | [Spotlight form](https://v3--i2i.netlify.app/spotlight-submission/) |
 | **The full Cohort III list.** The list we have stops at "One for One". | The page warns that the list may be incomplete until i2i checks it. | [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) |
 | **Keep the eight Cohort I spotlights, or archive them?** They were written in January 2024. | A page that stays up should be current. A page that is history can go to the archive. | [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) |
-| **Will i2i post news?** The news section's only post, from December 2023, has been archived, so it has no current posts. | If not, the section can come out of the menu. | [Announcements](https://v3--i2i.netlify.app/announcements/) |
+| **Done: the news section is out of view until there is news.** Its only post, from December 2023, has been archived, so it had no current posts. Announcements is out of the menu and the Resources page, and out of the site map and site search; the page itself still opens at its address. | Decided on September 25, 2026. It comes back by itself as soon as a new post is published. | [Announcements](https://v3--i2i.netlify.app/announcements/) |
 | **Done: a working web address for CHM Bible Theatre Productions.** The dead link to its old website, www.chmbt.org, now goes to its current one, www.chmbibletheatre.org. | Fixed on September 24, 2026. The page's button already went there. | [CHM Bible Theatre](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) |
 | **A photo of Andrea Gatewood.** | The page shows a grey placeholder. | [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) |
 | **No longer needed: the coaches' names in the "i2i Team Growth" photo.** | The post was archived on September 24, 2026, and archived pages are kept as they were. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) |
@@ -50,7 +50,7 @@ IDS asked every unit to sort its web pages into three groups before the federal 
 
 None of these hold up the launch. They are what will bring more people to i2i. The Progress Report explains why, in its section 6.
 
-- **New announcements.** Four a year would be enough. Short posts count: a training date, a graduation, a partner's good news.
+- **New announcements.** Four a year would be enough. Short posts count: a training date, a graduation, a partner's good news. The first new post brings the Announcements section back into the menu.
 - **Graduation photos and write-ups** for Cohorts 2 and 3.
 - **Three or four sentences about each of the 43 partner organizations.**
 - **Organization logos.** We have 9 of the 43.

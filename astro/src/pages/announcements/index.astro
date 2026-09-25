@@ -7,6 +7,12 @@ import { getCollection } from 'astro:content';
 import { formatDateShort } from '~/lib/dateFormat';
 import ContentNotice from '~/components/ContentNotice.astro';
 import ArchivedCard from '~/components/ArchivedCard.astro';
+import { archiveManifest } from '~/lib/archiveManifest';
+
+// With no current post the page is taken out of view (src/lib/archiveManifest.ts):
+// it still opens here, but it is noindex and nothing links to it, until a new
+// post is published.
+const unlisted = (await archiveManifest()).unlisted.some((u) => u.path === '/announcements/');
 
 const announcements = (await getCollection('announcements')).sort((a, b) => {
   const ad = new Date(a.data.postDate).getTime();
@@ -57,6 +63,7 @@ const humanAge = (months: number): string => {
   title="Announcements"
   description="News and updates from Institute 2 Innovate (i2i) — cohort milestones, training opportunities, and program announcements."
   pageBackground="#eee"
+  noindex={unlisted}
 >
   <div class="pb-12">
     {/* titleAs="p": this band sits above the page's h1 so it cannot be missed,
