@@ -35,7 +35,8 @@ on **/archive/**, which nothing links to and which is left out of the sitemap,
 search engines (`noindex`) and site search, so archived material is never
 presented as current content. Code: `astro/src/lib/archive.ts` and
 `archiveManifest.ts`, `astro/src/pages/archive.astro` (with
-`archive/manifest.json.ts`, a public list of archived paths), the
+`archive/manifest.json.ts`, a public list of archived paths and of list pages
+taken out of view), the
 `ArchivedNotice` / `ArchivedCard` / `ArchivedChip` components, and the
 `ARCHIVE_FORCE` preview switch used to verify the flow before the field existed.
 
@@ -49,7 +50,9 @@ and the 2023 graduation, and with the graduation the Cohort Graduations list,
 which held nothing else.
 
 **To archive something:** open the entry in Strapi, switch `isArchived` on,
-save and publish. The site picks it up on its next build.
+save and publish. The site picks it up at its next build, which the webmaster
+starts: saving in Strapi does not rebuild either site (the draft or the live
+one), and there is no scheduled build or build hook.
 
 ## The recipe, kept for another environment
 
@@ -64,7 +67,7 @@ source, not something the API can do. The i2i Strapi source is not in this
 repository and was not found under the ICJIA GitHub organisation, so this is
 the recipe for whoever holds it.
 
-For **each** of the six content types, add to
+For **each** of the seven content types, add to
 `src/api/<type>/content-types/<type>/schema.json` under `"attributes"`:
 
 ```json
@@ -93,13 +96,15 @@ gains the field automatically.
 2. **Rebuild the site.** The next build queries the field and the archive comes
    alive. No code change is needed.
 3. **To archive something:** open the entry in Strapi, switch `isArchived`
-   on, save, and rebuild (or wait for the next scheduled build).
+   on, save, and rebuild the site. Saving in Strapi does not start a build:
+   the site rebuilds when its code repository is pushed or when the webmaster
+   starts a deploy in Netlify.
 
 ## What the visitor sees
 
 - **At the old address:** a page headed "This page has been archived", with the
   "Archived" chip, naming the entry and the date ("*Title* was archived on
-  September 24, 2026. It is kept for reference and is no longer updated. It is
+  Sep 24, 2026. It is kept for reference and is no longer updated. It is
   available on request."), how to ask for it (an email link to ICJIA's
   published contact address that fills in the page's address, and "Say if you
   need it in an accessible format"), and the page's address written out. The
@@ -113,7 +118,8 @@ gains the field automatically.
   says the item is no longer one of the site's current pages, that it is still
   available on request, and that archived content is exempt from the web
   accessibility standard under the federal rule, which is why it is provided
-  on request. Screen readers get it as the chip's description.
+  on request. In the code, the tooltip is the chip's accessible description
+  (`aria-describedby`).
 - **On /archive/:** an explanation, a **Contents** list of every archived
   title, then each entry in full — chip, title, the date it was archived, its
   picture, its text and its photo gallery — with an orange divider before the
@@ -122,8 +128,14 @@ gains the field automatically.
   check confirms no page links to it.
 - **A list page whose every entry is archived** (the graduations list, since
   September 24, 2026) shows the same archived notice at its own address, and
-  its menu link and its card on the Resources page are withdrawn until a new
-  entry is published (`archiveManifest.ts`).
+  its menu link and its card on the Resources page are withdrawn until the
+  first build after a new entry is published (`archiveManifest.ts`).
+- **A news list with no current post** (Announcements, since September 25,
+  2026) is not archived, because it is where new posts go. Its page still
+  opens at its own address, with the archived post's card, but it is withdrawn
+  from the menu and the Resources page, left out of the sitemap and site
+  search, and `noindex`, until the first build after a new post is published
+  (`unlisted` in `archiveManifest.ts`).
 - **In search:** archived entries are not in the search index.
 - **In the footer:** no archive link.
 

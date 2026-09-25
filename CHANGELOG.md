@@ -8,12 +8,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **Announcements is out of view while it has no current post** (at i2i's
-  request). Its one post, from December 2023, was archived on September 24,
-  so the section had nothing current to show. It leaves the Resources menu,
+- **Announcements is out of view while it has no current post.** Its one
+  post, from December 2023, was archived on September 24, so the section had
+  nothing current to show. It leaves the Resources menu,
   the Resources page (card and description), the sitemap and site search, and
   the page is noindex; `/announcements/` itself still opens, with its archived
-  card. It comes back by itself when a new post is published. A new
+  card. It comes back by itself, with no code change, at the first build
+  after a new post is published. A new
   `unlisted` list in `src/lib/archiveManifest.ts` (published in
   `/archive/manifest.json` and read by the sitemap filter);
   `hiddenAddresses()` replaces `archivedAddresses()` for the menu, the
@@ -22,6 +23,34 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **The search page names only what it can find**: its hint and description
   leave out announcements while that list is out of view, and graduations
   while every graduation is archived.
+
+### Docs
+
+- **Every document in `docs/v3/`, and the README, checked against the branch,
+  the deployed draft and the live site**, and corrected where stale:
+  - **Health check:** the ADA Title II compliance date for large public
+    entities is April 26, 2027 (28 CFR 35.200(b)(1), as amended on April 20,
+    2026), not April 24, 2026; the draft's analytics tag is in the past tense
+    (removed September 23); the live site's two September 24 fixes and the
+    Announcements change are recorded; the Privacy page still describes
+    Google Analytics.
+  - **CMS edits appear only at a site's next build.** Netlify has no build
+    hook and no scheduled build: a site rebuilds when the repository is pushed
+    or the webmaster starts a deploy. Claims that staff edits go live by
+    themselves, or with "no waiting on a developer", are corrected in the
+    health check, the README, the Merge Checklist, What i2i Needs to Do, the
+    CMS archive note, llms.txt and the assessment.
+  - **Merge Checklist:** the third `TEST MODE:` test in `submitForm.test.ts`
+    and the two `build.test.ts` tests that expect the test-mode notice must
+    change at launch; the verify command now reads the inline form script.
+  - **Accessibility assessment:** the two September 25 re-checks (74 axe, 74
+    Pa11y, 74 Lighthouse runs each, all clean), the sitemap's 32 of 37 pages,
+    and the last "hand check" wording removed (also from the shared
+    plain-text header).
+  - **Progress report:** present-tense claims (the live site's two Week 8
+    fixes, who can open the draft, Grant Opportunities, the menu, counts),
+    two graphics redrawn; README, security review and CMS archive note brought
+    up to date.
 
 ## [v3 branch] - 2026-09-24 — unreleased (Week 8, continued)
 

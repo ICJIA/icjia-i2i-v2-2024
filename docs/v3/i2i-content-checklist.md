@@ -27,7 +27,7 @@ IDS asked every unit to sort its web pages into three groups before the federal 
 
 | # | What we need | Where to look |
 |---|---|---|
-| 1 | **Done: which 2023 items go to the archive.** The "i2i Team Growth" announcement and the 2023 graduation were archived on September 24, 2026, and with them the Cohort Graduations list, which held only that graduation; it comes back when a new graduation is published. Each old address says the page is archived and can be asked for by email. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) · [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) |
+| 1 | **Done: which 2023 items go to the archive.** The "i2i Team Growth" announcement and the 2023 graduation were archived on September 24, 2026, and with them the Cohort Graduations list, which held only that graduation; it comes back the next time the site is rebuilt after a new graduation is published. Each old address says the page is archived and can be asked for by email. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) · [2023 Graduation](https://v3--i2i.netlify.app/graduations/2023-i2i-graduation/) |
 | 2 | **Is everyone on Meet the Team still with i2i?** Eleven people are listed. A page for anyone who has left can be archived or removed. | [Meet the Team](https://v3--i2i.netlify.app/biographies/) |
 | 3 | **Two phone numbers** for the workbook's contact section: Chandrea Chaiyarat's and Aaliyah Gaston's. | The workbook |
 
@@ -35,22 +35,22 @@ IDS asked every unit to sort its web pages into three groups before the federal 
 
 | What we need | Why it matters | Where to look |
 |---|---|---|
-| **Who should receive Community Spotlight requests?** | Today they go to the same people as general messages. | [Spotlight form](https://v3--i2i.netlify.app/spotlight-submission/) |
+| **Who should receive Community Spotlight requests?** | At launch they would go to the same people as general messages. | [Spotlight form](https://v3--i2i.netlify.app/spotlight-submission/) |
 | **The full Cohort III list.** The list we have stops at "One for One". | The page warns that the list may be incomplete until i2i checks it. | [The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/) |
 | **Keep the eight Cohort I spotlights, or archive them?** They were written in January 2024. | A page that stays up should be current. A page that is history can go to the archive. | [Cohort Spotlights](https://v3--i2i.netlify.app/spotlights/) |
-| **Done: the news section is out of view until there is news.** Its only post, from December 2023, has been archived, so it had no current posts. Announcements is out of the menu and the Resources page, and out of the site map and site search; the page itself still opens at its address. | Decided on September 25, 2026. It comes back by itself as soon as a new post is published. | [Announcements](https://v3--i2i.netlify.app/announcements/) |
+| **Done: the news section is out of view until there is news.** Its only post, from December 2023, has been archived, so it had no current posts. Announcements is out of the menu and the Resources page, and out of the site map and site search; the page itself still opens at its address. | Decided on September 25, 2026. It comes back, with no change to the site's code, the next time the site is rebuilt after a new post is published. | [Announcements](https://v3--i2i.netlify.app/announcements/) |
 | **Done: a working web address for CHM Bible Theatre Productions.** The dead link to its old website, www.chmbt.org, now goes to its current one, www.chmbibletheatre.org. | Fixed on September 24, 2026. The page's button already went there. | [CHM Bible Theatre](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) |
 | **A photo of Andrea Gatewood.** | The page shows a grey placeholder. | [Andrea Gatewood](https://v3--i2i.netlify.app/biographies/andrea-gatewood/) |
 | **No longer needed: the coaches' names in the "i2i Team Growth" photo.** | The post was archived on September 24, 2026, and archived pages are kept as they were. | [i2i Team Growth](https://v3--i2i.netlify.app/announcements/i2i-team-growth/) |
 | **A check of the picture descriptions.** Every picture has a short written description for people who cannot see it. We wrote them from the pictures alone. | Staff know the names and places a description should include. | Any page with pictures |
-| **Is the privacy policy still current?** It was last changed in December 2022. This is a legal check. | It is the State of Illinois policy the site shows. | [Privacy](https://v3--i2i.netlify.app/privacy/) |
+| **Is the privacy policy still current?** It was last changed in December 2022. This is a legal check. It still says the site uses Google Analytics, which sets cookies; the site uses Plausible, which sets none. | It is the State of Illinois policy the site shows. | [Privacy](https://v3--i2i.netlify.app/privacy/) |
 | **Is the Grant Opportunities text still current?** | It is one of the most-visited pages. | [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/) |
 
 ## 3. Writing and pictures that bring people to the site
 
 None of these hold up the launch. They are what will bring more people to i2i. The Progress Report explains why, in its section 6.
 
-- **New announcements.** Four a year would be enough. Short posts count: a training date, a graduation, a partner's good news. The first new post brings the Announcements section back into the menu.
+- **New announcements.** Four a year would be enough. Short posts count: a training date, a graduation, a partner's good news. The first new post brings the Announcements section back into the menu, the next time the site is rebuilt.
 - **Graduation photos and write-ups** for Cohorts 2 and 3.
 - **Three or four sentences about each of the 43 partner organizations.**
 - **Organization logos.** We have 9 of the 43.
@@ -69,5 +69,6 @@ None of these hold up the launch. They are what will bring more people to i2i. T
 
 - Chris Schweda puts each answer into IDS's workbook and onto the draft site.
 - Every change shows on the draft at [v3--i2i.netlify.app](https://v3--i2i.netlify.app) before it goes live.
+- Nothing saved in the content system appears on either site by itself. It appears the next time that site is rebuilt, and Chris Schweda starts each rebuild.
 - At launch, the two forms switch from the test inbox to i2i staff, and the test messages are deleted. The Merge Checklist, next in this documentation, lists every launch step.
 - The Progress Report's work diary records each change, week by week.

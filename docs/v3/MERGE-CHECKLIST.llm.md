@@ -6,7 +6,7 @@ Every step from the draft to the live i2i website · September 2026
 >
 > **How to use it.** Paste the whole file into the assistant, then ask, for example: "Summarise what was checked and what was found." "List every claim in this document that could be verified against the live site, and say how." "Is anything here internally inconsistent?" "What would a screen-reader user still struggle with?" "Re-run the checks: which free tools were used, on which pages, and with what settings?"
 >
-> **A note on scale.** Numbers in the document are exact counts from the tools named beside them; times are Central Time on the date given. Where a tool could not decide something, the document says so and records the hand check that settled it.
+> **A note on scale.** Numbers in the document are exact counts from the tools named beside them; times are Central Time on the date given. Where a tool could not decide something, the document says so and records the check that settled it.
 >
 > What i2i still has to supply, in the same plain-text form, is at https://i2i-docs.netlify.app/i2i-content-checklist.llm.md.
 >
@@ -77,9 +77,11 @@ Setting `TEST_MODE_ROUTE` to `null` **turns the suite red**. That is
 deliberate — it makes a silent flip impossible in either direction.
 
 - `astro/tests/unit/submitForm.test.ts` — change `MAIL` to
-  `https://mail.icjia.cloud/internet/i2i`, and replace the two
+  `https://mail.icjia.cloud/internet/i2i`, replace the two routing
   `TEST MODE:` tests with an assertion that `mailRoute` reaches
-  `/internet/<route>`.
+  `/internet/<route>`, and flip the third, "the receipt includes the full
+  payload for inspection", to expect no payload (`toBeUndefined()`), as its
+  comment says.
 - `astro/tests/e2e/v3-forms.test.ts` — change `MAIL` back to
   `'**/internet/i2i'`, and the spotlight route expectation from `['/test']`
   to `['/internet/i2i-spotlight']`.
@@ -92,6 +94,10 @@ deliberate — it makes a silent flip impossible in either direction.
   same new wording. `astro/tests/unit/features.test.ts` fails if the feature
   file and the test drift apart, so this cannot be skipped; that check is
   why renaming one without the other is caught immediately.
+- `astro/tests/unit/build.test.ts` — two tests expect the red notice on the
+  form pages: "/contact/ and /spotlight-submission/ warn about test mode
+  before the form" and "test mode IS labelled as build work". Delete them, or
+  turn them into checks that the notice is gone.
 
 ### The on-page notice disappears by itself
 
@@ -105,9 +111,13 @@ could sit at the top of the page rather than wherever the form happens to be.)
 
 ```bash
 cd astro && pnpm build
-grep -c "Test mode" dist/contact/index.html            # must be 0
-grep -o "mail.icjia.cloud/[a-z/-]*" dist/_astro/*.js | sort -u   # must show /internet/…
+grep -c "Test mode" dist/contact/index.html dist/spotlight-submission/index.html   # each must be 0
+grep -c '"test"' dist/contact/index.html dist/spotlight-submission/index.html      # each must be 0
 ```
+
+The form script is inline in each form page (that is why it has a CSP hash),
+not in `dist/_astro/`. While the forms are in test mode it names the route as
+`"test"`, once per page; after the switch that string is gone.
 
 The switch moves the form script's CSP hash — see section 4, "Re-check the
 CSP script hashes".
@@ -235,8 +245,8 @@ healthy, with no failures.
   Take them with the Astro 7 upgrade when that is planned, not the week of
   the merge. **Whatever moves a hash: update all three `script-src` blocks.**
 
-- **Consider running the build guards on Netlify.** Today the CSP-hash and
-  inline-handler tests in `tests/unit/build.test.ts` run only when someone runs
+- **Consider running the build guards on Netlify.** As of September 2026 the
+  CSP-hash and inline-handler tests in `tests/unit/build.test.ts` run only when someone runs
   `pnpm test`; Netlify's command is `pnpm build` alone. Changing it to
   `pnpm build && pnpm vitest run tests/unit/build.test.ts` makes a stale hash
   fail the deploy instead of the forms. Optional, but cheap — and the flip in
@@ -265,21 +275,35 @@ types; see `docs/v3/CMS-ARCHIVE-FIELD.md`).
 
 **First use, 2026-09-24:** the "i2i Team Growth" announcement and the 2023
 graduation were switched to archived, and with them the Cohort Graduations
-page, which holds nothing else and comes back by itself when a new graduation
-is published. How archived material is reached, by the user's instruction:
+page, which holds nothing else and comes back, with no code change, at the
+first build after a new graduation is published. How archived material is reached, by the
+user's instruction:
 
 - An archived page's old address, and its card in any list, say it has been
   archived, since when, and that it is available on request by email to
-  i2i's published contact address (the one on the Contact page), including the
-  page's address (the email link fills it in).
+  ICJIA's published contact address (the one on the i2i Contact page),
+  including the page's address (the email link fills it in).
 - `/archive/` is not linked from anywhere, not in the sitemap, carries
   `noindex` (plus an `X-Robots-Tag` header for everything under `/archive/`),
   and is left out of site search, as is everything archived.
 - The Cohort Graduations menu link and the Resources card for the 2023
   graduation leave the site while the graduations are archived.
 
-The live site's code predates the switch and ignores it, so both pages stay
-on i2i.illinois.gov, unchanged, until launch. One thing to check with whoever
+**Announcements, since 2026-09-25:** its one post is archived, so while it has
+no current post the list is taken out of view: out of the Resources menu and
+the Resources page, out of the sitemap and site search, and `noindex`.
+`/announcements/` itself still opens. It comes back, with no code change, at
+the first build after a new post is published (`unlisted` in
+`astro/src/lib/archiveManifest.ts`).
+
+**Nothing saved in the CMS reaches either site by itself.** A change in
+Strapi, an archive switch included, appears at that site's next build, which
+the webmaster starts; there is no build hook and no scheduled build. That
+stays true after the merge.
+
+The live site's code predates all of this and ignores it, so the two archived
+pages, and Announcements in its menu, stay on i2i.illinois.gov, unchanged,
+until launch. One thing to check with whoever
 keeps the CMS: if the Strapi project is deployed from git, the seven
 `schema.json` changes the Content-Type Builder wrote on the server need to be
 committed there.
@@ -337,7 +361,7 @@ merge that left the forms on the test route would say so on the live page.
 
 Dr. Michelle Martinez's biography was re-slugged in the CMS on 2026-09-24,
 from `biography` to `dr-michelle-martinez`. The CMS is shared, so the live
-site moved with it the same morning, and its old address,
+site's next build, the same morning, moved it too, and its old address,
 `/biographies/biography/`, returned 404 there for a few hours, until the same
 `[[redirects]]` block went onto `main` later that morning (commit `3d456e5`). Both
 branches now send the old address to the new one (301), and each branch's

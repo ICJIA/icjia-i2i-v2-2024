@@ -35,7 +35,8 @@ export const navMenu: NavItem[] = [
     link: '/resources/',
     children: [
       // Left out of the menu while the list has no current post; back by
-      // itself when one is published (src/lib/archiveManifest.ts).
+      // itself at the first build after one is published
+      // (src/lib/archiveManifest.ts).
       { title: 'Announcements', link: '/announcements/' },
       { title: 'Community Spotlight Submission', link: '/spotlight-submission/' },
       {

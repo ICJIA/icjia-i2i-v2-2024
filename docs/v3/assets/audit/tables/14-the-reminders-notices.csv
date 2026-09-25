@@ -1,4 +1,4 @@
-﻿Reminder (HTML_CodeSniffer code),Times raised,Pages,What it asks a person to check,Which hand check in this report covers it
+﻿Reminder (HTML_CodeSniffer code),Times raised,Pages,What it asks a person to check,Which check in this report covers it
 "ℹ️ 2_4_4.H77,H78,H79,H80,H81","5,032",37,Check that each link's text says where it goes (raised once per link),Every link has a name (axe-core link-name rule passed on every page); read through in the captures. No change.
 ℹ️ 1_1_1.G94.Image,676,37,"Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description (once per picture)","Sections 12 and 13: every picture, its alt text, verified in the source. No change."
 "ℹ️ 1_1_1.G73,G74",676,37,"Check that each picture's alt text says what the picture shows, and that complex pictures have a longer description (once per picture)","Sections 12 and 13: every picture, its alt text, verified in the source. No change."

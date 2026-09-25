@@ -928,7 +928,8 @@ describe.skipIf(!distExists)('build output', () => {
   // has nothing to show, so it is taken out of view (September 25, 2026, once
   // its one post, from December 2023, was archived). The page still opens, as
   // it was; it is noindex, out of the sitemap and site search, and nothing
-  // links to it. It comes back by itself when a post is published.
+  // links to it. It comes back by itself at the first build after a post is
+  // published.
   it('a list with no current entry still opens, but nothing points at it', () => {
     const { unlisted } = manifest();
     const current = builtPages()

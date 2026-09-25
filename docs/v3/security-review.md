@@ -12,18 +12,30 @@ gate.
 > too until 2026-09-24, when its staff email addresses were taken out and it
 > was published as the portal's Merge Checklist.)
 
-> **Since the second pass (as of 2026-09-24).** The app CSP `script-src` now
+> **Since the second pass (as of 2026-09-25).** The app CSP `script-src` now
 > carries **five** hashes, not four: the gallery bundle's hash changed with the
 > keyboard rebuild, and the "Archived" chip's tooltip script was added. All
-> five were checked against the built pages on 2026-09-24 (five inline scripts,
-> five hashes, none stale or missing), and `build.test.ts` still fails on any
-> drift. `netlify.toml` also gained a permanent redirect for one renamed
-> biography address; the same rule went onto `main` the same day (commit
-> `3d456e5`, the only change to `main`). The archive is now unlinked and
-> `noindex`, with archived pages offered by email, and `/archive/manifest.json`
-> is a public, static list of archived paths and titles (no personal data).
-> Nothing else security-relevant changed. Figures elsewhere in this review
-> ("four hashes", "35 pages") describe the branch as it stood on 2026-08-21.
+> five were checked against the built pages on 2026-09-24, and again on
+> 2026-09-25 after the Announcements change (five inline scripts, five hashes,
+> identical in all three blocks, none stale or missing), and `build.test.ts`
+> still fails on any drift. `netlify.toml` also gained a permanent redirect for
+> one renamed biography address; the same rule went onto `main` the same day
+> (commit `3d456e5`, the only change to `main`). The archive is now unlinked
+> and `noindex`, with archived pages offered by email, and
+> `/archive/manifest.json` is a public, static list of archived paths and
+> titles and, since 2026-09-25, of list pages taken out of view while they
+> have no current entry (no personal data). The build now also reads two
+> environment variables, neither of them secret: Netlify's `CONTEXT` (the
+> analytics tag, the draft-only notices and the documentation portal depend
+> on it) and `ARCHIVE_FORCE` (a local preview switch for the archive), so §3's
+> "only env var" describes 2026-08-21. `publish.sh` was rewritten on
+> 2026-09-23, when the password-protected docs site began serving the
+> documentation portal: what it publishes is now the portal's allowlist
+> (`astro/docs-portal/docs.json`), and the portal's build fails on any email
+> address or script, so §5's description of `publish.sh` and minor note 1
+> describe the old script. Nothing else security-relevant changed. Figures
+> elsewhere in this review ("four hashes", "35 pages") describe the branch as
+> it stood on 2026-08-21.
 
 ## Verdict
 
@@ -281,7 +293,8 @@ injection (phishing markup, layout) is not blocked at all.
    and the site does return 401. The conservative "unauthenticated" assumption
    is *why* the allowlist is strict, which is good, but the two comments
    contradict each other. Reconcile the wording so no future maintainer trusts
-   the wrong one. One-line fix, no behavior change.
+   the wrong one. One-line fix, no behavior change. *(Resolved on 2026-09-23,
+   when `publish.sh` was rewritten; see the note at the top.)*
 2. **Benign blob in history.** `docs/i2i-website-health-check-email.md` existed
    briefly in pushed `v3` history (added `1f18240`, removed `cb1008e`). The
    committed blob contains no password and no email addresses, and the repo is
@@ -304,7 +317,7 @@ injection (phishing markup, layout) is not blocked at all.
 | 1e | Move the `/search/` Enter handler out of an inline attribute (S1) | Functional | **Done — `v3`, 2026-08-21**, with two guards |
 | 1f | `pnpm update` + `sharp ^0.35.3` before merge (S5) | Hygiene | Open — see `MERGE-CHECKLIST.md §4` |
 | 1g | Run the build guards on Netlify — `command = "pnpm build && pnpm vitest run tests/unit/build.test.ts"` — so a stale CSP hash or a stray `on*=` attribute fails the deploy instead of silently disabling the forms (the test only runs when a developer remembers to run it today) | Process | Open — recommended; the user's call, as it changes the deploy pipeline |
-| 2 | Reconcile the contradictory `publish.sh` comments (§note 1) | Informational | Open — anytime |
+| 2 | Reconcile the contradictory `publish.sh` comments (§note 1) | Informational | **Done — 2026-09-23**, when `publish.sh` was rewritten; its header now says the docs site is password-protected |
 | 3 | Optionally add `X-Robots-Tag: noindex` to the app branch-deploy context (§note 3) | Informational | Open — optional |
 
 None of the above blocks the v3 → main merge. The merge's actual security

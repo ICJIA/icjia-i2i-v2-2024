@@ -16,9 +16,9 @@
 - [Web page](/MERGE-CHECKLIST.html)
 - [Word document](/MERGE-CHECKLIST.docx)
 
-## IDS Accessibility Assessment of the i2i v3 draft (September 22, 2026; updated September 24, 2026)
+## IDS Accessibility Assessment of the i2i v3 draft (September 22, 2026; updated September 25, 2026)
 
-- [LLM-ready edition](/IDS-accessibility-assessment-i2i-v3draft.llm.md): the whole audit as plain text — every page, every mode, every score, times, findings, alt text, remediation; the September 24 re-check of all 37 pages with all three engines; IDS's classification-workbook notes answered one by one; and the corrected finding on the Constant Contact newsletter page. Paste this into an assistant.
+- [LLM-ready edition](/IDS-accessibility-assessment-i2i-v3draft.llm.md): the whole audit as plain text — every page, every mode, every score, times, findings, alt text, remediation; the September 24 re-check of all 37 pages with all three engines, and the two September 25 re-checks, before and after Announcements was taken out of view; IDS's classification-workbook notes answered one by one; and the corrected finding on the Constant Contact newsletter page. Paste this into an assistant.
 - [Markdown source](/IDS-accessibility-assessment-i2i-v3draft.md)
 - [Raw results as JSON](/IDS-accessibility-assessment-i2i-v3draft.json): Lighthouse scores, axe-core runs, contrast results, the light/dark comparison, the alt-text verification, per page, and the September 23 and 24 updates.
 - [Web page](/IDS-accessibility-assessment-i2i-v3draft.html)
@@ -43,7 +43,7 @@
 
 ## Context
 
-- The draft site: https://v3--i2i.netlify.app (not the live site; i2i.illinois.gov stays up, with the same design, until launch; the two share one content system, so content edits appear on both).
+- The draft site: https://v3--i2i.netlify.app (not the live site; i2i.illinois.gov stays up, with the same design, until launch; the two share one content system, so a content edit appears on each at that site's next build, which the webmaster starts; nothing saved in the content system appears by itself).
 - All five documents, with their downloads, in one place: [the documentation portal](/).
 - Tools used, all open source: Lighthouse (Google), axe-core (Deque), Pa11y with HTML_CodeSniffer, and ICJIA's own MCP servers lightcap, axecap, contrastcap and viewcap (https://github.com/ICJIA).
 - Everything so far is automated testing, plus scripted checks of the accessibility tree. No hands-on screen-reader testing (JAWS, VoiceOver) has been done yet; it is still to come.

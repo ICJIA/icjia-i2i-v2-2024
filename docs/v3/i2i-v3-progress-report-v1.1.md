@@ -10,7 +10,7 @@ subtitle: "Version 1.1 · September 2026"
 > again.
 >
 > **The website people use today looks the same.** The new one sits at its own
-> address. Only people we send the link to can see it. Two small fixes reached
+> address. Nothing links to it, so only people with the link find it. Two small fixes reached
 > the live site in Week 8: a renamed page's old address now forwards, and a
 > dead link was mended.
 >
@@ -42,7 +42,8 @@ subtitle: "Version 1.1 · September 2026"
 > [What i2i Needs to Do](https://i2i-docs.netlify.app/i2i-content-checklist.html).** Two answers are needed this week: is everyone on Meet the Team still with i2i, and two phone numbers.
 >
 > **We need writing from you — that is the whole ask.** New announcements (the
-> last one is nearly 3 years old). Graduation photos and write-ups from past
+> last one is nearly 3 years old, and the Announcements section is out of view
+> until there is a new one). Graduation photos and write-ups from past
 > cohorts. A few sentences about each of the 43 partner organisations. Section
 > 6 marks which items move Google and which are only cosmetic.
 >
@@ -74,11 +75,11 @@ Right now there are **two** i2i websites. **Click either one to open it.**
 
 | The one people see now | The one we are working on |
 |:---:|:---:|
-| [![The live website, i2i.illinois.gov. This is what the public sees today. We have not touched it. Click to open it in a new tab.](assets/report/site-live.png){width=100%}](https://i2i.illinois.gov) | [![The draft, v3--i2i.netlify.app. This is the one this report is about. Only people with the link can see it. Click to open it in a new tab.](assets/report/site-draft.png){width=100%}](https://v3--i2i.netlify.app) |
+| [![The live website, i2i.illinois.gov. This is what the public sees today. It looks the same: only two small fixes reached it, in Week 8. Click to open it in a new tab.](assets/report/site-live.png){width=100%}](https://i2i.illinois.gov) | [![The draft, v3--i2i.netlify.app. This is the one this report is about. Only people with the link can see it. Click to open it in a new tab.](assets/report/site-draft.png){width=100%}](https://v3--i2i.netlify.app) |
 
-**The live i2i website has not changed**, and it will not change until you say
-so. The new one sits at its own address, where only people we send the link to
-can see it.
+**The live i2i website looks the same.** Only two small fixes reached it, in
+Week 8, and it will not be replaced until you say so. The new one sits at its own address. Nothing links to it, so only people with
+the link find it.
 
 Think of it as a **draft**, like a draft of a letter: you read it, you tell us
 what is wrong, and we fix it — and nobody else sees any of that.
@@ -98,7 +99,7 @@ end, and only when you say the word.
 > meet a rule the website has to meet — accessibility law, working properly on
 > a phone, or Google's quality standards. Section 4 explains each one.
 
-[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov is untouched and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov looks the same and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
 
 > **Lost your copy of the annotations?**
 > [Download the i2i Website Annotations document](https://i2i-docs.netlify.app/i2i-v3-website-annotations.docx).
@@ -134,7 +135,7 @@ else is there so nothing is hidden, not because you have to read it.
 
 ## 1. Where to look at the draft
 
-[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov is untouched and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov looks the same and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
 
 > ### [https://v3--i2i.netlify.app](https://v3--i2i.netlify.app)
 >
@@ -174,19 +175,19 @@ Nothing below changed your words. See section 4.
 |---|---|
 | **Accessibility, with two independent tools, on all 35 pages** | **No failures.** Google's Lighthouse scored every page 100 out of 100 for accessibility, on a phone and on a desktop. The industry-standard accessibility engine, axe-core, was run 210 times — every page, phone and desktop, light mode and dark mode — and found 0 violations. Where a tool could not decide on its own (mostly text over a coloured background), we checked each one individually. One of those checks found a real problem. It is fixed below. |
 | **The same checks again with the official tools, not ours** | **Same answer.** Our checking tools are our own, so we also ran the two industry tools underneath them — Google's Lighthouse and Deque's axe-core — directly: downloaded fresh from their public registry, run in the copy of Chrome on the audit computer, with no tool of ours in between. Every page, phone and desktop, light and dark. axe-core: 140 runs, 0 violations, identical to ours in every run. Lighthouse: 140 runs; accessibility, best practice and findability scored 100 in every one; 129 runs matched our scores exactly, and 11 differed only in the speed score, by 1 or 2 points, which is normal movement for a timing measurement. The audit report shows the two side by side, page by page, and explains how anyone can repeat either without our tools. |
-| **A second accessibility engine, made by different people** | **One fault found, and fixed.** Both of the tools above rest on the same accessibility engine, axe-core, so we also ran a second engine that shares no code with it: HTML_CodeSniffer, through Pa11y. Every page, phone and desktop, light and dark: 140 runs. It found one error, on one page, that axe-core has no rule for: the search box had no Search button, which leaves a keyboard user with no sure way to run a search. Fixed below. It also raised 2,884 warnings and 10,220 notices. Neither is a failure. A warning is the engine saying "a person should look at this", because it cannot decide by machine, and it says it again on every page the same pattern appears on. A notice is a reminder that a rule applies, raised on every page whatever is on it. We traced all 2,884 warnings to ten patterns in the site's code and changed every one, with no change to how any page looks. Run again on the live draft after the changes: 0 errors and 0 warnings on all 37 pages. The notices remain, as they do on any site: for scale, the same engine run on the W3C's own accessibility page prints 116 of them and 16 warnings, and on the page of the company that makes axe-core, 261 and 28. The assessment lists which of our hand checks covers each. |
+| **A second accessibility engine, made by different people** | **One fault found, and fixed.** Both of the tools above rest on the same accessibility engine, axe-core, so we also ran a second engine that shares no code with it: HTML_CodeSniffer, through Pa11y. Every page, phone and desktop, light and dark: 140 runs. It found one error, on one page, that axe-core has no rule for: the search box had no Search button, which leaves a keyboard user with no sure way to run a search. Fixed below. It also raised 2,884 warnings and 10,220 notices. Neither is a failure. A warning is the engine saying "a person should look at this", because it cannot decide by machine, and it says it again on every page the same pattern appears on. A notice is a reminder that a rule applies, raised on every page whatever is on it. We traced all 2,884 warnings to ten patterns in the site's code and changed every one, with no change to how any page looks. Run again on the live draft after the changes: 0 errors and 0 warnings on all 37 pages. The notices remain, as they do on any site: for scale, the same engine run on the W3C's own accessibility page prints 116 of them and 16 warnings, and on the page of the company that makes axe-core, 261 and 28. The assessment lists which of our other checks covers each. |
 | **Colour contrast, four ways** | **No text is hard to read anywhere.** Two rule engines in all four modes, a pixel-sampling checker on every page (957 pieces of text measured), and 70 full-page screenshots — every page, phone and desktop — reviewed one by one. The one thing a tool flagged, the white letters in the PARLOR circles, was the tool misreading the page background; the letters are white on navy. |
 | **Every picture on the site** | **All 164 pictures on the site have a text description for screen readers.** None is blank: the home-page logo used to be, because the site's name sits right beside it, and now says "i2i logo". But the *words* were the site's own guesses, and the content system's picture library — 96 images — had no descriptions at all. That is fixed below. |
 | **Skip links** | **Present and working on every page.** A skip link is the first thing a keyboard user reaches. It jumps past the menu to the content. Every page has one, it appears when reached, and it works. |
 | **Dark mode** | **Turning dark mode on changes nothing.** The draft has no dark colour scheme, on purpose, so it looks the same either way. Every page was captured in both modes and compared picture to picture: identical, all 70 pairs. |
 | **Speed, best practice and findability** | **100 out of 100** for best practice and findability on every page, phone and desktop. Speed is 100 on every desktop page and 97–100 on every phone page. |
-| **All the automatic checks, again** | **All passing.** After the changes below the checks were run again in full: 202 unit checks and 196 browser checks pass. (11 more test this report's own website and only run when pointed at it.) |
-| **IDS's ADA website-classification workbook** | **Filled in against the draft.** IDS asked every unit to label each of its web pages Active (stays, and must meet the accessibility rules), Archive (kept for the record, marked as archived) or Remove, ahead of the April 2027 federal deadline. The draft's 37 pages were checked one by one: 34 stay as they are, and 3 from 2023 are proposed for the archive, for you to confirm (section 6). The live site is marked as replaced by the draft at launch. Four more things turned up, none of which a checking tool reports; all four are fixed below. |
+| **All the automatic checks, again** | **All passing.** After the last of the changes below, the checks were run again in full: 316 unit checks and 256 browser checks pass. (16 more test the two documentation websites and only run when pointed at them.) |
+| **IDS's ADA website-classification workbook** | **Filled in against the draft.** IDS asked every unit to label each of its web pages Active (stays, and must meet the accessibility rules), Archive (kept for the record, marked as archived) or Remove, ahead of the April 2027 federal deadline. The draft's 37 pages were checked one by one: 34 stay as they are, and 3 from 2023 were proposed for the archive; they were archived later in the week. The live site is marked as replaced by the draft at launch. Four more things turned up, none of which a checking tool reports; all four are fixed below. |
 | **The two forms, checked step by step** | **They pass every checking tool, and most of the step-by-step checks.** Every box has a label. Tab moves through them in order. Sending an empty form sends nothing and moves you to the first empty box. We found four things to improve in how the forms report mistakes. One was a message that pointed the wrong way. Another said an email was wrong without saying why. All four are fixed below. |
 | **The newsletter sign-up page** | **Not accessible, and it is not ours to fix.** The Newsletter link opens a sign-up page that Constant Contact hosts. Our first check reached the wrong page. Constant Contact shows checking tools a "Just a moment" security page instead of the form, and it was that page that reloads itself on a timer. Checked again in an ordinary browser, the form fails on its own. Its three boxes have no labels a screen reader can use. Its language code is wrong. Its Sign Up button is hard to read, and it limits zoom on phones. ICJIA Communications runs the page, so only Communications, working with Constant Contact, can fix it. Whether it counts under the federal rule is a question for IDS's Content Governance Meeting. |
 | **Every page again, with all three tools** | **No failures.** Late in the week, all 37 pages were checked again, on a phone and a desktop, in light and dark mode. axe-core found no problems in 176 runs. Pa11y found no errors or warnings in 152. Lighthouse scored every page 100 for accessibility. All 167 pictures have a description, and every page's skip links work. The six pages we changed after that were checked again with all three tools: no failures. |
 | **IDS's workbook, read the way a hard critic would** | **Every rule met, and our own notes tightened.** We read the whole workbook again, looking for mistakes the way a strict reviewer would, and checked each claim on the draft. Every cell follows IDS's rules. Some of our notes said too much or were out of date, so we fixed them. IDS's own notes now stay word for word, with our answer under each one. |
-| **IDS's workbook, checked once more before it went back** | **Seven small slips found and corrected.** Every claim in the workbook was checked again, from scratch, against the draft: every page with all three accessibility tools, on a phone and a desktop (no failures), every date and visitor figure, the newsletter page and the live site. Seven details were off, such as a date one day early and a link's wording, and all seven are corrected. The visitor figures now say plainly that they come from the live site, since the draft is not live yet. |
+| **IDS's workbook, checked once more before it went back** | **Seven small slips found and corrected.** Every claim in the workbook was checked again, from scratch, against the draft: every page with all three accessibility tools, on a phone and a desktop, before and after Announcements was taken out of view (no failures), every date and visitor figure, the newsletter page and the live site. Seven details were off, such as a date one day early and a link's wording, and all seven are corrected. The visitor figures now say plainly that they come from the live site, since the draft is not live yet. |
 
 #### Fixed
 
@@ -196,7 +197,7 @@ Nothing below changed your words. See section 4.
 | **The search box had no Search button.** Results appear as you type, so nobody had noticed, but a form with no button leaves a keyboard or switch user with no sure way to run a search. | A Search button was added. It runs the same search and stays on the page. | The second engine now reports no errors on any page. |
 | **A manager's checker said the footer links were unreadable.** The Siteimprove browser extension reported the four links in the footer — Illinois Criminal Justice Information Authority, Privacy, Contact, Newsletter — at a contrast of 1.51 to 1, as if they were the browser's standard blue on dark blue. In every browser they are white on dark blue, 14 to 1, and every other checker agreed. | We ran Siteimprove's own engine ourselves, page by page, and traced it: that engine throws away a whole block of styling if it contains one modern CSS rule the site's styling toolkit uses, and then guesses the standard blue. We changed the build so that rule sits in a block of its own, which browsers treat exactly the same. The footer colour is also now stated in the plainest possible CSS. | Siteimprove's engine now reports 0 contrast failures on every page. Nothing on the site looks different. This is written up in the assessment so a manager running that checker knows what happened. |
 | **The second engine had 2,884 questions.** Not failures, but each one a place where it could not measure by machine and had to ask a person: colours written inside the page markup, menu items sitting in a floating panel, hidden headings, groups of links not marked as lists, text over decorative gradients, a header pinned to the screen, bold lines that looked like headings, a notice above the page title, a blank picture description. | We changed the ten patterns behind them, so the engine can measure instead of ask. Nothing on any page looks different; every changed page was captured on phone and desktop and compared with the morning's pictures. | Run again on the live draft: 0 errors and 0 warnings on all 37 pages. The industry engine, axe-core, still finds 0 failures. Every change is listed in the assessment, with the reason axe-core had never raised it. |
-| **One link could only be told apart by its colour.** On the [Overview](https://v3--i2i.netlify.app/program-overview/) page, the "Next: The PARLOR Process" link was dark blue in a near-black sentence, with no underline. Someone who cannot see that colour difference had no way to know it was a link. The tools flagged it as "needs review". The hand check confirmed it. | The link is underlined. | It meets the rule, and the tools no longer flag it. |
+| **One link could only be told apart by its colour.** On the [Overview](https://v3--i2i.netlify.app/program-overview/) page, the "Next: The PARLOR Process" link was dark blue in a near-black sentence, with no underline. Someone who cannot see that colour difference had no way to know it was a link. The tools flagged it as "needs review". Measuring the two colours from the page's own values confirmed it. | The link is underlined. | It meets the rule, and the tools no longer flag it. |
 | **Gallery photographs were sent at full camera size.** The large photograph in each gallery was the original upload. One, on the [CHM Bible Theatre Productions](https://v3--i2i.netlify.app/spotlights/chm-bible-theatre-productions/) spotlight, was 2.6 MB, on a phone screen a tenth of its width. It did not hurt the scores, because it loads after the page, but it costs every phone visitor data and time. | Every gallery photograph is now capped at a size that looks identical on any screen the site serves. | That page downloads about a quarter of what it did. |
 | **The Contact page said "Contact Us" twice.** The decorative photograph at the top of the [Contact](https://v3--i2i.netlify.app/contact/) page was described as "Contact Us", and the heading under it says the same. | The photograph now carries its own description from the content system: three wooden blocks printed with a phone, an envelope and an @ sign. | One heading, and a picture with its own description. |
 | **A grey silhouette was described as a person.** Andrea Gatewood has no photograph in the content system, so her page shows a placeholder. It was described as her name. | It now says there is no photograph yet. | An honest description. A photograph is on the list in section 6. |
@@ -216,6 +217,7 @@ Nothing below changed your words. See section 4.
 | **An old address broke on the live site.** Dr. Michelle Martinez's page was renamed in the content system, which the live site shares. Her old address then showed "page not found" there for a few hours. | Her old address now forwards to the new one, on the live site and the draft. | No saved link to her page breaks. |
 | **A dead link on the CHM Bible Theatre spotlight.** It went to the group's old website, which no longer exists. | It now goes to the group's current website. | The live site has the fix too. |
 | **The news notice counted an archived post.** | It now says the section has no current posts. | The notice shows on the draft only. |
+| **The menu pointed at an empty news section.** The only post on [Announcements](https://v3--i2i.netlify.app/announcements/), from December 2023, was archived, yet the menu and the Resources page still sent visitors there. | Announcements is out of the Resources menu and off the Resources page, and it is left out of the site map, search engines and site search. The page itself still opens at its address. The search page no longer offers announcements or graduations, which it cannot find now. | It comes back, into the menu and everywhere else, at the next site build after a new post is published. No change to the site's code is needed. |
 
 #### Built at your request
 
@@ -227,15 +229,14 @@ Nothing below changed your words. See section 4.
 | **Reports an AI assistant can check.** | Both reports now come as plain-text editions that anyone can paste into Claude, ChatGPT or any other assistant and ask it to check the claims. The audit also comes as data. The web pages are wider on large screens. | Linked below and from every report. |
 | **Three 2023 pages archived.** IDS's workbook proposed it. | The "i2i Team Growth" post, the 2023 graduation and the list of graduations are archived. Each old address now says so, with the date. It says how to ask for the page by email, in an accessible format if needed. The Archive page is not linked, and it is left out of the site map, search engines and site search. | Done, and checked on the draft. |
 | **An "Archived" label that explains itself.** | Point to it, tap it or move to it with the Tab key, and a short note says what archived means and how to ask for the page. | It opens with a mouse, a keyboard or a finger. In the code, the note is tied to the label for screen readers. No screen-reader test has been done yet. |
-| **Announcements out of view until there is news.** Its only post, from December 2023, was archived, so the section had nothing current to show. | [Announcements](https://v3--i2i.netlify.app/announcements/) is out of the Resources menu and off the Resources page, and it is left out of the site map, search engines and site search. The page itself still opens at its address. The search page no longer offers announcements or graduations, which it cannot find now. | It comes back by itself, into the menu and everywhere else, as soon as a new post is published. |
 
 #### Also new
 
 | What | What we did | Where that leaves it |
 |---|---|---|
-| **One place to read all three reports, with no password.** | A documentation portal on the draft site, at [v3--i2i.netlify.app/docs/v3](https://v3--i2i.netlify.app/docs/v3/): this progress report, the accessibility assessment and the July health check as cards, each opening on a dark, easy-to-scan page with big section tiles, and the Word version and the AI-ready edition one click away. It is public, asks search engines not to list it, and can never appear on the live site. | Open it any time. Each card shows when its report was last updated. |
+| **One place to read all three reports, with no password.** | A documentation portal on the draft site, at [v3--i2i.netlify.app/docs/v3](https://v3--i2i.netlify.app/docs/v3/): this progress report, the accessibility assessment and the July health check as cards, each opening on a dark, easy-to-scan page with big section tiles, and the Word version and the AI-ready edition one click away. It is public, asks search engines not to list it, and can never appear on the live site. | Open it any time. It now holds five documents, the two checklists and the September health check included. Each card shows when its document was last updated. |
 | **An accessibility assessment that is quicker to read.** | Every results table now opens with a Result column: a green ✅ Pass wherever a page scored 100 or had no violations, and the exact shortfall where it did not. "Phone" became "Mobile", Lighthouse's own word, and a note at the top names the three industry-standard tools used and says why testing by hand is still recommended. On the web pages, pointing at an icon shows what it means, and a count that fell to zero shows "→ ✅ 0" in green. Words like "today" now give the date. | The findings are unchanged; only how they read. |
-| **This report's own address now opens all three reports.** | [i2i-docs.netlify.app](https://i2i-docs.netlify.app) used to open on this report. It now opens the portal above: all three reports, still behind its password. Links saved before still work: each one lands on the same page inside the portal. | Nothing to change. Old links and emails keep working. |
+| **This report's own address now opens all the reports.** | [i2i-docs.netlify.app](https://i2i-docs.netlify.app) used to open on this report. It now opens the portal above: all the reports, still behind its password. Links saved before still work: each one lands on the same page inside the portal. | Nothing to change. Old links and emails keep working. |
 
 #### New report
 
@@ -306,7 +307,7 @@ Nothing below changed your words. See section 4.
 | **Every page name in Google results now ends in "i2i"** | So a result is recognisably yours without the reader having to study the web address. |
 | **Names in site search now match the pages they open** | Searching the site returned a result called "Special Announcements" that opened a page titled "Announcements". Five entries had drifted out of step like this. |
 | **The Executive Director's quotation now carries her photograph, and takes up a quarter of the space** | **A stock photo of a building said nothing about i2i.** It said nothing about her either. It is now her own photograph, taken from the ICJIA Violence Prevention site so it is consistent with how she appears elsewhere. The old arrangement also stretched a tall picture down one side. That forced two lines of quotation to fill the height of a full page of text. The photograph now sits within the quotation and the words wrap around it, as they do on that other ICJIA site. |
-| **A red notice on the [Announcements](https://v3--i2i.netlify.app/announcements/) page asks for new posts** | **Stale news drags down every page on the site.** This one is about search ranking, not looks. The newest post there is **2 years and 8 months old**, and it is the only post on the page. Search engines watch a news page closely. A news page that has not changed in years reads to them as a site nobody is looking after — and they lower **every** page on the site for it, not just that one. The notice states the real age, worked out fresh each time the site is built. So it cannot go out of date, and it vanishes the moment anything new is posted. Short posts count: a cohort milestone, a training date, a graduation. **You asked for "over 3 years" — the true figure is 2 years and 8 months, so that is what it says.** A number anyone can check has to be right, on a notice whose whole point is that search engines are watching. |
+| **A red notice on the [Announcements](https://v3--i2i.netlify.app/announcements/) page asks for new posts** | **Stale news drags down every page on the site.** This one is about search ranking, not looks. The newest post there is **2 years and 8 months old**, and it is the only post on the page. Search engines watch a news page closely. A news page that has not changed in years reads to them as a site nobody is looking after — and they lower **every** page on the site for it, not just that one. The notice states the real age, worked out fresh each time the site is built. So it cannot go out of date, and it goes away at the next site build after anything new is posted. Short posts count: a cohort milestone, a training date, a graduation. **You asked for "over 3 years" — the true figure is 2 years and 8 months, so that is what it says.** A number anyone can check has to be right, on a notice whose whole point is that search engines are watching. |
 | **The two website pictures are now buttons — click either one** | **They were pictures you could not click.** The picture showing the live site next to the draft was only a picture. You still had to find the address yourself. Click the left one to open the live i2i website. Click the right one to open the draft. Both open in a new tab, so this report stays put. |
 | **The whole report was rewritten in plainer English** | **A sentence read twice is a sentence not read.** The writing had grown dense, with long sentences joined by dashes and semicolons that had to be read twice — and for a reader who says they have no time, a sentence read twice is a sentence not read at all. It is now written in plain, connected sentences, with nothing left out: the same facts are there, in clearer words. There is also a new **30-second summary** at the very top, six short lines covering the whole report for anyone who reads no further. A check keeps every rebuild readable, and stops it publishing if the writing gets dense again. |
 | **The report now says, up front and in a picture, that these links go to a draft — not the live i2i website** | **The draft looks finished, so people took it for the live site.** Every link in this report opens the work-in-progress site. Someone clicking one had no way to tell they were not on the real i2i website. They might fairly have concluded the live site had already changed. A picture at the very top now shows the two websites side by side and says which is which. Every link in the report carries a small red **draft** tag. And the pictures of the address are labelled **DRAFT — NOT LIVE**. The report also says plainly what happens next. Nothing you do in the draft touches the live site. When you say the draft is right, it becomes the live site. |
@@ -317,7 +318,7 @@ Nothing below changed your words. See section 4.
 | **The most important behaviours are now written down in plain English, and checked automatically** | **Plain-English statements, each with a test behind it.** Three things the site must always do are now written as short, plain statements. One set is for site search. "Look up a person's name, find their page." One is for the two email forms. "A message that got through is never called a failure." One is for how this report is published. Each statement has an automatic check behind it. One more check watches the rest. If somebody writes a new statement and forgets the test, the build stops. So the statements cannot quietly go out of date. The publishing checks run on the real report site, not a copy. Here is why. The problem that prompted them was a missing safety setting on the front page. It only showed up once the page was live. Before that, it looked fine. The statement that matters most is that the internal working notes kept alongside this report, which include two staff email addresses, are never published. That is now checked after every deployment instead of by remembering to look. |
 | **The email forms in particular are now described in the same plain English, and one of those descriptions is designed to fail** | **Sixteen statements. One is built to fail at launch.** They cover both forms — [Contact](https://v3--i2i.netlify.app/contact/) and [Community Spotlight](https://v3--i2i.netlify.app/spotlight-submission/). A finished message reaches staff and is filed. A half-filled one is never sent, and the form says which boxes are empty. If a message reaches staff but the filing fails, we do not call it a failure. And if a send does fail, your words stay on the screen. One statement is built to **fail the day the site goes live**. Right now, messages go to a test mailbox, not to staff. The check says so. When we flip the switch for launch, that check breaks. Someone has to fix it. So the site cannot go live with messages still going to a test inbox. |
 | **The search engine was updated, and two ways a password could have leaked were closed** | **Four versions behind, and two ways a key could leak.** The part that powers site search was four versions out of date. It is now on the current release. That release fixes how matches are highlighted. We chose **not** to take the newest version. It is a test version. Its one new feature is something this site does not use. A test version is not worth the risk on a state website. We also found a gap in how the site's private keys are kept secret. The rule that hid that file only matched one exact file name. So an ordinary backup copy of it could have been made public by mistake. The rule now covers every version of that name. Nothing ever leaked — we checked the whole history of the project to be sure. |
-| **The "content still needed" notices are now red, and sit at the very top of the section they refer to** | **They looked like part of the finished page.** On the [Cohorts](https://v3--i2i.netlify.app/cohorts/) page we show a panel listing what is still missing — logos, website links, an unconfirmed roster. It was styled like the rest of the site, in the same navy and orange, sitting below the introduction. That made it look like a permanent part of the page, not a note about work still to do. It was easy to scroll straight past. Both notices are now red. Nothing else on the site is red. And each one comes **before** the thing it warns about. A warning that a list may be wrong is no use after you have read the list. They are only ever visible while the content is missing, and each disappears by itself the moment it arrives. |
+| **The "content still needed" notices are now red, and sit at the very top of the section they refer to** | **They looked like part of the finished page.** On the [Cohorts](https://v3--i2i.netlify.app/cohorts/) page we show a panel listing what is still missing — logos, website links, an unconfirmed roster. It was styled like the rest of the site, in the same navy and orange, sitting below the introduction. That made it look like a permanent part of the page, not a note about work still to do. It was easy to scroll straight past. Both notices are now red. Nothing else on the site is red. And each one comes **before** the thing it warns about. A warning that a list may be wrong is no use after you have read the list. They are only ever visible while the content is missing, and each goes away at the next site build after the content arrives. |
 | **Those notices now say plainly that it is content that is needed, not building work** | **"Not finished" blamed the wrong people.** They used to be headed "this section is not finished", which was misleading. **The pages are built and working.** What is missing is material only i2i can provide. Logos. A confirmed roster. Website addresses. No amount of work on our side produces those. Each notice is now headed "Content needed", and names i2i as the source. So nobody reads a missing logo as a job we left half done. One notice really *is* ours to clear — the "test mode" warning on the forms. That one is still labelled a site build item. So the difference shows at a glance. |
 
 #### One thing worth flagging
@@ -439,9 +440,10 @@ other, matching the version in the annotations.
 **[Training & Technical Assistance](https://v3--i2i.netlify.app/training-and-technical-assistance/).** Combined with Grant Opportunities into a
 single page, as suggested. It is laid out to match the drawing in the
 annotations: two boxes that mirror each other, each with a large button and its
-web address printed underneath. Anyone who has bookmarked the old Grant
-Opportunities page is sent to the new combined page automatically, so no old
-links break.
+web address printed underneath. Since Week 8,
+[Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/) has its
+own page again, at its old address, because a manager asked for it to stay in
+the site map; the combined copy here stays as it was.
 
 **[The i2i Cohorts](https://v3--i2i.netlify.app/cohorts/).** Rebuilt as the four drop-down panels the annotations
 describe — Cohort I (Inaugural), Cohort II, Cohort III, and Cohort IV (Coming
@@ -455,7 +457,8 @@ this in section 6.
 [Graduations](https://v3--i2i.netlify.app/graduations/).** These now match the rest of the site, with
 the same dark blue banner and white boxes. Spotlight pages show the
 organisation's logo in a white circle and a clear button through to their own
-website.
+website. Since Week 8 the 2023 graduation and the list of graduations are
+archived, and Announcements is out of view until there is a new post.
 
 **[Search](https://v3--i2i.netlify.app/search/).** Results now appear as neat boxes, and **the words you searched for
 are highlighted in yellow** so you can spot them at a glance.
@@ -463,7 +466,11 @@ are highlighted in yellow** so you can spot them at a glance.
 **Menu wording.** Updated as you asked. "Special Announcements" is now
 **Announcements**. "2023 Inaugural Cohort" is now **The i2i Cohorts**. "2023
 i2i Graduation" is now **Cohort Graduations**. The web addresses all stay the
-same. So nothing anyone has saved or linked to will break.
+same. So nothing anyone has saved or linked to will break. Two of those links
+are out of the menu for now: Cohort Graduations, because the only graduation
+is archived, and Announcements, because its only post is. Each comes back, with
+no change to the site's code, at the next site build after something new is
+published.
 
 ### Two new forms
 
@@ -475,8 +482,8 @@ click. It now has two working forms:
   exactly as the annotations suggested.
 
 When somebody fills one in, two things happen. The message is **saved into the
-system staff use to manage the site**. And it is **emailed to i2i staff**.
-So there are two copies, and nothing is lost if an email goes astray.
+system staff use to manage the site**. And it is **emailed to i2i staff** (on the draft, to a test mailbox until
+launch). So there are two copies, and nothing is lost if an email goes astray.
 
 ### Problems we found and fixed along the way
 
@@ -564,11 +571,13 @@ barrier for readers with dyslexia.
 
 **Why:** the drawing shows Cohorts II and III as empty white boxes. On a real
 website that looks like a finished design rather than missing content, and a
-visitor would simply think those organisations have no logo. We marked each one
-clearly as "Logo needed" instead.
+visitor would simply think those organisations have no logo. So on the draft,
+each one is marked clearly as "Logo needed", as a request to i2i. Since Week 8
+the marks show on the draft only: on the live site, from launch, a missing logo
+is a plain white square, as drawn.
 
 **Effect on content:** none — every organisation name is exactly as listed. The
-markers disappear on their own as logos arrive.
+marks go away at the next site build after each logo arrives.
 
 ### 6. We removed the trail of links at the top of each page, and the "Page last updated" note
 
@@ -726,7 +735,7 @@ with its gap marked, so **you can use that page itself as the shopping list**.
 
 | What | Does it move search? | What we need |
 |---|---|---|
-| **New announcements — the big one** | 🔍 **MOVES GOOGLE** | **The only post, from December 2023, has been archived, so there is no current news at all.** A news page that has not changed in years tells search engines nobody is looking after the site, and they mark **every** page down for it — not just that one. Short posts count. A cohort milestone, a training date, a graduation, a partner's good news. **Four a year would be enough to change this.** Until then the Announcements section is out of view; the first new post brings it back by itself. |
+| **New announcements — the big one** | 🔍 **MOVES GOOGLE** | **The only post, from December 2023, has been archived, so there is no current news at all.** A news page that has not changed in years tells search engines nobody is looking after the site, and they mark **every** page down for it — not just that one. Short posts count. A cohort milestone, a training date, a graduation, a partner's good news. **Four a year would be enough to change this.** Until then the Announcements section is out of view; the first new post brings it back at the next site build. |
 | **Graduation photographs and write-ups** | 🔍 **MOVES GOOGLE** | Cohorts 2 and 3: who graduated, what they did, what changed for them. Photographs and any video from the ceremonies. Each graduation is a page people can find by searching a cohort or an organisation's name. The one graduation page, from 2023, has been archived. |
 | **Who the 43 cohort partners are** | 🔍 **MOVES GOOGLE** | Three or four sentences each. See above. |
 | **Impact section** | 🔍 **MOVES GOOGLE** | Quotes and success stories from past cohort members, ideally with a sense of what they could do before i2i and after. Also any findings from the UIC Evaluation. The annotations put this well: *"Demonstrating impact matters in attracting future cohort members!!"* |
@@ -785,15 +794,15 @@ the results are below.
 | What we checked | Result |
 |---|---|
 | Automatic checks that catch broken pages | **All passing** — 316 unit checks and 256 browser checks, run again after the last Week 8 changes |
-| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again late in Week 8: axe-core 176 scans, 0 violations, and Pa11y 152 scans, 0 errors and 0 warnings |
+| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again late in Week 8: axe-core 176 scans, 0 violations, and Pa11y 152 scans, 0 errors and 0 warnings; and twice more at the end of Week 8, before and after Announcements was taken out of view: 74 axe-core scans, 74 Pa11y scans and 74 Lighthouse audits each time, with no failures |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **97–100 out of 100** — all 35 pages, Week 8 |
 | Google Lighthouse — Best practice | **100 out of 100** |
 | Google Lighthouse — Findability (SEO) | **100 out of 100** |
 | Links that lead nowhere | **None.** The one lapsed link, to a partner's old website, was mended in Week 8 |
-| Every address from the live site, opened on the draft | **All 35 open** — one forwards, as intended |
+| Every address from the live site, opened on the draft | **All 35 open.** Dr. Michelle Martinez's old address, from before her page was renamed in Week 8, forwards to the new one |
 | Text spacing for readability | **Passing on all 35 pages** |
-| Every picture has a text description | **All 167 on the site, and all 96 in the content system's library** — written and checked in Week 8 |
+| Every picture has a text description | **All 166 on the site, and all 96 in the content system's library** — written and checked in Week 8 |
 | Colour contrast | **No text hard to read** — measured four ways on all 35 pages in Week 8 |
 | Skip links for keyboard users | **Present and working on all 37 pages** — checked again late in Week 8 |
 | Testing with screen readers (JAWS, VoiceOver) | **Not done yet.** Every result in this table comes from automated tools. A hands-on test with screen readers is still to come. |
@@ -835,7 +844,7 @@ scores. That is why we treat 100 as the target rather than a nice-to-have, and
 every change in section 4 was made to protect these scores, not to change how
 the site reads.
 
-**The new site scores 99–100 across all four categories on a phone.**
+**The new site scores 97–100 across all four categories on a phone.**
 
 ### What your own visitor numbers say
 
@@ -903,7 +912,8 @@ page that exists.** It cannot send them to a page i2i has not written.
 
 People search a person's name and land straight on that person's page. Those
 three pages alone brought in 105 visitors who never went near the home page.
-They exist, so Google can send people to them.
+They existed, so Google could send people to them. (Jim Blissitt III's page has
+since been taken off the site.)
 
 **The 43 cohort organisations have no pages.** That is 43 doors that were never
 built. Nobody can search "Bella Ease i2i" and arrive, because there is nothing
@@ -943,7 +953,8 @@ page on the site.** Visits that include it run about **4 minutes 27 seconds**.
 The home page manages 3 minutes 7 seconds. Everything else is under two.
 
 People want news from i2i. They read it when it is there. There is simply
-almost none of it — one post, nearly three years old.
+almost none of it — one post, nearly three years old. On the draft, that post
+is now archived, and Announcements is out of view until there is a new one.
 
 That is the whole argument in one line. **The single most engaging thing on this
 website is the thing that stopped being written almost 3 years ago.**
@@ -1029,8 +1040,9 @@ i2i, and it is the one decision that determines whether any of this work pays
 off.
 
 That is why the red notices ask for content and not for approval of a layout.
-The [Announcements](https://v3--i2i.netlify.app/announcements/) page has one
-post, and it is nearly three years old. The
+The [Announcements](https://v3--i2i.netlify.app/announcements/) page has no
+current post: its only one, nearly three years old, is archived, and the section
+is out of view until there is news. The
 [Cohorts](https://v3--i2i.netlify.app/cohorts/) page names 43 partner
 organisations and says nothing about any of them. Each of those is a real, measurable loss of search traffic, and
 each is fixed only by i2i supplying the material.
@@ -1044,7 +1056,7 @@ That is the end of the report. The best thing you can do next is open the draft 
 anything looks wrong, say so. It is far easier to change now than after the
 site goes live.
 
-[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov is untouched and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
+[![Open the draft website at https://v3--i2i.netlify.app. Click this picture to open it. This is the draft, not the live site — i2i.illinois.gov looks the same and the public still sees the old site.](assets/report/preview-banner.png){width=100%}](https://v3--i2i.netlify.app)
 
 ---
 
@@ -1080,7 +1092,10 @@ results as a proper list. Gave the "page not found" page
 three ways on. Forwarded Dr. Michelle Martinez's old address on the live site.
 Mended a dead link. Found that our first check of the newsletter page had
 reached a security page, not the form, and checked the form again. Checked all
-37 pages again with all three tools: no failures.
+37 pages again with all three tools: no failures. Checked IDS's workbook once
+more before it went back, and corrected seven small slips. Took the empty
+Announcements section out of view until there is news, and checked all 37
+pages with all three tools before and after that change: no failures.
 
 **Week 3 · August 16–22, 2026.** Checked the whole draft again from the top
 before it goes to you. All 399 automatic checks. The accessibility scan of all

@@ -1,0 +1,5 @@
+﻿Check,Morning (8638e96),After the change (52bc60a)
+"axe-core 4.13.0 (Playwright), every rule it runs by default","74 runs, 08:28–08:30 CT: 0 violations","74 runs, 09:08–09:09 CT: 0 violations"
+"Pa11y 10.0.0 (HTML_CodeSniffer), WCAG2AA, errors and warnings kept","74 runs, 08:29–08:30 CT: 0 errors, 0 warnings","74 runs, 09:08–09:09 CT: 0 errors, 0 warnings"
+"Google Lighthouse 13.4.0, accessibility, desktop and mobile","74 audits, 08:28–08:29 CT: 100 on every page","74 audits, 09:08–09:09 CT: 100 on every page"
+"Both forms: as loaded, with every error showing, and after sending (each send answered inside the browser, so nothing was emailed)","axe-core 12 runs and Pa11y 12 runs, 08:30 CT: 0 violations; 0 errors, 0 warnings",—

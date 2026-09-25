@@ -110,9 +110,9 @@ script, both forms stop working, and the page still renders perfectly.
 
 ```bash
 cd astro
-pnpm test         # vitest unit tests (302 tests, 1 skips itself off a live build; ~700 ms)
+pnpm test         # vitest unit tests (317 tests, 1 skips itself off a live build; ~700 ms)
 pnpm test:e2e     # playwright e2e (272 tests, 16 skip themselves without the docs
-                  # password or a production build; builds + serves first)
+                  # password or PORTAL_LIVE=1; builds + serves first)
 pnpm test:docs    # live checks against i2i-docs.netlify.app (14; needs a password)
 pnpm test:portal  # the /docs/ portal, including its live deploy checks (10)
 ```
@@ -193,6 +193,9 @@ Netlify is configured (see [`netlify.toml`](./netlify.toml)) to:
 
 - `cd astro/`, then `pnpm build`
 - publish `astro/dist/`
+- build whenever `astro/`, `docs/v3/` or `netlify.toml` changes
+  (`[build] ignore`): Netlify's own check looks at `astro/` alone, and the
+  draft's `/docs/` portal is generated from `docs/v3/`
 - pin Node 22.22.2 + `PNPM_VERSION=10.33.0` (belt-and-suspenders
   alongside the `packageManager` field in `package.json`)
 - allow Sharp + esbuild postinstall (and chromedriver's, which
@@ -255,7 +258,7 @@ astro/
       submitForm.ts        dual-POST form submission, Strapi + mail (v3)
       mediaAlt.ts          media-library alt text for every picture (v3)
       archive.ts           the "archived" switch on every content type (v3)
-      archiveManifest.ts   which addresses are archived or vacated (v3)
+      archiveManifest.ts   which addresses are archived, vacated or unlisted (v3)
       buildContext.ts      draft-only notices stay off production builds (v3)
       captions.ts          one on/off switch for visible captions (v3)
       navConfig.ts         nav menu + footer link config
@@ -337,8 +340,9 @@ every route. A green-field Astro spike on the same Strapi data scored
 
 - **Zero JS by default.** No Vue runtime, no Nuxt runtime, no per-page
   hydration payload. The only JavaScript is a few small vanilla
-  `<script>`s — search, the gallery slider, the table of contents and the
-  shared form — plus the layout's inline URL normaliser and Plausible.
+  `<script>`s — search, the gallery slider, the table of contents, the
+  shared form and the Archived chip's tooltip — plus the layout's inline URL
+  normaliser and Plausible.
 - **Per-page CSS scoping.** Each route gets only the styles it uses,
   inlined into the HTML when small enough. Eliminates the monolithic
   `/_nuxt/entry.css` blocker that pinned the Nuxt build at 90–91 mobile
@@ -385,8 +389,10 @@ every route. A green-field Astro spike on the same Strapi data scored
   catch schema drift early, which is good — but it's writing-discipline
   the Nuxt build didn't require.
 - **Strapi data is stale until rebuild.** A static-only build means
-  publishing a new article in Strapi requires triggering a rebuild
-  (Netlify build hook or scheduled deploy). The Nuxt site had the
+  publishing a new article in Strapi requires triggering a rebuild.
+  Nothing does that on a CMS save today: the site rebuilds when the
+  repository is pushed or the webmaster starts a deploy in Netlify (a build
+  hook or a scheduled deploy could automate it). The Nuxt site had the
   same property since it deployed via `nuxt generate`, but worth
   flagging if you're tempted to compare to Astro's SSR mode.
 
@@ -433,19 +439,25 @@ has the detail, entry by entry):
   every page, and a 404 page with a way on.
 - **Accessibility**: automated checks pass on all 37 pages — axe-core 0
   violations, Pa11y 0 errors and 0 warnings, Lighthouse accessibility 100 —
-  on phone and desktop. Every image carries alt text from the CMS media
-  library (`mediaAlt.ts`). No hands-on screen-reader testing (JAWS,
-  VoiceOver) has been done yet; it is still to come.
+  on phone and desktop. Every image carries alt text; CMS pictures take
+  theirs from the media library (`mediaAlt.ts`). No hands-on screen-reader
+  testing (JAWS, VoiceOver) has been done yet; it is still to come.
 - **An archive** for content i2i retires: an `isArchived` switch on every CMS
   type; a dated notice at the old address offering the page by email; an
   unlinked, `noindex` `/archive/` page kept out of the sitemap and search;
   an "Archived" chip whose tooltip explains what that means
-  (`archive.ts`, `archiveManifest.ts`, `Archived*.astro`).
+  (`archive.ts`, `archiveManifest.ts`, `Archived*.astro`). A list whose
+  entries are all archived becomes a notice too (Cohort Graduations), and a
+  list with no current entry is unlisted (Announcements, since September 25,
+  2026): it still opens at its address, `noindex`, but leaves the menu, the
+  Resources page, the sitemap and search until the first build after a new
+  post.
 - **Draft-only scaffolding** (red "content needed" notices, "Logo needed"
-  tiles, the `/docs/` portal) that production builds drop (`buildContext.ts`).
-- **A documentation portal** with five documents, listed below, and a strict
-  CSP with five hashed inline scripts (`netlify.toml`), including one
-  permanent redirect for a renamed biography address.
+  tiles, the `/docs/` portal) that production builds drop (`buildContext.ts`;
+  the portal's generator, `docs-portal/build.mjs`, skips itself).
+- **A documentation portal** with five documents, listed below, a strict CSP
+  with five hashed inline scripts, and one permanent redirect for a renamed
+  biography address (both in `netlify.toml`).
 
 - [`docs/v3/i2i-v3-progress-report-v1.1.md`](./docs/v3/i2i-v3-progress-report-v1.1.md)
   — plain-language progress report for site owners and managers. Also built
@@ -453,8 +465,10 @@ has the detail, entry by entry):
   [`docs/v3/build-report.sh`](./docs/v3/build-report.sh), which verifies the
   outputs (no Word field codes, preview URL intact, external links open in a
   new tab, every preview picture clickable in both formats). Run it after
-  **any** edit to the `.md`; the three must stay in sync, and the plain-text
-  edition for AI assistants (`.llm.md`), kept by hand, needs the same edit.
+  **any** edit to the `.md`; the three must stay in sync. The plain-text
+  edition for AI assistants (`.llm.md`) is not built by it and must be
+  regenerated to match (`make-llm-ready.cjs`, kept with the gitignored audit
+  evidence in `astro/reports/`).
 
   **The `v1.1` in the filename is frozen and does not increment.** The report is
   updated in place and one URL always serves the current copy, so the filename
@@ -478,12 +492,12 @@ has the detail, entry by entry):
   [`i2i-website-health-check.json`](./docs/v3/i2i-website-health-check.json);
   [`docs/v3/build-health.sh`](./docs/v3/build-health.sh) draws the charts from
   it (`health-charts.py`), builds the `.html`, `.docx` and plain-text
-  `.llm.md`, and verifies them. One caveat it carries: the v3 draft shares the
-  live site's analytics tag, so from August 2026 reviewers of the draft are
-  counted as live visitors.
+  `.llm.md`, and verifies them. One caveat it carries: until September 23,
+  2026 the v3 draft carried the live site's analytics tag, so from August
+  2026 reviewers of the draft were counted as live visitors.
 - [`docs/v3/IDS-accessibility-assessment-i2i-v3draft.md`](./docs/v3/IDS-accessibility-assessment-i2i-v3draft.md)
   — the accessibility assessment of the draft (first run September 22, 2026;
-  updated in place, last on September 24): every page with Lighthouse,
+  updated in place, last on September 25): every page with Lighthouse,
   axe-core and Pa11y on phone and desktop, in light and dark mode, the
   "needs review" items settled one by one, every picture's alt text, the skip
   links, the screenshot gallery (37 pages, 74 images), the fixes made along

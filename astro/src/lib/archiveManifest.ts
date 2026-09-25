@@ -79,8 +79,8 @@ export async function archiveManifest(): Promise<{
   // With no current post it has nothing to show, so it is taken out of view
   // (September 25, 2026, once its one post, from December 2023, was archived):
   // it keeps its address and its archived card, and comes back into the menu,
-  // the Resources page, the sitemap and site search by itself when a new post
-  // is published.
+  // the Resources page, the sitemap and site search by itself at the first
+  // build after a new post is published.
   const unlisted: UnlistedRow[] = [];
   if (!announcements.some((a) => !a.data.archived)) {
     unlisted.push({ title: 'Special Announcements', path: '/announcements/' });

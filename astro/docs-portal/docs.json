@@ -39,7 +39,7 @@
           "title": "Merge Checklist",
           "description": "Every step from the draft to the live site: the one code change that sends the forms to i2i staff, the launch-day clean-up, and what switches itself.",
           "file": "MERGE-CHECKLIST.html",
-          "updated": "2026-09-24",
+          "updated": "2026-09-25",
           "image": "/docs/assets/og/v3-merge-checklist.png",
           "downloads": [
             { "kind": "docx", "file": "MERGE-CHECKLIST.docx" },
@@ -84,7 +84,7 @@
           "title": "IDS Accessibility Assessment",
           "description": "The official accessibility assessment of the draft site — every page checked with Lighthouse, axe-core and Pa11y, in plain language.",
           "file": "IDS-accessibility-assessment-i2i-v3draft.html",
-          "updated": "2026-09-24",
+          "updated": "2026-09-25",
           "image": "/docs/assets/og/v3-accessibility.png",
           "downloads": [
             { "kind": "docx", "file": "IDS-accessibility-assessment-i2i-v3draft.docx" },
@@ -112,7 +112,7 @@
           "title": "Website Health Check",
           "description": "The September 2026 health check of the live i2i.illinois.gov, against the July baseline — traffic, engagement, accessibility, and where the plan stands.",
           "file": "i2i-website-health-check.html",
-          "updated": "2026-09-23",
+          "updated": "2026-09-25",
           "image": "/docs/assets/og/v3-health-check.png",
           "downloads": [
             { "kind": "docx", "file": "i2i-website-health-check.docx" },
