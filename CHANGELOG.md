@@ -45,7 +45,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
     change at launch; the verify command now reads the inline form script.
   - **Accessibility assessment:** the two September 25 re-checks (74 axe, 74
     Pa11y, 74 Lighthouse runs each, all clean), the Community Spotlight form
-    checked again in detail on phone and desktop (all good), the sitemap's 32 of 37 pages,
+    checked again in detail on phone and desktop (all good), wording that
+    read like a withdrawn finding reworded (the bot-check page "refreshes"; the
+    Newsletter page is "outside the site"), the sitemap's 32 of 37 pages,
     and the last "hand check" wording removed (also from the shared
     plain-text header).
   - **Progress report:** present-tense claims (the live site's two Week 8
