@@ -4,6 +4,31 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v3 branch] - 2026-10-06 — unreleased
+
+### Fixed
+
+- **No image is called "Unlabeled graphic" any more.** NVDA in Chrome read the
+  header logo ("i2i Logo") and the home page's logo ("i2i logo") as
+  "Unlabeled graphic … To get missing image descriptions, open the context
+  menu", the header one on every page. Chrome splits alt text at digits,
+  drops words of one or two letters and common words such as "logo", and
+  treats an image with fewer than three letters left as having no name.
+  - The header logo is decorative (`alt=""`), and its home link is named
+    "Institute 2 Innovate, home page": its visible "INSTITUTE 2 INNOVATE" is
+    hidden on narrow screens, so the link names itself.
+  - The home page's logo is decorative: the "Institute to Innovate" heading
+    right after it carries the name.
+  - The footer's ICJIA logo is decorative, inside a link now named "Visit the
+    Illinois Criminal Justice Information Authority (ICJIA) website (opens in
+    a new window)".
+  - Each cohort's logo is decorative: its organization's name is printed
+    right below it.
+  - The director's portrait is "Portrait of Delrice Adams".
+
+  Found by a voicecap run of the v3 branch deploy with NVDA 2026.2 in Chrome
+  on October 6, 2026. `navigation.test.ts` and `v3-pages.test.ts` follow.
+
 ## [v3 branch] - 2026-09-25 — unreleased (Week 8, continued)
 
 ### Changed

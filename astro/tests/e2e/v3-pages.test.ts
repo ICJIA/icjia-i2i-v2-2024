@@ -208,13 +208,15 @@ test.describe('v3 home splash', () => {
     expect(text).toMatch(/Capacity.*Equity.*Grassroots.*Community/s);
   });
 
-  test('the logo is named briefly; the adjacent heading carries the full name', async ({ page }) => {
-    // Was alt="" (decorative). A blank alt is defensible here, but every
-    // checker then asks a person to confirm it was intended (HTML_CodeSniffer
-    // H67.2); a short name needs no confirmation and reads naturally before
-    // the "Institute to Innovate" heading.
+  test('the logo is decorative; the adjacent heading carries the name', async ({ page }) => {
+    // Blank again. The short name it had, "i2i logo", is one Chrome counts as
+    // no name (it splits at the digit and drops one- and two-letter words and
+    // "logo"), so NVDA in Chrome said "Unlabeled graphic" for it (voicecap,
+    // October 6, 2026). The "Institute to Innovate" heading right after it
+    // carries the name. A checker may ask a person to confirm the blank
+    // (HTML_CodeSniffer H67.2): it is intended.
     await page.goto('/');
-    await expect(page.locator('img.splash__logo')).toHaveAttribute('alt', 'i2i logo');
+    await expect(page.locator('img.splash__logo')).toHaveAttribute('alt', '');
   });
 
   test('loads the logo eagerly as the splash LCP candidate', async ({ page }) => {

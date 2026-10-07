@@ -33,14 +33,16 @@ const tagline = ['Capacity', 'Equity', 'Grassroots', 'Community'];
   {/* Decorative wash on its own element behind the content (see the CSS). */}
   <div class="splash__wash"></div>
   <div class="splash__content">
-    {/* Named, not blank. The <h1> below states the name in text, so a blank
-        alt would also be defensible — but every checker then asks a person to
-        confirm the blank was intended (HTML_CodeSniffer H67.2), and "i2i logo"
-        before the wordmark heading reads naturally. */}
+    {/* Blank: the <h1> below states the name in text. The short name this
+        had, "i2i logo", is one Chrome counts as no name (it splits at the digit
+        and drops one- and two-letter words and "logo"), so NVDA in Chrome said
+        "Unlabeled graphic … To get missing image descriptions, open the context
+        menu" for it. A checker may still ask a person to confirm the blank
+        (HTML_CodeSniffer H67.2): it is intended. */}
     <Image
       class="splash__logo"
       src={logo}
-      alt="i2i logo"
+      alt=""
       widths={[160, 240, 320, 480]}
       sizes="(min-width: 960px) 240px, 152px"
       loading="eager"
