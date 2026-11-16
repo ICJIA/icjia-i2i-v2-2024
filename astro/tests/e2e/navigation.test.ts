@@ -26,7 +26,7 @@ test.describe('Navigation', () => {
   test('homepage has fixed nav with logo', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#main-navigation')).toBeVisible();
-    await expect(page.locator('#main-navigation img[alt="i2i Logo"]')).toBeVisible();
+    await expect(page.locator('#main-navigation a[aria-label="Institute 2 Innovate, home page"] img[alt=""]')).toBeVisible();
   });
 
   test('homepage has footer', async ({ page }) => {

@@ -26,10 +26,16 @@ const isCurrent = (link: string | undefined) =>
     href="/"
     class="flex items-center no-underline text-inherit"
     style="height: 55px; min-width: 44px;"
+    aria-label="Institute 2 Innovate, home page"
     aria-current={isCurrent('/') ? 'page' : undefined}
   >
+    {/* The link names itself: its visible "INSTITUTE 2 INNOVATE" is hidden on
+        narrow screens, and Chrome counts the old alt, "i2i Logo", as no name
+        (it splits at the digit and drops one- and two-letter words and
+        "logo"), so NVDA in Chrome said "Unlabeled graphic" on every page. The
+        logo itself is decorative. */}
     <Image
-      alt="i2i Logo"
+      alt=""
       class="hover ml-4 mr-4"
       src={i2iLogo}
       widths={[55, 110]}
