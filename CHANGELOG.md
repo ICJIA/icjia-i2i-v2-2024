@@ -4,6 +4,12 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] - 2026-11-17
+
+### Added
+
+- `.github/dependabot.yml`: Dependabot version updates now target `/astro` (the live pnpm project), weekly, with minor and patch bumps grouped into one PR and majors opened separately. Previously Dependabot only opened security PRs against the old root `yarn.lock`/`package.json`, which no longer exist on main; those 15 obsolete PRs were closed on 2026-11-17.
+
 ## [Astro 0.1.0] - 2026-05-08
 
 ### Fixed

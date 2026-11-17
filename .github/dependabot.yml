@@ -1,0 +1,16 @@
+# Dependabot version updates for the live site, which lives in /astro (pnpm).
+# The repo root has no package.json or lockfile anymore, so updates must point
+# here. Minor and patch bumps arrive as one grouped PR per week; majors come
+# separately so each can be reviewed and built on its own.
+version: 2
+updates:
+  - package-ecosystem: "npm" # covers pnpm-lock.yaml
+    directory: "/astro"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
