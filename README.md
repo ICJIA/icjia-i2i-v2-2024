@@ -442,6 +442,9 @@ has the detail, entry by entry):
   on phone and desktop. Every image carries alt text; CMS pictures take
   theirs from the media library (`mediaAlt.ts`). No hands-on screen-reader
   testing (JAWS, VoiceOver) has been done yet; it is still to come.
+  A WCAG 2.2 AA re-assessment on December 9, 2026
+  ([below](#wcag-22-aa-assessment-december-9-2026)) found four failures
+  that the scanners do not catch. All four are fixed.
 - **An archive** for content i2i retires: an `isArchived` switch on every CMS
   type; a dated notice at the old address offering the page by email; an
   unlinked, `noindex` `/archive/` page kept out of the sitemap and search;
@@ -534,6 +537,55 @@ Design comps are committed as PNG; the source SVGs are gitignored — they are
 15 MB with every glyph outlined to a path (zero `<text>` elements) and the
 photography embedded as base64, so the PNG renders are both smaller and
 equally useful for reference.
+
+### WCAG 2.2 AA assessment, December 9, 2026
+
+The assessment checked the front end against WCAG 2.2 Levels A and AA, on a
+local production build of `v3` at `491f9a4` plus the working tree. The full
+report, with screenshots and a table covering all 55 criteria, is
+[`docs/v3/i2i-wcag22-aa-assessment-2026-12-09.pdf`](./docs/v3/i2i-wcag22-aa-assessment-2026-12-09.pdf).
+
+**How it was tested:**
+
+- **axe-core 4.12.1:** 148 scans, covering all 37 pages on phone and desktop
+  in light and dark mode. 0 violations.
+- **Scripted checks:** a Tab walk of every page that measured each focus
+  indicator's contrast (629 stops), reflow at 320 px, 200% zoom, WCAG text
+  spacing, skip links and reduced motion.
+- **Manual review:** a read of the interactive components' code.
+
+**What it found:** four failures. The scanners missed them because each one
+only shows up at a narrow width, or as the contrast of a focus ring or a
+field border.
+
+| # | Failure | WCAG | Pages | Fix |
+|---|---|---|---|---|
+| 1 | At 320 px, the search row could not wrap: the Search button was cut off and Clear was off-screen, hidden by `<main>`'s `overflow-x: clip` | 1.4.10 Reflow | `/search/` | `search.astro`: the form is `flex-wrap`, and the field gets `flex: 1 1 12rem; min-width: 0`. Search and Clear drop below the field at 320 px, and the row is unchanged at 430 px and wider. |
+| 2 | At 320 px, the gallery's "Next photo" button ran past its card and was cut off | 1.4.10 Reflow | `/archive/` and the 5 spotlight pages with galleries | `MediaSlider.astro`: `.media-slider` is a size container, and when it is narrower than 360 px Previous and Next stack in one column. The two-column grid uses `minmax(0, 1fr)`. |
+| 3 | The focus ring on heading links in CMS body copy was i2i orange on white, 1.98:1 (3:1 required), and looked like the heading's orange underline | 1.4.11 Non-text Contrast | 8 spotlight pages (9 links) | `global.css`: `.detail-body h2/h3 a:focus-visible` uses navy (15.3:1). |
+| 4 | The search field's border was `#ccc` on white, 1.61:1 (3:1 required) | 1.4.11 Non-text Contrast | `/search/` | `search.astro`: the border is `#6b6b6b` (5.33:1), as on the contact forms. |
+
+**Re-test after the fixes:**
+
+- **Layout:** the 320 px overflow check passes on every affected page.
+- **Focus contrast:** all 629 focus stops reach at least 3:1.
+- **axe:** 0 violations on the affected pages (64 scans).
+- **Unit tests:** all 316 pass.
+
+The PDF itself still describes the site as it was before the fixes.
+
+**Still open (advisory, not AA failures):**
+
+- At 320 px, the Resources card images are clipped by up to 26 px at the
+  card's right edge. Text and links are unaffected.
+- The galleries' ← and → keys work anywhere on the page while a gallery is on
+  screen.
+- The desktop menu drop-downs do not close on Escape.
+- `.detail-cta` and the cohorts page still use orange focus rings. They pass
+  today only because of the background behind them.
+- The Constant Contact newsletter page is outside the site's control.
+
+A screen-reader pass is still needed before claiming conformance.
 
 ## Changelog
 

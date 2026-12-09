@@ -422,8 +422,11 @@ h4 {
   text-decoration: none;
 }
 
+/* Navy, not the i2i orange: orange on the white card is 1.98:1, under WCAG
+ * 1.4.11's 3:1 for a focus indicator, and it matched the heading's own orange
+ * underline. Navy on white = 15.3:1. */
 .detail-body h2 a:focus-visible,
 .detail-body h3 a:focus-visible {
-  outline: 3px solid var(--color-i2i-orange);
+  outline: 3px solid var(--color-i2i-navy);
   outline-offset: 3px;
 }

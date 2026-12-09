@@ -49,7 +49,7 @@ const kindList = `${kinds.slice(0, -1).join(', ')}, and ${kinds.at(-1)}`;
         but is an absolutely positioned element no contrast checker can
         measure (HTML_CodeSniffer G18.Abs); visible is better anyway. */}
     <label for="search-input" class="search-label">Search query</label>
-    <form id="search-form" class="mt-2 flex gap-2" role="search">
+    <form id="search-form" class="mt-2 flex flex-wrap gap-2" role="search">
       <input
         id="search-input"
         type="search"
@@ -368,8 +368,13 @@ const kindList = `${kinds.slice(0, -1).join(', ')}, and ${kinds.at(-1)}`;
   .search-hint { color: #666; }
   /* Inserted by the script below, so it carries no scope attribute. */
   :global(.search-none) { color: #555; }
+  /* #6b6b6b on white = 5.33:1, as on the contact forms. The old #ccc was
+   * 1.61:1, under WCAG 1.4.11's 3:1 for a field's outline. min-width: 0 and
+   * the flex basis let the field shrink, and the row wrap, at 320px. */
   .search-input {
-    border: 1px solid #ccc;
+    flex: 1 1 12rem;
+    min-width: 0;
+    border: 1px solid #6b6b6b;
     border-radius: 0.5rem;
     padding: 0.75rem 1rem;
     font-size: 1rem;

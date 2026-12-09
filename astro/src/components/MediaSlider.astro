@@ -464,6 +464,7 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
   .media-slider {
     margin: 0 auto;
     max-width: 100%;
+    container: media-slider / inline-size;
   }
 
   /* The keyboard legend, one line under the buttons. Small but full-contrast
@@ -604,8 +605,19 @@ const tabId = (i: number) => `${uid}-tab-${i}`;
   }
   @media (max-width: 479px) {
     .media-slider-controls {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       grid-template-areas: 'count count' 'prev next';
+    }
+  }
+  /* Too narrow for the two buttons side by side (each needs ~170px): stack
+   * them. Keyed to the gallery's own width, not the window's, because the
+   * gallery sits inside a padded card — at 320px (WCAG 1.4.10 reflow) the
+   * card leaves it ~214px, and side by side "Next photo" was cut off by
+   * <main>'s overflow-x: clip. */
+  @container media-slider (max-width: 359px) {
+    .media-slider-controls {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'count' 'prev' 'next';
     }
   }
   /* Ordinary buttons, at least 44px tall (WCAG 2.5.8 wants 24px; 44 is the
