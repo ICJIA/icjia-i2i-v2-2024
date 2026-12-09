@@ -196,7 +196,7 @@ const applicationSteps = [
         </p>
       </Card>
 
-      <Card title="Program Structure" rail="orange">
+      <Card title="Program Structure" rail="pastel">
         <div class="ov-phases">
           <div>
             <h4 class="ov-phase-head">Phase One: Institute Program (6 months)</h4>
@@ -227,7 +227,7 @@ const applicationSteps = [
       </Card>
 
       <Card title="Application Process" tone="navy">
-        <ol class="app-process">
+        <ol class="app-process" role="list">
           {applicationSteps.map((s) => <li class="app-process__step">{s}</li>)}
         </ol>
       </Card>
@@ -360,6 +360,12 @@ const applicationSteps = [
     line-height: 1.5;
     margin: 0 0 0.5rem;
   }
+  .ov-list-head {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    display: inline-block;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--color-i2i-orange);
+  }
 
   /* Contains the floated portrait, so the card's padding is not collapsed
    * through by a float taller than the two lines of quotation beside it. */
@@ -389,6 +395,33 @@ const applicationSteps = [
     font-weight: 700;
   }
 
-  .app-process { padding-left: 1.25rem; }
-  .app-process__step { line-height: 1.6; margin-bottom: 0.85rem; }
+  .app-process {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: app-step;
+  }
+  .app-process__step {
+    counter-increment: app-step;
+    position: relative;
+    padding-left: 2.5rem;
+    line-height: 1.6;
+    margin-bottom: 0.85rem;
+    min-height: 1.75rem;
+  }
+  .app-process__step::before {
+    content: counter(app-step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--color-i2i-orange);
+    color: var(--color-i2i-navy);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
 </style>
