@@ -68,6 +68,8 @@
 #      component, differing only in the field config passed as data- attrs.
 #   5. ArchivedChip tooltip — every page with an "Archived" chip (an
 #      archived page's old address, a list with an archived card, /archive/)
+#   6. SiteNav phone-menu closer — every page (closes the menu when focus
+#      leaves it or on Escape)
 #
 # JSON-LD <script type="application/ld+json"> is a data block, not an
 # executable script type, so script-src doesn't enforce against it in
@@ -136,7 +138,7 @@
     Cross-Origin-Resource-Policy = "same-origin"
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' 'sha256-xyUGSTPXHhD4QHHpkLSurvICy07KykmNKWUUFIPvKD0=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -157,7 +159,7 @@
   [context.deploy-preview.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' 'sha256-xyUGSTPXHhD4QHHpkLSurvICy07KykmNKWUUFIPvKD0=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -174,7 +176,7 @@
   [context.branch-deploy.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' 'sha256-xyUGSTPXHhD4QHHpkLSurvICy07KykmNKWUUFIPvKD0=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \

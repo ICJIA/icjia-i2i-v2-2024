@@ -116,6 +116,14 @@ body {
   color: #222;
 }
 
+/* <main> clips overflow (overflow-x: clip in BaseLayout), so a long unbroken
+ * string such as a URL was cut off, not scrolled, once text spacing was raised
+ * at 320px (WCAG 1.4.12): /grant-opportunities/ lost the end of
+ * https://icjia.illinois.gov/grants/funding. Words that fit still never break. */
+main {
+  overflow-wrap: break-word;
+}
+
 h1,
 h2,
 h3,

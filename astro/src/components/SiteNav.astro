@@ -6,7 +6,8 @@
 // fixed top, 90px height, elevation-3 shadow, brand logo + title left,
 // menu items right).
 //
-// Mobile menu uses a <details> element (no JS) so the page stays zero-JS.
+// Mobile menu uses a <details> element, so it opens and closes without JS; a
+// small script only closes it when focus leaves it or on Escape.
 
 import { Image } from 'astro:assets';
 import { navMenu } from '~/lib/navConfig';
@@ -221,6 +222,28 @@ const isCurrent = (link: string | undefined) =>
     </nav>
   </details>
 </header>
+
+<script>
+  // The phone menu is an absolutely positioned panel over the page, and a
+  // <details> stays open when focus leaves it, so Tabbing past its last link
+  // put focus on page content hidden under the panel (WCAG 2.4.11). Close it
+  // when focus moves to something outside it, and on Escape, sending focus
+  // back to the toggle. Without this script the menu still opens and closes
+  // from its toggle as before.
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  if (menu) {
+    menu.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && !menu.contains(next)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .nav-item {

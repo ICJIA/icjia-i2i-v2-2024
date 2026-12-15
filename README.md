@@ -341,7 +341,8 @@ every route. A green-field Astro spike on the same Strapi data scored
 - **Zero JS by default.** No Vue runtime, no Nuxt runtime, no per-page
   hydration payload. The only JavaScript is a few small vanilla
   `<script>`s — search, the gallery slider, the table of contents, the
-  shared form and the Archived chip's tooltip — plus the layout's inline URL
+  shared form, the Archived chip's tooltip and the phone menu's closer —
+  plus the layout's inline URL
   normaliser and Plausible.
 - **Per-page CSS scoping.** Each route gets only the styles it uses,
   inlined into the HTML when small enough. Eliminates the monolithic
@@ -444,7 +445,9 @@ has the detail, entry by entry):
   testing (JAWS, VoiceOver) has been done yet; it is still to come.
   A WCAG 2.2 AA re-assessment on December 9, 2026
   ([below](#wcag-22-aa-assessment-december-9-2026)) found four failures
-  that the scanners do not catch. All four are fixed.
+  that the scanners do not catch. All four are fixed. A second assessment on
+  December 15, 2026 ([below](#wcag-22-aa-assessment-december-15-2026)) found
+  two more, both fixed.
 - **An archive** for content i2i retires: an `isArchived` switch on every CMS
   type; a dated notice at the old address offering the page by email; an
   unlinked, `noindex` `/archive/` page kept out of the sitemap and search;
@@ -586,6 +589,46 @@ The PDF itself still describes the site as it was before the fixes.
 - The Constant Contact newsletter page is outside the site's control.
 
 A screen-reader pass is still needed before claiming conformance.
+
+### WCAG 2.2 AA assessment, December 15, 2026
+
+The second assessment re-checked the front end against WCAG 2.2 Levels A and
+AA, on a local production build of `v3` at `ff81d59`, after the December 9
+fixes. The full report is
+[`docs/v3/i2i-wcag22-aa-assessment-2026-12-15.pdf`](./docs/v3/i2i-wcag22-aa-assessment-2026-12-15.pdf).
+
+**What it added to the December 9 testing:**
+
+- **Phone menu:** a keyboard check on every page that opened the phone menu
+  and Tabbed out of it.
+- **More Tab walks:** at phone width (390 px) and at 200% zoom, not only at
+  desktop size (944 more stops).
+- **Text spacing:** a check for text that `<main>`'s `overflow-x: clip` cuts
+  off, which the page-level scroll check cannot see.
+
+**What it found:** the four December 9 fixes still hold. axe again found 0
+violations in 148 scans. Two new failures:
+
+| # | Failure | WCAG | Pages | Fix |
+|---|---|---|---|---|
+| 1 | The phone menu stayed open after focus left it, so Tabbing past its last link put focus on page content hidden under the menu. Escape did not close it. | 2.4.11 Focus Not Obscured (Minimum) | 12 pages, among them `/contact/`, `/search/`, `/resources/` and `/grant-opportunities/` | `SiteNav.astro`: a small script closes the menu when focus moves outside it, and on Escape, which also returns focus to the MENU button. Without the script the menu still opens and closes as before. Its CSP hash is in `netlify.toml`. |
+| 2 | With WCAG text spacing at 320 px, the URL `https://icjia.illinois.gov/grants/funding` grew to 351 px and was cut off by `<main>`'s `overflow-x: clip` | 1.4.12 Text Spacing | `/grant-opportunities/` | `global.css`: `main { overflow-wrap: break-word; }`. A string that would run off the screen now wraps; words that fit never break. |
+
+**Re-test after the fixes:**
+
+- **Phone menu:** on all 37 pages, Tabbing out closes the menu and the next
+  item is in view. Escape closes it and returns focus to the button; Shift+Tab
+  back to the logo also closes it. Tapping still opens and closes it, and a
+  tapped link still opens its page. No CSP errors.
+- **Text spacing:** the URL wraps onto two lines, inside 320 px.
+- **axe and the scripted checks:** 0 violations in 148 scans. Every focus
+  ring passes, and no focused item is covered.
+- **Unit tests:** all 316 pass. The homepage test now allows exactly one module
+  script, the phone menu's (about 270 bytes), and still fails on any other.
+
+The PDF itself still describes the site as it was before these fixes. The
+advisory items listed for December 9 are still open, and a screen-reader pass
+is still needed before claiming conformance.
 
 ## Changelog
 

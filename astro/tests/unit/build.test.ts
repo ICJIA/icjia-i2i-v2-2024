@@ -85,9 +85,15 @@ describe.skipIf(!distExists)('build output', () => {
     }
   });
 
-  it('homepage has zero <script type="module"> tags (no JS shipped to homepage)', () => {
+  it('homepage ships no component JS beyond the phone-menu closer', () => {
+    // The one module script allowed is SiteNav's, a few hundred bytes that
+    // close the phone menu when focus leaves it (WCAG 2.4.11). It is on every
+    // page, the homepage included.
     const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
-    expect(/<script\s+type="module"/.test(html)).toBe(false);
+    const modules = html.match(/<script\s+type="module"[^>]*>[\s\S]*?<\/script>/g) ?? [];
+    const others = modules.filter((s) => !s.includes('.mobile-menu'));
+    expect(others).toEqual([]);
+    expect(modules.length).toBeLessThanOrEqual(1);
   });
 
   it('homepage has the OG image meta tag', () => {
