@@ -3,10 +3,10 @@
   "type": "module",
   "version": "0.2.5",
   "private": true,
-  "description": "Full Astro 6.3 migration of i2i.illinois.gov. Replaces the Nuxt build (./app) and the markdown-fixture pipeline (./creators) with build-time GraphQL content loaders and Astro's auto-generated sitemap. See ./MIGRATION.md for the playbook and the answer to the question about /creators.",
+  "description": "Astro 7 build of i2i.illinois.gov. Replaces the Nuxt build (./app) and the markdown-fixture pipeline (./creators) with build-time GraphQL content loaders and Astro's auto-generated sitemap. See ./MIGRATION.md for the playbook and the answer to the question about /creators.",
   "packageManager": "pnpm@10.33.0",
   "engines": {
-    "node": ">=22.0.0",
+    "node": ">=22.23.4",
     "pnpm": ">=10.0.0"
   },
   "pnpm": {
@@ -36,19 +36,19 @@
     "test:portal": "PORTAL_LIVE=1 playwright test tests/e2e/docs-portal.test.ts"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/sitemap": "^3.7.2",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/roboto": "^5.2.10",
-    "@tailwindcss/vite": "^4.2.4",
-    "astro": "^6.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
     "astro-seo": "^1.1.0",
     "fuse.js": "^7.5.0",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.2.0",
     "sanitize-html": "^2.17.7",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "slugify": "^1.6.6",
-    "tailwindcss": "^4.2.4",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.7.3"
   },
   "devDependencies": {

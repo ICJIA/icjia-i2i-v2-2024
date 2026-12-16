@@ -31,7 +31,7 @@ function hiddenPaths(): Set<string> {
   return hiddenPathCache;
 }
 
-// Static-first, zero-JS build for i2i.illinois.gov — Astro 6.3.x.
+// Static-first, zero-JS build for i2i.illinois.gov — Astro 7.x.
 //
 // `@astrojs/sitemap` auto-generates /sitemap-index.xml + /sitemap-0.xml from
 // the routes Astro emits, replacing creators/createSitemap.mjs.
@@ -46,6 +46,10 @@ export default defineConfig({
   site: 'https://i2i.illinois.gov',
   output: 'static',
   trailingSlash: 'always',
+  // Astro 7 changed this default to 'jsx', which deletes the whitespace between
+  // elements on separate lines ("Skip to main contentSkip to navigation").
+  // `true` is the Astro 6 default: it collapses whitespace but keeps the space.
+  compressHTML: true,
   build: {
     // 'always' (was 'auto'): inline the bundled CSS into each page's <head>
     // instead of shipping it as a separate render-blocking file. The homepage
