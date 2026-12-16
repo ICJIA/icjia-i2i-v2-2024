@@ -96,6 +96,23 @@ describe.skipIf(!distExists)('build output', () => {
     expect(modules.length).toBeLessThanOrEqual(1);
   });
 
+  it('the footer logo names its own link', () => {
+    // The picture is the link's only content, so its alt text is the link's
+    // name. An aria-label with alt="" reads the same to a screen reader, but
+    // HTML_CodeSniffer reports it as an error on every page (H30.2).
+    const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
+    const link = html.match(/<a[^>]*href="https:\/\/icjia\.illinois\.gov"[^>]*>\s*<img[^>]*>/)?.[0] ?? '';
+    expect(link).toMatch(/alt="Visit the Illinois Criminal Justice Information Authority/);
+    expect(link).not.toContain('aria-label');
+  });
+
+  it('the spotlight website button has a focus ring that shows on white', () => {
+    // i2i orange on the white card is 1.98:1; WCAG 1.4.11 asks for 3:1.
+    const css = readFileSync(path.resolve(distPath, '../src/styles/global.css'), 'utf8');
+    const rule = css.match(/\.detail-cta:focus-visible\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('var(--color-i2i-navy)');
+  });
+
   it('homepage has the OG image meta tag', () => {
     const html = readFileSync(path.join(distPath, 'index.html'), 'utf8');
     expect(html).toContain('og:image');

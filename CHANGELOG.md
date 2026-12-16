@@ -19,6 +19,16 @@ This project adheres to [Semantic Versioning](https://semver.org/).
     would deploy, but browsers would block those scripts.
   - `sharp` 0.34.5 → 0.35.6, the version Astro 7 uses; Tailwind → 4.3.5.
 
+### Fixed
+
+- **The website button on the 8 spotlight pages has a focus ring that shows.**
+  It was i2i orange on the white card, 1.98:1; WCAG 1.4.11 asks for 3:1. It is
+  navy now (15.3:1), as on the heading links.
+- **The footer's ICJIA logo names its own link.** The name moved from the
+  link's `aria-label` to the picture's alt text. Screen readers get the same
+  words; HTML_CodeSniffer had reported the old form as an error on every page
+  (H30.2) since the October 6 logo change.
+
 ### Security
 
 - **Vite 7.3.8 → 8.4.4, the only Vite in `astro/pnpm-lock.yaml`.** Outside every

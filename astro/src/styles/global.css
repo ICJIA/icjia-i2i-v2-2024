@@ -381,8 +381,10 @@ h4 {
 
 .detail-cta:hover { background: #072a80; }
 
+/* Navy, not the i2i orange: the ring sits on the white card, where orange is
+ * 1.98:1, under WCAG 1.4.11's 3:1. Navy on white = 15.3:1. */
 .detail-cta:focus-visible {
-  outline: 3px solid var(--color-i2i-orange);
+  outline: 3px solid var(--color-i2i-navy);
   outline-offset: 3px;
 }
 
