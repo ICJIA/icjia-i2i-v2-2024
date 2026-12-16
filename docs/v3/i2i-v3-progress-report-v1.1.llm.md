@@ -1,6 +1,6 @@
 # The New i2i Website — Progress Report — LLM-ready edition
 
-Version 1.1 · September 2026
+Version 1.1 · December 2026
 
 > **What this file is.** A plain-text copy of the report at https://i2i-docs.netlify.app/i2i-v3-progress-report-v1.1.html, prepared so that anyone — a manager, an accessibility advocate, an auditor — can paste it into an AI assistant (Claude, ChatGPT, Gemini or any other) and ask it to check the document. Pictures are replaced with their written descriptions in square brackets; nothing else is changed. The Markdown source and, for the audit, the raw results as JSON are published beside it.
 >
@@ -182,6 +182,25 @@ Nothing below changed your words. See section 4.
 **Page names in this report are links.** They open that page on the draft.
 
 [Picture: The draft website is at https://v3--i2i.netlify.app — click to open it. This is the draft, not the live i2i site.] (the picture links to https://v3--i2i.netlify.app)
+
+### Week 20 · December 13–19, 2026
+
+**The tools that build the draft were brought up to date, and a safety notice about one of them was dealt with on both sites. Nothing looks different.**
+
+#### Refined
+
+| What we did | Why it matters | Where that leaves it |
+|---|---|---|
+| **The software that builds the draft was updated.** The main tool is called Astro. It moved up one full version, from 6 to 7. Node, the program it runs on, was updated with it. | Old tools stop getting safety fixes. Doing this now, on the draft, means launch day does not have to carry it. | Done. All 38 pages of the draft were built the old way and the new way and compared. The words and the layout match. Only some spaces between words differ. |
+| **The list of approved scripts was renewed.** Scripts are the small pieces of code that run the menu, the photo gallery and the forms. The site only runs scripts on its approved list. | The new tool writes those scripts a little differently. With the old list, the pages would have loaded, but the menu and the forms would have stopped working properly. | Done. 34 pages were opened in a browser on a test copy of the draft, and no script was blocked. |
+
+#### Fixed
+
+| What was wrong | What we did | Where that leaves it |
+|---|---|---|
+| **A serious safety notice was published for Vite,** one of the tools used to build both sites. It affects the computer a developer works on, not the website visitors see. | Updated Vite on the draft and on the live site. | Both sites now use a safe version. Nothing changed for visitors. |
+
+---
 
 ### Week 8 · September 20–26, 2026
 
@@ -1079,6 +1098,12 @@ site goes live.
 ---
 
 ## Change log
+
+**Week 20 · December 13–19, 2026.** Updated the software that builds the
+draft, and renewed the list of scripts the site is allowed to run. Compared
+all 38 pages before and after: the words and the layout match. Updated one
+building tool, Vite, on both sites after a safety notice. Nothing changed for
+visitors.
 
 **Week 8 · September 20–26, 2026.** Ran a full accessibility audit of the
 draft: every page, on a phone and on a desktop, in light and dark mode, with
