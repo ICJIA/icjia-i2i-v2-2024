@@ -10,9 +10,10 @@ subtitle: "Version 1.1 · December 2026"
 > again.
 >
 > **The website people use today looks the same.** The new one sits at its own
-> address. Nothing links to it, so only people with the link find it. Two small fixes reached
-> the live site in Week 8: a renamed page's old address now forwards, and a
-> dead link was mended.
+> address. Nothing links to it, so only people with the link find it. Three small fixes have reached
+> the live site. In Week 8, a renamed page's old address was forwarded and a
+> dead link was mended. In Week 16, the logo at the top was given a clearer
+> name for screen readers.
 >
 > **We did not change your words.** Not one. We only changed how things look and
 > how they work.
@@ -28,6 +29,11 @@ subtitle: "Version 1.1 · December 2026"
 > AI assistant can check. The exact details are in a new report linked from
 > the work diary.
 >
+>
+> **In Weeks 19 and 20 we tested the draft again, against the newest
+> accessibility rules.** The scanning tools still found nothing. Closer tests, on very
+> narrow screens and with only a keyboard, found six faults the scanners miss.
+> All six are fixed.
 >
 > **IDS's ADA workbook is filled in against the draft.** IDS asked every unit to
 > label each of its web pages Active, Archive or Remove ahead of the April 2027
@@ -75,10 +81,10 @@ Right now there are **two** i2i websites. **Click either one to open it.**
 
 | The one people see now | The one we are working on |
 |:---:|:---:|
-| [![The live website, i2i.illinois.gov. This is what the public sees today. It looks the same: only two small fixes reached it, in Week 8. Click to open it in a new tab.](assets/report/site-live.png){width=100%}](https://i2i.illinois.gov) | [![The draft, v3--i2i.netlify.app. This is the one this report is about. Only people with the link can see it. Click to open it in a new tab.](assets/report/site-draft.png){width=100%}](https://v3--i2i.netlify.app) |
+| [![The live website, i2i.illinois.gov. This is what the public sees today. It looks the same: only three small fixes have reached it. Click to open it in a new tab.](assets/report/site-live.png){width=100%}](https://i2i.illinois.gov) | [![The draft, v3--i2i.netlify.app. This is the one this report is about. Only people with the link can see it. Click to open it in a new tab.](assets/report/site-draft.png){width=100%}](https://v3--i2i.netlify.app) |
 
-**The live i2i website looks the same.** Only two small fixes reached it, in
-Week 8, and it will not be replaced until you say so. The new one sits at its own address. Nothing links to it, so only people with
+**The live i2i website looks the same.** Only three small fixes have reached it, two in
+Week 8 and one in Week 16, and it will not be replaced until you say so. The new one sits at its own address. Nothing links to it, so only people with
 the link find it.
 
 Think of it as a **draft**, like a draft of a letter: you read it, you tell us
@@ -167,7 +173,14 @@ Nothing below changed your words. See section 4.
 
 ### Week 20 · December 13–19, 2026
 
-**The tools that build the draft were brought up to date, and a safety notice about one of them was dealt with on both sites. Nothing looks different.**
+**A second, closer accessibility test of the draft: two faults found, and both fixed. The tools that build the draft were brought up to date, and a safety notice about one of them was dealt with on both sites.**
+
+#### Checked
+
+| What we checked | What we found |
+|---|---|
+| **The draft against the newest accessibility rules (WCAG 2.2, level AA), a second time** | **The four fixes from Week 19 hold. Two new faults turned up, and both are fixed below.** This round added keyboard tests at phone size and with the page zoomed to twice its size. The scanning tool, axe-core, was run 148 times on all 37 pages and found 0 violations. |
+| **The same tests after the fixes** | **No failures.** axe-core found 0 violations in another 148 runs. Wherever the keyboard stops, you can see where you are. |
 
 #### Refined
 
@@ -180,7 +193,79 @@ Nothing below changed your words. See section 4.
 
 | What was wrong | What we did | Where that leaves it |
 |---|---|---|
+| **On a phone, the menu stayed open when you moved past it with a keyboard.** On 12 pages, the next thing you reached was hidden under the menu. The Escape key did not close it. | The menu now closes when you move past it, or when you press Escape. | Checked on all 37 pages. Tapping the menu works as it did before. |
+| **A long web address was cut off on [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/).** It happened on a narrow screen, for readers who set wider spacing between letters. | Long addresses now wrap onto a second line. | The whole address can be read. |
 | **A serious safety notice was published for Vite,** one of the tools used to build both sites. It affects the computer a developer works on, not the website visitors see. | Updated Vite on the draft and on the live site. | Both sites now use a safe version. Nothing changed for visitors. |
+
+---
+
+### Week 19 · December 6–12, 2026
+
+**The draft was tested against the newest accessibility rules. Four faults that scanning tools miss were found, and all four are fixed.**
+
+#### Checked
+
+| What we checked | What we found |
+|---|---|
+| **All 37 pages of the draft against the newest accessibility rules (WCAG 2.2, level AA)** | **The scanning tool found nothing. Closer tests found four faults, all fixed below.** axe-core was run 148 times, on phone and desktop, in light and dark mode: 0 violations. We then ran tests that scanners do not. We moved through every page with the Tab key, 629 stops in all. We also tried very narrow screens, pages zoomed to twice their size, and wider text spacing. |
+| **The same tests after the fixes** | **All four pass.** axe-core found 0 violations in 64 runs on the pages that changed. All 316 unit checks pass. |
+
+#### Refined
+
+| What we did | Why it matters | Where that leaves it |
+|---|---|---|
+| **The steps under Application Process, on [Program Overview](https://v3--i2i.netlify.app/program-overview/), now have numbers in orange circles.** The Program Structure card has a softer colour along its edge. | The steps are easier to follow at a glance. | Done. The words are the same. |
+
+#### Fixed
+
+| What was wrong | What we did | Where that leaves it |
+|---|---|---|
+| **On a very narrow screen, the [search page](https://v3--i2i.netlify.app/search/) buttons ran off the edge.** Search was cut off and Clear could not be seen. | The buttons now drop below the search box when there is no room beside it. | Both buttons can be seen and used. |
+| **On a very narrow screen, the "Next photo" button was cut off** on the Archive page and five spotlight pages. | The two photo buttons now sit one above the other when space is tight. | Both buttons can be seen in full. |
+| **Some links did not show clearly when reached with a keyboard.** An orange outline marks the link you are on. On white it was too pale to see well. This affected nine links on eight spotlight pages. | The outline is now navy. | Easy to see. |
+| **The edge of the search box was too pale.** | It is now a darker grey, the same as the boxes on the forms. | Easy to see. |
+
+#### Small things still to improve
+
+None of these breaks the rules we test against.
+
+- On a very narrow screen, the pictures on the Resources cards lose a sliver at
+  the right edge. The words and links are not affected.
+- The left and right arrow keys change the gallery photo from anywhere on the
+  page while a gallery is in view.
+- On a desktop, the Escape key does not close the menu's drop-down lists.
+- A few links on other pages still use the orange outline. It can be seen there
+  because of the colour behind it.
+
+*Weeks 17 and 18: no changes were made to the draft.*
+
+---
+
+### Week 16 · November 15–21, 2026
+
+**One small fix from the draft was made on the live site too.**
+
+#### Fixed
+
+| What was wrong | What we did | Where that leaves it |
+|---|---|---|
+| **On the live site, a screen reader could call the logo at the top "Unlabeled graphic".** It happened on every page. | The link around the logo now says where it goes: "Institute 2 Innovate, home page". | Fixed on the live site. It looks the same. |
+
+*Weeks 11 to 15: no changes were made to the draft.*
+
+---
+
+### Week 10 · October 4–10, 2026
+
+**The way a screen reader announces the logos was put right.**
+
+#### Fixed
+
+| What was wrong | What we did | Where that leaves it |
+|---|---|---|
+| **A screen reader called some logos "Unlabeled graphic".** A screen reader is a program that reads a page aloud for people who cannot see it. The logos did have descriptions. But the Chrome browser ignores very short words and the word "logo", so "i2i Logo" counted as no description at all. An automatic run of one screen reader, NVDA, found it. | The link around a logo now says where it goes, such as "Institute 2 Innovate, home page". Where the name is already printed beside a logo, the logo is skipped, so the name is not read twice. The director's portrait is now described as "Portrait of Delrice Adams". | Done on the draft. The top logo was fixed on the live site in Week 16. A person has not yet tested the site with a screen reader. That is still to come. |
+
+*Week 9: no changes were made to the draft.*
 
 ---
 
@@ -812,8 +897,8 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **All passing** — 316 unit checks and 256 browser checks, run again after the last Week 8 changes |
-| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again late in Week 8: axe-core 176 scans, 0 violations, and Pa11y 152 scans, 0 errors and 0 warnings; and twice more at the end of Week 8, before and after Announcements was taken out of view: 74 axe-core scans, 74 Pa11y scans and 74 Lighthouse audits each time, with no failures |
+| Automatic checks that catch broken pages | **316 unit checks: all passing,** run again in Week 20 after the last change. **Browser checks: 247 of 248 passed in Week 20.** The other one, about the photo gallery, passes only some of the time. It did the same before the Week 20 update |
+| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again late in Week 8: axe-core 176 scans, 0 violations, and Pa11y 152 scans, 0 errors and 0 warnings; and twice more at the end of Week 8, before and after Announcements was taken out of view: 74 axe-core scans, 74 Pa11y scans and 74 Lighthouse audits each time, with no failures. **Weeks 19 and 20:** closer tests against the newest rules, WCAG 2.2, found six faults the scanners miss. All six are fixed, and axe-core found 0 violations in the 148 runs after the last fix |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **97–100 out of 100** — all 35 pages, Week 8 |
 | Google Lighthouse — Best practice | **100 out of 100** |
@@ -1081,11 +1166,25 @@ site goes live.
 
 ## Change log
 
-**Week 20 · December 13–19, 2026.** Updated the software that builds the
+**Week 20 · December 13–19, 2026.** Tested the draft a second time against the
+newest accessibility rules. Found two faults and fixed both: a phone menu that
+stayed open over the page, and a long web address that was cut off. Updated the software that builds the
 draft, and renewed the list of scripts the site is allowed to run. Compared
 all 38 pages before and after: the words and the layout match. Updated one
 building tool, Vite, on both sites after a safety notice. Nothing changed for
 visitors.
+
+**Week 19 · December 6–12, 2026.** Tested all 37 pages against the newest
+accessibility rules, with tests that scanning tools do not run. Found four
+faults and fixed all four: buttons cut off on very narrow screens in two
+places, an outline too pale to see, and a search box edge too pale to see.
+Numbered the steps under Application Process.
+
+**Week 16 · November 15–21, 2026.** Gave the logo at the top of the live site
+a clear name for screen readers.
+
+**Week 10 · October 4–10, 2026.** Changed how logos and the director's portrait
+are announced, so a screen reader no longer says "Unlabeled graphic".
 
 **Week 8 · September 20–26, 2026.** Ran a full accessibility audit of the
 draft: every page, on a phone and on a desktop, in light and dark mode, with

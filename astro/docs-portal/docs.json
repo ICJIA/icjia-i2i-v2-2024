@@ -66,10 +66,10 @@
             { "kind": "md", "file": "i2i-v3-progress-report-v1.1.md" }
           ],
           "highlights": [
-            { "value": "0", "label": "accessibility failures left after the Week 8 audit" },
+            { "value": "6 of 6", "label": "faults found in the December accessibility tests, all fixed" },
             { "value": "96", "label": "pictures given a written description" },
             { "value": "Unchanged", "label": "your words — we changed only how things look and work" },
-            { "value": "Same look", "label": "on the live site until launch; two small fixes reached it in Week 8" }
+            { "value": "Same look", "label": "on the live site until launch; three small fixes have reached it" }
           ],
           "companions": [
             "assets/report/preview-banner.png",
