@@ -1,0 +1,8 @@
+﻿Found,Failure,WCAG 2.2,Where,What was changed
+December 9,"At 320 px wide, the Search button was cut off and Clear was off the screen.",1.4.10 Reflow (AA),Search,The buttons drop below the search box when there is no room beside it.
+December 9,"At 320 px wide, the gallery's ""Next photo"" button was cut off.",1.4.10 Reflow (AA),Archive and 5 spotlights,The two photo buttons stack when the gallery is narrow.
+December 9,"The focus outline on heading links was orange on white, 1.98:1; 3:1 is required.",1.4.11 Non-text Contrast (AA),8 spotlights (9 links),"The outline is navy, 15.3:1."
+December 9,"The search box's border was light grey on white, 1.61:1; 3:1 is required.",1.4.11 Non-text Contrast (AA),Search,"The border is a darker grey, 5.33:1."
+December 15,"On a phone-sized screen, the menu stayed open when the keyboard moved past it, so the next item was hidden underneath. Escape did not close it.",2.4.11 Focus Not Obscured (Minimum) (AA),12 pages,"The menu closes when focus leaves it, and on Escape, which returns focus to the menu button."
+December 15,"At 320 px wide with wider text spacing, a long web address was cut off.",1.4.12 Text Spacing (AA),Grant Opportunities,Long addresses wrap onto a second line.
+December 16,"The focus outline on the organization's website button was orange on white, 1.98:1. The December 9 and 15 assessments had noted this outline as passing because of the background behind it; measured on the page, that background is white.",1.4.11 Non-text Contrast (AA),8 spotlights,"The outline is navy, 15.3:1."

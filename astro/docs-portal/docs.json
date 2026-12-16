@@ -66,7 +66,7 @@
             { "kind": "md", "file": "i2i-v3-progress-report-v1.1.md" }
           ],
           "highlights": [
-            { "value": "6 of 6", "label": "faults found in the December accessibility tests, all fixed" },
+            { "value": "8 of 8", "label": "faults found in the December accessibility tests, all fixed" },
             { "value": "96", "label": "pictures given a written description" },
             { "value": "Unchanged", "label": "your words — we changed only how things look and work" },
             { "value": "Same look", "label": "on the live site until launch; three small fixes have reached it" }
@@ -84,7 +84,7 @@
           "title": "IDS Accessibility Assessment",
           "description": "The official accessibility assessment of the draft site — every page checked with Lighthouse, axe-core and Pa11y, in plain language.",
           "file": "IDS-accessibility-assessment-i2i-v3draft.html",
-          "updated": "2026-09-25",
+          "updated": "2026-12-16",
           "image": "/docs/assets/og/v3-accessibility.png",
           "downloads": [
             { "kind": "docx", "file": "IDS-accessibility-assessment-i2i-v3draft.docx" },
@@ -96,9 +96,9 @@
           ],
           "highlights": [
             { "value": "37", "label": "pages, each checked on mobile and desktop, in light and dark mode" },
-            { "value": "0", "label": "axe-core violations in 176 scans on September 24" },
+            { "value": "0", "label": "axe-core violations in 148 scans on December 16" },
             { "value": "100", "label": "Lighthouse accessibility score on every page" },
-            { "value": "0 · 0", "label": "Pa11y errors · warnings in 152 scans on September 24" }
+            { "value": "7 of 7", "label": "failures found by closer tests in December, all fixed" }
           ],
           "companions": [
             "assets/audit/tables",

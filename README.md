@@ -585,7 +585,9 @@ The PDF itself still describes the site as it was before the fixes.
   screen.
 - The desktop menu drop-downs do not close on Escape.
 - `.detail-cta` and the cohorts page still use orange focus rings. They pass
-  today only because of the background behind them.
+  today only because of the background behind them. (Corrected December 16,
+  2026: `.detail-cta` sits on a white card, so its ring was 1.98:1 and failed
+  1.4.11. It is navy now. The cohorts page's ring does pass.)
 - The Constant Contact newsletter page is outside the site's control.
 
 A screen-reader pass is still needed before claiming conformance.

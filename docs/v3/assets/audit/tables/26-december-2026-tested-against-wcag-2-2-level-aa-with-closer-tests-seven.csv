@@ -1,0 +1,9 @@
+﻿Check,Runs,Result
+"axe-core 4.14.1 (Playwright), WCAG 2.2 A and AA plus best-practice rules","148: 37 pages, phone (390 × 844) and desktop (1366 × 900), light and dark, 09:46–09:48 CT",0 violations
+"Pa11y 10.0.0 (HTML_CodeSniffer), WCAG2AA, errors and warnings kept","74: 37 pages, phone and desktop, 09:46–09:47 CT","0 errors; 94 warnings, all one question (below)"
+"Google Lighthouse 13.8.0, accessibility, best practices and SEO","74: 37 pages, mobile and desktop, 09:57–09:58 CT","Accessibility 100 and best practices 100 on every page. SEO 100 on 32 pages, and 69 on the 5 that are kept out of search engines on purpose (below)"
+"Both forms: as loaded, with every error showing, and after sending (each send answered inside the browser, so nothing was emailed)","axe-core 12 and Pa11y 12, 09:57 CT","0 violations; 0 errors; 12 warnings, the same logo question"
+"Keyboard: Tab through every page at 1366 px, 390 px and 640 px (200% zoom)","1,573 stops, 09:46–09:50 CT","Every stop can be seen, and none is hidden behind anything. Every outline measures 3:1 or better; the two skip links are judged differently (below)"
+"Phone menu: open it, Tab past it, and press Escape",37 pages,"Closes both ways on every page, and the next item is in view"
+"320 px wide, and again with WCAG text spacing applied","37 pages, twice","Nothing cut off, and no sideways scrolling"
+Form-field borders,Every field on every page,3:1 or better

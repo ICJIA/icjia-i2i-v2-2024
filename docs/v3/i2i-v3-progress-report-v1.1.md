@@ -31,9 +31,9 @@ subtitle: "Version 1.1 · December 2026"
 >
 >
 > **In Weeks 19 and 20 we tested the draft again, against the newest
-> accessibility rules.** The scanning tools still found nothing. Closer tests, on very
-> narrow screens and with only a keyboard, found six faults the scanners miss.
-> All six are fixed.
+> accessibility rules.** Closer tests, on very narrow screens and with only a
+> keyboard, found seven faults the scanning tools miss. One tool also
+> questioned the logo at the foot of every page. All eight are fixed.
 >
 > **IDS's ADA workbook is filled in against the draft.** IDS asked every unit to
 > label each of its web pages Active, Archive or Remove ahead of the April 2027
@@ -173,14 +173,15 @@ Nothing below changed your words. See section 4.
 
 ### Week 20 · December 13–19, 2026
 
-**A second, closer accessibility test of the draft: two faults found, and both fixed. The tools that build the draft were brought up to date, and a safety notice about one of them was dealt with on both sites.**
+**Two more accessibility checks of the draft: four faults found, and all four fixed. The tools that build the draft were brought up to date, and a safety notice about one of them was dealt with on both sites.**
 
 #### Checked
 
 | What we checked | What we found |
 |---|---|
 | **The draft against the newest accessibility rules (WCAG 2.2, level AA), a second time** | **The four fixes from Week 19 hold. Two new faults turned up, and both are fixed below.** This round added keyboard tests at phone size and with the page zoomed to twice its size. The scanning tool, axe-core, was run 148 times on all 37 pages and found 0 violations. |
-| **The same tests after the fixes** | **No failures.** axe-core found 0 violations in another 148 runs. Wherever the keyboard stops, you can see where you are. |
+| **The whole draft again, after its tools were updated** | **Two more faults, both fixed below.** Then every check was run once more, on all 37 pages. axe-core found 0 violations in 148 runs. Pa11y found 0 errors in 74. Lighthouse scored every page 100 for accessibility. Wherever the keyboard stops, you can see where you are. Pa11y still asks whether the logos are meant to be skipped by screen readers. They are, because the name is already there. |
+| **Our own tests** | **They work.** We ran them on the draft as it was before December, and they found every fault we already knew about. |
 
 #### Refined
 
@@ -195,6 +196,8 @@ Nothing below changed your words. See section 4.
 |---|---|---|
 | **On a phone, the menu stayed open when you moved past it with a keyboard.** On 12 pages, the next thing you reached was hidden under the menu. The Escape key did not close it. | The menu now closes when you move past it, or when you press Escape. | Checked on all 37 pages. Tapping the menu works as it did before. |
 | **A long web address was cut off on [Grant Opportunities](https://v3--i2i.netlify.app/grant-opportunities/).** It happened on a narrow screen, for readers who set wider spacing between letters. | Long addresses now wrap onto a second line. | The whole address can be read. |
+| **The website button on the eight spotlight pages had an outline too pale to see.** It shows when you reach the button with a keyboard. We had passed it by mistake in the first two tests. | The outline is now navy, like the one on the heading links. | Easy to see. |
+| **One tool said the logo at the foot of every page had no description.** The link around it did have a name, so a screen reader could still read it. | The name is now on the logo itself. | The tool no longer reports it. |
 | **A serious safety notice was published for Vite,** one of the tools used to build both sites. It affects the computer a developer works on, not the website visitors see. | Updated Vite on the draft and on the live site. | Both sites now use a safe version. Nothing changed for visitors. |
 
 ---
@@ -234,8 +237,6 @@ None of these breaks the rules we test against.
 - The left and right arrow keys change the gallery photo from anywhere on the
   page while a gallery is in view.
 - On a desktop, the Escape key does not close the menu's drop-down lists.
-- A few links on other pages still use the orange outline. It can be seen there
-  because of the colour behind it.
 
 *Weeks 17 and 18: no changes were made to the draft.*
 
@@ -897,8 +898,8 @@ the results are below.
 
 | What we checked | Result |
 |---|---|
-| Automatic checks that catch broken pages | **316 unit checks: all passing,** run again in Week 20 after the last change. **Browser checks: 247 of 248 passed in Week 20.** The other one, about the photo gallery, passes only some of the time. It did the same before the Week 20 update |
-| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again late in Week 8: axe-core 176 scans, 0 violations, and Pa11y 152 scans, 0 errors and 0 warnings; and twice more at the end of Week 8, before and after Announcements was taken out of view: 74 axe-core scans, 74 Pa11y scans and 74 Lighthouse audits each time, with no failures. **Weeks 19 and 20:** closer tests against the newest rules, WCAG 2.2, found six faults the scanners miss. All six are fixed, and axe-core found 0 violations in the 148 runs after the last fix |
+| Automatic checks that catch broken pages | **318 unit checks: all passing,** run again in Week 20 after the last change. **Browser checks: 247 of 248 passed in Week 20.** The other one, about the photo gallery, passes only some of the time. It did the same before the Week 20 update |
+| Accessibility rules for state websites | **No problems found** — all 35 pages, phone and desktop, light and dark mode, with two tools: 210 scans in Week 8; all 37 pages again late in Week 8: axe-core 176 scans, 0 violations, and Pa11y 152 scans, 0 errors and 0 warnings; and twice more at the end of Week 8, before and after Announcements was taken out of view: 74 axe-core scans, 74 Pa11y scans and 74 Lighthouse audits each time, with no failures. **Weeks 19 and 20:** closer tests against the newest rules, WCAG 2.2, found seven faults the scanners miss, and Pa11y found one more. All eight are fixed. After the last fix, axe-core found 0 violations in 148 runs, and Pa11y found 0 errors in 74 |
 | Google Lighthouse — Accessibility | **100 out of 100** |
 | Google Lighthouse — Speed on a phone | **97–100 out of 100** — all 35 pages, Week 8 |
 | Google Lighthouse — Best practice | **100 out of 100** |
@@ -1167,8 +1168,10 @@ site goes live.
 ## Change log
 
 **Week 20 · December 13–19, 2026.** Tested the draft a second time against the
-newest accessibility rules. Found two faults and fixed both: a phone menu that
-stayed open over the page, and a long web address that was cut off. Updated the software that builds the
+newest accessibility rules, then a third time after its tools were updated.
+Found four faults and fixed all four: a phone menu that stayed open over the
+page, a long web address that was cut off, a button outline too pale to see,
+and a logo one tool could not read. Updated the software that builds the
 draft, and renewed the list of scripts the site is allowed to run. Compared
 all 38 pages before and after: the words and the layout match. Updated one
 building tool, Vite, on both sites after a safety notice. Nothing changed for

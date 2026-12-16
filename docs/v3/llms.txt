@@ -16,11 +16,11 @@
 - [Web page](/MERGE-CHECKLIST.html)
 - [Word document](/MERGE-CHECKLIST.docx)
 
-## IDS Accessibility Assessment of the i2i v3 draft (September 22, 2026; updated September 25, 2026)
+## IDS Accessibility Assessment of the i2i v3 draft (September 22, 2026; updated December 16, 2026)
 
-- [LLM-ready edition](/IDS-accessibility-assessment-i2i-v3draft.llm.md): the whole audit as plain text — every page, every mode, every score, times, findings, alt text, remediation; the September 24 re-check of all 37 pages with all three engines, and the two September 25 re-checks, before and after Announcements was taken out of view; IDS's classification-workbook notes answered one by one; and the corrected finding on the Constant Contact newsletter page. Paste this into an assistant.
+- [LLM-ready edition](/IDS-accessibility-assessment-i2i-v3draft.llm.md): the whole audit as plain text — every page, every mode, every score, times, findings, alt text, remediation; the September 24 re-check of all 37 pages with all three engines, and the two September 25 re-checks, before and after Announcements was taken out of view; IDS's classification-workbook notes answered one by one; the corrected finding on the Constant Contact newsletter page; and the December 2026 tests against WCAG 2.2 AA, seven failures found and fixed, with the December 16 re-check of all 37 pages. Paste this into an assistant.
 - [Markdown source](/IDS-accessibility-assessment-i2i-v3draft.md)
-- [Raw results as JSON](/IDS-accessibility-assessment-i2i-v3draft.json): Lighthouse scores, axe-core runs, contrast results, the light/dark comparison, the alt-text verification, per page, and the September 23 and 24 updates.
+- [Raw results as JSON](/IDS-accessibility-assessment-i2i-v3draft.json): Lighthouse scores, axe-core runs, contrast results, the light/dark comparison, the alt-text verification, per page, and the September 23, September 24 and December 16 updates.
 - [Web page](/IDS-accessibility-assessment-i2i-v3draft.html)
 - [Word document](/IDS-accessibility-assessment-i2i-v3draft.docx)
 - [Screenshot gallery](/IDS-accessibility-assessment-i2i-v3draft-screens.html): full-page captures of all 37 pages at phone and desktop width (74 images), taken September 24, 2026, each with that day's results.

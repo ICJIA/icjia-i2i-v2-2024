@@ -24549,5 +24549,151 @@
    },
    "screenReaderTesting": "none yet: every result is from automated tools; hands-on JAWS and VoiceOver testing is still to come"
   }
+ },
+ "updateDecember16": {
+  "date": "2026-12-16",
+  "commit": "217e51d",
+  "standard": "WCAG 2.2 AA",
+  "builtWith": {
+   "astro": "7.5.2",
+   "node": "22.24.0"
+  },
+  "failuresFoundAndFixed": [
+   {
+    "found": "2026-12-09",
+    "failure": "Search and Clear cut off at 320 px",
+    "wcag": "1.4.10",
+    "where": [
+     "/search/"
+    ],
+    "fixed": true
+   },
+   {
+    "found": "2026-12-09",
+    "failure": "Next photo button cut off at 320 px",
+    "wcag": "1.4.10",
+    "where": [
+     "/archive/",
+     "5 spotlight pages"
+    ],
+    "fixed": true
+   },
+   {
+    "found": "2026-12-09",
+    "failure": "Heading-link focus outline 1.98:1",
+    "wcag": "1.4.11",
+    "where": [
+     "8 spotlight pages"
+    ],
+    "fixed": true
+   },
+   {
+    "found": "2026-12-09",
+    "failure": "Search field border 1.61:1",
+    "wcag": "1.4.11",
+    "where": [
+     "/search/"
+    ],
+    "fixed": true
+   },
+   {
+    "found": "2026-12-15",
+    "failure": "Phone menu stays open and hides focus; Escape does not close it",
+    "wcag": "2.4.11",
+    "where": [
+     "12 pages"
+    ],
+    "fixed": true
+   },
+   {
+    "found": "2026-12-15",
+    "failure": "Long web address cut off with WCAG text spacing at 320 px",
+    "wcag": "1.4.12",
+    "where": [
+     "/grant-opportunities/"
+    ],
+    "fixed": true
+   },
+   {
+    "found": "2026-12-16",
+    "failure": "Website-button focus outline 1.98:1",
+    "wcag": "1.4.11",
+    "where": [
+     "8 spotlight pages"
+    ],
+    "fixed": true
+   }
+  ],
+  "pa11yFinding": {
+   "code": "H30.2",
+   "where": "footer ICJIA logo link, every page",
+   "since": "2026-10-06",
+   "fixed": true,
+   "note": "the link had an accessible name from aria-label; the name is now the picture's alt text"
+  },
+  "recheck": {
+   "pages": 37,
+   "axeCore": {
+    "version": "4.14.1",
+    "runs": 148,
+    "violations": 0,
+    "needsReview": 164
+   },
+   "pa11y": {
+    "version": "10.0.0",
+    "engine": "HTML_CodeSniffer",
+    "standard": "WCAG2AA",
+    "runs": 74,
+    "errors": 0,
+    "warnings": 94,
+    "warningCodes": {
+     "H67.2": 94
+    }
+   },
+   "lighthouse": {
+    "version": "13.8.0",
+    "runs": 74,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": {
+     "100": "32 pages",
+     "69": "5 pages marked noindex on purpose"
+    }
+   },
+   "forms": {
+    "axeRuns": 12,
+    "axeViolations": 0,
+    "pa11yRuns": 12,
+    "pa11yErrors": 0,
+    "pa11yWarnings": 12
+   },
+   "keyboard": {
+    "tabStops": {
+     "1366px": 629,
+     "390px": 472,
+     "640px": 472
+    },
+    "withoutIndicator": 0,
+    "obscured": 0,
+    "outlineUnder3to1": 0,
+    "note": "skip links judged on their appearing when focused, not on their outline"
+   },
+   "phoneMenu": {
+    "pages": 37,
+    "closesOnLeaving": 37,
+    "closesOnEscape": 37
+   },
+   "reflow320px": {
+    "pages": 37,
+    "cutOff": 0,
+    "cutOffWithTextSpacing": 0
+   },
+   "gradientTextLowestContrast": 7.5
+  },
+  "controlRun": {
+   "commit": "491f9a4",
+   "detectedAllSevenFailures": true
+  },
+  "screenReaderTesting": "no hands-on test yet; one automated NVDA run in October 2026 led to the logo change"
  }
 }

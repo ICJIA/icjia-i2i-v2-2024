@@ -1,9 +1,11 @@
 ---
 title: "IDS Accessibility Assessment — i2i v3 draft"
-subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify.app) · September 22, 2026 · updated September 25, 2026"
+subtitle: "The official IDS assessment of the draft i2i website (v3--i2i.netlify.app) · September 22, 2026 · updated December 16, 2026"
 ---
 
 > ## If you read one thing, read this
+>
+> **December 16, 2026: the latest result.** All 37 pages were checked again on the deployed draft, at commit `217e51d`. axe-core found 0 violations (148 scans), Pa11y found 0 errors (74 scans), and Lighthouse scored accessibility 100 on every page (74 audits). **Closer tests in December, against WCAG 2.2 Level AA, found seven failures that the scanners do not report. All seven are fixed and re-tested** (section 14). Pa11y also reported one error on every page, about the footer logo's link, and that is fixed too. Pa11y still gives 94 warnings: each asks whether a logo is meant to be skipped by screen readers, and each is. No hands-on screen-reader test has been done yet, so this report does not claim full conformance. The paragraphs below are the September record.
 >
 > **The draft i2i website passes every automated accessibility check we can run, on every one of its 37 pages, on a phone and on a desktop, with the operating system set to light mode and to dark mode. All 37 were checked again on September 24, 2026, with all three engines: axe-core 0 violations (176 scans), Pa11y 0 errors and 0 warnings (152 scans), Lighthouse accessibility 100 on every page (74 audits); and twice more on September 25, 2026, on a phone and a desktop, with the same result each time: axe-core 0 violations (74 scans), Pa11y 0 errors and 0 warnings (74 scans), Lighthouse accessibility 100 on every page (74 audits).** The first audit, on September 22, covered the 35 pages then in the site map, and the two added that day (section 1).
 >
@@ -1052,6 +1054,53 @@ All 37 pages were checked again on the deployed draft, twice: in the morning, on
 
 **IDS's workbook, checked again.** Every claim in the workbook was checked once more against the deployed draft ahead of its return to IDS, and corrected where it had drifted. Two of the corrections were points this report shared, and it now matches: the Contact page's newsletter link reads "Subscribe to the I2I Newsletter", and the forms' confirmation after sending is an alert region, not a status region.
 
+### December 2026: tested against WCAG 2.2 Level AA with closer tests, seven failures found and fixed
+
+The scanners had found nothing since September. In December the draft went through tests that scanners do not run: moving through every page with the Tab key and measuring each focus outline, very narrow screens, 200% zoom, and wider text spacing. Two assessments, on December 9 and December 15, found six failures on local builds of the `v3` branch. A re-check of the deployed draft on December 16 found a seventh. Every one was fixed within a day of being found.
+
+| Found | Failure | WCAG 2.2 | Where | What was changed |
+|---|---|---|---|---|
+| December 9 | At 320 px wide, the Search button was cut off and Clear was off the screen. | 1.4.10 Reflow (AA) | Search | The buttons drop below the search box when there is no room beside it. |
+| December 9 | At 320 px wide, the gallery's "Next photo" button was cut off. | 1.4.10 Reflow (AA) | Archive and 5 spotlights | The two photo buttons stack when the gallery is narrow. |
+| December 9 | The focus outline on heading links was orange on white, 1.98:1; 3:1 is required. | 1.4.11 Non-text Contrast (AA) | 8 spotlights (9 links) | The outline is navy, 15.3:1. |
+| December 9 | The search box's border was light grey on white, 1.61:1; 3:1 is required. | 1.4.11 Non-text Contrast (AA) | Search | The border is a darker grey, 5.33:1. |
+| December 15 | On a phone-sized screen, the menu stayed open when the keyboard moved past it, so the next item was hidden underneath. Escape did not close it. | 2.4.11 Focus Not Obscured (Minimum) (AA) | 12 pages | The menu closes when focus leaves it, and on Escape, which returns focus to the menu button. |
+| December 15 | At 320 px wide with wider text spacing, a long web address was cut off. | 1.4.12 Text Spacing (AA) | Grant Opportunities | Long addresses wrap onto a second line. |
+| December 16 | The focus outline on the organization's website button was orange on white, 1.98:1. The December 9 and 15 assessments had noted this outline as passing because of the background behind it; measured on the page, that background is white. | 1.4.11 Non-text Contrast (AA) | 8 spotlights | The outline is navy, 15.3:1. |
+
+**One more finding, from Pa11y.** On October 6, 2026 the logos were changed, because an automated run of the NVDA screen reader in Chrome announced some of them as "Unlabeled graphic". In the footer, the name moved from the ICJIA logo to the link around it. Pa11y (HTML_CodeSniffer, H30.2) does not count a name given that way, and on December 16 it reported one error on every page. The link did have a name, so this was not judged a barrier. The name is now the logo's own alt text, and the error is gone.
+
+**The same day's re-check, on the deployed draft at commit `217e51d`, after the last two fixes.** This is also the first full check since the site's building tools were updated that morning (Astro 7.5.2, Node 22.24.0).
+
+| Check | Runs | Result |
+|---|---|---|
+| axe-core 4.14.1 (Playwright), WCAG 2.2 A and AA plus best-practice rules | 148: 37 pages, phone (390 × 844) and desktop (1366 × 900), light and dark, 09:46–09:48 CT | **0 violations** |
+| Pa11y 10.0.0 (HTML_CodeSniffer), WCAG2AA, errors and warnings kept | 74: 37 pages, phone and desktop, 09:46–09:47 CT | **0 errors**; 94 warnings, all one question (below) |
+| Google Lighthouse 13.8.0, accessibility, best practices and SEO | 74: 37 pages, mobile and desktop, 09:57–09:58 CT | **Accessibility 100 and best practices 100 on every page.** SEO 100 on 32 pages, and 69 on the 5 that are kept out of search engines on purpose (below) |
+| Both forms: as loaded, with every error showing, and after sending (each send answered inside the browser, so nothing was emailed) | axe-core 12 and Pa11y 12, 09:57 CT | **0 violations; 0 errors**; 12 warnings, the same logo question |
+| Keyboard: Tab through every page at 1366 px, 390 px and 640 px (200% zoom) | 1,573 stops, 09:46–09:50 CT | **Every stop can be seen, and none is hidden behind anything.** Every outline measures 3:1 or better; the two skip links are judged differently (below) |
+| Phone menu: open it, Tab past it, and press Escape | 37 pages | **Closes both ways on every page**, and the next item is in view |
+| 320 px wide, and again with WCAG text spacing applied | 37 pages, twice | **Nothing cut off, and no sideways scrolling** |
+| Form-field borders | Every field on every page | **3:1 or better** |
+
+**The closer tests were themselves tested.** The same scripts were run on the draft as it stood before December's fixes (commit `491f9a4`). They reported all seven failures, on the pages listed above, so a clean result on today's draft means something.
+
+**The 94 Pa11y warnings.** All are one code, H67.2, which asks a person to confirm that a picture is meant to be ignored by screen readers. It is raised for the i2i logo in the header of every page (74), the i2i logo on the home page (2), and the nine partner logos on The i2i Cohorts (18). In each case the name is already there as text or as the link's name, so describing the logo as well would make a screen reader say it twice. This is why the September results below show 0 warnings and this one does not.
+
+**The skip links.** Their white outline is not what shows that they are focused. They are off the screen until the Tab key reaches them, then appear as a solid block with white text. They were judged on that.
+
+**The 5 pages scoring 69 for SEO** are Announcements, the archived announcement, Cohort Graduations, the archived 2023 graduation, and Archive. Each tells search engines not to list it, which is what was asked for, and Lighthouse marks any such page down.
+
+**The "needs review" items.** axe-core left 164, the same number and the same kinds as in September (section 9). Text over gradients was measured again against the weakest pixel behind it: the lowest result is 7.5:1, where 4.5:1 is required.
+
+**Still open, and not failures of Level AA:**
+
+- At 320 px wide, the pictures on the Resources cards lose up to 26 px at the right edge. Text and links are not affected.
+- The galleries' left and right arrow keys work from anywhere on the page while a gallery is on screen.
+- Escape does not close the desktop menu's drop-downs.
+- The Newsletter sign-up page, hosted by Constant Contact, was not checked again. It was not accessible in September.
+- **A hands-on test with a screen reader is still to come.** Until then, the evidence supports Level AA for what tools and scripts can check, and no more than that.
+
 ---
 
 ## 15. What i2i still needs to do
@@ -1107,7 +1156,7 @@ Then ask the assistant, for example: *"Run a Lighthouse audit with lightcap on e
 |---|---|---|
 | lightcap (Lighthouse) | Open the page in Google Chrome, open DevTools (F12), choose the **Lighthouse** tab, tick the four categories, choose *Mobile* or *Desktop*, and click *Analyze page load*. Or paste the address into [PageSpeed Insights](https://pagespeed.web.dev/), which runs Lighthouse on Google's servers. | The same four scores. Small differences in the Performance score from run to run are normal; Accessibility, Best Practices and SEO should match exactly. |
 | axecap (axe-core) | Install the free [axe DevTools](https://www.deque.com/axe/browser-extensions/) browser extension (Chrome, Edge or Firefox), open the page, open DevTools, choose the **axe DevTools** tab and click *Scan all of my page*. Tick *Best practices* to match the settings used here. For dark mode, first switch the device (or DevTools' *Rendering* panel) to prefer a dark colour scheme. | The same rule engine; 0 violations on every page, and the same "needs review" items listed in section 9. |
-| Pa11y / HTML_CodeSniffer (the third engine) | `npx pa11y https://v3--i2i.netlify.app/ --standard WCAG2AA --reporter json` for one page (add `--include-warnings --include-notices` to see everything, not just errors). For the whole site from its site map: `npx pa11y-ci --sitemap https://v3--i2i.netlify.app/sitemap-0.xml --sitemap-find https://i2i.illinois.gov --sitemap-replace https://v3--i2i.netlify.app`. Both download Chrome the first time. | 0 errors and 0 warnings on every page (the one error it found, the search form, is fixed, and the ten kinds of warning are gone; pa11y-ci over the site map after the fixes: 37 of 37 pages pass). Since September 25, 2026 the site map lists 32 of the 37 pages: the Archive page, the three archived addresses and, while it has no current post, Announcements are left out on purpose, so check those five one by one with `npx pa11y`. It will still print about 60 to 100 notices per page: those are its checklist of things no program can decide — not findings — and the third-engine section says which check in this report covers each. |
+| Pa11y / HTML_CodeSniffer (the third engine) | `npx pa11y https://v3--i2i.netlify.app/ --standard WCAG2AA --reporter json` for one page (add `--include-warnings --include-notices` to see everything, not just errors). For the whole site from its site map: `npx pa11y-ci --sitemap https://v3--i2i.netlify.app/sitemap-0.xml --sitemap-find https://i2i.illinois.gov --sitemap-replace https://v3--i2i.netlify.app`. Both download Chrome the first time. | 0 errors on every page. Since the logo change of October 6, 2026, expect 1 to 10 warnings a page, all asking whether a logo is meant to be skipped (section 14, December 2026). In September: 0 errors and 0 warnings on every page (the one error it found, the search form, is fixed, and the ten kinds of warning are gone; pa11y-ci over the site map after the fixes: 37 of 37 pages pass). Since September 25, 2026 the site map lists 32 of the 37 pages: the Archive page, the three archived addresses and, while it has no current post, Announcements are left out on purpose, so check those five one by one with `npx pa11y`. It will still print about 60 to 100 notices per page: those are its checklist of things no program can decide — not findings — and the third-engine section says which check in this report covers each. |
 | The light/dark matrix (axe-core in every mode) | The extension above, run four times per page: mobile-sized and desktop-sized window, light and dark. Or from the command line, `npx @axe-core/cli <address>` runs the same engine; the site's own repository also carries `pnpm audit:axe -- --all` and `pnpm audit:lh -- --all`, which walk every built page. | Identical results in every mode, because the site has no dark theme. |
 | contrastcap (pixel-sampled contrast) | The axe DevTools extension reports contrast for plain backgrounds. For text over gradients and photographs, use Chrome DevTools: select the text, open the colour swatch in the *Styles* panel, and read the contrast ratio it shows; or measure two colours in the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/). [WAVE](https://wave.webaim.org/) also lists contrast errors page by page. | The ratios in section 10. The six PARLOR letters will read as white on navy, 15.3:1 — the one place the pixel sampler was fooled. |
 | viewcap (full-page screenshots, reviewed one by one) | Any browser: Chrome DevTools > *Run command* > *Capture full size screenshot*, in a mobile-sized and a desktop-sized window; or simply read every page on a phone and a desktop. | The gallery that accompanies this report shows what to expect. |
@@ -1132,6 +1181,7 @@ Then ask the assistant, for example: *"Run a Lighthouse audit with lightcap on e
 | Content system | Strapi v4 REST and GraphQL at i2i.icjia-api.cloud. Library read before and after; 96 `POST /api/upload?id=…` updates of `alternativeText` only (names and captions untouched, verified). |
 | Where the files are | `astro/reports/audit-2026-09-22/` in the project (kept out of version control because of size): 70 Lighthouse HTML reports, 70 axe JSON files, the matrix JSON, the inventory JSON, the media library before/after, the scripts, and the screenshots. |
 | Machine-readable editions | [IDS-accessibility-assessment-i2i-v3draft.json](IDS-accessibility-assessment-i2i-v3draft.json) — every result in this report, per page, as data. [IDS-accessibility-assessment-i2i-v3draft.llm.md](IDS-accessibility-assessment-i2i-v3draft.llm.md) — this whole report as plain text, for pasting into an AI assistant to check. [IDS-accessibility-assessment-i2i-v3draft.md](IDS-accessibility-assessment-i2i-v3draft.md) — the Markdown source. `llms.txt` on the reports site indexes them. |
-| Site version | `v3` branch, commit `cdfe9d6`, deployed at v3--i2i.netlify.app, for the audit of September 22. The changes in section 14 are the working changes on top of it; each re-check names its own commit, the latest `52bc60a` (September 25, 2026). |
+| Site version | `v3` branch, commit `cdfe9d6`, deployed at v3--i2i.netlify.app, for the audit of September 22. The changes in section 14 are the working changes on top of it; each re-check names its own commit, the latest `217e51d` (December 16, 2026). |
+| December 2026 re-check | Scripts and raw results for every run on December 16, 2026, including the runs before the last two fixes and the control run on commit `491f9a4`: `astro/reports/audit-2026-12-16/` in the project, kept out of version control because of size. |
 
 *This audit was produced with automated tools, plus individual checks of everything the tools could not decide. Automated tools catch roughly a third to a half of accessibility problems; the individual checks in sections 9 to 13 cover the areas — colour over images, link distinguishability, skip-link behaviour, and the meaning of alt text — that tools cannot judge.*
