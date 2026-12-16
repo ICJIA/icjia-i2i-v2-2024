@@ -4,6 +4,26 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v3 branch] - 2026-12-16 — unreleased
+
+### Changed
+
+- **Astro 6.3.7 → 7.5.2, and Node 22.22.2 → 22.24.0.** Astro 7 refuses to
+  build on Node older than 22.23.4, so the two move together: `netlify.toml`,
+  both `.nvmrc` files and `engines` in `astro/package.json`. Dependabot's
+  Astro-only pull request (#68) failed on Netlify for that reason.
+  - `compressHTML: true` is now set. Astro 7's new default deletes the
+    whitespace between elements, which runs words together.
+  - The five bundled inline scripts are minified differently by Vite 8, so
+    their CSP hashes in `netlify.toml` are new. With the old ones the site
+    would deploy, but browsers would block those scripts.
+  - `sharp` 0.34.5 → 0.35.6, the version Astro 7 uses; Tailwind → 4.3.5.
+
+### Security
+
+- **Vite 7.3.8 → 8.4.4, the only Vite in `astro/pnpm-lock.yaml`.** Outside every
+  affected range of GHSA-p4f5-76q4-ffq7 (CVE-2026-140097), as 7.3.8 was.
+
 ## [v3 branch] - 2026-10-06 — unreleased
 
 ### Fixed

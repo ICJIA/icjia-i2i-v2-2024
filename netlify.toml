@@ -18,7 +18,7 @@
   ignore = '[ -n "$CACHED_COMMIT_REF" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../docs/v3 ../netlify.toml'
 
 [build.environment]
-  NODE_VERSION = "22.22.2"
+  NODE_VERSION = "22.24.0"
   # Explicit pnpm pin (belt-and-suspenders alongside packageManager in
   # astro/package.json). If Netlify's image ever ships a corepack older than
   # the one that auto-honors packageManager, this fallback keeps the right
@@ -138,7 +138,7 @@
     Cross-Origin-Resource-Policy = "same-origin"
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' 'sha256-xyUGSTPXHhD4QHHpkLSurvICy07KykmNKWUUFIPvKD0=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-tR9QOCCXpXigQnTeWAKcGRnWwv0cyBQl8jTiw8OCu3I=' 'sha256-Qoly0uWvykxEaOcspIGeOyuNaT7eJL6fD7qu8SMiBRs=' 'sha256-oGbUZnh3zdnraaj8/YdRInT8t4yMo8e9ja7VwZiJ92w=' 'sha256-0r1yZpwJ+sk8DGLBeUtDEdfgNMNTfT2td13abIkAwNY=' 'sha256-6tU3sNcvnptgk0drWOW0DuQpUUJ31TWRYW7C/Sc97/8=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -159,7 +159,7 @@
   [context.deploy-preview.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' 'sha256-xyUGSTPXHhD4QHHpkLSurvICy07KykmNKWUUFIPvKD0=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-tR9QOCCXpXigQnTeWAKcGRnWwv0cyBQl8jTiw8OCu3I=' 'sha256-Qoly0uWvykxEaOcspIGeOyuNaT7eJL6fD7qu8SMiBRs=' 'sha256-oGbUZnh3zdnraaj8/YdRInT8t4yMo8e9ja7VwZiJ92w=' 'sha256-0r1yZpwJ+sk8DGLBeUtDEdfgNMNTfT2td13abIkAwNY=' 'sha256-6tU3sNcvnptgk0drWOW0DuQpUUJ31TWRYW7C/Sc97/8=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \
@@ -176,7 +176,7 @@
   [context.branch-deploy.headers.values]
     Content-Security-Policy = """\
       default-src 'self'; \
-      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-AANc0nnmYqAqbWIYtV7cLe95TpHelMGf+u6XcLwEesQ=' 'sha256-PTgjB9eJBTVwQIj78IC8EWdpe4jEXShvRm2GW3DpUKo=' 'sha256-Gx38QmH4k2GcAYkckByhXb2fK7tShWGHo/1Vzqi9ixk=' 'sha256-HG+A0Ia2LoEGcCaJyHDSLrLuh4Mj1QeIh80H9Iqwls0=' 'sha256-xyUGSTPXHhD4QHHpkLSurvICy07KykmNKWUUFIPvKD0=' https://plausible.icjia.cloud; \
+      script-src 'self' 'sha256-OAUMRtE6/94YmcopyWQy0TaRJhMI77SVcMnS6tBi8FU=' 'sha256-tR9QOCCXpXigQnTeWAKcGRnWwv0cyBQl8jTiw8OCu3I=' 'sha256-Qoly0uWvykxEaOcspIGeOyuNaT7eJL6fD7qu8SMiBRs=' 'sha256-oGbUZnh3zdnraaj8/YdRInT8t4yMo8e9ja7VwZiJ92w=' 'sha256-0r1yZpwJ+sk8DGLBeUtDEdfgNMNTfT2td13abIkAwNY=' 'sha256-6tU3sNcvnptgk0drWOW0DuQpUUJ31TWRYW7C/Sc97/8=' https://plausible.icjia.cloud; \
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data: https://i2i.icjia-api.cloud; \
       font-src 'self' data:; \

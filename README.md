@@ -14,8 +14,8 @@ Strapi-image-size deltas).
 
 ## Tech stack
 
-- **Framework**: [Astro 6.3](https://astro.build) (static site)
-- **Node.js**: 22.22.2 LTS
+- **Framework**: [Astro 7.5](https://astro.build) (static site)
+- **Node.js**: 22.24.0 LTS (Astro 7 needs 22.23.4 or newer)
 - **Package manager**: pnpm 10.33+ (`packageManager` field in
   [`astro/package.json`](./astro/package.json) pins it; `corepack enable`
   fetches the right version)
@@ -196,7 +196,7 @@ Netlify is configured (see [`netlify.toml`](./netlify.toml)) to:
 - build whenever `astro/`, `docs/v3/` or `netlify.toml` changes
   (`[build] ignore`): Netlify's own check looks at `astro/` alone, and the
   draft's `/docs/` portal is generated from `docs/v3/`
-- pin Node 22.22.2 + `PNPM_VERSION=10.33.0` (belt-and-suspenders
+- pin Node 22.24.0 + `PNPM_VERSION=10.33.0` (belt-and-suspenders
   alongside the `packageManager` field in `package.json`)
 - allow Sharp + esbuild postinstall (and chromedriver's, which
   `@axe-core/cli` needs for `audit:axe`) via
@@ -321,7 +321,7 @@ netlify.toml               build + security, cache and robots headers
 start-dev-server           canonical dev launcher (pnpm dev)
 dev.sh                     backward-compat shim → start-dev-server
 .gitignore
-.nvmrc                     22.22.2
+.nvmrc                     22.24.0
 README.md                  this file
 CHANGELOG.md
 ```
