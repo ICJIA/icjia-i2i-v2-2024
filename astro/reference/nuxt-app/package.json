@@ -73,7 +73,7 @@
     "@vueuse/integrations": "^11.1.0",
     "@vueuse/router": "^11.1.0",
     "aos": "^2.3.4",
-    "axios": "^1.7.7",
+    "axios": "^1.22.0",
     "dompurify": "^3.1.6",
     "fuse.js": "^7.0.0",
     "is-buffer": "^2.0.5",
