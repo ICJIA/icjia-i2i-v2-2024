@@ -8,7 +8,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
-- In a 320-pixel window (a small phone, or 400% zoom), a spotlight's tagline ran off both edges, and the pictures on the Resources page stuck out of their cards. Both now fit (WCAG 1.4.10).
+- In a 320-pixel window (a small phone, or 400% zoom), a spotlight's tagline ran off both edges, and the pictures on the Resources page stuck out of their cards. Both now fit (WCAG 1.4.10). The tagline no longer touches the title above it.
 
 ## [Astro 0.1.0] - 2026-05-08
 
