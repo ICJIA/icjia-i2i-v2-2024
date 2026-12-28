@@ -75,7 +75,8 @@ const cards: ResourceCard[] = [
               target={c.external ? '_blank' : undefined}
               rel={c.external ? 'noopener noreferrer' : undefined}
             >
-              <div class="flex flex-no-wrap justify-between gap-3 items-start">
+              {/* The picture goes below the title when the two do not fit beside each other (WCAG 1.4.10). */}
+              <div class="flex flex-wrap justify-between gap-3 items-start">
                 <div class="flex-1 flex flex-col">
                   <h2 class="resource-title heavy-900">{c.title}</h2>
                   <div class="flex-grow" />
