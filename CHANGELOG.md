@@ -4,6 +4,12 @@ All notable changes to the Institute 2 Innovate (i2i) project will be documented
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Astro 0.2.6] - 2026-12-28
+
+### Fixed
+
+- In a 320-pixel window (a small phone, or 400% zoom), a spotlight's tagline ran off both edges, and the pictures on the Resources page stuck out of their cards. Both now fit (WCAG 1.4.10).
+
 ## [Astro 0.1.0] - 2026-05-08
 
 ### Fixed
