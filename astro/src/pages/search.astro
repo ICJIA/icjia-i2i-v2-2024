@@ -190,6 +190,11 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     white-space: nowrap;
     border: 0;
   }
+  /* A long word in a result breaks rather than widen a 320 pixel window. */
+  #search-results {
+    overflow-wrap: anywhere;
+  }
+
   .search-input {
     /* May shrink: its own width pushed the button out of a 320 pixel window. */
     min-width: 0;
