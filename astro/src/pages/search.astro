@@ -191,6 +191,8 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
     border: 0;
   }
   .search-input {
+    /* May shrink: its own width pushed the button out of a 320 pixel window. */
+    min-width: 0;
     border: 1px solid #ccc;
     border-radius: 0.5rem;
     padding: 0.75rem 1rem;
